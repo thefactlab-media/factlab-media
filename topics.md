@@ -5,7 +5,7 @@ Edit freely: add lines, reorder, or tick one to skip it. Lesser-known stories do
 
 - [x] 2026-12-05 Mars Climate Orbiter (1999) - pounds vs newtons
 - [ ] British Airways Flight 5390 (1990) - wrong-size windscreen bolts, the captain was pulled halfway out of the window and everyone survived
-- [ ] Transcona Grain Elevator (1913, Winnipeg) - tilted about 27 degrees, then was pushed back upright
+- [x] 2026-12-05 Transcona Grain Elevator (1913, Winnipeg) - tilted about 27 degrees, then was pushed back upright
 - [ ] Hoover Dam - the concrete would have taken over a century to cool, so they piped cold water through it
 - [ ] Silver Bridge (1967) - one tiny crack in one eyebar
 - [ ] Apollo 12 lightning strike (1969) - "try SCE to AUX"
