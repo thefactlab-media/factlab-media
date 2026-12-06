@@ -1,0 +1,36 @@
+# The Fact Lab - topic list
+
+The nightly bot takes the first unchecked topic, makes the video, then ticks it with the date.
+Edit freely: add lines, reorder, or tick one to skip it. Lesser-known stories do better than famous ones.
+
+- [x] 2026-12-05 Mars Climate Orbiter (1999) - pounds vs newtons
+- [ ] British Airways Flight 5390 (1990) - wrong-size windscreen bolts, the captain was pulled halfway out of the window and everyone survived
+- [ ] Transcona Grain Elevator (1913, Winnipeg) - tilted about 27 degrees, then was pushed back upright
+- [ ] Hoover Dam - the concrete would have taken over a century to cool, so they piped cold water through it
+- [ ] Silver Bridge (1967) - one tiny crack in one eyebar
+- [ ] Apollo 12 lightning strike (1969) - "try SCE to AUX"
+- [ ] Indiana Bell building (1930) - rotated 90 degrees while people kept working inside
+- [ ] Gimli Glider (1983) - pounds vs kilograms, a 767 glides onto a drag strip
+- [ ] Citicorp Center (1978) - a student's question and secret night-time welding
+- [ ] Raising Chicago (1850s-60s) - jacking up whole buildings to fit sewers underneath
+- [ ] Lake Peigneur (1980) - a drill pierced a salt mine and a lake drained into it
+- [ ] de Havilland Comet (1954) - why airplane windows are round
+- [ ] Apollo 11's 1202 alarm (1969) - the computer overload during the landing
+- [ ] Hartford Civic Center roof collapse (1978) - hours after the crowd went home
+- [ ] Galveston grade raising - lifting a whole city after the 1900 storm
+- [ ] London's "Walkie-Talkie" building (2013) - a skyscraper that melted parts of a car
+- [ ] London Millennium Bridge wobble (2000)
+- [ ] Patriot missile clock drift (1991) - a third of a second of error (respectful tone)
+- [ ] Quebec Bridge collapses (1907, 1916) and the engineers' Iron Ring
+- [ ] Vasa (1628) - the warship that sank minutes into its maiden voyage
+- [ ] John Hancock Tower (Boston, 1973) - the windows that kept falling out
+- [ ] Thames Tunnel - Brunel's tunnelling shield
+- [ ] Knight Capital (2012) - $440 million lost in 45 minutes
+- [ ] Boston Molasses Flood (1919) (respectful tone)
+- [ ] Ariane 5 Flight 501 (1996) - a number too big for its box
+- [ ] Aloha Airlines Flight 243 (1988) - the roof peeled off mid-flight
+- [ ] Eiffel Tower - saved from demolition by radio
+- [ ] Mars Polar Lander (1999) - a sensor glitch at touchdown
+- [ ] Kemper Arena roof collapse (1979) - wind, rain and a few bolts
+- [ ] Ronan Point (1968) - how one kitchen explosion changed building codes (respectful tone)
+- [ ] Big Dig ceiling collapse (2006) - the wrong kind of epoxy (respectful tone)
