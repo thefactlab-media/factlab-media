@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:SG;src:url('file:///home/claude/render/SpaceGrotesk.ttf');}
+*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#EDE4D8}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+svg{position:absolute;left:0;top:0}
+text{font-family:SG,Arial,sans-serif;font-weight:700}
+</style></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<g id="ui"></g>
+<g id="cap"><text id="capt" x="540" y="1320" text-anchor="middle" font-size="88" fill="#fff" stroke="#2B2420" stroke-width="14" paint-order="stroke" letter-spacing="1"></text></g>
+</svg>
+<script src="three.min.js"></script>
+<script>
+/* SOFT 3D STYLE - matte pastel shapes, soft shadows, slow camera.
+   Contract: window.draw(t) renders frame at time t (seconds). D.lines = [[start,end],...], D.caps = [[start,end,text,isHighlight],...]
+   Palette: bg #EDE4D8, cream #F4EBDD, terracotta #D9785B, teal #5BA8A0, ink #2B2420, accent #F2B544 */
+const D=__DATA__;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
+const eio=x=>{x=cl(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2},eo=x=>1-Math.pow(1-cl(x),3);
+const eob=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+
+// ---------- renderer / scene / lights (reuse as-is) ----------
+const R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,preserveDrawingBuffer:true});
+R.setPixelRatio(1);R.setSize(1080,1920,false);
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=0.92;
+const S=new THREE.Scene();S.background=new THREE.Color('#EDE4D8');S.fog=new THREE.Fog('#EDE4D8',70,140);
+const cam=new THREE.PerspectiveCamera(32,1080/1920,0.1,200);
+S.add(new THREE.HemisphereLight('#FFF6EC','#B9A99A',0.75));
+const sun=new THREE.DirectionalLight('#FFF2E0',0.9);sun.position.set(-14,26,16);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;sun.shadow.bias=-0.0004;
+Object.assign(sun.shadow.camera,{left:-25,right:25,top:25,bottom:-25,near:1,far:80});S.add(sun);
+const mat=(c,r=0.85)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:0});
+const mesh=(g,m,cast=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=cast;o.receiveShadow=true;return o;};
+const ground=mesh(new THREE.PlaneGeometry(200,200),mat('#DDD0BE'),false);ground.rotation.x=-Math.PI/2;S.add(ground);
+
+// ---------- story objects (rewrite per story) ----------
+// Grain elevator: 2 rows x 6 bins on a slab, headhouse on one end. Pivot on the -x bottom edge so the +x side sinks into the ground.
+const pivot=new THREE.Group();pivot.position.set(-6.2,0,0);S.add(pivot);
+const bld=new THREE.Group();bld.position.set(6.2,0,0);pivot.add(bld);
+const slab=mesh(new THREE.BoxGeometry(12.4,1.0,4.4),mat('#D9785B'));slab.position.y=0.5;bld.add(slab);
+for(let r=0;r<2;r++)for(let c=0;c<6;c++){const b=mesh(new THREE.CylinderGeometry(0.98,0.98,10,40),mat('#EBDCC6'));b.position.set(-5+c*2,6,-1.05+r*2.1);bld.add(b);}
+const head=mesh(new THREE.BoxGeometry(3.2,4,3.4),mat('#5BA8A0'));head.position.set(-4.3,13,0);bld.add(head);
+const roof=mesh(new THREE.BoxGeometry(12.2,0.5,4.4),mat('#E3D5C1'));roof.position.y=11.25;bld.add(roof);
+// soil cutaway (hidden until needed)
+const soil=new THREE.Group();S.add(soil);
+const clayM=mat('#B07A5A',1);clayM.transparent=true;clayM.opacity=.55;const clay=mesh(new THREE.BoxGeometry(30,4,10),clayM,false);clay.position.set(0,-2.2,0);soil.add(clay);
+const rock=mesh(new THREE.BoxGeometry(30,3,10),mat('#7C716A',1),false);rock.position.set(0,-6,0);soil.add(rock);
+soil.visible=false;
+// jacks
+const jacks=[];for(let k=0;k<5;k++){const j=mesh(new THREE.CylinderGeometry(0.4,0.4,1,16),mat('#F2B544',0.5));j.position.set(-5+k*2.5,0,2.6);j.visible=false;S.add(j);jacks.push(j);}
+
+// ---------- overlay helpers ----------
+function tag(x,y,txt,col,sc=1,sub=''){return `<g transform="translate(${x} ${y}) scale(${sc})"><rect x="${-txt.length*24-40}" y="-62" width="${txt.length*48+80}" height="118" rx="59" fill="#2B2420"/>
+ <text y="22" text-anchor="middle" font-size="64" fill="${col}">${txt}</text>${sub?`<text y="112" text-anchor="middle" font-size="38" fill="#2B2420" letter-spacing="3">${sub}</text>`:''}</g>`;}
+const L=D.lines;
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.25) return i; return 0;}
+
+function draw(t){
+ const i=seg(t), lt=t-L[i][0], dur=L[i][1]-L[i][0];
+ let ui='', tilt=0, camA=0.5+t*0.03, camR=60, camY=14, lookY=4.5;
+ soil.visible=false; ground.visible=true; jacks.forEach(j=>j.visible=false);
+ if(i===0){ tilt=lerp(9,14,eio(lt/dur)); ui+=tag(540,300,'1913','#F2B544',1,'WINNIPEG'); }
+ if(i===1){ tilt=lerp(14,27,eio(lt/(dur*.8))); ui+=tag(540,300,Math.round(tilt)+'°','#F2B544',1.15,'IN ONE DAY'); camR=64; }
+ if(i===2){ tilt=27; ground.visible=false; soil.visible=true; camY=6; lookY=0; camR=58; camA=0.15;
+  clay.scale.y=lerp(1,.8,eio(lt/dur)); ui+=tag(540,300,'WEAK CLAY','#D9785B',eob(lt/.4)); }
+ if(i>=3){ const k=eio(lt/(dur*.85)); tilt=lerp(27,0,k); jacks.forEach((j,n)=>{j.visible=true;j.scale.y=1+3*k;j.position.y=0.5+1.5*k;});
+  if(lt>dur*.6) ui+=tag(540,300,'STILL STANDING','#5BA8A0',eob((lt-dur*.6)/.4)); }
+ pivot.rotation.z=-tilt*Math.PI/180;
+ cam.position.set(Math.sin(camA)*camR,camY,Math.cos(camA)*camR);cam.lookAt(1,lookY,0);
+ R.render(S,cam);
+ $('ui').innerHTML=ui;
+ const c=D.caps.find(c=>t>=c[0]&&t<c[1]);const ce=$('capt');
+ if(c){ce.textContent=c[2];const k=eob((t-c[0])/.12);ce.setAttribute('transform',`translate(540 1320) scale(${.85+.15*k}) translate(-540 -1320)`);ce.setAttribute('fill',c[3]?'#F2B544':'#fff');
+  ce.removeAttribute('textLength');if(ce.getComputedTextLength()>980){ce.setAttribute('textLength',980);ce.setAttribute('lengthAdjust','spacingAndGlyphs');}}
+ else ce.textContent='';
+}
+window.draw=draw;draw(0);
+</script></body></html>

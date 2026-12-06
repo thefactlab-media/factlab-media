@@ -1,0 +1,17 @@
+{
+  "file_name": "Soft 3D style test - Transcona Grain Elevator",
+  "voice": "am_michael",
+  "speed": 1.12,
+  "bpm": 88,
+  "gap": 0.3,
+  "lines": [
+    {"say": "In 1913, this giant grain elevator in Winnipeg started to tip over.",
+     "cap": "In [1913] this giant grain elevator started to [tip over]", "sfx": [["boom", 0.2]]},
+    {"say": "Within a day, it was leaning 27 degrees.",
+     "cap": "Within a day it was leaning [27 degrees]", "sfx": [["riser", 0.3]]},
+    {"say": "The clay under it simply couldn't hold the weight.",
+     "cap": "The [clay] under it simply couldn't hold the weight", "sfx": [["whoosh", 0.1]]},
+    {"say": "So engineers dug down, jacked it back upright, and it's still standing today.",
+     "cap": "So engineers jacked it back [upright] and it's [still standing]", "sfx": [["whoosh", 0.2]]}
+  ]
+}
