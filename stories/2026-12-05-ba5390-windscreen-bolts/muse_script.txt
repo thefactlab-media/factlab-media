@@ -1,29 +1,53 @@
-[calm female storyteller, punchy, conversational, clear on every number]
+[Speak fast and punchy. Drop your pitch on the last word.] A pilot got sucked out of his window.
 
-[fast, punchy] A pilot got SUCKED OUT [pitch drops] of his window.
-[pause 0.4s]
-[quiet, low, slight smile] And he lived.
-[pause 0.5s]
-[neutral, steady, setting the scene] June tenth, nineteen ninety. British Airways flight fifty-three ninety leaves Birmingham for Malaga. [slight lift] Eighty-seven people on board.
-[pause 0.4s]
-[slower, rising tension] Thirteen minutes in, climbing through seventeen thousand three hundred feet... [trailing off]
-[pause 0.3s]
-[sharp, loud] Bang. [fast, tense] The captain's windscreen blows out.
-[pause 0.4s]
-[urgent but controlled] Captain Tim Lancaster is pulled out through the hole. Half his body is now [stress] outside the plane.
-[pause 0.4s]
-[steady, slightly faster] A flight attendant grabs his legs and [stress] won't let go. When he tires, two crewmates take over.
-[pause 0.4s]
-[lower, serious] Now the co-pilot has to land the jet alone. [slow] For twenty minutes, they hold on.
-[pause 0.5s]
-[relieved, warmer] He lands at Southampton. [pause 0.3s] All eighty-seven survive. The captain is back at work in under five months.
-[pause 0.6s]
-[curious, pitch rises] So what failed? [normal] The windscreen had been replaced twenty-seven hours earlier.
-[pause 0.4s]
-[crisp, counting] It's held in by ninety bolts. [short pause] Eighty-four were too thin. [short pause] The other six were too short.
-[pause 0.4s]
-[rising question] How much too thin? [slow, pitch drops] About two thirds... of a millimetre.
-[pause 0.5s]
-[matter-of-fact, slightly disappointed] The old bolts were wrong too. The new ones were matched to them, [stress] not to the manual.
-[pause 0.6s]
-[quiet, slow] Two thirds of a millimetre. [genuinely curious, rising] Would you have spotted it?
+[pause 0.4 seconds]
+
+[Speak quietly and slowly, low pitch, with a small smile.] And he lived.
+
+[pause 0.5 seconds]
+
+[Speak at a steady, normal pace, calm, like setting the scene.] June tenth, nineteen ninety. British Airways flight fifty-three ninety leaves Birmingham for Malaga. [Lift your pitch slightly.] Eighty-seven people on board.
+
+[pause 0.5 seconds]
+
+[Speak slowly, building tension, pitch rising, trail off at the end.] Thirteen minutes in, climbing through seventeen thousand three hundred feet.
+
+[pause 0.4 seconds]
+
+[Say this one word short, sharp and loud.] Bang. [Now speak fast and tense.] The captain's windscreen blows out.
+
+[pause 0.5 seconds]
+
+[Speak with urgency but stay controlled.] Captain Tim Lancaster is pulled out through the hole. Half his body is now [Stress the next word.] outside the plane.
+
+[pause 0.5 seconds]
+
+[Speak steadily and slightly faster.] A flight attendant grabs his legs and won't let go. When he tires, two crewmates take over.
+
+[pause 0.5 seconds]
+
+[Speak lower and more serious.] Now the co-pilot has to land the jet alone. [Now slow down.] For twenty minutes, they hold on.
+
+[pause 0.6 seconds]
+
+[Speak warmer and relieved, at a relaxed pace.] He lands at Southampton. [pause 0.3 seconds] All eighty-seven survive. The captain is back at work in under five months.
+
+[pause 0.7 seconds]
+
+[Ask this as a curious question, pitch rising at the end.] So what failed? [Now speak normally.] The windscreen had been replaced twenty-seven hours earlier.
+
+[pause 0.5 seconds]
+
+[Speak crisply, like counting, with a short stop between sentences.] It's held in by ninety bolts. Eighty-four were too thin. The other six were too short.
+
+[pause 0.5 seconds]
+
+[Ask this as a question, pitch rising at the end.] How much too thin? [Now speak slowly and drop your pitch.] About two thirds of a millimetre.
+
+[pause 0.6 seconds]
+
+[Speak matter-of-fact, slightly disappointed.] The old bolts were wrong too. The new ones were matched to them, not to the [Stress the next word.] manual.
+
+[pause 0.7 seconds]
+
+[Speak quietly and slowly.] Two thirds of a millimetre. [Ask this with real curiosity, pitch rising at the end.] Would you have spotted it?
