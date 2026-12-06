@@ -10,6 +10,8 @@ story.json:
   "lines": [ {"say": "spoken line", "cap": "On-screen caption, [highlight] words in brackets",
               "sfx": [["boom", 0.3], ["beep3", 1.6], ["riser", 2.0], ["glitch", 1.2]]} , ... ]
 }
+Optional: STORY_DIR/music.wav (from tools/music/compose.py) replaces the built-in synth pad; "music_gain" in story.json
+sets its level (default 0.45). STORY_AUDIO_ONLY=1 re-mixes the audio onto the existing MP4 without rendering frames.
 scene.html must contain __DATA__ and define window.draw(t) that uses D.lines (start,end per line)
 and D.caps ([start,end,text,highlight]).  See examples/mars_orbiter/scene.html.
 """
@@ -71,6 +73,8 @@ def main():
     for du in durs:
         lines.append([round(t, 3), round(t + du, 3)]); t += du + S.get("gap", .3)
     total = round(t + 1.6, 2)
+    (d / "timings.json").write_text(json.dumps({"lines": lines, "total": total}))  # for tools/music/compose.py
+    audio_only = os.environ.get("STORY_AUDIO_ONLY") == "1"  # re-mix audio onto the existing MP4 (no frame render)
     caps = []
     for (s, e), ln in zip(lines, S["lines"]):
         ch = chunks(ln.get("cap", ln["say"])); w = [len(x[0]) + 3 for x in ch]; tt = s
@@ -93,7 +97,7 @@ def main():
             for i in range(nfr):
                 await pg.evaluate(f"draw({i / FPS})"); await pg.screenshot(path=str(fd / f"f{i:05d}.png"))
             await b.close()
-    asyncio.run(render())
+    if not audio_only: asyncio.run(render())
 
     # ---- audio ----
     rng = np.random.default_rng(7); N = int(SR * total); mus, fx, vo = np.zeros(N), np.zeros(N), np.zeros(N)
@@ -111,6 +115,11 @@ def main():
         return sum(np.sin(2 * np.pi * note(m) * tt) + .25 * np.sin(3 * np.pi * note(m) * tt) for m in ms) * a * env(len(tt), 1, 1)
     beat = 60 / S.get("bpm", 92); prog = [tuple(x) for x in S.get("prog", [(45, 52, 57, 60), (41, 48, 53, 57), (43, 50, 55, 58), (40, 47, 52, 55)])]
     t0, i = 0, 0
+    if (d / "music.wav").exists():  # the story's own score from tools/music/compose.py replaces the synth pad + kick
+        m, msr = sf.read(d / "music.wav")
+        if m.ndim > 1: m = m.mean(1)
+        if msr != SR: m = np.interp(np.linspace(0, len(m) - 1, int(len(m) * SR / msr)), np.arange(len(m)), m)
+        k = min(N, len(m)); mus[:k] = m[:k] * S.get("music_gain", 0.45); t0 = total  # skip the old pad loop
     while t0 < total:
         add(mus, pad(prog[i % 4], beat * 4 + 1, .045), t0)
         for b in range(4):
@@ -142,9 +151,15 @@ def main():
     mix = mus * (.65 - .35 * duck) + fx + vo * 1.15; f = int(1.5 * SR); mix[-f:] *= np.linspace(1, 0, f)
     sf.write(d / "audio.wav", mix / np.max(np.abs(mix)) * .92, SR)
     out = d / f"{S.get('file_name', 'story')}.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(d / "frames" / "f%05d.png"), "-i", str(d / "audio.wav"),
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", str(out)], check=True)
-    shutil.rmtree(d / "frames")
+    if audio_only:
+        tmp = d / "_remux.mp4"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(out), "-i", str(d / "audio.wav"), "-map", "0:v", "-map", "1:a",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(tmp)], check=True)
+        tmp.replace(out)
+    else:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(d / "frames" / "f%05d.png"), "-i", str(d / "audio.wav"),
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", str(out)], check=True)
+        shutil.rmtree(d / "frames")
     print(f"done: {out} ({total:.1f}s)")
 
 
