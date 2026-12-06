@@ -1,0 +1,32 @@
+{
+  "file_name": "The Fourteenth Step",
+  "voice": "af_nicole",
+  "speed": 0.95,
+  "gap": 0.45,
+  "lines": [
+    {"say": "Thirteen steps between every floor. I've counted them every night for three years.",
+     "cap": "[Thirteen steps] between every floor. I've counted them every night for [three years]", "sfx": [["riser", 0.2]]},
+    {"say": "Same stairwell. Same buzzing light. Fourth floor. Home.",
+     "cap": "Same stairwell. Same [buzzing light]. Fourth floor. Home.", "sfx": [["boom", 0.0]]},
+    {"say": "Tonight... I counted fourteen.",
+     "cap": "Tonight... I counted [fourteen]", "sfx": [["hit", 1.0]]},
+    {"say": "I stopped. Walked back down. Counted again. Thirteen.",
+     "cap": "I stopped. Walked back down. Counted again. [Thirteen]"},
+    {"say": "So I climbed up slowly. Eleven. Twelve. Thirteen.",
+     "cap": "So I climbed up slowly. Eleven. Twelve. [Thirteen]", "sfx": [["heart", 0.0]]},
+    {"say": "Fourteen.",
+     "cap": "[Fourteen]", "sfx": [["hit", 0.0]]},
+    {"say": "That step felt different. Soft. Like stepping on a mattress. Or a back.",
+     "cap": "That step felt different. [Soft]. Like stepping on a mattress. Or a [back]", "sfx": [["creak", 2.2]]},
+    {"say": "I didn't look down. I ran inside, locked the door, and sat against it.",
+     "cap": "I didn't look down. I ran inside, [locked the door] and sat against it", "sfx": [["slam", 2.4]]},
+    {"say": "Then I heard it. Out on the stairs. Something getting up.",
+     "cap": "Then I heard it. Out on the stairs. Something [getting up]", "sfx": [["creak", 1.6], ["riser", 1.8]]},
+    {"say": "And a voice I didn't know, climbing toward my door. Counting.",
+     "cap": "And a voice I didn't know, climbing toward my door. [Counting]", "sfx": [["heart", 0.0]]},
+    {"say": "One. Two. Three.",
+     "cap": "[One]. [Two]. [Three].", "sfx": [["step", 0.0], ["step", 0.75], ["step", 1.5]]},
+    {"say": "Count your stairs tonight. And if you get one extra... don't step on it.",
+     "cap": "Count your stairs tonight. If you get one extra... [don't step on it]", "sfx": [["hit", 3.2]]}
+  ]
+}

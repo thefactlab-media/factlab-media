@@ -1,0 +1,234 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:PB;src:url('file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf');}
+@font-face{font-family:AN;src:url('file:///usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf');}
+@font-face{font-family:MO;src:url('file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf');}
+*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#000}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div style="font-family:PB;position:absolute;opacity:0">a</div><div style="font-family:AN;position:absolute;opacity:0">a</div><div style="font-family:MO;position:absolute;opacity:0">a</div>
+<script>
+const D=__DATA__;
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+const W=1080,H=1920;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k;
+const eio=v=>{v=cl(v);return v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2},eo=v=>1-Math.pow(1-cl(v),3);
+const eob=v=>{v=cl(v);const c=1.70158;return 1+(c+1)*Math.pow(v-1,3)+c*Math.pow(v-1,2)};
+// palette: ink-black stairwell, sickly fluorescent green-yellow, concrete grey, blood red
+const INK='#07090B',CON='#2B3034',CON2='#3D4347',LIGHT='#CBD5A0',RED='#D7263D',PALE='#E9EADF';
+let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+// grain textures
+const grains=[];for(let g=0;g<6;g++){const c=document.createElement('canvas');c.width=540;c.height=960;const gx=c.getContext('2d');const im=gx.createImageData(540,960);
+ for(let p=0;p<im.data.length;p+=4){const v=Math.random()*255;im.data[p]=im.data[p+1]=im.data[p+2]=v;im.data[p+3]=Math.random()<.5?22:0;}gx.putImageData(im,0,0);grains.push(c);}
+// concrete speckle texture
+const spk=document.createElement('canvas');spk.width=1080;spk.height=1920;{const g=spk.getContext('2d');for(let i=0;i<9000;i++){g.fillStyle=`rgba(${rnd()<.5?0:255},${rnd()<.5?0:255},${rnd()<.5?0:255},0)`;g.fillStyle=rnd()<.5?'rgba(0,0,0,.18)':'rgba(255,255,255,.05)';g.fillRect(rnd()*1080,rnd()*1920,1+rnd()*3,1+rnd()*3);}}
+function flick(t,strength=1){const s=Math.sin(t*53)*Math.sin(t*31.7)+Math.sin(t*7.3);let f=1-strength*(s>1.35?.55:0)-strength*.06*Math.sin(t*120);return f;}
+
+// ---------- stairwell in one-point perspective ----------
+// steps: count n, lit = array of step states: 0 unlit,1 lit, 2 red; soft = index of the extra step (darker), gone = index removed
+function stairs(t,o){
+ const n=o.n||13, f=700*(o.zoom||1), H0=880+(o.dy||0), cy=.9, rise=.18, run=.28, z0=1.0;
+ const P=(X,Y,Z)=>[540+(o.dx||0)+f*X/Z, H0-f*(Y-cy)/Z];
+ const fl=o.fl===undefined?1:o.fl;
+ // back wall / landing
+ const top=n*rise, zt=z0+n*run;
+ const [lx,ly]=P(-1.15,top+2.2,zt+.8),[rx,ry]=P(1.15,top,zt+.8);
+ x.fillStyle=INK;x.fillRect(0,0,W,H);
+ // side walls (gradient)
+ const wallL=x.createLinearGradient(0,0,540,0);wallL.addColorStop(0,'#0C0F11');wallL.addColorStop(1,'#1A1E21');
+ x.fillStyle=wallL;x.beginPath();const a1=P(-1.15,-1,z0*.5),a2=P(-1.15,top+3,z0*.5),a3=P(-1.15,top+3,zt+.8),a4=P(-1.15,-1,zt+.8);
+ x.moveTo(-50,a1[1]);x.lineTo(-50,-50);x.lineTo(a3[0],-50);x.lineTo(...a3);x.lineTo(...a4);x.lineTo(a4[0],H+50);x.lineTo(-50,H+50);x.fill();
+ const wallR=x.createLinearGradient(540,0,1080,0);wallR.addColorStop(0,'#1A1E21');wallR.addColorStop(1,'#0C0F11');
+ x.fillStyle=wallR;x.beginPath();const b3=P(1.15,top+3,zt+.8),b4=P(1.15,-1,zt+.8);
+ x.moveTo(W+50,-50);x.lineTo(b3[0],-50);x.lineTo(...b3);x.lineTo(...b4);x.lineTo(b4[0],H+50);x.lineTo(W+50,H+50);x.fill();
+ // landing back wall
+ const bl=P(-1.15,top+2.4,zt+.8),br=P(1.15,top,zt+.8);
+ x.fillStyle=`rgba(60,66,58,${.9*fl})`;x.fillRect(bl[0],bl[1],br[0]-bl[0],br[1]-bl[1]);
+ // door on landing + floor sign
+ const d1=P(-.35,top+1.25,zt+.79),d2=P(.35,top,zt+.79);
+ x.fillStyle='#14171A';x.fillRect(d1[0],d1[1],d2[0]-d1[0],d2[1]-d1[1]);
+ x.strokeStyle=`rgba(203,213,160,${.35*fl})`;x.lineWidth=3;x.strokeRect(d1[0],d1[1],d2[0]-d1[0],d2[1]-d1[1]);
+ const sg=P(.62,top+1.05,zt+.79);x.font=`${Math.round(f*.16/(zt+.79))}px AN`;x.fillStyle=`rgba(215,38,61,${.85*fl})`;x.textAlign='center';x.fillText(o.floor||'4',sg[0],sg[1]);
+ // fluorescent tube
+ const l1=P(-.45,top+2.25,zt+.3),l2=P(.45,top+2.25,zt+.3);
+ x.save();x.shadowColor=LIGHT;x.shadowBlur=60*fl;x.strokeStyle=`rgba(230,240,190,${fl})`;x.lineWidth=14;x.beginPath();x.moveTo(...l1);x.lineTo(...l2);x.stroke();x.restore();
+ // steps far -> near
+ for(let i=n-1;i>=0;i--){
+  if(o.gone===i){continue;}
+  const y=(i+1)*rise, zf=z0+i*run, zb=zf+run;
+  const depth=i/n, lightK=(.35+.65*depth)*fl;
+  let st=o.lit?o.lit[i]||0:0;
+  // tread
+  const t1=P(-1.15,y,zf),t2=P(1.15,y,zf),t3=P(1.15,y,zb),t4=P(-1.15,y,zb);
+  x.fillStyle=shade(st,lightK*1.15,o.soft===i);x.beginPath();x.moveTo(...t1);x.lineTo(...t2);x.lineTo(...t3);x.lineTo(...t4);x.fill();
+  // riser
+  const r1=P(-1.15,y,zf),r2=P(1.15,y,zf),r3=P(1.15,y-rise,zf),r4=P(-1.15,y-rise,zf);
+  x.fillStyle=shade(st,lightK*.8,o.soft===i);x.beginPath();x.moveTo(...r1);x.lineTo(...r2);x.lineTo(...r3);x.lineTo(...r4);x.fill();
+  // nosing line
+  x.strokeStyle=st===2?RED:`rgba(203,213,160,${.18+.5*lightK})`;x.lineWidth=st?5:3;x.beginPath();x.moveTo(...r1);x.lineTo(...r2);x.stroke();
+  if(o.soft===i&&o.breath){ // the soft step swells slightly
+   const k=o.breath;x.fillStyle=`rgba(10,8,8,${.5*k})`;x.beginPath();const c1=P(0,y,zf+run*.5);x.ellipse(c1[0],c1[1],Math.abs(t2[0]-t1[0])*.38,Math.abs(t1[1]-t4[1])*.5+6*k+4,0,0,Math.PI*2);x.fill();}
+  // step number labels
+  if(o.labels&&st){const m=P(0,y-rise*.55,zf);x.font=`${Math.max(18,Math.round(f*.07/zf))}px MO`;x.fillStyle=st===2?RED:'#0B0D0E';x.textAlign='center';x.fillText(String(i+1).padStart(2,'0'),m[0],m[1]+8);}
+ }
+ // handrail
+ x.strokeStyle=`rgba(150,160,140,${.4*fl})`;x.lineWidth=8;x.beginPath();x.moveTo(...P(1.05,1.0,z0*.6));x.lineTo(...P(1.05,top+1.0,zt));x.stroke();
+ const bg=x.createLinearGradient(0,1150,0,H);bg.addColorStop(0,'rgba(0,0,0,0)');bg.addColorStop(1,'rgba(0,0,0,.8)');x.fillStyle=bg;x.fillRect(0,1150,W,H-1150);
+ x.drawImage(spk,0,0);
+}
+function shade(st,k,soft){
+ if(st===2) return `rgb(${Math.round(120+90*k)},${Math.round(22+10*k)},${Math.round(30+10*k)})`;
+ if(st===1) return `rgb(${Math.round(40+120*k)},${Math.round(44+128*k)},${Math.round(36+90*k)})`;
+ const b=soft?.45:1;return `rgb(${Math.round((28+60*k)*b)},${Math.round((32+64*k)*b)},${Math.round((34+58*k)*b)})`;
+}
+function counter(txt,y,col,size=64,alpha=1){x.save();x.globalAlpha=alpha;x.font=`${size}px MO`;x.textAlign='center';
+ const w=x.measureText(txt).width+60;x.fillStyle='rgba(5,6,7,.78)';x.fillRect(540-w/2,y-size-8,w,size+34);x.strokeStyle=col;x.lineWidth=3;x.strokeRect(540-w/2,y-size-8,w,size+34);
+ x.fillStyle=col;x.fillText(txt,540,y+4);x.restore();}
+
+// ---------- close-up of the soft step ----------
+function softStep(t,lt,dur){
+ x.fillStyle=INK;x.fillRect(0,0,W,H);
+ const z=1+.06*eio(lt/dur), br=Math.sin(lt*2.2)*.5+.5;
+ x.save();x.translate(540,960);x.scale(z,z);x.translate(-540,-960);
+ // riser below, tread on top as trapezoid
+ x.fillStyle='#24292C';x.beginPath();x.moveTo(60,1060);x.lineTo(1020,1060);x.lineTo(1020,1500);x.lineTo(60,1500);x.fill();
+ const g=x.createLinearGradient(0,620,0,1060);g.addColorStop(0,'#1B1716');g.addColorStop(1,'#3A3330');
+ x.fillStyle=g;x.beginPath();x.moveTo(200,620);x.lineTo(880,620);x.lineTo(1020,1060+br*6);x.lineTo(60,1060+br*6);x.fill();
+ // fabric-like folds that breathe
+ for(let k=0;k<9;k++){const yy=660+k*46;x.strokeStyle=`rgba(0,0,0,${.35})`;x.lineWidth=5;x.beginPath();
+  for(let s=0;s<=20;s++){const xx=lerp(220-k*16,860+k*16,s/20);const off=Math.sin(s*.9+k+lt*2)*6*br;s?x.lineTo(xx,yy+off):x.moveTo(xx,yy+off);}x.stroke();}
+ // "or a back": vertebrae + shoulder blades fade in
+ const rv=cl((lt-dur*.72)/(dur*.25));
+ if(rv>0){x.globalAlpha=rv*.85;
+  for(let k=0;k<8;k++){const yy=660+k*50, w=26-k*1.2;const gg=x.createRadialGradient(540,yy-6,2,540,yy,w*1.6);gg.addColorStop(0,'#6B5C55');gg.addColorStop(1,'rgba(30,24,22,0)');x.fillStyle=gg;x.beginPath();x.ellipse(540,yy+br*3,w*1.6,w,0,0,Math.PI*2);x.fill();}
+  for(const sx of[-1,1]){const gg=x.createRadialGradient(540+sx*190,740,10,540+sx*190,760,170);gg.addColorStop(0,'rgba(100,86,80,.7)');gg.addColorStop(1,'rgba(30,24,22,0)');x.fillStyle=gg;x.beginPath();x.ellipse(540+sx*190,760+br*4,170,110,sx*.35,0,Math.PI*2);x.fill();}
+  x.globalAlpha=1;}
+ // shoe print pressed in
+ x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.ellipse(400,900,48,110,-.15,0,Math.PI*2);x.fill();
+ x.restore();
+ const v=x.createRadialGradient(540,880,200,540,880,900);v.addColorStop(0,'rgba(203,213,160,.08)');v.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=v;x.fillRect(0,0,W,H);
+ x.drawImage(spk,0,0);
+}
+
+// ---------- door from inside the apartment ----------
+function door(t,o){
+ const sh=o.shake||0, ox=(Math.random()-.5)*sh, oy=(Math.random()-.5)*sh;
+ x.fillStyle='#0A0B0D';x.fillRect(0,0,W,H);
+ x.save();x.translate(ox,oy);
+ // wall texture
+ x.fillStyle='#121417';x.fillRect(0,0,W,1480);
+ // floor
+ const fg=x.createLinearGradient(0,1480,0,H);fg.addColorStop(0,'#16181A');fg.addColorStop(1,'#060607');x.fillStyle=fg;x.fillRect(0,1480,W,H-1480);
+ // frame
+ x.fillStyle='#1E2226';x.fillRect(250,340,580,1145);
+ x.fillStyle='#262B30';x.fillRect(280,370,520,1100);
+ // panels
+ x.strokeStyle='#15181B';x.lineWidth=10;x.strokeRect(330,430,420,420);x.strokeRect(330,920,420,480);
+ // peephole
+ x.fillStyle='#0B0C0D';x.beginPath();x.arc(540,640,14,0,Math.PI*2);x.fill();
+ if(o.peep){x.fillStyle=`rgba(203,213,160,${o.peep})`;x.beginPath();x.arc(540,640,8,0,Math.PI*2);x.fill();}
+ // knob + deadbolt + chain
+ const kr=o.knob||0;
+ x.save();x.translate(740,960);x.rotate(kr);x.fillStyle='#8A8F86';x.beginPath();x.arc(0,0,30,0,Math.PI*2);x.fill();x.fillStyle='#5E625B';x.fillRect(-40,-8,80,16);x.restore();
+ x.fillStyle='#8A8F86';x.beginPath();x.arc(740,860,22,0,Math.PI*2);x.fill();x.fillStyle='#3B3F3A';x.fillRect(733,840,14,40);
+ x.strokeStyle='#7D8279';x.lineWidth=6;x.beginPath();x.moveTo(800,780);x.quadraticCurveTo(830,830,860,790);x.stroke();
+ // light strip under the door
+ const L=o.strip===undefined?1:o.strip;
+ const gs=x.createLinearGradient(0,1470,0,1620);gs.addColorStop(0,`rgba(225,232,190,${.95*L})`);gs.addColorStop(1,'rgba(225,232,190,0)');
+ x.fillStyle=`rgba(235,240,200,${L})`;x.fillRect(280,1466,520,10);
+ x.fillStyle=gs;x.beginPath();x.moveTo(280,1476);x.lineTo(800,1476);x.lineTo(900,1640);x.lineTo(180,1640);x.fill();
+ // shadows of two feet breaking the light
+ if(o.feet){const fx=o.feet.x, fw=o.feet.w;for(const s of[-1,1]){x.fillStyle='rgba(4,4,5,.96)';x.fillRect(fx+s*fw*.75-fw/2,1462,fw,16);
+  x.fillStyle='rgba(4,4,5,.85)';x.beginPath();x.moveTo(fx+s*fw*.75-fw/2,1476);x.lineTo(fx+s*fw*.75+fw/2,1476);x.lineTo(fx+s*fw*1.1+fw*.9,1640);x.lineTo(fx+s*fw*1.1-fw*.9,1640);x.fill();}}
+ x.restore();
+ // darkness vignette
+ const v=x.createRadialGradient(540,1300,150,540,1000,1100);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.92)');x.fillStyle=v;x.fillRect(0,0,W,H);
+ x.drawImage(spk,0,0);
+}
+
+// ---------- text helpers ----------
+function fitText(txt,font,size,maxW){x.font=`${size}px ${font}`;while(x.measureText(txt).width>maxW&&size>20){size-=2;x.font=`${size}px ${font}`;}return size;}
+function hookText(l1,l2,a){x.save();x.globalAlpha=a;x.textAlign='center';
+ fitText(l1,'PB',70,950);x.lineJoin='round';x.strokeStyle='#000';x.lineWidth=14;x.strokeText(l1,540,250);x.fillStyle=PALE;x.fillText(l1,540,250);
+ fitText(l2,'AN',150,950);x.strokeText(l2,540,410);x.fillStyle=RED;x.fillText(l2,540,410);x.restore();}
+function caption(t){
+ const c=D.caps.find(c=>t>=c[0]&&t<c[1]);if(!c) return;
+ const k=eob((t-c[0])/.12), y=1640;x.save();x.translate(540,y);x.scale(.86+.14*k,.86+.14*k);x.textAlign='center';
+ const s=fitText(c[2],'PB',96,960);x.lineJoin='round';x.strokeStyle='#050607';x.lineWidth=16;x.strokeText(c[2],0,0);x.fillStyle=c[3]?RED:'#F4F4EE';x.fillText(c[2],0,0);x.restore();
+}
+function vignette(a=.9){const v=x.createRadialGradient(540,900,250,540,960,1150);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,`rgba(0,0,0,${a})`);x.fillStyle=v;x.fillRect(0,0,W,H);}
+
+const L=D.lines;
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.2) return i; return 0;}
+function draw(t){
+ const i=seg(t), lt=t-L[i][0], dur=L[i][1]-L[i][0];
+ x.save();
+ if(i===0){ // HOOK: steps light up one by one as they're counted, 13... then "??"
+  const cnt=Math.min(13,Math.floor(eio(lt/(dur*.92))*13)+1);
+  const lit=[];for(let k=0;k<cnt;k++)lit[k]=1;
+  const shake=lt>dur-.6?(Math.random()-.5)*10:0;
+  stairs(t,{n:13,lit,labels:true,fl:flick(t,.6),zoom:1+lt*.012,dx:shake,dy:230});
+  vignette(.85);
+  hookText('13 STEPS. EVERY FLOOR.','UNTIL TONIGHT',eo(lt/.4));
+  const near=lt>dur*.8;
+  counter(near&&Math.floor(lt*8)%2?'STEP 13 / ??':`STEP ${String(cnt).padStart(2,'0')} / 13`,560,near?RED:LIGHT,58);
+ }
+ else if(i===1){ // the stairwell, buzzing light, floor 4
+  stairs(t,{n:13,fl:flick(t,1),zoom:1.02+lt*.02,floor:'4'});vignette(.9);
+  counter('FLOOR 4',220,LIGHT,52,eo(lt/.5)*.9);
+ }
+ else if(i===2){ // fourteen
+  const lit=[];for(let k=0;k<14;k++)lit[k]=k<13?1:(lt>.9?2:1);
+  const gl=lt>.9&&lt<1.6?(Math.random()-.5)*24:0;
+  stairs(t,{n:14,lit,labels:true,soft:13,fl:flick(t,.8),zoom:1.06,dx:gl});vignette(.9);
+  if(lt>.9) counter('STEP 14 / 13',220,RED,64);
+  else counter('STEP 13 / 13',220,LIGHT,64);
+ }
+ else if(i===3){ // walked back down, counted again: 13
+  const cnt=Math.min(13,Math.floor(eio(lt/(dur*.85))*13)+1);const lit=[];for(let k=0;k<cnt;k++)lit[k]=1;
+  stairs(t,{n:13,lit,labels:true,fl:flick(t,.7),zoom:1.06-lt*.03});vignette(.9);
+  counter(`RECOUNT  ${String(cnt).padStart(2,'0')}`,220,LIGHT,58);
+ }
+ else if(i===4||i===5){ // climbing slowly 11, 12, 13 ... 14
+  const lit=[];let c=10;if(i===4){const f=lt/dur;c=f>.82?13:f>.62?12:f>.42?11:10;}else c=14;
+  for(let k=0;k<c;k++)lit[k]=(k===13)?2:1;
+  const push=i===4?1.08+eio(lt/dur)*.25:1.33+lt*.05;
+  stairs(t,{n:14,lit,labels:true,soft:13,fl:flick(t,i===5?1.4:.8),zoom:push,dy:i===4?eio(lt/dur)*120:120,breath:i===5?.5+.5*Math.sin(lt*3):0});
+  vignette(.92);
+  counter(`STEP ${String(c).padStart(2,'0')}`,220,i===5?RED:LIGHT,64);
+  if(i===5&&lt<.08){x.fillStyle='rgba(215,38,61,.35)';x.fillRect(0,0,W,H);}
+ }
+ else if(i===6){ softStep(t,lt,dur); vignette(.7); }
+ else if(i===7){ // ran inside, locked, sat against it (slam ~2.4s)
+  const sl=lt-2.4, sh=sl>0&&sl<.35?40*(1-sl/.35):0;
+  door(t,{shake:sh,strip:flick(t,.5)});
+  if(sl>0&&sl<.07){x.fillStyle='rgba(255,255,255,.5)';x.fillRect(0,0,W,H);}
+ }
+ else if(i===8){ // something getting up (shadow passes under door)
+  const p=cl((lt-1.4)/(dur-1.2));
+  door(t,{strip:flick(t,.8)*(1-.35*p),feet:p>0?{x:lerp(-200,540,eio(p)),w:lerp(40,70,p)}:null,peep:.15*p});
+ }
+ else if(i===9){ // a voice climbing toward the door, counting
+  door(t,{strip:.65*flick(t,1),feet:{x:540,w:70+lt*4},peep:.15});
+ }
+ else if(i===10){ // one, two, three: closer each count
+  const f=lt/dur, st=f>.7?3:f>.36?2:1;
+  door(t,{strip:[.6,.4,.22][st-1]*flick(t,.6),feet:{x:540,w:[90,120,160][st-1]},knob:st===3?Math.sin(lt*30)*.25:0,shake:st===3?6:0});
+  counter(['ONE','TWO','THREE'][st-1],300,RED,90,.9);
+ }
+ else { // ending: the stairs again. 13 steps. The extra one is gone... it's at your door now.
+  const hitT=3.2, after=lt>hitT;
+  const lit=[];for(let k=0;k<13;k++)lit[k]=1;
+  stairs(t,{n:13,lit:after?lit:null,labels:after,fl:after?1:flick(t,1.2)*.75,zoom:1.04+lt*.015});vignette(.9);
+  if(after){counter('STEP 13 / 13',220,LIGHT,64);x.fillStyle=`rgba(0,0,0,${cl((lt-dur-.4)/1.2)})`;x.fillRect(0,0,W,H);}
+  if(lt>hitT&&lt<hitT+.08){x.fillStyle='rgba(215,38,61,.45)';x.fillRect(0,0,W,H);}
+ }
+ // white flash on the hook cut
+ const toL1=t-L[1][0];if(toL1>=-.05&&toL1<.05){x.fillStyle='rgba(255,255,255,.95)';x.fillRect(0,0,W,H);}
+ // grain + small channel tag
+ x.globalAlpha=1;x.drawImage(grains[Math.floor(t*30)%6],0,0,W,H);
+ caption(t);
+ x.restore();
+}
+window.draw=draw;
+document.fonts.ready.then(()=>draw(0));
+</script></body></html>
