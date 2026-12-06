@@ -1,7 +1,11 @@
-# The Fact Lab - topic list
+# Forgelore - topic list
 
-The nightly bot takes the first unchecked topic, makes the video, then ticks it with the date.
+The nightly bot picks the section for the day (Failure stories on Sun, Mon, Wed, Fri; Everyday secrets on
+Tue, Thu, Sat), takes the first unchecked topic in that section, makes the video, then ticks it with the date.
 Edit freely: add lines, reorder, or tick one to skip it. Lesser-known stories do better than famous ones.
+Every fact is checked against reliable sources before a video is made; a topic that can't be confirmed is skipped.
+
+## Failure stories
 
 - [x] 2026-12-05 Mars Climate Orbiter (1999) - pounds vs newtons
 - [x] 2026-12-05 British Airways Flight 5390 (1990) - wrong-size windscreen bolts, the captain was pulled halfway out of the window and everyone survived
@@ -34,3 +38,21 @@ Edit freely: add lines, reorder, or tick one to skip it. Lesser-known stories do
 - [ ] Kemper Arena roof collapse (1979) - wind, rain and a few bolts
 - [ ] Ronan Point (1968) - how one kitchen explosion changed building codes (respectful tone)
 - [ ] Big Dig ceiling collapse (2006) - the wrong kind of epoxy (respectful tone)
+
+## Everyday secrets
+
+- [ ] Tape measure hook - why the metal hook at the end is loose on purpose
+- [ ] Milwaukee and Ryobi - two rival-looking tool brands with the same parent company
+- [ ] DeWalt, Craftsman, Black+Decker and Stanley - four tool brands under one roof
+- [ ] Toyota GR86 and Subaru BRZ - a Toyota built in a Subaru factory
+- [ ] The tiny hole in airplane windows - what it's for
+- [ ] The hole in a pen cap - why it's there
+- [ ] Why tires are black - they used to be white
+- [ ] Jeans rivets - the little copper rivets and the 1873 patent behind them
+- [ ] The arrow next to your fuel gauge - which side the gas cap is on
+- [ ] The mesh in a microwave door - why it keeps the microwaves in but lets you see
+- [ ] Why manhole covers are round
+- [ ] "Objects in mirror are closer than they appear" - why the passenger mirror is curved
+- [ ] Water towers - why the water is stored up high
+- [ ] Why red is always on top of a traffic light
+- [ ] The small hole next to your phone's camera - what it does
