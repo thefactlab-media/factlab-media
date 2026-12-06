@@ -1,0 +1,298 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:SG;src:url('file:///home/claude/render/SpaceGrotesk.ttf');}
+@font-face{font-family:Hand;src:url('hand.woff2');}
+*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#0E3B76}
+text{font-family:SG,Arial,sans-serif;font-weight:700}
+.h{font-family:Hand,'Comic Relief',sans-serif;font-weight:400}
+</style></head><body>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ <pattern id="minor" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1.5"/></pattern>
+ <pattern id="major" width="150" height="150" patternUnits="userSpaceOnUse"><path d="M150 0H0V150" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="2"/></pattern>
+ <radialGradient id="paper" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#1A4F94"/><stop offset=".7" stop-color="#0F3D78"/><stop offset="1" stop-color="#082A57"/></radialGradient>
+ <filter id="tex"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .06 0"/></filter>
+ <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#EAF3FF"/></marker>
+ <marker id="ary" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#FFD95A"/></marker>
+</defs>
+<rect width="1080" height="1920" fill="url(#paper)"/>
+<rect width="1080" height="1920" fill="url(#minor)"/>
+<rect width="1080" height="1920" fill="url(#major)"/>
+<rect width="1080" height="1920" filter="url(#tex)" opacity=".9"/>
+<rect x="28" y="28" width="1024" height="1864" fill="none" stroke="#EAF3FF" stroke-opacity=".35" stroke-width="3"/>
+<g id="sheet"></g>
+<g id="world"></g>
+<g id="top"></g>
+<g id="cap"><text id="capt" x="540" y="1275" text-anchor="middle" font-size="82" fill="#fff" stroke="#0A2650" stroke-width="16" paint-order="stroke" letter-spacing="1"></text></g>
+</svg>
+<script>
+const D=__DATA__;
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
+const eio=x=>{x=cl(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2},eo=x=>1-Math.pow(1-cl(x),3);
+const eob=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const W='#EAF3FF',Y='#FFD95A',R='#FF8F7A',DIM='#9EC3F0';
+// ---------- helpers ----------
+const hand=(x,y,txt,sz=40,col=W,anc='middle',rot=0,op=1)=>`<text class="h" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" opacity="${op}" transform="rotate(${rot} ${x} ${y})">${txt}</text>`;
+const bold=(x,y,txt,sz,col=W,anc='middle',extra='')=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" stroke="#0A2650" stroke-width="10" paint-order="stroke" ${extra}>${txt}</text>`;
+const leader=(x1,y1,x2,y2,col=W)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="2.5"/><circle cx="${x2}" cy="${y2}" r="6" fill="${col}"/>`;
+function dimV(x,y1,y2,label,col=DIM,lx=null){ // vertical dimension
+ const m=(y1+y2)/2;return `<g stroke="${col}" stroke-width="2.5" fill="none"><line x1="${x-30}" y1="${y1}" x2="${x+12}" y2="${y1}"/><line x1="${x-30}" y1="${y2}" x2="${x+12}" y2="${y2}"/>
+ <line x1="${x}" y1="${y1+4}" x2="${x}" y2="${y2-4}" marker-start="url(#ar)" marker-end="url(#ar)" stroke="${col}"/></g>${label?hand(lx??x+22,m+14,label,40,col,'start'):''}`;}
+function dimH(x1,x2,y,label,col=DIM,ly=null,sz=40){
+ return `<g stroke="${col}" stroke-width="2.5" fill="none"><line x1="${x1}" y1="${y-24}" x2="${x1}" y2="${y+10}"/><line x1="${x2}" y1="${y-24}" x2="${x2}" y2="${y+10}"/>
+ <line x1="${x1+4}" y1="${y}" x2="${x2-4}" y2="${y}" marker-start="url(#ar)" marker-end="url(#ar)"/></g>${label?hand((x1+x2)/2,ly??y-16,label,sz,col):''}`;}
+function stamp(x,y,txt,col,rot=-8,sc=1,sz=64){const w=txt.length*sz*.62+60;
+ return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})" opacity=".95"><rect x="${-w/2}" y="${-sz*.9}" width="${w}" height="${sz*1.5}" rx="10" fill="none" stroke="${col}" stroke-width="7"/>
+ <rect x="${-w/2+10}" y="${-sz*.9+10}" width="${w-20}" height="${sz*1.5-20}" rx="6" fill="none" stroke="${col}" stroke-width="2.5"/><text y="${sz*.33}" text-anchor="middle" font-size="${sz}" fill="${col}" letter-spacing="4">${txt}</text></g>`;}
+const ln=(pts,col=W,sw=4,dash='',extra='')=>`<path d="${pts}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" ${dash?`stroke-dasharray="${dash}"`:''} ${extra}/>`;
+// BAC One-Eleven nose, side elevation, facing right. local coords, cockpit windscreen at ~(185,-95)
+const WS='M135 -123 L240 -80 L228 -48 L142 -72 Z';
+function nose(x,y,s,o={}){
+ let g=`<g transform="translate(${x} ${y}) scale(${s})">`;
+ g+=ln('M-620 -130 L60 -130 C160 -130 230 -100 295 -45 C335 -10 352 18 340 42 C322 82 252 122 150 132 L-620 132',W,5);
+ g+=ln('M-620 0 L380 0',DIM,2,'40 10 6 10'); // centre line
+ g+=hand(370,-6,'℄',30,DIM,'start');
+ g+=ln('M262 -62 C300 -25 318 10 340 42',W,2.5); // radome joint
+ for(let k=0;k<6;k++){const wx=-560+k*95;g+=`<rect x="${wx}" y="-78" width="44" height="58" rx="20" fill="none" stroke="${W}" stroke-width="3.5"/>`;}
+ g+=`<rect x="-30" y="-108" width="70" height="200" rx="10" fill="none" stroke="${W}" stroke-width="3.5"/>`; // door
+ g+=ln('M60 -118 L118 -118 L126 -80 L70 -80 Z',W,3.5); // DV window
+ // hidden interior
+ g+=ln('M-200 70 L250 70',W,2.5,'14 10');
+ g+=ln('M60 70 L60 -10 L100 -14 L105 30 L140 30 L140 70',W,2.5,'14 10'); // seat
+ g+=ln('M205 70 L190 -5 L215 -12',W,2.5,'14 10'); // control column
+ if(!o.blown){ g+=`<path d="${WS}" fill="${W}" fill-opacity=".08" stroke="${W}" stroke-width="4"/>`;
+  if(o.bolts) for(let k=0;k<14;k++){const p=k/14;const [px,py]=quadPt([[135,-123],[240,-80],[228,-48],[142,-72]],p);g+=`<circle cx="${px}" cy="${py}" r="3" fill="${Y}"/>`;}
+ } else g+=`<path d="${WS}" fill="none" stroke="${R}" stroke-width="3" stroke-dasharray="10 8"/>`;
+ g+=o.extra||'';
+ return g+'</g>';
+}
+function quadPt(q,p){ // point along closed polygon perimeter at fraction p
+ const segs=q.map((a,i)=>[a,q[(i+1)%q.length]]);const L=segs.map(([a,b])=>Math.hypot(b[0]-a[0],b[1]-a[1]));const tot=L.reduce((a,b)=>a+b);let d=p*tot;
+ for(let i=0;i<segs.length;i++){if(d<=L[i]){const k=d/L[i];return [lerp(segs[i][0][0],segs[i][1][0],k),lerp(segs[i][0][1],segs[i][1][1],k)];}d-=L[i];}return q[0];}
+// figure of the captain half out of the window (k=0 seated, 1 fully out), local nose coords
+function captain(k,wind){
+ const hip=[lerp(95,190,k),lerp(-10,-92,k)];
+ const sh=[lerp(110,55,k),lerp(-75,-168,k)], hd=[lerp(118,18,k),lerp(-105,-190,k)];
+ const fl=Math.sin(wind*9)*6;
+ let g='';
+ // legs (inside, hidden line once he is out)
+ const dash=k>.5?'12 9':'';
+ g+=ln(`M${hip[0]} ${hip[1]} L${lerp(150,150,k)} ${lerp(15,-15,k)} L${lerp(165,135,k)} ${lerp(60,48,k)}`,W,9,dash);
+ g+=ln(`M${sh[0]} ${sh[1]} L${hip[0]} ${hip[1]}`,W,14); // torso
+ g+=`<circle cx="${hd[0]}" cy="${hd[1]}" r="21" fill="#123F7C" stroke="${W}" stroke-width="5"/>`;
+ g+=ln(`M${sh[0]} ${sh[1]} L${sh[0]-lerp(-20,70,k)} ${sh[1]+lerp(40,-30,k)+fl} L${sh[0]-lerp(-40,140,k)} ${sh[1]+lerp(70,-38,k)+fl*1.5}`,W,7);
+ g+=ln(`M${sh[0]} ${sh[1]} L${sh[0]-lerp(-25,80,k)} ${sh[1]+lerp(50,8,k)-fl} L${sh[0]-lerp(-45,150,k)} ${sh[1]+lerp(80,0,k)-fl*1.3}`,W,7);
+ return g;
+}
+function attendant(reach){ // hidden-line figure inside, gripping legs
+ let g='';const hx=lerp(-20,10,reach);
+ g+=ln(`M${hx} 70 L${hx+8} 15 L${hx+18} -38`,W,7,'12 9');
+ g+=`<circle cx="${hx+24}" cy="-62" r="17" fill="none" stroke="${W}" stroke-width="4" stroke-dasharray="10 7"/>`;
+ g+=ln(`M${hx+18} -30 L${lerp(hx+60,130,reach)} ${lerp(-5,-12,reach)}`,W,6,'10 8');
+ g+=ln(`M${hx+18} -22 L${lerp(hx+55,132,reach)} ${lerp(10,10,reach)}`,W,6,'10 8');
+ return g;
+}
+function wind(t,n=9,x0=-600,x1=80){let g='';for(let k=0;k<n;k++){const y=-150-k*16+(k%2)*6;const sp=((t*1.6+k*.37)%1);const xa=lerp(x1,x0,sp);g+=ln(`M${xa} ${y} l-${90+k*12} 0`,DIM,3,'',`opacity="${.8*(1-sp)}"`);}return g;}
+// small side-view jet (T-tail, rear engines), facing right
+function sideJet(x,y,s,rot,col=W){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})" fill="none" stroke="${col}" stroke-width="4" stroke-linejoin="round">
+ <path d="M-150 -12 L110 -12 C140 -12 158 -4 165 4 C158 12 140 16 110 16 L-130 16 L-150 6 Z"/><path d="M-150 -12 L-170 -70 L-148 -70 L-118 -12"/><path d="M-188 -70 L-130 -70"/>
+ <rect x="-120" y="-30" width="50" height="18" rx="9"/><path d="M-20 8 L-60 30 L10 30 L30 8"/>${[...Array(7)].map((_,i)=>`<circle cx="${-80+i*22}" cy="0" r="3.5" fill="${col}"/>`).join('')}</g>`;}
+// top-view jet, nose pointing up at rot=0
+function topJet(x,y,s,rot,col=W){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})" fill="#0F3D78" stroke="${col}" stroke-width="5" stroke-linejoin="round">
+ <path d="M0 -70 C8 -60 9 -40 9 -20 L60 10 L60 20 L9 8 L8 50 L28 62 L28 70 L0 66 L-28 70 L-28 62 L-8 50 L-9 8 L-60 20 L-60 10 L-9 -20 C-9 -40 -8 -60 0 -70 Z"/>
+ <rect x="10" y="30" width="10" height="22" rx="5"/><rect x="-20" y="30" width="10" height="22" rx="5"/></g>`;}
+// countersunk bolt, side elevation. d = shank diameter px, Lp = length px
+function bolt(x,y,d,Lp,col=W,lab=''){const hd=d*1.9;let g=`<g transform="translate(${x} ${y})" stroke="${col}" stroke-width="4" fill="none">`;
+ g+=`<path d="M${-hd/2} 0 L${hd/2} 0 L${d/2} ${hd*.45} L${-d/2} ${hd*.45} Z" fill="${col}" fill-opacity=".1"/>`;
+ g+=`<line x1="-14" y1="2" x2="14" y2="2" stroke-width="6"/>`;
+ g+=`<path d="M${-d/2} ${hd*.45} L${-d/2} ${Lp} L${d/2} ${Lp} L${d/2} ${hd*.45}"/>`;
+ for(let yy=hd*.45+26;yy<Lp-8;yy+=20) g+=`<line x1="${-d/2}" y1="${yy}" x2="${d/2}" y2="${yy-9}" stroke-width="2.5"/>`;
+ g+=`<line x1="0" y1="-20" x2="0" y2="${Lp+20}" stroke="${DIM}" stroke-width="2" stroke-dasharray="30 8 5 8"/>`;
+ return g+'</g>';}
+// windscreen panel, front elevation, with n bolt holes
+const PANEL=[[-330,-200],[300,-250],[340,190],[-300,230]];
+function panelFront(cx,cy,s,reveal,colorize,t){
+ let g=`<g transform="translate(${cx} ${cy}) scale(${s})">`;
+ g+=`<path d="M${PANEL.map(p=>p.join(' ')).join(' L')} Z" fill="${W}" fill-opacity=".06" stroke="${W}" stroke-width="5"/>`;
+ g+=`<path d="M${PANEL.map(p=>[p[0]*.84,p[1]*.8].join(' ')).join(' L')} Z" fill="none" stroke="${W}" stroke-width="2.5" stroke-dasharray="14 10"/>`;
+ for(let k=0;k<90;k++){ if(k/90>reveal) break;
+  const [bx,by]=quadPt(PANEL.map(p=>[p[0]*.92,p[1]*.9]),k/90);
+  let col=W,f='none';
+  if(colorize>0){const bad=(k%15)!==7; // 6 short bolts spread round the frame
+   if(bad&&colorize>k/90){col=R;f=R;} if(!bad&&colorize>.5){col=Y;f=Y;} }
+  g+=`<circle cx="${bx}" cy="${by}" r="9" fill="${f}" fill-opacity=".85" stroke="${col}" stroke-width="3"/>`;}
+ return g+'</g>';}
+function book(x,y,s,crossed){let g=`<g transform="translate(${x} ${y}) scale(${s})" stroke="${W}" stroke-width="4" fill="none">
+ <path d="M-120 -150 L110 -150 L110 150 L-120 150 Z" fill="${W}" fill-opacity=".06"/><line x1="-95" y1="-150" x2="-95" y2="150"/>
+ ${[-80,-50,-20,10,40,70].map(v=>`<line x1="-70" y1="${v}" x2="${v%20?80:50}" y2="${v}" stroke-width="2.5" stroke-opacity=".6"/>`).join('')}</g>`;
+ g+=hand(x,y-175*s,'MAINTENANCE MANUAL',40*s/1,W);
+ if(crossed>0) g+=stamp(x,y,'NOT CHECKED',R,-12,eob(crossed),46);
+ return g;}
+// ---------- schematic map (lat/lon -> px) ----------
+const MP=(lat,lon)=>[480+(lon+1.75)*230,430+(52.45-lat)*360];
+const BHX=MP(52.45,-1.75),DID=MP(51.61,-1.25),SOU=MP(50.95,-1.36);
+function mapBase(op=1){let g=`<g opacity="${op}">`;
+ // simplified south coast + Isle of Wight (schematic)
+ g+=ln(`M60 1000 C160 990 240 1020 330 1005 C400 995 470 1010 520 1012 L540 985 L560 1012 C620 1020 700 1000 780 1008 C860 1015 940 990 1030 995`,W,4);
+ g+=`<ellipse cx="560" cy="1060" rx="70" ry="26" fill="none" stroke="${W}" stroke-width="4"/>`;
+ g+=hand(860,1080,'ENGLISH CHANNEL',34,DIM);
+ g+=hand(140,470,'NOT TO SCALE',28,DIM,'start');
+ for(const [p,n] of [[BHX,'BIRMINGHAM'],[SOU,'SOUTHAMPTON']]){g+=`<circle cx="${p[0]}" cy="${p[1]}" r="12" fill="none" stroke="${W}" stroke-width="4"/><circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${W}"/>`;
+  g+=hand(n==='BIRMINGHAM'?p[0]+26:p[0]-26,p[1]+12,n,40,W,n==='BIRMINGHAM'?'start':'end');}
+ return g+'</g>';}
+// ---------- timeline ----------
+const L=D.lines;
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.25) return i; return 0;}
+function draw(t){
+ const i=seg(t), lt=t-L[i][0], dur=L[i][1]-L[i][0], p=cl(lt/dur);
+ let w='', top='', cam=1+0.035*p, cx=540, cy=760, shake=0;
+ // sheet title block (above caption zone)
+ $('sheet').innerHTML=hand(60,92,'DRG No. BA-5390 / G-BJRT',30,DIM,'start')+hand(1020,92,`SHEET ${i+1} OF ${L.length}`,30,DIM,'end');
+
+ if(i<=1){ // HOOK: frame 0 already shows the captain outside the window
+  const k=1, x=300, y=900, s=1.6;
+  w+=nose(x,y,s,{blown:true,extra:wind(t)+attendant(1)+captain(k,t)});
+  if(i===0) w+=leader(760,520,x+200*s,y-85*s,R)+hand(760,490,'L/H WINDSCREEN GONE',36,R,'middle');
+  w+=dimV(985,y-130*s,y+132*s,'',DIM);
+  w+=hand(540,y+270,'BAC ONE-ELEVEN · 10 JUNE 1990',36,DIM);
+  top+=bold(540,300,'SUCKED OUT',150,W,'middle','letter-spacing="2"');
+  top+=bold(540,410,'AT 17,300 FT',96,Y);
+  if(i===1) top+=stamp(770,540,'SURVIVED',Y,-10,eob(lt/.35),58);
+ }
+ if(i===2){ // route map
+  cam=1; w+=mapBase(1);
+  const k=eio(p*1.05);const ex=lerp(BHX[0],SOU[0]+40,k),ey=lerp(BHX[1],SOU[1]+150,k);
+  w+=ln(`M${BHX[0]} ${BHX[1]} L${SOU[0]+40} ${SOU[1]+150}`,W,3,'16 12',`opacity=".55"`);
+  w+=`<line x1="${BHX[0]}" y1="${BHX[1]}" x2="${ex}" y2="${ey}" stroke="${Y}" stroke-width="5"/>`;
+  w+=topJet(ex,ey,.75,165);
+  w+=hand(SOU[0]+70,SOU[1]+190,'TO MALAGA →',38,Y,'start');
+  w+=stamp(800,640,'10 JUNE 1990',W,-6,eob(lt/.4),46);
+  if(lt>dur*.55) w+=stamp(250,820,'87 ON BOARD',Y,5,eob((lt-dur*.55)/.35),46);
+  top+=bold(540,290,'FLIGHT BA 5390',96,W);
+  top+=hand(540,360,'Birmingham → Malaga · 08:20 departure',40,DIM);
+ }
+ if(i===3){ // climbing, altitude dimension
+  cam=1;const k=eio(p);const gx=lerp(170,780,k),gy=lerp(1080,560,k);
+  w+=ln('M80 1110 L1000 1110',W,4)+ln('M80 1110 L1000 1110',W,1);
+  for(let q=0;q<16;q++) w+=`<line x1="${90+q*58}" y1="1110" x2="${70+q*58}" y2="1135" stroke="${W}" stroke-width="2.5"/>`;
+  w+=ln(`M170 1080 L${gx} ${gy}`,W,3,'16 12');
+  w+=sideJet(gx,gy,.85,-38);
+  w+=dimV(960,gy,1110,'',DIM);
+  const alt=Math.round(17300*k/100)*100;
+  w+=bold(930,(gy+1110)/2+20,alt.toLocaleString('en-US')+' FT',62,Y,'end');
+  top+=bold(540,300,'T + 13 MIN',120,W);
+  top+=hand(540,370,'climbing out over Oxfordshire',42,DIM);
+ }
+ if(i===4){ // BANG: windscreen blows out
+  const k=eo(lt/.9), x=560, y=860, s=1.3;
+  shake=lt<.6?(1-lt/.6)*14:0;
+  const off=`translate(${k*-200} ${k*-170}) rotate(${-k*70} 185 -95)`;
+  let ex=`<g transform="${off}" opacity="${1-cl((lt-.9)/.6)}"><path d="${WS}" fill="${W}" fill-opacity=".12" stroke="${W}" stroke-width="4"/></g>`;
+  for(let q=0;q<10;q++){const a=-2.6+q*.22,r=40+k*220;ex+=`<line x1="${185+Math.cos(a)*30}" y1="${-95+Math.sin(a)*30}" x2="${185+Math.cos(a)*r}" y2="${-95+Math.sin(a)*r}" stroke="${Y}" stroke-width="4" opacity="${1-k*.7}"/>`;}
+  for(let q=0;q<12;q++){const a=-3+q*.3,r=60+k*(180+q*12);ex+=`<circle cx="${185+Math.cos(a)*r}" cy="${-95+Math.sin(a)*r}" r="5" fill="${W}" opacity="${1-k}"/>`;}
+  w+=nose(x,y,s,{blown:true,extra:ex+wind(t)+captain(0,t)});
+  if(lt<.18) w+=`<rect width="1080" height="1920" fill="#fff" opacity="${.55*(1-lt/.18)}"/>`;
+  top+=bold(540,320,'BANG',180,R,'middle','letter-spacing="8"');
+  top+=hand(540,410,'08:33 · left windscreen separates',42,DIM);
+ }
+ if(i===5){ // pulled out
+  const k=eio(lt/(dur*.45)), x=520, y=880, s=1.25;
+  w+=nose(x,y,s,{blown:true,extra:wind(t)+captain(k,t)});
+  w+=leader(240,560,x+30*s,y-175*s,Y)+hand(240,540,'CAPT. TIM LANCASTER',38,Y,'middle');
+  if(lt>dur*.5){const q=eob((lt-dur*.5)/.4);w+=`<g opacity="${q}">`+hand(780,1120,'dashed = inside the cockpit',36,DIM)+'</g>';}
+  top+=bold(540,300,'HALF OUTSIDE',130,W);
+  top+=hand(540,375,'upper body out of the frame, legs inside',40,DIM);
+ }
+ if(i===6){ // attendant holds on, then two crew
+  cam=1.02+.02*p;const x=430, y=900, s=1.55;cx=540;cy=800;
+  const two=lt>dur*.55, r=eo(lt/.6);
+  let ex=wind(t)+captain(1,t)+attendant(r);
+  if(two) ex+=`<g opacity="${eo((lt-dur*.55)/.4)}"><g transform="translate(-80 0)">${attendant(1)}</g></g>`;
+  w+=nose(x,y,s,{blown:true,extra:ex});
+  const n=two?'2 CREW':'1 CREW';
+  w+=stamp(800,1090,'HOLDING: '+n,Y,-5,1,44);
+  top+=bold(540,300,'HOLD ON',150,W);
+  top+=hand(540,375,two?'the steward tires, two crewmates take over':'a steward grabs the captain\'s legs',40,DIM);
+ }
+ if(i===7){ // co-pilot alone, 20 minutes, diversion
+  cam=1;w+=mapBase(1);
+  const k=eio(p);
+  const P=q=>{const a=[DID[0],DID[1]],b=[SOU[0]+120,DID[1]+120],c=[SOU[0],SOU[1]];const u=1-q;return [u*u*a[0]+2*u*q*b[0]+q*q*c[0],u*u*a[1]+2*u*q*b[1]+q*q*c[1]];};
+  w+=ln(`M${BHX[0]} ${BHX[1]} L${DID[0]} ${DID[1]}`,W,4);
+  let d='';for(let q=0;q<=40*k;q++){const [px,py]=P(q/40);d+=(q?'L':'M')+px.toFixed(1)+' '+py.toFixed(1);}
+  w+=`<path d="${d}" stroke="${Y}" stroke-width="6" fill="none"/>`;
+  const [jx,jy]=P(k), [jx2,jy2]=P(Math.min(1,k+.02));
+  w+=topJet(jx,jy,.7,Math.atan2(jy2-jy,jx2-jx)*180/Math.PI+90);
+  w+=`<g stroke="${R}" stroke-width="5"><line x1="${DID[0]-16}" y1="${DID[1]-16}" x2="${DID[0]+16}" y2="${DID[1]+16}"/><line x1="${DID[0]+16}" y1="${DID[1]-16}" x2="${DID[0]-16}" y2="${DID[1]+16}"/></g>`;
+  w+=hand(DID[0]+30,DID[1]-14,'08:33 near Didcot',36,R,'start');
+  const mins=Math.floor(20*k), secs=Math.floor((20*k*60)%60);
+  top+=bold(540,310,`${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`,150,Y,'middle','font-variant-numeric="tabular-nums"');
+  top+=hand(540,380,'co-pilot flying alone · 20 minutes to land',40,DIM);
+ }
+ if(i===8){ // landed, all survive
+  cam=1;
+  w+=ln('M80 1060 L1000 1060',W,5)+ln('M80 1110 L1000 1110',W,5);
+  for(let q=0;q<9;q++) w+=`<line x1="${110+q*105}" y1="1085" x2="${165+q*105}" y2="1085" stroke="${W}" stroke-width="5"/>`;
+  w+=hand(540,1160,'RWY · SOUTHAMPTON · 08:55',36,DIM);
+  const k=eo(lt/1.2);w+=sideJet(lerp(300,600,k),1028,1.1,0);
+  w+=bold(540,720,'87 / 87',190,W);
+  w+=stamp(540,835,'ALL SURVIVED',Y,-4,eob((lt-.6)/.4),62);
+  if(lt>dur*.55) w+=hand(540,945,'captain back at work in under 5 months',44,Y,'middle',0,eo((lt-dur*.55)/.4));
+  top+=bold(540,300,'LANDED',140,W);
+ }
+ if(i===9){ // the windscreen replaced 27 hrs earlier
+  cam=1+.03*p;w+=panelFront(540,790,1,1,0,t);
+  w+=hand(540,495,'L/H WINDSCREEN · FRONT ELEVATION',36,DIM);
+  // clock
+  const ang=-p*27*15;w+=`<g transform="translate(860 1080)" stroke="${W}" stroke-width="4" fill="#0F3D78"><circle r="70"/>${[...Array(12)].map((_,q)=>`<line x1="0" y1="-58" x2="0" y2="-66" transform="rotate(${q*30})"/>`).join('')}<line x1="0" y1="0" x2="0" y2="-50" transform="rotate(${ang})"/><line x1="0" y1="0" x2="0" y2="-34" transform="rotate(${ang/12})" stroke-width="6"/></g>`;
+  w+=stamp(330,1080,'FITTED −27 HRS',Y,-6,eob((lt-.8)/.4),44);
+  top+=bold(540,300,'WHAT FAILED?',130,W);
+  top+=hand(540,375,'the part replaced the day before',42,DIM);
+ }
+ if(i===10){ // 90 bolts, 84 thin, 6 short
+  cam=1;const rev=eio(lt/1.1), col=cl((lt-1.2)/(dur*.45));
+  w+=panelFront(540,790,1,rev,col,t);
+  const shown=Math.round(90*rev);
+  top+=bold(540,300,`${shown} BOLTS`,130,W);
+  if(col>0) w+=`<g opacity="${eo(col*3)}">`+`<circle cx="190" cy="1110" r="14" fill="${R}"/>`+hand(220,1124,'84 too thin',44,R,'start')+`<circle cx="640" cy="1110" r="14" fill="${Y}"/>`+hand(670,1124,'6 too short',44,Y,'start')+'</g>';
+  if(col>=1) w+=stamp(540,790,'ALL 90 WRONG',R,-8,eob((lt-1.2-dur*.45)/.35),66);
+ }
+ if(i===11||i===13){ // the 0.66 mm comparison
+  cam=1;const k=i===11?eob(lt/.5):1;
+  const sc=5.2; // px per mm (exaggerated drawing scale)
+  const dOk=4.83*sc*3.3, dBad=4.17*sc*3.3; // drawn 3.3x
+  w+=`<g opacity="${k}">`;
+  w+=bolt(320,560,dOk,480,W)+bolt(760,560,dBad,480,R);
+  w+=dimH(320-dOk/2,320+dOk/2,1110,'',DIM)+dimH(760-dBad/2,760+dBad/2,1110,'',R);
+  w+=hand(320,1170,'REQUIRED  #10-32',40,W)+hand(320,1215,'A211-8D',34,DIM);
+  w+=hand(760,1170,'FITTED  #8-32',40,R)+hand(760,1215,'A211-8C',34,DIM);
+  w+='</g>';
+  const big=i===11?eob((lt-1.1)/.4):1+.04*Math.sin(t*5);
+  top+=`<g transform="translate(540 330) scale(${big}) translate(-540 -330)">`+bold(540,330,'0.66 mm',170,Y)+'</g>';
+  top+=hand(540,410,'= 0.026 inch thinner · drawn 3× size',38,DIM);
+  if(i===13) w+=bold(540,880,'?',260,Y,'middle',`opacity="${.6+.4*Math.sin(t*4)}"`);
+ }
+ if(i===12){ // like-for-like, no manual
+  cam=1;
+  w+=bolt(250,560,70,360,R)+hand(250,1000,'OLD BOLT',44,R)+hand(250,1045,'already wrong',36,DIM);
+  const k=eio((lt-.4)/1.2);
+  w+=`<line x1="360" y1="740" x2="${lerp(360,470,k)}" y2="740" stroke="${Y}" stroke-width="6" marker-end="url(#ary)"/>`;
+  w+=hand(415,710,'match',36,Y);
+  if(k>.6) w+=bolt(560,560,70,360,R)+hand(560,1000,'NEW BOLT',44,R)+hand(560,1045,'same size',36,DIM);
+  if(lt>dur*.5) w+=book(860,760,.95,(lt-dur*.5)/.4);
+  top+=bold(540,300,'LIKE FOR LIKE',130,W);
+  top+=hand(540,375,'matched to the old part, not to the manual',38,DIM);
+ }
+ $('world').innerHTML=w;
+ $('world').setAttribute('transform',`translate(${(Math.random()-.5)*shake} ${(Math.random()-.5)*shake}) translate(${cx} ${cy}) scale(${cam}) translate(${-cx} ${-cy})`);
+ $('top').innerHTML=top;
+ // captions (frame 0 already shows the first chunk)
+ let c=D.caps.find(c=>t>=c[0]&&t<c[1]); if(!c&&t<D.caps[0][0]) c=D.caps[0];
+ const ce=$('capt');
+ if(c){ce.textContent=c[2];const k=t<D.caps[0][0]?1:eob((t-c[0])/.12);ce.setAttribute('transform',`translate(540 1275) scale(${.85+.15*k}) translate(-540 -1275)`);ce.setAttribute('fill',c[3]?Y:'#fff');
+  ce.removeAttribute('textLength');if(ce.getComputedTextLength()>960){ce.setAttribute('textLength',960);ce.setAttribute('lengthAdjust','spacingAndGlyphs');}}
+ else ce.textContent='';
+}
+window.draw=draw;draw(0);
+</script></body></html>

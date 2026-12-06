@@ -1,0 +1,132 @@
+{
+ "file_name": "ba5390",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "bpm": 100,
+ "gap": 0.28,
+ "start": 0.15,
+ "prog": [
+  [
+   38,
+   45,
+   50,
+   53
+  ],
+  [
+   34,
+   41,
+   46,
+   50
+  ],
+  [
+   31,
+   38,
+   43,
+   46
+  ],
+  [
+   33,
+   40,
+   45,
+   49
+  ]
+ ],
+ "lines": [
+  {
+   "say": "A pilot got sucked out of his window.",
+   "cap": "A pilot got [sucked out] of his [window]",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "And he lived.",
+   "cap": "And he [lived]"
+  },
+  {
+   "say": "June 10th, 1990. British Airways flight fifty-three ninety leaves Birmingham for Malaga. 87 people on board.",
+   "cap": "June 10 [1990] British Airways [Flight 5390] Birmingham to Malaga [87 on board]"
+  },
+  {
+   "say": "Thirteen minutes in, climbing through 17,300 feet...",
+   "cap": "[13 minutes] in climbing through [17,300 ft]",
+   "sfx": [
+    [
+     "riser",
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Bang. The captain's windscreen blows out.",
+   "cap": "[Bang] the captain's [windscreen] blows out",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ],
+    [
+     "glitch",
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "Captain Tim Lancaster is pulled out through the hole. Half his body is now outside the plane.",
+   "cap": "Captain Tim Lancaster is pulled [out through the hole] half his body is [outside]"
+  },
+  {
+   "say": "A flight attendant grabs his legs and won't let go. When he tires, two crewmates take over.",
+   "cap": "A flight attendant [grabs his legs] when he tires [two crewmates] take over"
+  },
+  {
+   "say": "Now the co-pilot has to land the jet alone. For twenty minutes, they hold on.",
+   "cap": "The co-pilot has to land [alone] for [20 minutes] they hold on",
+   "sfx": [
+    [
+     "beep3",
+     1.0
+    ]
+   ]
+  },
+  {
+   "say": "He lands at Southampton. All 87 survive. The captain is back at work in under five months.",
+   "cap": "He lands at [Southampton] all [87 survive] the captain is [back at work] in under five months"
+  },
+  {
+   "say": "So what failed? The windscreen had been replaced twenty-seven hours earlier.",
+   "cap": "So what failed? The windscreen was replaced [27 hours] earlier"
+  },
+  {
+   "say": "It's held in by 90 bolts. 84 were too thin. The other six were too short.",
+   "cap": "Held in by [90 bolts] [84 too thin] the other [6 too short]",
+   "sfx": [
+    [
+     "beep3",
+     1.2
+    ]
+   ]
+  },
+  {
+   "say": "How much too thin? About two thirds of a millimetre.",
+   "cap": "How much too thin? About [0.66 mm]",
+   "sfx": [
+    [
+     "whoosh",
+     0.9
+    ]
+   ]
+  },
+  {
+   "say": "The old bolts were wrong too. The new ones were matched to them, not to the manual.",
+   "cap": "The old bolts were [wrong too] the new ones matched them [not the manual]"
+  },
+  {
+   "say": "Two thirds of a millimetre. Would you have spotted it?",
+   "cap": "[0.66 mm] would you have [spotted it?]"
+  }
+ ]
+}
