@@ -37,20 +37,37 @@ const mesh=(g,m,cast=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=cast;o.rec
 const ground=mesh(new THREE.PlaneGeometry(200,200),mat('#DDD0BE'),false);ground.rotation.x=-Math.PI/2;S.add(ground);
 
 // ---------- story objects (rewrite per story) ----------
-// Grain elevator: 2 rows x 6 bins on a slab, headhouse on one end. Pivot on the -x bottom edge so the +x side sinks into the ground.
-const pivot=new THREE.Group();pivot.position.set(-6.2,0,0);S.add(pivot);
-const bld=new THREE.Group();bld.position.set(6.2,0,0);pivot.add(bld);
+// Grain elevator bin house: 2 rows x 6 bins on a slab. Pivot near the -x side so the +x side sinks and the -x side lifts.
+const PX=-3.4;
+const pivot=new THREE.Group();pivot.position.set(PX,0,0);S.add(pivot);
+const lift=new THREE.Group();pivot.add(lift);          // whole-building vertical drop
+const bld=new THREE.Group();bld.position.set(-PX,0,0);lift.add(bld);
 const slab=mesh(new THREE.BoxGeometry(12.4,1.0,4.4),mat('#D9785B'));slab.position.y=0.5;bld.add(slab);
-for(let r=0;r<2;r++)for(let c=0;c<6;c++){const b=mesh(new THREE.CylinderGeometry(0.98,0.98,10,40),mat('#EBDCC6'));b.position.set(-5+c*2,6,-1.05+r*2.1);bld.add(b);}
+const bins=[];for(let r=0;r<2;r++)for(let c=0;c<6;c++){const b=mesh(new THREE.CylinderGeometry(0.98,0.98,10,40),mat('#EBDCC6'));b.position.set(-5+c*2,6,-1.05+r*2.1);bld.add(b);bins.push(b);}
 const head=mesh(new THREE.BoxGeometry(3.2,4,3.4),mat('#5BA8A0'));head.position.set(-4.3,13,0);bld.add(head);
 const roof=mesh(new THREE.BoxGeometry(12.2,0.5,4.4),mat('#E3D5C1'));roof.position.y=11.25;bld.add(roof);
-// soil cutaway (hidden until needed)
+// soil cutaway layers
 const soil=new THREE.Group();S.add(soil);
-const clayM=mat('#B07A5A',1);clayM.transparent=true;clayM.opacity=.55;const clay=mesh(new THREE.BoxGeometry(30,4,10),clayM,false);clay.position.set(0,-2.2,0);soil.add(clay);
-const rock=mesh(new THREE.BoxGeometry(30,3,10),mat('#7C716A',1),false);rock.position.set(0,-6,0);soil.add(rock);
+const clayM=mat('#B07A5A',1);clayM.transparent=true;clayM.opacity=.5;
+const clay=mesh(new THREE.BoxGeometry(34,4.5,10),clayM,false);clay.position.set(0,-2.25,0);soil.add(clay);
+const rock=mesh(new THREE.BoxGeometry(34,3,10),mat('#7C716A',1),false);rock.position.set(0,-6,0);soil.add(rock);
 soil.visible=false;
-// jacks
-const jacks=[];for(let k=0;k<5;k++){const j=mesh(new THREE.CylinderGeometry(0.4,0.4,1,16),mat('#F2B544',0.5));j.position.set(-5+k*2.5,0,2.6);j.visible=false;S.add(j);jacks.push(j);}
+// ground bulge next to the sinking side
+const bulge=mesh(new THREE.SphereGeometry(1,32,16),mat('#CDBFAA'),false);bulge.scale.set(4,0.01,3);bulge.position.set(11.5,0,0);S.add(bulge);
+// clay "squeeze" arrows
+const arrows=[];for(let k=0;k<2;k++){const a=mesh(new THREE.ConeGeometry(0.7,1.8,24),mat('#F2B544',.6));a.rotation.z=k?-Math.PI/2:Math.PI/2;a.visible=false;S.add(a);arrows.push(a);}
+// 70 piers (5 rows x 14) down to rock
+const piers=[];for(let r=0;r<5;r++)for(let c=0;c<14;c++){const p=mesh(new THREE.CylinderGeometry(0.17,0.17,1,10),mat('#9C948C',.9));p.position.set(-6+c*(12/13),0,-1.8+r*0.9);p.visible=false;S.add(p);piers.push(p);}
+// screw jacks
+const jacks=[];for(let k=0;k<5;k++){const j=mesh(new THREE.CylinderGeometry(0.4,0.4,1,16),mat('#F2B544',0.5));j.position.set(-5+k*2.5,0,2.7);j.visible=false;S.add(j);jacks.push(j);}
+// wheat grains
+const GN=160,grainM=mat('#E9B949',.6);const grains=new THREE.InstancedMesh(new THREE.SphereGeometry(0.16,8,6),grainM,GN);grains.castShadow=true;S.add(grains);
+const dummy=new THREE.Object3D();let gs=7;const grnd=()=>{gs=(gs*9301+49297)%233280;return gs/233280};const GR=[...Array(GN)].map(()=>[grnd(),grnd(),grnd()]);
+function setGrains(mode,lt){for(let n=0;n<GN;n++){const [a,b,c]=GR[n];
+  if(mode==='fill'){const k=(lt*0.6+a)%1;dummy.position.set(-5+Math.floor(b*6)*2,22-k*10,-1.05+(c>.5?2.1:0));}
+  else if(mode==='drain'){const k=(lt*0.5+a)%1;const sx=-5+Math.floor(b*6)*2;dummy.position.set(sx+ (c-.5)*0.6, 2.2-k*2.1, 2.3+k*1.6+c*.4);}
+  else dummy.position.set(0,-50,0);
+  dummy.updateMatrix();grains.setMatrixAt(n,dummy.matrix);}grains.instanceMatrix.needsUpdate=true;}
 
 // ---------- overlay helpers ----------
 function tag(x,y,txt,col,sc=1,sub=''){return `<g transform="translate(${x} ${y}) scale(${sc})"><rect x="${-txt.length*24-40}" y="-62" width="${txt.length*48+80}" height="118" rx="59" fill="#2B2420"/>
@@ -59,17 +76,34 @@ const L=D.lines;
 function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.25) return i; return 0;}
 
 function draw(t){
- const i=seg(t), lt=t-L[i][0], dur=L[i][1]-L[i][0];
- let ui='', tilt=0, camA=0.5+t*0.03, camR=60, camY=14, lookY=4.5;
- soil.visible=false; ground.visible=true; jacks.forEach(j=>j.visible=false);
- if(i===0){ tilt=lerp(9,14,eio(lt/dur)); ui+=tag(540,300,'1913','#F2B544',1,'WINNIPEG'); }
- if(i===1){ tilt=lerp(14,27,eio(lt/(dur*.8))); ui+=tag(540,300,Math.round(tilt)+'°','#F2B544',1.15,'IN ONE DAY'); camR=64; }
- if(i===2){ tilt=27; ground.visible=false; soil.visible=true; camY=6; lookY=0; camR=58; camA=0.15;
-  clay.scale.y=lerp(1,.8,eio(lt/dur)); ui+=tag(540,300,'WEAK CLAY','#D9785B',eob(lt/.4)); }
- if(i>=3){ const k=eio(lt/(dur*.85)); tilt=lerp(27,0,k); jacks.forEach((j,n)=>{j.visible=true;j.scale.y=1+3*k;j.position.y=0.5+1.5*k;});
-  if(lt>dur*.6) ui+=tag(540,300,'STILL STANDING','#5BA8A0',eob((lt-dur*.6)/.4)); }
- pivot.rotation.z=-tilt*Math.PI/180;
- cam.position.set(Math.sin(camA)*camR,camY,Math.cos(camA)*camR);cam.lookAt(1,lookY,0);
+ const i=seg(t), lt=t-L[i][0], dur=L[i][1]-L[i][0], p=cl(lt/dur);
+ let ui='', tilt=0, drop=0, camA=0.45+0.18*Math.sin(t*0.09), camR=64, camY=14, lookY=7.5, lookX=1;
+ let cut=false, bul=0, grainMode='none';
+ arrows.forEach(a=>a.visible=false); piers.forEach(x=>x.visible=false); jacks.forEach(j=>j.visible=false);
+ if(i===0){ tilt=27; drop=0.3; bul=1; ui+=tag(540,300,'27°','#F2B544',1,'IN ONE DAY'); }
+ if(i===1){ ui+=tag(540,300,'1913','#F2B544',eob(lt/.35),'WINNIPEG, CANADA'); camR=66; }
+ if(i===2){ grainMode='fill'; camR=60; camY=18; lookY=10; ui+=tag(540,300,'65 SILOS','#F2B544',eob(lt/.35),'1,000,000 BUSHELS'); }
+ if(i===3){ drop=lerp(0,0.3,eio((lt-2.4)/1.2)); ui+=tag(540,300,lt>2.4?'-1 FOOT':'ALMOST FULL','#F2B544',1,lt>2.4?'IN ONE HOUR':'OCTOBER 1913'); }
+ if(i===4){ drop=.3; tilt=lerp(0,8,eio(p)); ui+=tag(540,300,Math.round(tilt)+'°','#F2B544',1,'AND COUNTING'); }
+ if(i===5){ drop=.3; tilt=lerp(8,27,eio(p/.7)); bul=eio(p/.7); ui+=tag(540,300,Math.round(tilt)+'°','#F2B544',1.15,lt>dur*.55?'ONE SIDE UP 5 FT':'NEXT DAY'); camR=64; }
+ if(i===6){ drop=.3; tilt=27; bul=1; camR=lerp(62,44,eio(p)); camA=0.8; lookY=8; ui+=tag(540,300,'BARELY CRACKED','#5BA8A0',eob(lt/.35)); }
+ if(i===7){ drop=.3; tilt=27; cut=true; camY=6; lookY=1.5; camR=64; camA=0.12;
+   arrows.forEach((a,k)=>{a.visible=true;const o=eio((lt%1.6)/1.6);a.position.set(k? 9+o*4 : -9-o*4,-2,2.5);});
+   ui+=tag(540,300,'SOFT CLAY','#D9785B',eob(lt/.35),'SQUEEZED OUT SIDEWAYS'); }
+ if(i===8){ drop=.3; tilt=27; bul=1; grainMode='drain'; camA=0.95; camR=54; lookY=6; ui+=tag(540,300,'3 WEEKS','#F2B544',eob(lt/.35),'DRAINING THE GRAIN'); }
+ if(i===9){ drop=.3; tilt=27; cut=true; camY=5; lookY=0.5; camR=64; camA=0.25;
+   const n=Math.floor(70*eio(p/.8)); piers.forEach((x,k)=>{x.visible=k<n;x.scale.y=4.5;x.position.y=-2.25;});
+   ui+=tag(540,300,(n||1)+' PIERS','#F2B544',1,'DOWN TO SOLID ROCK'); }
+ if(i===10){ const k=eio(p/.9); drop=lerp(.3,0,k); tilt=lerp(27,0,k); bul=1-k;
+   jacks.forEach((j,n)=>{j.visible=true;j.scale.y=1+3*k;j.position.y=0.5+1.5*k;});
+   ui+=tag(540,300,'SCREW JACKS','#F2B544',eob(lt/.35),'A LITTLE AT A TIME'); }
+ if(i===11){ ui+=tag(540,300,'OCT 1914','#5BA8A0',eob(lt/.35),'STANDING STRAIGHT'); camR=lerp(64,70,p); }
+ if(i===12){ camR=70; ui+=tag(540,300,'WOULD YOU TRUST IT?','#F2B544',eob(lt/.35)); }
+ ground.visible=!cut; soil.visible=cut;
+ bulge.scale.set(4,0.01+1.6*bul,3); bulge.visible=!cut;
+ setGrains(grainMode,lt);
+ pivot.rotation.z=-tilt*Math.PI/180; lift.position.y=-drop;
+ cam.position.set(Math.sin(camA)*camR,camY,Math.cos(camA)*camR);cam.lookAt(lookX,lookY,0);
  R.render(S,cam);
  $('ui').innerHTML=ui;
  const c=D.caps.find(c=>t>=c[0]&&t<c[1]);const ce=$('capt');
