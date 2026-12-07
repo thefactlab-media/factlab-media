@@ -6,5 +6,6 @@ Keep one line per story so new stories never repeat a setting or twist.
 |---|---|---|---|---|
 | 2026-12-06 | There Are 13 Steps on My Stairs. Tonight There Were 14. | apartment stairwell | the extra step is a person lying on the stairs, now following me home | posted (manual) |
 | 2026-12-07 | There Is No Basement in This Building | office elevator | elevator goes to a basement that does not exist; the figure from the hallway is sitting at my desk | scheduled |
+| 2026-12-08 | My Motion Light Turned On 11 Times Last Night | backyard at night, frost lawn and treeline | footprint trails all start at my back door and lead out to the woods; something still inside locks me out | scheduled |
 | 2026-12-09 | The Church on Route Nine (Part 1) | old church on a snowy back road | series part 1 (plan in stories/series-2026-12-09-church-route-nine) | planned |
 | 2026-12-10 | The Church on Route Nine (Part 2) | old church on a snowy back road | series part 2: he never left the car | planned |

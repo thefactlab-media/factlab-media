@@ -1,0 +1,217 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:PB;src:url('file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf');}
+@font-face{font-family:AN;src:url('file:///usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf');}
+@font-face{font-family:MO;src:url('file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf');}
+*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#000}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div style="font-family:PB;position:absolute;opacity:0">a</div><div style="font-family:AN;position:absolute;opacity:0">a</div><div style="font-family:MO;position:absolute;opacity:0">a</div>
+<script>
+const D=__DATA__;
+const x=document.getElementById('c').getContext('2d');const W=1080,H=1920;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k;
+const eio=v=>{v=cl(v);return v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2},eo=v=>1-Math.pow(1-cl(v),3);
+const eob=v=>{v=cl(v);const c=1.70158;return 1+(c+1)*Math.pow(v-1,3)+c*Math.pow(v-1,2)};
+const RED='#D7263D',PALE='#E9EADF',LIGHT='#CBD5A0';
+// seeded random so every render session draws the same yard
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+const grains=[];for(let g=0;g<6;g++){const c=document.createElement('canvas');c.width=540;c.height=960;const gx=c.getContext('2d');const im=gx.createImageData(540,960);for(let p=0;p<im.data.length;p+=4){const v=Math.random()*255;im.data[p]=im.data[p+1]=im.data[p+2]=v;im.data[p+3]=Math.random()<.5?22:0;}gx.putImageData(im,0,0);grains.push(c);}
+function flick(t,s=1){const f=Math.sin(t*53)*Math.sin(t*31.7)+Math.sin(t*7.3);return 1-s*(f>1.35?.55:0)-s*.06*Math.sin(t*120);}
+
+// ---------- ground projection: world X (sideways), d (distance from the back door) ----------
+const HZ=860,K=1100,TREE_D=13;
+const P=(X,d)=>[540+X*K/d,HZ+K/d];
+
+// ---------- prebuilt layers ----------
+const R=rng(808);
+const frost=document.createElement('canvas');frost.width=1080;frost.height=1000;{const g=frost.getContext('2d');
+ for(let n=0;n<26000;n++){const y=Math.pow(R(),.8)*1000,s=.6+y/1000*2.4;g.fillStyle=`rgba(225,232,220,${.25+R()*.6})`;g.fillRect(R()*1080,y,s,s*.7);}
+ for(let n=0;n<900;n++){const y=60+R()*940,s=(y/1000);g.strokeStyle=`rgba(20,30,26,${.25+R()*.3})`;g.lineWidth=1+2*s;const xx=R()*1080;g.beginPath();g.moveTo(xx,y);g.lineTo(xx+(R()-.5)*8*s,y-10*s-R()*12*s);g.stroke();}}
+const FROST_Y=920;
+const trees=document.createElement('canvas');trees.width=1080;trees.height=760;{const g=trees.getContext('2d');const base=740;
+ const pine=(cx,h,w,col)=>{g.fillStyle=col;g.fillRect(cx-4,base-h*.12,8,h*.12+20);const tiers=6;for(let j=0;j<tiers;j++){const f=j/tiers,ty=base-h*.1-(h*.9)*f,tw=w*(1-f*.8);
+  g.beginPath();g.moveTo(cx-tw/2,ty);g.lineTo(cx+(R()-.5)*6,ty-h*.26);g.lineTo(cx+tw/2,ty);g.closePath();g.fill();}};
+ for(let xx=-60;xx<1140;xx+=40+R()*45)pine(xx,300+R()*240,90+R()*60,'#0a0f11');
+ for(let xx=-40;xx<1140;xx+=55+R()*60)pine(xx,220+R()*200,100+R()*60,'#030405');
+ g.fillStyle='#030405';g.fillRect(0,base-20,1080,40);}
+const TREE_Y=Math.round(HZ+K/TREE_D)-740+10;
+
+// ---------- the nine trails (all start at the back door, toes toward the trees) ----------
+const TX=[600,380,760,220,900,470,680,120,980];
+const TRAILS=TX.map((tx,k)=>{const r=rng(100+k),ph=r()*6,Xe=(tx-540)*TREE_D/K,pts=[];
+ const X0=(tx-540)/860*.95;const path=d=>{const u=(d-1.08)/(TREE_D-1.08);return X0+(Xe-X0)*Math.pow(cl(u),.9)+.35*Math.sin(u*5+ph)*u*(1-u);};
+ let i=0;for(let d=1.08+(k*.13)%.34;d<TREE_D-.3;d+=.34,i++){const X=path(d),X2=path(d+.05);let fx=X2-X,fd=.05;const m=Math.hypot(fx,fd);fx/=m;fd/=m;
+  const side=i%2?1:-1,lx=fd,ld=-fx;pts.push({X:X+lx*.085*side,d:d+ld*.085*side,fx,fd,side});}
+ return pts;});
+const ell=(cl_,cf,rl,rf,n=12)=>{const o=[];for(let k=0;k<n;k++){const a=k/n*Math.PI*2;o.push([cl_+Math.cos(a)*rl,cf+Math.sin(a)*rf]);}return o;};
+const POLY=pts=>pts;const FOOT=[POLY([[0,-.112],[.024,-.104],[.033,-.075],[.03,-.035],[.036,0],[.043,.035],[.042,.062],[.03,.078],[0,.082],[-.025,.079],[-.04,.064],[-.042,.032],[-.022,.008],[-.01,-.02],[-.012,-.05],[-.024,-.08],[-.02,-.103]]),ell(-.028,.102,.015,.018,8),ell(-.006,.108,.011,.012,8),ell(.012,.105,.01,.011,8),ell(.027,.097,.009,.01,8),ell(.039,.085,.008,.009,8)];
+function drawPrint(p,a){const lx=p.fd,ld=-p.fx;x.fillStyle=`rgba(3,5,5,${a})`;
+ for(const sh of FOOT){x.beginPath();sh.forEach(([l,f],k)=>{l*=p.side;const X=p.X+l*lx+f*p.fx,d=p.d+l*ld+f*p.fd;const [sx,sy]=P(X,d);k?x.lineTo(sx,sy):x.moveTo(sx,sy);});x.closePath();x.fill();}}
+function trails(n,a){for(let k=0;k<n;k++){const ka=Array.isArray(a)?a[k]:a;if(ka<=0)continue;for(const p of TRAILS[k])drawPrint(p,ka*cl(1.25-p.d/TREE_D)*.9);}}
+
+function figure(X,d,a){const [sx,sy]=P(X,d),h=1.85*K/d;x.save();x.fillStyle=`rgba(205,212,190,${a})`;x.shadowColor=`rgba(205,212,190,${a})`;x.shadowBlur=18;
+ x.beginPath();x.ellipse(sx,sy-h*.93,h*.055,h*.07,0,0,Math.PI*2);x.fill();
+ x.beginPath();x.moveTo(sx-h*.09,sy-h*.83);x.lineTo(sx+h*.09,sy-h*.83);x.lineTo(sx+h*.07,sy-h*.45);x.lineTo(sx+h*.05,sy);x.lineTo(sx+h*.015,sy);x.lineTo(sx,sy-h*.42);x.lineTo(sx-h*.015,sy);x.lineTo(sx-h*.05,sy);x.lineTo(sx-h*.07,sy-h*.45);x.closePath();x.fill();
+ x.fillRect(sx-h*.12,sy-h*.8,h*.03,h*.4);x.fillRect(sx+h*.09,sy-h*.8,h*.03,h*.4);x.restore();}
+
+// ---------- the yard ----------
+// o.L floodlight 0..1, o.n trails, o.ta trail alpha, o.fig figure alpha, o.figD figure distance
+function yard(t,o){const Lv=(o.L||0)*flick(t,.25);
+ const sky=x.createLinearGradient(0,0,0,HZ+90);sky.addColorStop(0,'#05080b');sky.addColorStop(1,'#16201f');x.fillStyle=sky;x.fillRect(-400,-400,W+800,HZ+490);
+ const mh=x.createRadialGradient(830,430,10,830,430,420);mh.addColorStop(0,'rgba(190,205,180,.13)');mh.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=mh;x.fillRect(-400,-400,W+800,HZ+490);
+ const sr=rng(5);x.fillStyle='rgba(220,225,210,.5)';for(let k=0;k<70;k++){const sx=sr()*1080,sy=sr()*700,tw=.5+.5*Math.sin(t*2+k);x.globalAlpha=.3+.5*tw;x.fillRect(sx,sy,2,2);}x.globalAlpha=1;
+ // lawn
+ const lg=x.createLinearGradient(0,HZ,0,H);lg.addColorStop(0,'#152020');lg.addColorStop(1,'#22302c');x.fillStyle=lg;x.fillRect(-400,HZ+40,W+800,H+400);
+ x.globalAlpha=.32+.5*Lv;x.drawImage(frost,0,FROST_Y);x.globalAlpha=1;
+ if(o.n)trails(o.n,o.ta===undefined?1:o.ta);
+ // light pool and darkness
+ x.save();x.translate(540,1330);x.scale(1,.5);const pg=x.createRadialGradient(0,0,40,0,0,1050);
+ pg.addColorStop(0,`rgba(0,0,0,${.18-.18*Lv})`);pg.addColorStop(.55,`rgba(0,0,0,${.28-.18*Lv})`);pg.addColorStop(1,`rgba(0,0,0,${.45-.12*Lv})`);x.fillStyle=pg;x.fillRect(-2000,-1500,4000,3000);
+ x.globalCompositeOperation='lighter';const tg=x.createRadialGradient(0,0,20,0,0,900);tg.addColorStop(0,`rgba(203,213,160,${.26*Lv})`);tg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=tg;x.fillRect(-2000,-1500,4000,3000);x.restore();
+ x.globalCompositeOperation='source-over';
+ // treeline and figures among it
+ if(o.fig>0&&(o.figD||12.4)>=12)for(let k=0;k<9;k++){const p=TRAILS[k][TRAILS[k].length-1];figure(p.X*(o.figD||12.4)/p.d,o.figD||12.4,o.fig*(.6+.4*Math.sin(k*1.7)));}
+ x.drawImage(trees,0,TREE_Y);
+ const tl=x.createLinearGradient(0,TREE_Y+500,0,TREE_Y+760);tl.addColorStop(0,'rgba(0,0,0,0)');tl.addColorStop(1,`rgba(203,213,160,${.07*Lv})`);x.fillStyle=tl;x.fillRect(0,TREE_Y+500,W,260);
+ if(o.fig>0&&(o.figD||12.4)<12)for(let k=0;k<9;k++){const p=TRAILS[k][TRAILS[k].length-1];figure(p.X*o.figD/p.d,o.figD,o.fig*(.6+.4*Math.sin(k*1.7)));}
+ // split rail fence
+ const fy=HZ+K/9;x.fillStyle='#0b0e0d';for(let fx=-30;fx<1120;fx+=96){x.fillRect(fx,fy-112,13,116);}
+ x.fillRect(-30,fy-92,1160,8);x.fillRect(-30,fy-46,1160,8);
+ x.fillStyle=`rgba(203,213,160,${.14*Lv})`;x.fillRect(-30,fy-92,1160,2);x.fillRect(-30,fy-46,1160,2);
+}
+function vignette(s=.9){const v=x.createRadialGradient(540,1000,280,540,1000,1250);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,`rgba(0,0,0,${s})`);x.fillStyle=v;x.fillRect(0,0,W,H);}
+function cam(z,px,py,fn){x.save();x.translate(px,py);x.scale(z,z);x.translate(-px,-py);fn();x.restore();}
+
+// ---------- kitchen window frame over the yard ----------
+const WX0=80,WX1=1000,WY0=520,WY1=1500;
+function windowFrame(t,Lv){x.fillStyle='#07080a';x.fillRect(0,0,W,WY0);x.fillRect(0,WY1,W,H-WY1);x.fillRect(0,0,WX0,H);x.fillRect(WX1,0,W-WX1,H);
+ const wall=x.createLinearGradient(0,0,0,H);wall.addColorStop(0,'rgba(40,44,38,.0)');wall.addColorStop(1,'rgba(40,44,38,.25)');x.fillStyle=wall;x.fillRect(0,0,W,WY0);
+ x.strokeStyle='#17140f';x.lineWidth=34;x.strokeRect(WX0,WY0,WX1-WX0,WY1-WY0);
+ x.fillStyle='#17140f';x.fillRect(529,WY0,22,WY1-WY0);x.fillRect(WX0,1000,WX1-WX0,22);
+ x.fillStyle=`rgba(203,213,160,${.10*Lv})`;x.fillRect(WX0+17,WY0+17,4,WY1-WY0-34);x.fillRect(551,WY0+17,3,WY1-WY0-34);
+ // sill and counter edge
+ x.fillStyle='#1d1a14';x.fillRect(40,WY1+16,1000,34);x.fillStyle='rgba(203,213,160,.06)';x.fillRect(40,WY1+16,1000,3);
+ // faint glass reflection
+ const rf=x.createLinearGradient(WX0,WY0,WX1,WY1);rf.addColorStop(0,'rgba(255,255,255,.035)');rf.addColorStop(.5,'rgba(255,255,255,0)');rf.addColorStop(.8,'rgba(255,255,255,.025)');x.fillStyle=rf;x.fillRect(WX0,WY0,WX1-WX0,WY1-WY0);}
+function kitchen(t,o){x.save();x.beginPath();x.rect(WX0,WY0,WX1-WX0,WY1-WY0);x.clip();cam(o.z||1,o.px||540,o.py||1100,()=>yard(t,o));x.restore();windowFrame(t,o.L||0);}
+
+// ---------- back door from inside ----------
+function backDoor(t,o){const Lv=o.L;x.fillStyle='#08090a';x.fillRect(0,0,W,H);
+ const wl=x.createRadialGradient(540,800,50,540,900,900);wl.addColorStop(0,`rgba(203,213,160,${.07*Lv})`);wl.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=wl;x.fillRect(0,0,W,H);
+ x.fillStyle='#121412';x.fillRect(300,380,480,1240);x.fillStyle='#1a1d1b';x.fillRect(330,410,420,1200);
+ // glass with the yard light behind it
+ const gx0=400,gx1=680,gy0=480,gy1=900;const gg=x.createLinearGradient(0,gy0,0,gy1);gg.addColorStop(0,`rgba(60,70,60,${.3+.5*Lv})`);gg.addColorStop(1,`rgba(140,150,110,${.2+.5*Lv})`);
+ x.fillStyle='#050606';x.fillRect(gx0,gy0,gx1-gx0,gy1-gy0);x.fillStyle=gg;x.fillRect(gx0,gy0,gx1-gx0,gy1-gy0);
+ x.fillStyle='#1a1d1b';x.fillRect(533,gy0,14,gy1-gy0);x.fillRect(gx0,683,gx1-gx0,14);
+ x.strokeStyle='#0e100f';x.lineWidth=6;x.strokeRect(gx0,gy0,gx1-gx0,gy1-gy0);
+ // panels
+ x.strokeStyle='rgba(0,0,0,.5)';x.lineWidth=5;x.strokeRect(390,980,300,520);
+ // deadbolt turned to locked + knob
+ x.save();x.shadowColor=LIGHT;x.shadowBlur=14*Lv;x.fillStyle='#3a3d36';x.beginPath();x.arc(690,1060,34,0,Math.PI*2);x.fill();x.restore();
+ x.fillStyle='#5c6052';x.save();x.translate(690,1060);x.rotate(o.bolt||0);x.fillRect(-26,-7,52,14);x.restore();
+ x.fillStyle='#2e312b';x.beginPath();x.arc(690,1160,30,0,Math.PI*2);x.fill();x.fillStyle='#4b4f43';x.beginPath();x.arc(682,1152,10,0,Math.PI*2);x.fill();
+ x.fillStyle=`rgba(203,213,160,${.08*Lv})`;x.fillRect(330,410,4,1200);vignette(.92);}
+
+// ---------- the house, seen from the yard ----------
+function house(t,o){const Lv=(o.L||0)*flick(t,.3);
+ x.fillStyle='#0b0d0e';x.fillRect(0,0,W,H);
+ x.strokeStyle='rgba(0,0,0,.6)';x.lineWidth=3;for(let y=20;y<1560;y+=44){x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke();}
+ const gl=x.createRadialGradient(540,330,10,540,700,1000);gl.addColorStop(0,`rgba(225,232,180,${.55*Lv})`);gl.addColorStop(.35,`rgba(203,213,160,${.18*Lv})`);gl.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gl;x.fillRect(0,0,W,H);
+ // floodlight fixture
+ x.fillStyle='#1b1e1c';x.fillRect(505,300,70,40);x.save();x.shadowColor='#EEF4C0';x.shadowBlur=60*Lv;x.fillStyle=Lv>.2?`rgba(240,245,200,${.4+.6*Lv})`:'#2b2f29';x.beginPath();x.ellipse(540,348,30,14,0,0,Math.PI*2);x.fill();x.restore();
+ // doorway
+ const DX0=380,DX1=700,DY0=640,DY1=1500;x.fillStyle='#161917';x.fillRect(DX0-26,DY0-26,DX1-DX0+52,DY1-DY0+26);
+ const ki=x.createLinearGradient(0,DY0,0,DY1);ki.addColorStop(0,'#2a2d25');ki.addColorStop(1,'#1a1c17');x.fillStyle=ki;x.fillRect(DX0,DY0,DX1-DX0,DY1-DY0);
+ x.fillStyle='rgba(203,213,160,.12)';x.fillRect(DX0+40,DY0+120,DX1-DX0-80,DY1-DY0-200);
+ // door panel swinging on the left hinge (op 1 = open, 0 = shut)
+ const op=o.op||0,w=(DX1-DX0)*(1-.78*op),sk=40*op;
+ x.fillStyle='#1c1f1c';x.beginPath();x.moveTo(DX0,DY0);x.lineTo(DX0+w,DY0+sk);x.lineTo(DX0+w,DY1-sk*.3);x.lineTo(DX0,DY1);x.closePath();x.fill();
+ x.strokeStyle='rgba(0,0,0,.6)';x.lineWidth=4;x.stroke();
+ // its glass
+ const gx0=DX0+w*.17,gx1=DX0+w*.83,gy0=DY0+70+sk*.6,gy1=DY0+460;x.fillStyle=op>.05?'#0a0c0b':`rgba(150,160,120,${.35+.15*Lv})`;
+ x.beginPath();x.moveTo(gx0,gy0-sk*.2);x.lineTo(gx1,gy0+sk*.2);x.lineTo(gx1,gy1);x.lineTo(gx0,gy1);x.closePath();x.fill();
+ if(op<.05&&o.sil>0){x.save();x.globalAlpha=o.sil;x.fillStyle='#030303';x.beginPath();x.arc(540,DY0+250,52,0,Math.PI*2);x.fill();x.beginPath();x.moveTo(440,gy1);x.quadraticCurveTo(540,DY0+300,640,gy1);x.fill();x.restore();}
+ x.fillStyle='#1c1f1c';x.fillRect((gx0+gx1)/2-6,gy0,12,gy1-gy0);x.fillRect(gx0,(gy0+gy1)/2-6,gx1-gx0,12);
+ x.fillStyle='#454940';x.beginPath();x.arc(DX0+w*.88,DY0+520,14,0,Math.PI*2);x.fill();x.beginPath();x.arc(DX0+w*.88,DY0+600,18,0,Math.PI*2);x.fill();
+ // steps and frozen ground
+ for(let s=0;s<3;s++){const y=DY1+s*70,ex=40+s*60;x.fillStyle=s%2?'#121311':'#151613';x.fillRect(DX0-ex,y,DX1-DX0+ex*2,70);x.fillStyle=`rgba(203,213,160,${.12*Lv})`;x.fillRect(DX0-ex,y,DX1-DX0+ex*2,3);}
+ const gr=x.createLinearGradient(0,1710,0,H);gr.addColorStop(0,'#141c1a');gr.addColorStop(1,'#0b100f');x.fillStyle=gr;x.fillRect(0,1710,W,H-1710);
+ x.globalAlpha=.25+.4*Lv;x.drawImage(frost,0,0,1080,400,0,1710,1080,210);x.globalAlpha=1;
+ vignette(.9);}
+
+// ---------- flashlight beam (screen space) ----------
+function beam(bx,by,r,dark=.62){x.save();x.translate(bx,by);x.scale(1,.6);const g=x.createRadialGradient(0,0,r*.15,0,0,r);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.7,`rgba(0,0,0,${dark*.3})`);g.addColorStop(1,`rgba(0,0,0,${dark})`);
+ x.fillStyle=g;x.fillRect(-3000,-4000,6000,8000);x.globalCompositeOperation='lighter';const h=x.createRadialGradient(0,0,0,0,0,r*.8);h.addColorStop(0,'rgba(215,222,190,.24)');h.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=h;x.fillRect(-r,-r,2*r,2*r);x.restore();}
+function stepsFG(){const g=x.createLinearGradient(0,1640,0,H);g.addColorStop(0,'#141411');g.addColorStop(1,'#070706');x.fillStyle=g;x.fillRect(0,1640,W,H-1640);
+ x.strokeStyle='rgba(0,0,0,.7)';x.lineWidth=4;for(let k=1;k<4;k++){x.beginPath();x.moveTo(0,1640+k*70);x.lineTo(W,1640+k*70);x.stroke();}x.fillStyle='rgba(203,213,160,.10)';x.fillRect(0,1640,W,3);}
+
+// ---------- brand helpers ----------
+function fitText(txt,font,size,maxW){x.font=`${size}px ${font}`;while(x.measureText(txt).width>maxW&&size>20){size-=2;x.font=`${size}px ${font}`;}return size;}
+function hookText(l1,l2,a){x.save();x.globalAlpha=a;x.textAlign='center';x.lineJoin='round';x.strokeStyle='#000';x.lineWidth=14;
+ fitText(l1,'PB',66,950);x.strokeText(l1,540,230);x.fillStyle=PALE;x.fillText(l1,540,230);
+ fitText(l2,'AN',150,950);x.strokeText(l2,540,380);x.fillStyle=RED;x.fillText(l2,540,380);x.restore();}
+function counter(txt,y,col,size=60,alpha=1){x.save();x.globalAlpha=alpha;x.font=`${size}px MO`;x.textAlign='center';const w=x.measureText(txt).width+60;
+ x.fillStyle='rgba(5,6,7,.8)';x.fillRect(540-w/2,y-size-8,w,size+34);x.strokeStyle=col;x.lineWidth=3;x.strokeRect(540-w/2,y-size-8,w,size+34);x.fillStyle=col;x.fillText(txt,540,y+4);x.restore();}
+function caption(t){const c=D.caps.find(c=>t>=c[0]&&t<c[1]);if(!c)return;const k=eob((t-c[0])/.12);x.save();x.translate(540,1680);x.scale(.86+.14*k,.86+.14*k);x.textAlign='center';
+ fitText(c[2],'PB',96,960);x.lineJoin='round';x.strokeStyle='#050607';x.lineWidth=16;x.strokeText(c[2],0,0);x.fillStyle=c[3]?RED:'#F4F4EE';x.fillText(c[2],0,0);x.restore();}
+
+const L=D.lines;
+function seg(t){for(let i=L.length-1;i>=0;i--)if(t>=L[i][0]-.2)return i;return 0;}
+// hook: eleven clicks spread across line 0
+const CLK=[];for(let k=0;k<11;k++)CLK.push(.25+k*.62);
+function draw(t){
+ const i=seg(t),lt=t-L[i][0],dur=L[i][1]-L[i][0],f=lt/dur;x.save();
+ if(i===0){ // HOOK: the light keeps clicking on over an empty yard
+  let c=0,on=0;for(let k=0;k<11;k++)if(lt>=CLK[k]){c=k+1;on=lt-CLK[k]<.34?1:0;}
+  if(lt>CLK[10])on=1;
+  kitchen(t,{L:on,z:1+.05*eio(f),py:1150});vignette(.85);
+  hookText('11 TIMES IN ONE NIGHT.','NOTHING WAS THERE',eo(lt/.4));
+  counter(`CLICK ${String(c).padStart(2,'0')}`,700,c>=11?RED:LIGHT,56,c?1:0);
+ }
+ else if(i===1){ // outside: the edge of the woods, light off
+  cam(1+.06*eio(f),540,940,()=>yard(t,{L:0}));vignette(.9);
+ }
+ else if(i===2){ // first click: nothing
+  kitchen(t,{L:lt>.5?1:0,z:1.02+.04*eio(f),py:1150});vignette(.85);
+ }
+ else if(i===3){ // second click: one trail of bare footprints
+  const on=lt<.3||lt>.42?1:0;kitchen(t,{L:on,n:1,ta:eo((lt-1.5)/.9),z:1.04+.16*eio(f),px:600,py:1250});vignette(.85);
+ }
+ else if(i===4){ // more trails with every click
+  const ck=[[0,2],[3.8,3],[4.62,5],[5.2,8]];let n=2,on=1;for(const [s,v] of ck){if(lt>=s){n=v;if(lt-s<.14)on=0;}}
+  cam(1.02,540,1000,()=>yard(t,{L:on,n}));vignette(.88);counter(`TRAILS: ${n}`,700,n>=8?RED:LIGHT,56,eo(lt/.4));
+ }
+ else if(i===5){ backDoor(t,{L:flick(t,.4),bolt:0});counter('DEADBOLT: LOCKED',1450,LIGHT,48,eo((lt-.6)/.4)); }
+ else if(i===6){ // out on the steps with a flashlight
+  cam(1.05,540,1300,()=>yard(t,{L:.25,n:9}));const k=eio(lt/dur);beam(lerp(260,560,k),lerp(1250,1430,k),lerp(300,380,k));stepsFG();vignette(.8);
+ }
+ else if(i===7){ // close: every trail starts at the door, toes toward the trees
+  const z=lerp(3,1.55,eio((lt-.6)/(dur-.8)));cam(z,540,1920,()=>yard(t,{L:.35,n:9}));beam(540,lerp(1500,1250,eio(f)),lerp(460,680,eio(f)));vignette(.85);
+ }
+ else if(i===8){ // the scare: they were going out
+  const hitT=2.3,after=lt>=hitT;
+  if(!after){cam(lerp(1.55,1.35,eio(lt/hitT)),540,1920,()=>yard(t,{L:.35,n:9}));beam(540,1250,680);}
+  else{const sh=lt-hitT<.45?28*(1-(lt-hitT)/.45):0;x.translate((Math.random()-.5)*sh,(Math.random()-.5)*sh);cam(1+.05*eio((lt-hitT)/1.5),540,1000,()=>yard(t,{L:1,n:9}));}
+  vignette(.88);
+  if(after){x.fillStyle=`rgba(180,20,40,${.18*(1-cl((lt-hitT)/1.2))+.06})`;x.fillRect(-50,-50,W+100,H+100);}
+  counter(after?'GOING OUT: 9':'COMING IN: 0',700,after?RED:LIGHT,56,eo((lt-.2)/.4));
+  if(lt>=hitT&&lt<hitT+.07){x.fillStyle='rgba(215,38,61,.5)';x.fillRect(-50,-50,W+100,H+100);}
+ }
+ else if(i===9){ // nine trails, none coming back, and something pale between the trees
+  cam(1+.28*eio(f),540,960,()=>yard(t,{L:1,n:9,fig:.2*eo((lt-2.4)/1.4)}));vignette(.9);counter('COMING BACK: 0',700,RED,56,eo((lt-2.9)/.4));
+ }
+ else if(i===10){ // turn around: the door shuts and locks from inside
+  const shutT=5.9,lockT=7.3;const op=lt<shutT-.25?.9:lt<shutT?lerp(.9,0,eio((lt-(shutT-.25))/.25)):0;
+  const sh=lt>shutT&&lt<shutT+.4?32*(1-(lt-shutT)/.4):0;x.translate((Math.random()-.5)*sh,(Math.random()-.5)*sh);
+  house(t,{L:lt>.9?1:.05,op,sil:eo((lt-lockT)/.5)});
+  if(lt>shutT&&lt<shutT+.07){x.fillStyle='rgba(255,255,255,.4)';x.fillRect(-50,-50,W+100,H+100);}
+ }
+ else { // ending: back to the treeline, the light clicks off, fade to black
+  const on=lt<3.95?1:0;cam(1.1+.06*eio(f),540,960,()=>yard(t,{L:on,n:9,fig:.18,figD:11.6}));vignette(.92);
+  x.fillStyle=`rgba(0,0,0,${cl((lt-dur-.4)/1.2)})`;x.fillRect(0,0,W,H);
+ }
+ const toL1=t-L[1][0];if(toL1>=-.05&&toL1<.05){x.fillStyle='rgba(255,255,255,.95)';x.fillRect(-50,-50,W+100,H+100);}
+ x.restore();x.globalAlpha=1;x.drawImage(grains[Math.floor(t*30)%6],0,0,W,H);caption(t);
+}
+window.draw=draw;document.fonts.ready.then(()=>draw(0));
+</script></body></html>

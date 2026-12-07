@@ -1,0 +1,175 @@
+{
+ "file_name": "My Motion Light Turned On 11 Times Last Night",
+ "voice": "af_nicole",
+ "speed": 1.0,
+ "gap": 0.4,
+ "seed": 41,
+ "hit_line": 8,
+ "cover": {
+  "lines": [
+   "11 TIMES",
+   "NOTHING THERE"
+  ],
+  "red_line": 1,
+  "line": 9,
+  "offset": 2.5
+ },
+ "lines": [
+  {
+   "say": "My backyard light runs on motion. Last night, it clicked on eleven times.",
+   "cap": "My backyard light runs on [motion]. Last night it clicked on [eleven times]",
+   "sfx": [
+    [
+     "riser",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "I live alone, at the edge of the woods.",
+   "cap": "I live alone, at the edge of the [woods].",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "The first time, I looked out. Nothing. Just frost on the lawn.",
+   "cap": "The first time, I looked out. [Nothing]. Just frost on the lawn.",
+   "sfx": [
+    [
+     "thud",
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "The second time, there were footprints in the frost. Bare feet.",
+   "cap": "The second time, there were [footprints] in the frost. [Bare feet].",
+   "sfx": [
+    [
+     "thud",
+     0.3
+    ],
+    [
+     "heart",
+     1.2
+    ]
+   ]
+  },
+  {
+   "say": "Every time it clicked on, one more trail. Three. Five. Eight.",
+   "cap": "Every time it clicked on, [one more trail]. Three. Five. [Eight].",
+   "sfx": [
+    [
+     "thud",
+     0.0
+    ],
+    [
+     "thud",
+     3.8
+    ],
+    [
+     "thud",
+     4.62
+    ],
+    [
+     "thud",
+     5.2
+    ]
+   ]
+  },
+  {
+   "say": "The back door was locked. I never heard it open.",
+   "cap": "The back door was [locked]. I [never heard it open].",
+   "sfx": [
+    [
+     "creak",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "So I took a flashlight out onto the steps.",
+   "cap": "So I took a [flashlight] out onto the steps.",
+   "sfx": [
+    [
+     "step",
+     0.6
+    ],
+    [
+     "step",
+     1.2
+    ],
+    [
+     "riser",
+     1.4
+    ]
+   ]
+  },
+  {
+   "say": "Every trail started at my back door. And the toes pointed at the trees.",
+   "cap": "Every trail started at my [back door]. And the [toes] pointed at the [trees].",
+   "sfx": [
+    [
+     "heart",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "Nothing was coming in. Something was going out.",
+   "cap": "Nothing was [coming in]. Something was [going out].",
+   "sfx": [
+    [
+     "hit",
+     2.3
+    ]
+   ]
+  },
+  {
+   "say": "Nine trails into the woods. Not one coming back.",
+   "cap": "[Nine trails] into the woods. [Not one] coming back.",
+   "sfx": [
+    [
+     "riser",
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Then the light clicked on, one last time. Behind me, the back door shut. And locked.",
+   "cap": "Then the light clicked on, one last time. Behind me, the back door [shut]. And [locked].",
+   "sfx": [
+    [
+     "thud",
+     0.9
+    ],
+    [
+     "slam",
+     5.9
+    ],
+    [
+     "thud",
+     7.3
+    ]
+   ]
+  },
+  {
+   "say": "If your motion light turns on, and nothing is there... don't go out to look.",
+   "cap": "If your motion light turns on, and nothing is there... [don't go out] to look.",
+   "sfx": [
+    [
+     "heart",
+     0.0
+    ],
+    [
+     "thud",
+     3.95
+    ]
+   ]
+  }
+ ]
+}
