@@ -1,0 +1,11 @@
+# build artifacts made by tools/build_horror.py and tools/finish.py (final videos live in videos/)
+stories/*/frames/
+stories/*/vo/
+stories/*/*.wav
+stories/*/*.mp4
+stories/*/build.log
+stories/*/cover_base.png
+stories/*/scene_built.html
+stories/*/timings.json
+stories/*/preview_*.png
+__pycache__/
