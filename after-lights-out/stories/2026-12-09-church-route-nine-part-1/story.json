@@ -1,0 +1,185 @@
+{
+ "file_name": "The Church on Route Nine Part 1",
+ "series": "series-2026-12-09-church-route-nine",
+ "part": 1,
+ "voice": "af_nicole",
+ "speed": 1.0,
+ "gap": 0.4,
+ "seed": 59,
+ "hit_line": 6,
+ "cover": {
+  "lines": [
+   "THE CHURCH ON",
+   "ROUTE NINE"
+  ],
+  "red_line": 1,
+  "line": 4,
+  "offset": 2.0
+ },
+ "lines": [
+  {
+   "say": "The church on Route Nine closed forty years ago. Its bell still rings at three every morning.",
+   "cap": "The church on Route Nine closed [forty years] ago. Its bell [still rings] at [three] every morning.",
+   "sfx": [
+    [
+     "riser",
+     0.2
+    ],
+    [
+     "toll",
+     8.1
+    ]
+   ]
+  },
+  {
+   "say": "I drove past it every night after my late shift. I never once saw a light inside.",
+   "cap": "I drove past it every night after my late shift. I [never once] saw a [light] inside.",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "Last Tuesday, at two fifty-eight, my car slid off the road into a snowbank. Right in front of it.",
+   "cap": "Last Tuesday, at [two fifty-eight], my car slid off the road into a [snowbank]. Right in [front of it].",
+   "sfx": [
+    [
+     "riser",
+     3.4
+    ],
+    [
+     "thud",
+     6.25
+    ],
+    [
+     "slam",
+     6.3
+    ]
+   ]
+  },
+  {
+   "say": "Wheels spinning. No signal. The nearest house was six kilometres back.",
+   "cap": "Wheels spinning. [No signal]. The nearest house was [six kilometres] back.",
+   "sfx": [
+    [
+     "heart",
+     1.9
+    ]
+   ]
+  },
+  {
+   "say": "The church doors were open. Just a little. Like someone had stepped out for a minute.",
+   "cap": "The church doors were [open]. Just a little. Like someone had [stepped out] for a minute.",
+   "sfx": [
+    [
+     "creak",
+     0.9
+    ]
+   ]
+  },
+  {
+   "say": "Every pew was grey with dust. Except the front row. The front row had been wiped clean.",
+   "cap": "Every pew was grey with [dust]. Except the [front row]. The front row had been [wiped clean].",
+   "sfx": [
+    [
+     "step",
+     0.2
+    ],
+    [
+     "step",
+     0.8
+    ],
+    [
+     "heart",
+     5.5
+    ]
+   ]
+  },
+  {
+   "say": "On the altar sat an old guest book. The last name written in it was mine. Dated tonight.",
+   "cap": "On the altar sat an old [guest book]. The last name written in it was [mine]. [Dated tonight].",
+   "sfx": [
+    [
+     "creak",
+     0.3
+    ],
+    [
+     "hit",
+     5.7
+    ]
+   ]
+  },
+  {
+   "say": "My phone lit up in my hand. Three a.m.",
+   "cap": "My phone lit up in my hand. [Three a.m.]",
+   "sfx": [
+    [
+     "ding",
+     0.7
+    ],
+    [
+     "heart",
+     2.5
+    ]
+   ]
+  },
+  {
+   "say": "Above me, the bell began to ring. Slow. Heavy.",
+   "cap": "Above me, the [bell] began to ring. [Slow]. [Heavy].",
+   "sfx": [
+    [
+     "toll",
+     1.6
+    ],
+    [
+     "toll",
+     3.6
+    ]
+   ]
+  },
+  {
+   "say": "And down the bell tower stairs, something started coming. One step for every ring.",
+   "cap": "And down the bell tower stairs, [something] started coming. One [step] for every [ring].",
+   "sfx": [
+    [
+     "toll",
+     0.93
+    ],
+    [
+     "step",
+     1.38
+    ],
+    [
+     "toll",
+     2.93
+    ],
+    [
+     "step",
+     3.38
+    ],
+    [
+     "riser",
+     3.6
+    ],
+    [
+     "toll",
+     4.93
+    ],
+    [
+     "step",
+     5.38
+    ],
+    [
+     "toll",
+     6.93
+    ],
+    [
+     "step",
+     7.38
+    ]
+   ]
+  }
+ ]
+}

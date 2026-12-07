@@ -153,7 +153,13 @@ def main():
     def thud():
         n = int(.5*SR); tt = np.arange(n)/SR
         return (np.sin(2*np.pi*(55+25*np.exp(-20*tt))*tt) + lp(rng.normal(0, 1, n), 30)*.5) * np.exp(-9*tt) * .55
-    SFX = {"boom": boom, "hit": hit, "heart": heart, "creak": creak, "step": step, "slam": slam, "riser": riser, "ding": ding, "thud": thud}
+    def toll(f0=147.0, du=5.0):  # heavy church bell: inharmonic partials, long decay, strike transient
+        n = int(du*SR); tt = np.arange(n)/SR
+        parts = ((.5, .9, .35), (1.0, .7, .55), (1.19, .55, .9), (1.5, .4, 1.2), (2.0, .45, 1.5), (2.51, .25, 2.2), (2.99, .18, 2.8), (4.08, .1, 3.6))
+        s = sum(a*np.sin(2*np.pi*f0*r*tt + .002*np.sin(2*np.pi*1.3*tt)*r*f0)*np.exp(-dk*tt) for r, a, dk in parts)
+        s += lp(rng.normal(0, 1, n), 3) * np.exp(-60*tt) * .5
+        return s * .17
+    SFX = {"boom": boom, "hit": hit, "heart": heart, "creak": creak, "step": step, "slam": slam, "riser": riser, "ding": ding, "thud": thud, "toll": toll}
     for n, ((s, e), ln) in enumerate(zip(lines, S["lines"])):
         for name, off in ln.get("sfx", []): add(fx, SFX[name](), s + off)
         add(vo, sf.read(vo_dir / "use" / f"l{n}.wav")[0], s)
