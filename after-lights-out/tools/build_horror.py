@@ -49,7 +49,13 @@ def main():
         a, sr = k.create(say_like_a_person(ln["say"]), voice=S.get("voice", "am_onyx"), speed=S.get("speed", 1.0), lang="en-us")
         m = int(len(a) * SR / sr); a = np.interp(np.linspace(0, len(a) - 1, m), np.arange(len(a)), a)
         idx = np.where(np.abs(a) > .01)[0]; a = a[max(0, idx[0] - 800): idx[-1] + 2000]
-        sf.write(vo_dir / f"l{n}.wav", a, SR); durs.append(len(a) / SR)
+        sf.write(vo_dir / f"l{n}.wav", a, SR)
+        ext = d / "vo_ext" / f"l{n}.wav"   # external voice (Gemini, Muse...) replaces Kokoro when present
+        if ext.exists():
+            a, sr2 = sf.read(ext)
+            if a.ndim > 1: a = a.mean(axis=1)
+            if sr2 != SR: a = np.interp(np.linspace(0, len(a) - 1, int(len(a) * SR / sr2)), np.arange(len(a)), a)
+        (vo_dir / "use").mkdir(exist_ok=True); sf.write(vo_dir / "use" / f"l{n}.wav", a, SR); durs.append(len(a) / SR)
     t, lines = .5, []
     for n, du in enumerate(durs):
         lines.append([round(t, 3), round(t + du, 3)]); t += du + S["lines"][n].get("gap", S.get("gap", .45))
@@ -150,7 +156,7 @@ def main():
     SFX = {"boom": boom, "hit": hit, "heart": heart, "creak": creak, "step": step, "slam": slam, "riser": riser, "ding": ding, "thud": thud}
     for n, ((s, e), ln) in enumerate(zip(lines, S["lines"])):
         for name, off in ln.get("sfx", []): add(fx, SFX[name](), s + off)
-        add(vo, sf.read(vo_dir / f"l{n}.wav")[0], s)
+        add(vo, sf.read(vo_dir / "use" / f"l{n}.wav")[0], s)
     # silence the music a beat before the big hit (dead air = scarier)
     for n, ln in enumerate(S["lines"]):
         if any(x[0] == "hit" for x in ln.get("sfx", [])) and n == hl:

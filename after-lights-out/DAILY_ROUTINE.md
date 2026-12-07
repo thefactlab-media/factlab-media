@@ -72,6 +72,11 @@ the post in Buffer before it goes out. Everything lives in this folder: `after-l
 python3 after-lights-out/tools/build_horror.py after-lights-out/stories/<dir>     # STORY_TEST_FRAMES=1 first for a quick preview
 python3 after-lights-out/tools/preview.py <story dir> <times...>                 # look at stills: hook, middle, scare, last line
 ```
+- VOICE: if the GEMINI_API_KEY environment variable is set, use the Gemini voice. After the STORY_TEST_FRAMES=1 pass (which writes the Kokoro
+  reference in vo/), run `python3 after-lights-out/tools/gemini_tts.py <story dir>` (one request for the whole story, split into vo_ext/;
+  add `--per-line` if the split printout looks wrong), then run STORY_TEST_FRAMES=1 again so the timings follow the Gemini voice.
+  If the variable is not set or the script exits with code 2 (quota or API error), delete vo_ext/ and keep the Kokoro voice; mention it in the report.
+  Never print, log or commit the key.
 - Full render takes 20-25 minutes. Run it in the background (nohup) and poll; it resumes and skips finished frames.
 - Then: `python3 after-lights-out/tools/finish.py <story dir> after-lights-out/videos <date>-<slug>` (adds the bulb-goes-out ending and the cover frame).
 - CHECK before anything is scheduled: look at 6+ frames (no overlapping or cut-off text, nothing spoils the twist in the hook, captions readable),
