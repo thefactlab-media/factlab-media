@@ -18,6 +18,7 @@ the post in Buffer before it goes out. Everything lives in this folder: `after-l
 
 ## 1b. Standalone story or series part (decided by D's weekday, America/Toronto)
 - Wednesday = SERIES PART 1, Thursday = SERIES PART 2. Every other day = STANDALONE story.
+- If a `stories/series-<Part 1 date>-*/plan.md` already exists for that week (the owner may write one in advance), use it as written and do not write a new one.
 - One 2-part series per week. On the Part 1 day, plan the WHOLE series first and save it to
   `stories/series-YYYY-MM-DD-slug/plan.md` (the date is Part 1's date): the full story beat by beat, where Part 1 stops,
   the twist, the setting, the look, and the series title. Part 2 reads that plan and follows it, so the story stays
