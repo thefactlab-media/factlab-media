@@ -17,13 +17,13 @@ the post in Buffer before it goes out. Everything lives in this folder: `after-l
   that has no post at 18:30 Toronto time. Make the story for D. If the next 3 days already have posts, stop and say so.
 
 ## 1b. Standalone story or series part (decided by D's weekday, America/Toronto)
-- Wednesday = SERIES PART 1, Thursday = SERIES PART 2, Friday = SERIES PART 3. Every other day = STANDALONE story.
-- One 3-part series per week. On the Part 1 day, plan the WHOLE series first and save it to
-  `stories/series-YYYY-MM-DD-slug/plan.md` (the date is Part 1's date): the full story beat by beat, how each part ends,
-  the twist, the setting, the look, and the series title. Parts 2 and 3 read that plan and follow it, so the story stays
+- Wednesday = SERIES PART 1, Thursday = SERIES PART 2. Every other day = STANDALONE story.
+- One 2-part series per week. On the Part 1 day, plan the WHOLE series first and save it to
+  `stories/series-YYYY-MM-DD-slug/plan.md` (the date is Part 1's date): the full story beat by beat, where Part 1 stops,
+  the twist, the setting, the look, and the series title. Part 2 reads that plan and follows it, so the story stays
   consistent. Each part is its own folder `stories/YYYY-MM-DD-slug-part-N/` and its own video.
-- If D is Thursday or Friday but no plan.md exists for that week's series (for example Part 1 failed), make a STANDALONE
-  story instead and say so. Never post Part 2 or 3 without the earlier part already scheduled or sent.
+- If D is Thursday but no plan.md exists for that week's series (for example Part 1 failed), make a STANDALONE
+  story instead and say so. Never post Part 2 without Part 1 already scheduled or sent.
 - Series rules (see 2b below).
 
 ## 2. Write the story (original fiction only)
@@ -43,20 +43,20 @@ the post in Buffer before it goes out. Everything lives in this folder: `after-l
   (names: boom, hit, heart, creak, step, slam, riser, ding, thud), and a `cover` block (title lines, red_line, line, offset).
 - Captions in `cap` must not leave stray punctuation alone; keep `cap` equal to `say` plus highlights.
 
-## 2b. Series parts (3-part stories)
-- Each part is 50-70 seconds, 9-12 lines, and stands on its own as a watchable short.
+## 2b. Series parts (2-part stories)
+- Each part is 50-75 seconds, 9-13 lines, and works as a watchable short on its own.
 - PART 1: sets up the place and the wrong thing, escalates, and STOPS on the biggest anticipation moment: right before the reveal
   (the door starts to open, a voice answers from inside, the headlights show someone standing in the road). No twist, no answer.
-  Last line ends on the cliffhanger itself, then a red Anton end card "PART 2 NEXT" over the fade to black.
-- PART 2: line 0 is a 2-3 second recap hook of the Part 1 cliffhanger ("Last time, something knocked back."), then it goes deeper,
-  reveals one part of the truth, and ends on a second, bigger cliffhanger with the end card "PART 3 NEXT".
-- PART 3: a short recap hook, then the full reveal and the twist, and the closing line that talks to the viewer. Normal ending.
-- Same narrator, same setting and the same visual look in all three parts (reuse the plan's look and helpers; draw new scenes per part).
-- A small "PART N/3" tag stays in the top-left corner of every frame of each part.
-- Titles: "<Series Title> (Part N)", e.g. "The Church on Route 9 (Part 1)". Descriptions start with one teaser sentence; Part 2 and 3 add
+  The last line ends on the cliffhanger itself, then a red Anton end card "PART 2 NEXT" over the fade to black.
+- PART 2: line 0 is a 2-3 second recap hook of the Part 1 cliffhanger ("Last time, something knocked back."), then it picks up
+  right there, escalates, and gives the full reveal and the twist, with the closing line that talks to the viewer. Normal ending.
+  No further cliffhanger.
+- Same narrator, same setting and the same visual look in both parts (reuse the plan's look and helpers; draw new scenes per part).
+- A small "PART N/2" tag stays in the top-left corner of every frame of each part.
+- Titles: "<Series Title> (Part N)", e.g. "The Church on Route 9 (Part 1)". Descriptions start with one teaser sentence; Part 2 adds
   "Watch Part 1 first." No schedule wording such as "tomorrow" or "every day"; "Part 2 next." is fine.
-- Pinned-comment question for Part 1 and 2 asks what viewers think happens next.
-- In the delivery message remind him to add the parts to a playlist named after the series (Buffer cannot do playlists).
+- Pinned-comment question for Part 1 asks what viewers think happens next.
+- In the delivery message remind him to add both parts to a playlist named after the series (Buffer cannot do playlists).
 
 ## 3. Design the scene (new look every day)
 - Write a NEW `scene.html` for this story (canvas 2D, 1080x1920, `window.draw(t)`, `D.lines` and `D.caps` as in earlier stories).
