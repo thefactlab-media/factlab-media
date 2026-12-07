@@ -10,7 +10,7 @@ Every fact is checked against reliable sources before a video is made; a topic t
 - [x] 2026-12-05 Mars Climate Orbiter (1999) - pounds vs newtons
 - [x] 2026-12-05 British Airways Flight 5390 (1990) - wrong-size windscreen bolts, the captain was pulled halfway out of the window and everyone survived
 - [x] 2026-12-05 Transcona Grain Elevator (1913, Winnipeg) - tilted about 27 degrees, then was pushed back upright
-- [ ] Hoover Dam - the concrete would have taken over a century to cool, so they piped cold water through it
+- [x] 2026-12-06 Hoover Dam - the concrete would have taken over a century to cool, so they piped cold water through it
 - [ ] Silver Bridge (1967) - one tiny crack in one eyebar
 - [ ] Apollo 12 lightning strike (1969) - "try SCE to AUX"
 - [ ] Indiana Bell building (1930) - rotated 90 degrees while people kept working inside
