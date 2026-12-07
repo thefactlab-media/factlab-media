@@ -85,7 +85,7 @@ python3 after-lights-out/tools/preview.py <story dir> <times...>                
 - `create_post` with channelId `6b15ede75ead0a865d3aa5a5`, schedulingType `automatic`, mode `customScheduled`, `dueAt` = D at 18:30:00
   with the correct Toronto UTC offset (-05:00 in winter, -04:00 in daylight time; take it from get_account's currentTime), the mp4 URL as the video asset,
   `text` = the description, metadata.youtube = { type: "short", title, categoryId: "24", madeForKids: false, privacy: "public", isAiGenerated: false }.
-- Title: curiosity, no spoiler, under 100 characters. Description: 1-2 sentences about the story, "An original short horror story. Fiction. Narrated by an AI voice.",
+- Title: curiosity, no spoiler, under 100 characters. Description: 1-2 sentences about the story, "An original short horror story." (never mention the voice or AI in the description),
   the line "Short horror stories. Best heard in the dark.", then 3-5 hashtags (#horrorstories #scarystories #creepy #horrorshorts plus one specific).
 - Buffer cannot set a pinned comment or a custom Shorts thumbnail; put the pinned-comment question in captions.txt.
 
