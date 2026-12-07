@@ -1,0 +1,131 @@
+{
+ "file_name": "silver-bridge-eyebar",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.28,
+ "start": 0.15,
+ "lines": [
+  {
+   "say": "This bridge stood for almost forty years. Then it fell in about a minute.",
+   "cap": "This bridge stood for [almost 40 years] then it fell in [about a minute]",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ],
+    [
+     "sfx/strain.wav",
+     0.0,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "December fifteenth, 1967. Point Pleasant, West Virginia.",
+   "cap": "[Dec 15, 1967] Point Pleasant [West Virginia]",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     0.0,
+     0.75
+    ],
+    [
+     "sfx/whoosh.wav",
+     0.15,
+     0.4
+    ],
+    [
+     "sfx/pop.wav",
+     3.1,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "The Silver Bridge, named for its aluminum paint. Its main span, 700 feet. A sixty-story tower, lying down.",
+   "cap": "The [Silver Bridge] named for its aluminum paint main span [700 ft] a [60-story tower] lying down"
+  },
+  {
+   "say": "It didn't hang from cables. It hung from chains of steel bars, pinned together like a bike chain.",
+   "cap": "It didn't hang from [cables] it hung from chains of [steel bars] pinned like a [bike chain]",
+   "sfx": [
+    [
+     "sfx/chain.wav",
+     0.6,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "Each link was just two bars, side by side. Each one up to 55 feet long.",
+   "cap": "Each link just [two bars] side by side each up to [55 ft] long"
+  },
+  {
+   "say": "Rush hour, ten days before Christmas. Thirty-seven cars and trucks are on it.",
+   "cap": "[Rush hour] 10 days before Christmas [37 vehicles] on the bridge",
+   "sfx": [
+    [
+     "sfx/car.wav",
+     0.1,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "It had been inspected. But one joint was hiding something.",
+   "cap": "It had been [inspected] but one joint was [hiding something]"
+  },
+  {
+   "say": "Near the Ohio tower, one bar snaps. With only two per link, there's no backup.",
+   "cap": "Near the Ohio tower one bar [snaps] only two per link [no backup]",
+   "sfx": [
+    [
+     "sfx/snap.wav",
+     1.64,
+     0.85
+    ]
+   ]
+  },
+  {
+   "say": "In about a minute, the whole bridge is down. Thirty-one vehicles fall. Forty-six people die.",
+   "cap": "In [about a minute] the whole bridge is down [31 vehicles] fall [46 people] die",
+   "sfx": [
+    [
+     "sfx/rumble.wav",
+     0.1,
+     0.45
+    ]
+   ]
+  },
+  {
+   "say": "The cause? A crack inside the eye of that bar, hidden around the pin. Just a tenth of an inch deep.",
+   "cap": "The cause? A [crack] inside the eye hidden [around the pin] just [0.1 inch] deep",
+   "sfx": [
+    [
+     "sfx/crack.wav",
+     0.8,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Three credit cards thick. Rust and stress grew it for decades, where no inspector could see.",
+   "cap": "[3 credit cards] thick rust and stress grew it for [decades] where no inspector [could see]"
+  },
+  {
+   "say": "Since 1971, America's bridges must be inspected at least every two years.",
+   "cap": "Since [1971] bridges must be inspected at least [every 2 years]"
+  },
+  {
+   "say": "Small detail. Big failure.",
+   "cap": "Small detail [Big failure]"
+  }
+ ],
+ "music": {
+  "mood": "tense",
+  "hit_line": 7,
+  "calm_from": 8,
+  "seed": 1982,
+  "hit_offset": 1.66
+ }
+}

@@ -1,0 +1,31 @@
+Forgelore - Silver Bridge: the bridge that stood almost 40 years and fell in about a minute (2026-12-07)
+
+REAL PHOTOS (US federal government works, public domain)
+- NTSB Highway Accident Report HAR-71-01, "Collapse of U.S. 35 Highway Bridge, Point Pleasant, West Virginia, December 15, 1967"
+  https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR7101.pdf
+  * Figure 1 (report page 4): view of the bridge looking northwest from the West Virginia side. Used ~2.7 s on line 2 (slow zoom, framed).
+  * Figure 30b (report page 76): outboard fragment of eyebar 330, prototype (National Bureau of Standards photo). Used ~2.2 s at the end of line 9, after the cause is said.
+  Scanned 1-bit report pages, cropped, lightly blurred to a halftone grey; no other changes.
+
+POLY HAVEN (CC0, no credit required)
+- HDRI: winter_lake_01 (2k)                https://polyhaven.com/a/winter_lake_01
+- Texture: rusty_metal_02 (1k, the fracture faces)   https://polyhaven.com/a/rusty_metal_02
+
+MAP DATA
+- OpenStreetMap (ODbL): Point Pleasant WV / Kanauga OH, bbox -82.156,38.834,-82.126,38.856.
+  "© OpenStreetMap contributors" shown on screen in the map shot. The Silver Bridge itself is a stylised model placed from the
+  memorial plaque on 6th Street (OSM node 8402798411) across the Ohio River; bridges built after 1967 are left out.
+
+MUSIC AND SOUND
+- Score: tools/music/compose.py (mood tense, seed 1982), GeneralUser GS SoundFont (free for commercial use).
+- Sound effects: made with Earshot (github.com/Leonxlnx/earshot): swell/gong, boom/heavy, whoosh/low, pop/mouth, pass/car,
+  whip/crack + gate/metal (the snap), explosion/far (low rumble), chain/rattle, ice/crack.
+
+FACT SOURCES
+- NTSB, investigation page and report HAR-71-01: https://www.ntsb.gov/investigations/Pages/80267.aspx
+- FHWA, "Happy 50th Anniversary - National Bridge Inspection Standards": https://www.fhwa.dot.gov/highwayhistory/national_bridge_inspection_standards.cfm
+- WV DOT, Silver Bridge: https://transportation.wv.gov/highways/bridge_facts/Modern-Bridges/Pages/Silver.aspx
+- STRUCTURE magazine, "Silver Bridge Failure 1967": https://www.structuremag.org/article/silver-bridge-failure-1967-aka-point-pleasant-bridge/
+- e-WV, West Virginia Encyclopedia: https://www.wvencyclopedia.org/entries/391
+- Credit card thickness 0.76 mm (ISO/IEC 7810 ID-1): three cards ≈ 2.3 mm ≈ 0.1 in.
+- 53 ft trailer: standard US semi-trailer length (drawn only as a size comparison for a 55 ft eyebar).
