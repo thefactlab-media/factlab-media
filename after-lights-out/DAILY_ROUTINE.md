@@ -67,6 +67,22 @@ the post in Buffer before it goes out. Everything lives in this folder: `after-l
   film grain and a dark vignette; dark palette with the pale green-yellow light (#CBD5A0) and red accent; the final line fades to black.
 - The hook must not reveal the twist. Cut before the scare.
 
+## 3b. Optional effects from free code libraries (only when the story calls for them)
+- PixelFX (github.com/patch-gg/pixelfx, MIT): 244 coded pixel-art effects. Useful here: weather/snow, rain, fog, storm,
+  lightning/lightning-strike, weather/fireflies, fire/candle, torch, campfire, critters/ghost, wisp, bat, shadow/shadow-tendrils,
+  grasping-hands, curse, transitions/crt-off. Use one or two per story at most, for the place's weather or light, never as decoration.
+- How: `git clone --depth 1 https://github.com/patch-gg/pixelfx /tmp/pixelfx` (if the clone fails, draw the effect by hand as
+  before; never let this block the run). Copy `src/core` and the effect files you use into the story folder (`fx/`) and import them
+  as ES modules in scene.html. Draw into a small frame (e.g. 270x480) and scale it up over the scene. Pass a `palette` of brand
+  colours only (night blue-blacks, the light #CBD5A0, red #D7263D only for the scare beat) and a fixed `seed`.
+- Frames may render out of order, so the effect must depend only on t: re-run it from its start time with a fixed dt of 1/24
+  up to t on every frame (cheap for short effects). Check it in the preview stills like any other scene element.
+- Add the effect names and "PixelFX by patch-gg, MIT" to the story folder's credits (not the YouTube description).
+- Lemo-Opuscar (github.com/lemomo-ai/lemo-opuscar): its drawing code (core/ and each style's demo code) is MIT and may be borrowed
+  for a texture or technique (scratchboard, woodcut, ink wash, shadow puppet, one-bit dither, found-footage glitches). Its style
+  guides and other .md files are CC BY-NC (non-commercial): read them only, never copy their text into this repo. The fixed brand
+  look above always wins.
+
 ## 4. Build
 ```
 python3 after-lights-out/tools/build_horror.py after-lights-out/stories/<dir>     # STORY_TEST_FRAMES=1 first for a quick preview

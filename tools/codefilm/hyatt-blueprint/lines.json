@@ -1,0 +1,77 @@
+[
+ {
+  "id": "v1",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "lang": "en-us",
+  "text": "Watch this nut. In a few seconds, it lets go.",
+  "sub": "Watch this nut. In a few seconds, it lets go."
+ },
+ {
+  "id": "v2",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "lang": "en-us",
+  "text": "Kansas City, nineteen eighty-one. Sixteen hundred people at a dance in a hotel lobby.",
+  "sub": "Kansas City, 1981. 1,600 people at a dance in a hotel lobby.",
+  "asr": "Kansas City, 1981. 1,600 people at a dance in a hotel lobby."
+ },
+ {
+  "id": "v3",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "lang": "en-us",
+  "text": "Above them, two steel walkways hang from the roof, one over the other.",
+  "sub": "Above them, two steel walkways hang from the roof, one over the other."
+ },
+ {
+  "id": "v4",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "lang": "en-us",
+  "text": "The plan: one long rod through both. Each nut carries a single walkway.",
+  "sub": "The plan: one long rod through both. Each nut carries a single walkway."
+ },
+ {
+  "id": "v5",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "lang": "en-us",
+  "text": "But a rod that long was hard to build. So the fabricator split it in two.",
+  "sub": "But a rod that long was hard to build. So the fabricator split it in two."
+ },
+ {
+  "id": "v5b",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "lang": "en-us",
+  "text": "And the engineers approved it.",
+  "sub": "And the engineers approved it."
+ },
+ {
+  "id": "v6",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "lang": "en-us",
+  "text": "Now the top nut held both walkways. Double the load, on a joint that was already too weak.",
+  "sub": "Now the top nut held both walkways. Double the load, on a joint that was already too weak."
+ },
+ {
+  "id": "v7",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "lang": "en-us",
+  "text": "At seven oh five p.m., both walkways fell.",
+  "sub": "At 7:05 p.m., both walkways fell.",
+  "asr": "At 7.05 p.m., both walkways fell."
+ },
+ {
+  "id": "v8",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "lang": "en-us",
+  "text": "One hundred fourteen people died. All because of one changed drawing.",
+  "sub": "114 people died. All because of one changed drawing.",
+  "asr": "114 people died. All because of one changed drawing."
+ }
+]
