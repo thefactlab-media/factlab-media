@@ -8,8 +8,9 @@ story.json:
   "file_name": "How a Unit Mix-up Destroyed a NASA Spacecraft",
   "voice": "am_michael", "speed": 1.12, "bpm": 92, "gap": 0.3,
   "lines": [ {"say": "spoken line", "cap": "On-screen caption, [highlight] words in brackets",
-              "sfx": [["boom", 0.3], ["beep3", 1.6], ["riser", 2.0], ["glitch", 1.2]]} , ... ]
+              "sfx": [["boom", 0.3], ["beep3", 1.6], ["riser", 2.0], ["glitch", 1.2], ["sfx/pop.wav", 0.5, 0.4]]} , ... ]
 }
+An sfx name ending in .wav is a file in the story folder (e.g. made with Earshot), with an optional gain (default 0.5).
 Optional: STORY_DIR/music.wav (from tools/music/compose.py) replaces the built-in synth pad; "music_gain" in story.json
 sets its level (default 0.45). STORY_AUDIO_ONLY=1 re-mixes the audio onto the existing MP4 without rendering frames.
 scene.html must contain __DATA__ and define window.draw(t) that uses D.lines (start,end per line)
@@ -140,8 +141,13 @@ def main():
            "riser": lambda: np.sin(2 * np.pi * np.cumsum(np.linspace(150, 600, int(2.5 * SR))) / SR) * .08 * env(int(2.5 * SR), .1, .3)}
     for n, ((s, e), ln) in enumerate(zip(lines, S["lines"])):
         if n: add(fx, whoosh(), s - .3)
-        for name, off in ln.get("sfx", []):
-            if name == "beep3":
+        for name, off, *gain in ln.get("sfx", []):
+            if name.endswith(".wav"):  # a story-specific effect file in the story folder (e.g. made with Earshot): [path, offset, gain]
+                w, wsr = sf.read(d / name)
+                if w.ndim > 1: w = w.mean(1)
+                if wsr != SR: w = np.interp(np.linspace(0, len(w) - 1, int(len(w) * SR / wsr)), np.arange(len(w)), w)
+                add(fx, w * (gain[0] if gain else 0.5), s + off)
+            elif name == "beep3":
                 for q in range(3): add(fx, beep(), s + off + q * .33)
             elif name == "glitch":
                 for q in range(4): add(fx, whoosh(.15, .4), s + off + q * .12)

@@ -1,0 +1,30 @@
+Forgelore - Hoover Dam: the concrete that would have stayed hot for 125 years (2026-12-06)
+
+REAL FOOTAGE
+- "Boulder Dam", US Department of the Interior / Bureau of Reclamation government film (Prelinger Archives), archive.org item tmp_BoulderD_2
+  https://archive.org/details/tmp_BoulderD_2  - marked Public Domain (US federal government work)
+  Used: 1156.9-1159.4 s (concrete bucket, ~2.4 s, line 4), 1199.0-1202.2 s (columns from the air, ~2.8 s, line 6),
+        1833.6-1837.0 s (finished dam, ~2 s + tail, end line). Cropped to a square, shown in a framed panel.
+
+POLY HAVEN (CC0, no credit required)
+- HDRI: quarry_01 (2k)                      https://polyhaven.com/a/quarry_01
+- Textures: concrete_wall_004, concrete_layers, cliff_side, wooden_rough_planks, rusty_metal_02 (1k)
+  https://polyhaven.com/a/concrete_wall_004  https://polyhaven.com/a/concrete_layers  https://polyhaven.com/a/cliff_side
+  https://polyhaven.com/a/wooden_rough_planks  https://polyhaven.com/a/rusty_metal_02
+
+MAP DATA
+- OpenStreetMap (ODbL): Hoover Dam / Black Canyon area, bbox -114.756,36.003,-114.722,36.027.
+  "© OpenStreetMap contributors" shown on screen in the map shot. Relief is stylised (no elevation data used);
+  the modern US-93 bridge is left out because the scene is set in 1933.
+
+MUSIC AND SOUND
+- Score: tools/music/compose.py (mood tense, seed 1939), GeneralUser GS SoundFont (free for commercial use).
+- Sound effects: made with Earshot (github.com/Leonxlnx/earshot): swell/air, boom/heavy, whoosh/low, pop/mouth,
+  ice/crack, ice/cubes, metal/drop, water/sizzle.
+
+FACT SOURCES
+- US Bureau of Reclamation, "Concrete" essay: https://www.usbr.gov/lc/hooverdam/History/essays/concrete.html
+- US Bureau of Reclamation, Hoover Dam FAQ: https://www.usbr.gov/lc/hooverdam/faqs/damfaqs.html
+- US Bureau of Reclamation, project data: https://www.usbr.gov/projects/index.php?id=122
+- ASCE Historic Landmark, Hoover Dam: https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/hoover-dam
+- PBS Building Big, Hoover Dam: https://www.pbs.org/wgbh/buildingbig/wonder/structure/hoover.html

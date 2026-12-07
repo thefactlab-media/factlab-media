@@ -1,0 +1,130 @@
+{
+ "file_name": "hoover-dam-cooling",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.28,
+ "start": 0.15,
+ "lines": [
+  {
+   "say": "One pour, and this dam stays hot for 125 years.",
+   "cap": "One pour and this dam stays hot for [125 years]",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ],
+    [
+     "sfx/steam.wav",
+     0.0,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "So the engineers hid something inside it.",
+   "cap": "So the engineers [hid something] inside it",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     0.0,
+     0.75
+    ]
+   ]
+  },
+  {
+   "say": "1933. Black Canyon, on the Nevada Arizona border. Crews start pouring Hoover Dam.",
+   "cap": "[1933] Black Canyon on the Nevada / Arizona border crews start pouring [Hoover Dam]",
+   "sfx": [
+    [
+     "sfx/whoosh.wav",
+     0.0,
+     0.4
+    ],
+    [
+     "sfx/pop.wav",
+     3.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "726 feet tall. 660 feet thick at the base. That's two football fields, end to end.",
+   "cap": "[726 ft] tall [660 ft] thick at the base [two football fields] end to end"
+  },
+  {
+   "say": "The problem? Cement heats up as it sets. In one giant block, that heat is trapped.",
+   "cap": "The problem? Cement [heats up] as it sets in one giant block that heat is [trapped]"
+  },
+  {
+   "say": "Cooling would take 125 years. The stress would crack the dam and make it crumble.",
+   "cap": "Cooling would take [125 years] the stress would [crack the dam]",
+   "sfx": [
+    [
+     "beep3",
+     0.9
+    ],
+    [
+     "sfx/crack.wav",
+     3.6,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "So they didn't pour one dam. They poured about 215 blocks.",
+   "cap": "So they didn't pour [one dam] they poured about [215 blocks]"
+  },
+  {
+   "say": "Columns up to 60 feet across, rising at most five feet every three days.",
+   "cap": "Columns up to [60 ft] across rising at most [5 ft] every [3 days]"
+  },
+  {
+   "say": "So why was a plant by the river making 1,000 tons of ice a day?",
+   "cap": "So why was a plant making [1,000 tons] of ice [a day?]",
+   "sfx": [
+    [
+     "riser",
+     0.3
+    ],
+    [
+     "sfx/ice.wav",
+     1.6,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "Because inside every block, they laid steel pipe. Over 582 miles of it.",
+   "cap": "Inside every block they laid [steel pipe] over [582 miles] of it",
+   "sfx": [
+    [
+     "sfx/clang.wav",
+     2.0,
+     0.45
+    ]
+   ]
+  },
+  {
+   "say": "Ice cold water ran through it. By March 1935 the dam was cool, and the pipes were filled with grout.",
+   "cap": "[Ice cold water] ran through it by [March 1935] the dam was cool the pipes [filled with grout]",
+   "sfx": [
+    [
+     "sfx/sizzle.wav",
+     0.2,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Small detail. Big change.",
+   "cap": "Small detail [Big change]"
+  }
+ ],
+ "music": {
+  "mood": "tense",
+  "hit_line": 9,
+  "calm_from": 10,
+  "seed": 1939,
+  "hit_offset": 2.0
+ }
+}

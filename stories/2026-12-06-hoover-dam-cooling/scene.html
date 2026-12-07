@@ -1,0 +1,255 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('file:///usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf');}
+@font-face{font-family:Mono;src:url('file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf');}
+@font-face{font-family:Mont;src:url('file:///usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].ttf');font-weight:100 900;}
+*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#0F2B33;position:relative}
+#paper{position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse 80% 80% at 50% 38%,#1B4148 0%,#12313A 65%,#0A1F25 100%)}
+#sky{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none;background:linear-gradient(180deg,#0F2B33 0%,#1E4A50 30%,#C98A4B 62%,#E9C58E 78%,#0F2B33 100%)}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none;object-fit:cover}
+#film{position:absolute;left:40px;top:440px;width:1000px;height:1000px;overflow:hidden;display:none;background:#000}
+#filmimg{width:1000px;height:1000px;filter:sepia(.25) contrast(1.05)}
+svg{position:absolute;left:0;top:0}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}.m{font-family:Mono,monospace;font-weight:400}.mo{font-family:Mont,sans-serif;font-weight:700}
+</style></head><body>
+<div id="paper"></div><div id="sky"></div>
+<img id="bg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<div id="film"><img id="filmimg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ <radialGradient id="paper" cx="50%" cy="38%" r="80%"><stop offset="0" stop-color="#1B4148"/><stop offset=".65" stop-color="#12313A"/><stop offset="1" stop-color="#0A1F25"/></radialGradient>
+ <radialGradient id="hot" cx="50%" cy="55%" r="55%"><stop offset="0" stop-color="#FFD27A"/><stop offset=".35" stop-color="#FF8A2A"/><stop offset=".75" stop-color="#C2562F"/><stop offset="1" stop-color="#7A2E1C"/></radialGradient>
+ <linearGradient id="cool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE6F5"/><stop offset="1" stop-color="#5FA9C9"/></linearGradient>
+ <linearGradient id="vign" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1F25" stop-opacity=".85"/><stop offset=".22" stop-color="#0A1F25" stop-opacity="0"/><stop offset=".6" stop-color="#0A1F25" stop-opacity="0"/><stop offset=".82" stop-color="#0A1F25" stop-opacity=".75"/><stop offset="1" stop-color="#0A1F25" stop-opacity=".9"/></linearGradient>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .05 0"/></filter>
+ <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+ <clipPath id="damclip"><path id="dampath" d=""/></clipPath>
+</defs>
+<g id="base"><g id="rays"></g><rect width="1080" height="1920" filter="url(#grain)"/></g>
+<rect id="vg" width="1080" height="1920" fill="url(#vign)" style="display:none"/>
+<g id="world"></g>
+<g id="frame"></g>
+<g id="top"></g>
+<g id="cap"><text id="capt" x="540" y="1275" text-anchor="middle" font-size="80" fill="#F2E6CC" stroke="#0A1F25" stroke-width="16" paint-order="stroke" letter-spacing="1"></text></g>
+<g id="ui"></g>
+</svg>
+<script>
+const D=__DATA__;
+const PIN=/*PIN*/{"1":[0.4924,0.2933],"2":[0.4924,0.2932],"3":[0.4924,0.2931],"4":[0.4925,0.2928],"5":[0.4925,0.2924],"6":[0.4926,0.2919],"7":[0.4927,0.2912],"8":[0.4927,0.2905],"9":[0.4928,0.2897],"10":[0.493,0.2887],"11":[0.4931,0.2876],"12":[0.4932,0.2865],"13":[0.4934,0.2852],"14":[0.4935,0.2838],"15":[0.4937,0.2823],"16":[0.4939,0.2807],"17":[0.494,0.2789],"18":[0.4942,0.2771],"19":[0.4944,0.2751],"20":[0.4946,0.273],"21":[0.4949,0.2708],"22":[0.4951,0.2685],"23":[0.4953,0.2661],"24":[0.4956,0.2635],"25":[0.4958,0.2608],"26":[0.4961,0.2579],"27":[0.4963,0.2549],"28":[0.4966,0.2518],"29":[0.4969,0.2485],"30":[0.4972,0.2451],"31":[0.4975,0.2415],"32":[0.4977,0.2378],"33":[0.498,0.2339],"34":[0.4983,0.2298],"35":[0.4986,0.2256],"36":[0.4989,0.2211],"37":[0.4992,0.2165],"38":[0.4995,0.2117],"39":[0.4998,0.2067],"40":[0.5001,0.2015],"41":[0.5004,0.1961],"42":[0.5007,0.1905],"43":[0.501,0.1846],"44":[0.5013,0.1786],"45":[0.5016,0.1722],"46":[0.5019,0.1656],"47":[0.5022,0.1588],"48":[0.5025,0.1517],"49":[0.5027,0.1443],"50":[0.503,0.1366],"51":[0.5032,0.1286],"52":[0.5035,0.1203],"53":[0.5037,0.1117],"54":[0.5039,0.1027],"55":[0.5041,0.0935],"56":[0.5043,0.0838],"57":[0.5044,0.0738],"58":[0.5046,0.0634],"59":[0.5047,0.0526],"60":[0.5048,0.0414],"61":[0.5049,0.0298],"62":[0.505,0.0178],"63":[0.505,0.0053],"64":[0.5051,-0.0076],"65":[0.5051,-0.021],"66":[0.505,-0.0349],"67":[0.505,-0.0493],"68":[0.5049,-0.0642],"69":[0.5048,-0.0796],"70":[0.5047,-0.0955],"71":[0.5045,-0.0989],"72":[0.5042,-0.0789],"73":[0.5039,-0.0401],"74":[0.5035,0.0119],"75":[0.5031,0.0715],"76":[0.5027,0.1341],"77":[0.5024,0.1958],"78":[0.502,0.2539],"79":[0.5017,0.3064],"80":[0.5014,0.3518],"81":[0.5012,0.3891],"82":[0.5009,0.4172],"83":[0.5007,0.4348],"84":[0.5006,0.4404],"85":[0.5004,0.4379],"86":[0.5003,0.4337],"87":[0.5002,0.4288],"88":[0.5001,0.4243],"89":[0.5,0.4215],"90":[0.5,0.4212],"91":[0.5,0.4228],"92":[0.5,0.4252],"93":[0.5,0.427],"94":[0.5,0.427],"95":[0.5001,0.4255],"96":[0.5001,0.424],"97":[0.5001,0.4225],"98":[0.5001,0.421],"99":[0.5002,0.4194],"100":[0.5002,0.4179],"101":[0.5003,0.4162],"102":[0.5003,0.4146],"103":[0.5004,0.4129],"104":[0.5005,0.4112],"105":[0.5006,0.4095],"106":[0.5007,0.4078],"107":[0.5008,0.406],"108":[0.5009,0.4042],"109":[0.501,0.4023],"110":[0.5011,0.4005],"111":[0.5013,0.3986],"112":[0.5014,0.3967],"113":[0.5016,0.3947],"114":[0.5017,0.3927],"115":[0.5019,0.3907],"116":[0.5021,0.3887],"117":[0.5023,0.3867],"118":[0.5025,0.3846],"119":[0.5028,0.3825],"120":[0.503,0.3804],"121":[0.5032,0.3782],"122":[0.5035,0.376],"123":[0.5038,0.3738],"124":[0.5041,0.3716],"125":[0.5044,0.3694],"126":[0.5047,0.3671],"127":[0.505,0.3648],"128":[0.5053,0.3626],"129":[0.5057,0.3602],"130":[0.5061,0.3579],"131":[0.5064,0.3556],"132":[0.5068,0.3532],"133":[0.5072,0.3509],"134":[0.5076,0.3485],"135":[0.508,0.3461],"136":[0.5085,0.3437],"137":[0.5089,0.3413],"138":[0.5094,0.339],"139":[0.5098,0.3366],"140":[0.5103,0.3342],"141":[0.5108,0.3318],"142":[0.5113,0.3294],"143":[0.5118,0.327],"144":[0.5123,0.3247],"145":[0.5128,0.3223],"146":[0.5134,0.32],"147":[0.5139,0.3177],"148":[0.5144,0.3154],"149":[0.5149,0.3132],"150":[0.5155,0.3109],"151":[0.516,0.3087],"152":[0.5166,0.3065],"153":[0.5171,0.3044],"154":[0.5176,0.3023],"155":[0.5182,0.3002],"156":[0.5187,0.2982],"157":[0.5192,0.2963],"158":[0.5198,0.2943],"159":[0.5203,0.2925],"160":[0.5208,0.2907],"161":[0.5213,0.2889],"162":[0.5218,0.2872],"163":[0.5223,0.2856],"164":[0.5227,0.284],"165":[0.5232,0.2825],"166":[0.5236,0.2811],"167":[0.524,0.2798],"168":[0.5244,0.2785],"169":[0.5248,0.2773],"170":[0.5252,0.2761],"171":[0.5255,0.2751],"172":[0.5258,0.2741],"173":[0.5262,0.2732],"174":[0.5264,0.2724],"175":[0.5267,0.2716],"176":[0.5269,0.271],"177":[0.5271,0.2704],"178":[0.5273,0.2699],"179":[0.5274,0.2695],"180":[0.5276,0.2691],"181":[0.5277,0.2688],"182":[0.5277,0.2687],"183":[0.5278,0.2685],"184":[0.5278,0.2685]}/*END*/;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
+const eio=x=>{x=cl(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2},eo=x=>1-Math.pow(1-cl(x),3);
+const eob=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const TEAL='#12313A',DK='#0A1F25',CR='#F2E6CC',GD='#C99A4B',TC='#C2562F',OR='#FF6A1A',BL='#7FC8E8',RD='#E8402A';
+const L=D.lines, TOTAL=L[L.length-1][1]+1.6;
+// ---------- Art Deco helpers ----------
+function rays(cx,cy,n,r0,r1,col=GD,op=.10,w=3){let g='';for(let k=0;k<n;k++){const a=Math.PI+k*Math.PI/(n-1);
+ g+=`<line x1="${cx+Math.cos(a)*r0}" y1="${cy+Math.sin(a)*r0}" x2="${cx+Math.cos(a)*r1}" y2="${cy+Math.sin(a)*r1}" stroke="${col}" stroke-opacity="${op}" stroke-width="${w}"/>`;}return g;}
+function decoFrame(col=GD,op=.9){ // double border with stepped corners
+ const s=(i,c)=>{const a=i, b=1080-i, t=i, bt=1920-i, k=c;
+  return `<path d="M${a+k} ${t} H${b-k} V${t+k} H${b} V${bt-k} H${b-k} V${bt} H${a+k} V${bt-k} H${a} V${t+k} H${a+k} Z" fill="none" stroke="${col}" stroke-opacity="${op}" stroke-width="${i<30?4:2}"/>`;};
+ return s(22,26)+s(36,18);}
+const T=(x,y,txt,sz,col=CR,anc='middle',cls='',extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" ${extra}>${txt}</text>`;
+const TS=(x,y,txt,sz,col=CR,anc='middle',cls='',sw=12,extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" stroke="${DK}" stroke-width="${sw}" paint-order="stroke" ${extra}>${txt}</text>`;
+function fit(txt,sz,maxw,ratio){return Math.min(sz,maxw/(txt.length*ratio));}
+function headline(k1,k2,a=1,y=228){ // two-line scene headline: Poppins kicker + big orange Anton line
+ if(a<=0) return '';
+ const s1=fit(k1,50,940,.62), s2=fit(k2,124,960,.47), dy=(1-eo(a))*30;
+ return `<g opacity="${eo(a)}" transform="translate(0 ${dy})">`+TS(540,y,k1,s1,CR,'middle','',12,'letter-spacing="3"')+TS(540,y+s2*0.98+8,k2,s2,OR,'middle','a',14,'letter-spacing="2"')+'</g>';}
+function plaque(cx,cy,txt,a=1,col=GD,tcol=CR,sz=34){ if(a<=0) return '';
+ const w=Math.min(980,txt.length*sz*.72+90),h=sz*1.75,x=cx-w/2,y=cy-h/2,c=14;
+ return `<g opacity="${eo(a)}" transform="translate(${cx} ${cy}) scale(${.9+.1*eob(a)}) translate(${-cx} ${-cy})"><path d="M${x+c} ${y} H${x+w-c} L${x+w} ${y+c} V${y+h-c} L${x+w-c} ${y+h} H${x+c} L${x} ${y+h-c} V${y+c} Z" fill="${DK}" fill-opacity=".88" stroke="${col}" stroke-width="3"/>
+ <path d="M${x+c+8} ${y+7} H${x+w-c-8}" stroke="${col}" stroke-width="1.5" stroke-opacity=".7"/><path d="M${x+c+8} ${y+h-7} H${x+w-c-8}" stroke="${col}" stroke-width="1.5" stroke-opacity=".7"/>`
+ +T(cx,cy+sz*.36,txt,sz,tcol,'middle','mo','letter-spacing="4"')+'</g>';}
+function mark(){ // FORGELORE mark, bottom right, Deco badge
+ return `<g transform="translate(905 1850)"><path d="M-120 -24 H120 L132 0 L120 24 H-120 L-132 0 Z" fill="${DK}" fill-opacity=".8" stroke="${GD}" stroke-width="2.5"/>`+rays(0,24,7,30,46,GD,.6,2)+T(0,9,'FORGELORE',26,CR,'middle','mo','letter-spacing="6"')+'</g>';}
+function progress(t){const p=cl(t/TOTAL);return `<rect x="0" y="0" width="1080" height="10" fill="${DK}" fill-opacity=".6"/><rect x="0" y="0" width="${1080*p}" height="10" fill="${OR}"/><rect x="${1080*p-4}" y="0" width="8" height="10" fill="${CR}"/>`;}
+// canyon walls (stepped terracotta) around a gap
+function canyon(yTop,yBot,gapTop,gapBot,col=TC){
+ const lx=540-gapTop/2, rx=540+gapTop/2, lb=540-gapBot/2, rb=540+gapBot/2;let g='';
+ g+=`<path d="M0 ${yTop-40} L${lx-60} ${yTop-40} L${lx-60} ${yTop} L${lx} ${yTop} L${lb} ${yBot} L0 ${yBot} Z" fill="${col}"/>`;
+ g+=`<path d="M1080 ${yTop-70} L${rx+80} ${yTop-70} L${rx+80} ${yTop-20} L${rx} ${yTop} L${rb} ${yBot} L1080 ${yBot} Z" fill="${col}"/>`;
+ for(let k=1;k<7;k++){const yy=lerp(yTop,yBot,k/7);g+=`<line x1="0" y1="${yy}" x2="${lerp(lx,lb,k/7)-10}" y2="${yy}" stroke="${DK}" stroke-opacity=".25" stroke-width="3"/><line x1="${lerp(rx,rb,k/7)+10}" y1="${yy+12}" x2="1080" y2="${yy+12}" stroke="${DK}" stroke-opacity=".25" stroke-width="3"/>`;}
+ return g;}
+// dam front elevation inside the canyon V: wide crest, narrow base
+function damFront(yTop,yBot,wTop,wBot,fill,stroke=CR,extra=''){
+ const d=`M${540-wTop/2} ${yTop} L${540+wTop/2} ${yTop} L${540+wBot/2} ${yBot} L${540-wBot/2} ${yBot} Z`;
+ return `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="5"/>`+extra;}
+function heatWaves(t,cx,y,n=7,w=420,col=OR,op=.8){let g='';for(let k=0;k<n;k++){const x=cx-w/2+k*w/(n-1), ph=(t*1.3+k*.37)%1, yy=y-ph*170;
+ let d=`M${x} ${yy}`;for(let q=1;q<=6;q++) d+=` Q${x+(q%2?16:-16)} ${yy-q*14+7} ${x} ${yy-q*14}`;
+ g+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" opacity="${op*Math.sin(ph*Math.PI)}"/>`;}return g;}
+function thermo(x,y,h,level,col=RD){ // unlabelled thermometer (no measured value shown)
+ return `<g><rect x="${x-20}" y="${y-h}" width="40" height="${h}" rx="20" fill="${DK}" stroke="${CR}" stroke-width="5"/><circle cx="${x}" cy="${y+18}" r="34" fill="${col}" stroke="${CR}" stroke-width="5"/>
+ <rect x="${x-9}" y="${y-h*level+6}" width="18" height="${h*level}" rx="9" fill="${col}"/>${[...Array(6)].map((_,i)=>`<line x1="${x+24}" y1="${y-h*(i+1)/7}" x2="${x+40}" y2="${y-h*(i+1)/7}" stroke="${CR}" stroke-width="3"/>`).join('')}</g>`;}
+function crackPath(x,y,seed,len,ang){let d=`M${x} ${y}`,a=ang,s=seed;for(let k=0;k<9;k++){s=(s*9301+49297)%233280;a+=(s/233280-.5)*1.1;x+=Math.cos(a)*len/9;y+=Math.sin(a)*len/9;d+=` L${x.toFixed(1)} ${y.toFixed(1)}`;}return d;}
+function footballs(cx,y,w,a){ if(a<=0) return '';let g=`<g opacity="${eo(a)}">`;const fw=w/2-8;
+ for(const s of [-1,1]){const x=cx+s*(w/4)-fw/2;g+=`<rect x="${x}" y="${y}" width="${fw}" height="92" fill="#2F6B4A" stroke="${CR}" stroke-width="4"/>`;
+  for(let q=1;q<10;q++) g+=`<line x1="${x+q*fw/10}" y1="${y+4}" x2="${x+q*fw/10}" y2="${y+88}" stroke="${CR}" stroke-opacity=".6" stroke-width="2"/>`;
+  g+=`<rect x="${x}" y="${y}" width="${fw*.08}" height="92" fill="${CR}" fill-opacity=".25"/><rect x="${x+fw*.92}" y="${y}" width="${fw*.08}" height="92" fill="${CR}" fill-opacity=".25"/>`;}
+ return g+'</g>';}
+function iceBlock(x,y,s,op=1){return `<g opacity="${op}" transform="translate(${x} ${y}) scale(${s})"><path d="M-40 -20 L0 -40 L40 -20 L40 25 L0 45 L-40 25 Z" fill="#BFE6F5" stroke="${CR}" stroke-width="3"/><path d="M-40 -20 L0 0 L40 -20 M0 0 V45" fill="none" stroke="#5FA9C9" stroke-width="3"/></g>`;}
+function factory(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})" stroke="${CR}" stroke-width="4" stroke-linejoin="round">
+ <path d="M-230 0 V-150 H-150 V-210 H-60 V-260 H60 V-210 H150 V-150 H230 V0 Z" fill="#1E4A50"/>
+ <rect x="110" y="-330" width="44" height="180" fill="#1E4A50"/>${[...Array(5)].map((_,i)=>`<rect x="${-190+i*80}" y="-120" width="40" height="80" fill="${BL}" fill-opacity=".35"/>`).join('')}
+ <path d="M-40 -230 H40" stroke="${GD}" stroke-width="6"/>${rays(0,-260,7,20,60,GD,.8,3)}</g>`;}
+// archive film panel (real footage), drawn as HTML img under the svg; svg adds the Deco frame + label
+function filmFrame(label){return `<rect x="40" y="440" width="1000" height="1000" fill="none" stroke="${GD}" stroke-width="6"/><rect x="54" y="454" width="972" height="972" fill="none" stroke="${CR}" stroke-opacity=".5" stroke-width="2"/>
+ <g transform="translate(70 478)"><rect x="0" y="0" width="${label.length*17+36}" height="44" fill="${DK}" fill-opacity=".85" stroke="${GD}" stroke-width="2"/>`+T(18,30,label,24,CR,'start','mo','letter-spacing="2"')+'</g>';}
+// ---------- per-frame image layers (3D shots, map, archive) ----------
+const pad=n=>String(n).padStart(4,'0');
+let curBg='',curFilm='';
+function setBg(src){const im=$('bg');if(!src){im.style.display='none';return null;}im.style.display='block';if(src===curBg) return null;curBg=src;im.src=src;return im.decode().catch(()=>{});}
+function setFilm(src,zoom){const f=$('film'),im=$('filmimg');if(!src){f.style.display='none';return null;}f.style.display='block';im.style.transform=`scale(${zoom})`;if(src===curFilm) return null;curFilm=src;im.src=src;return im.decode().catch(()=>{});}
+const SHOT={cols:156,pa:166,pb:370,map:184}, ARCH={bucket:60,columns:76,dam:80};
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.2) return i; return 0;}
+function draw(t){
+ const i=seg(t), lt=Math.max(0,t-L[i][0]), dur=L[i][1]-L[i][0], p=cl(lt/dur);
+ let w='', top='', fr=decoFrame(), cam=1, cx=540, cy=800, shake=0, bg=null, film=null, sky=false, base=true;
+ $('rays').innerHTML=rays(540,1180,19,120,1400,GD,.07,4);
+ if(i===0){ // HOOK: one solid dam, heat building, cooling-time counter climbing (frame 0 fully built)
+  const k=cl(t/3.6), pulse=.5+.5*Math.sin(t*9);
+  w+=canyon(560,1150,860,300);
+  w+=`<g filter="url(#glow)" opacity="${.45+.45*k}"><ellipse cx="540" cy="860" rx="${300+80*k}" ry="${220+60*k}" fill="${OR}"/></g>`;
+  w+=damFront(560,1150,860,300,'url(#hot)');
+  for(let q=1;q<6;q++){const yy=560+q*98;w+=`<line x1="${540-lerp(430,150,q*98/590)}" y1="${yy}" x2="${540+lerp(430,150,q*98/590)}" y2="${yy}" stroke="#FFE2A8" stroke-opacity="${.15+.15*k}" stroke-width="3"/>`;}
+  w+=heatWaves(t,540,560,8,560,'#FFB35A',.9);
+  w+=thermo(960,1060,380,lerp(.45,.97,eio(k)),RD);
+  shake=k>.6?(k-.6)*7:0;
+  const yrs=Math.round(lerp(38,125,eio(k)));
+  w+=`<g transform="translate(150 670) scale(1.35)"><rect x="-80" y="-58" width="250" height="150" fill="${DK}" fill-opacity=".85" stroke="${yrs>110?RD:GD}" stroke-width="4"/>`+T(45,-22,'COOLING TIME',22,CR,'middle','m')+T(45,58,`${yrs}`,74,yrs>110?RD:'#FFD27A','middle','m')+T(45,82,'YEARS',20,CR,'middle','m')+'</g>';
+  w+=`<g opacity="${.55+.45*pulse}">`+plaque(540,1440,'⚠ ONE SOLID POUR',1,RD,RD,34)+'</g>';
+  top+=TS(540,250,'POUR IT IN ONE GO',fit('POUR IT IN ONE GO',78,960,.62),CR,'middle','',14,'letter-spacing="2"');
+  top+=TS(540,400,'HOT FOR 125 YEARS',fit('HOT FOR 125 YEARS',150,980,.47),OR,'middle','a',16,'letter-spacing="2"');
+ }
+ if(i===1){ // what's inside? (nothing revealed)
+  w+=canyon(560,1150,860,300);
+  w+=damFront(560,1150,860,300,'#E9DDC2',CR);
+  for(let q=1;q<6;q++){const yy=560+q*98;w+=`<line x1="${540-lerp(430,150,q*98/590)}" y1="${yy}" x2="${540+lerp(430,150,q*98/590)}" y2="${yy}" stroke="${TEAL}" stroke-opacity=".25" stroke-width="3"/>`;}
+  const s=eob(lt/.45);
+  w+=`<g transform="translate(540 850) scale(${s})"><circle r="150" fill="${DK}" fill-opacity=".9" stroke="${GD}" stroke-width="6" stroke-dasharray="18 12"/>`+T(0,70,'?',210,OR,'middle','a')+'</g>';
+  if(lt<.12) w+=`<rect width="1080" height="1920" fill="#fff" opacity="${1-lt/.12}"/>`;
+  shake=lt<.4?(1-lt/.4)*16:0;
+  top+=headline('THE ENGINEERS HID','SOMETHING INSIDE',1);
+ }
+ if(i===2){ // 3D map swoop (OpenStreetMap), Deco dusk sky behind
+  base=false; sky=true; fr=decoFrame(GD,.6);
+  const f=cl(Math.floor(lt*24)+1,1,SHOT.map); bg=setBg(`shots/mapshot/f${pad(f)}.png`);
+  const pp=PIN[String(f)];
+  if(pp&&f>=80){const px=pp[0]*1080,py=pp[1]*1920,a=cl((f-80)/10);
+   w+=`<g opacity="${a}"><line x1="${px}" y1="${py-10}" x2="${px}" y2="${py-90}" stroke="${CR}" stroke-width="3"/>`+plaque(px,py-120,'HOOVER DAM',a,GD,CR,32)+'</g>';}
+  top+=headline('BLACK CANYON · NEVADA / ARIZONA','1933',eo(lt/.4));
+  w+=plaque(540,1150,'COLORADO RIVER',cl((lt-1.2)/.4));
+  w+=TS(70,1338,'© OpenStreetMap contributors',26,CR,'start','mo',7);
+ }
+ if(i===3){ // cross-section to scale: 726.4 ft high, 660 ft base, 45 ft crest; two football fields
+  const sc=.72, H=726.4*sc, B=660*sc, C=45*sc, y0=1000, x0=540-B/2, up=eo(lt/.8);
+  const h=H*up;
+  w+=`<line x1="80" y1="${y0}" x2="1000" y2="${y0}" stroke="${TC}" stroke-width="8"/>`;
+  for(let q=0;q<22;q++) w+=`<line x1="${90+q*42}" y1="${y0+8}" x2="${70+q*42}" y2="${y0+34}" stroke="${TC}" stroke-width="3"/>`;
+  // water on the upstream (left) side
+  w+=`<path d="M80 ${y0} L80 ${y0-h*.75} L${x0+B*0.02} ${y0-h*.75} L${x0} ${y0} Z" fill="${BL}" fill-opacity=".35"/>`;
+  w+=`<path d="M${x0} ${y0} L${x0+C*0.4} ${y0-h} L${x0+C*1.4} ${y0-h} L${x0+B} ${y0} Z" fill="#E9DDC2" stroke="${CR}" stroke-width="5"/>`;
+  w+=`<path d="M${x0+18} ${y0-6} L${x0+B-30} ${y0-6}" stroke="${GD}" stroke-width="3" stroke-dasharray="14 10"/>`;
+  if(up>.9){const a=cl((lt-.8)/.4);w+=`<g opacity="${a}" stroke="${GD}" stroke-width="3"><line x1="${x0+B+40}" y1="${y0}" x2="${x0+B+40}" y2="${y0-H}"/><line x1="${x0+B+24}" y1="${y0}" x2="${x0+B+56}" y2="${y0}"/><line x1="${x0+B+24}" y1="${y0-H}" x2="${x0+B+56}" y2="${y0-H}"/></g>`
+   +`<g opacity="${a}">`+TS(x0+B+20,y0-H/2,'726 FT',50,'#FFD27A','end','a',10)+'</g>';}
+  const a2=cl((lt-dur*.35)/.4);
+  if(a2>0) w+=`<g opacity="${eo(a2)}" stroke="${GD}" stroke-width="3"><line x1="${x0}" y1="${y0+60}" x2="${x0+B}" y2="${y0+60}"/><line x1="${x0}" y1="${y0+44}" x2="${x0}" y2="${y0+76}"/><line x1="${x0+B}" y1="${y0+44}" x2="${x0+B}" y2="${y0+76}"/></g>`+`<g opacity="${eo(a2)}">`+TS(540,y0+50,'660 FT',44,'#FFD27A','middle','a',10)+'</g>';
+  const a3=cl((lt-dur*.62)/.4); if(a3>0){w+=`<g transform="translate(0 ${y0+88}) scale(1 .72) ">`+footballs(540,0,B,a3)+'</g>';}
+  top+=headline('726 FT TALL','660 FT THICK',eo(lt/.4));
+  if(a3>0) w+=`<g opacity="${eo(a3)}">`+TS(540,y0+128,'≈ 2 FOOTBALL FIELDS',36,CR,'middle','mo',10,'letter-spacing="3"')+'</g>';
+ }
+ if(i===4){ // archive bucket, then trapped heat
+  const AF=Math.min(2.4,dur*.45);
+  if(lt<AF){const f=cl(Math.floor(lt*24)+1,1,ARCH.bucket);film=setFilm(`assets/bucket/f${pad(f)}.jpg`,1+.04*lt/AF);w+=filmFrame('ARCHIVE FILM · US BUREAU OF RECLAMATION');}
+  else{ const k=lt-AF, q=cl(k/(dur-AF));
+   w+=`<rect x="290" y="560" width="500" height="500" fill="url(#hot)" stroke="${CR}" stroke-width="6" opacity="${.6+.4*q}"/>`;
+   for(let n=0;n<10;n++){const a=n*Math.PI/5+t*.6, r=lerp(40,200,((t*.9+n*.13)%1));const bx=540+Math.cos(a)*r, by=810+Math.sin(a)*r;
+    w+=`<line x1="${540+Math.cos(a)*(r-50)}" y1="${810+Math.sin(a)*(r-50)}" x2="${bx}" y2="${by}" stroke="#FFE2A8" stroke-width="7" stroke-linecap="round"/>`;}
+   w+=`<rect x="290" y="560" width="500" height="500" fill="none" stroke="${GD}" stroke-width="12" stroke-dasharray="40 16"/>`;
+   w+=plaque(540,1150,'HEAT TRAPPED INSIDE',cl(k/.35));
+   w+=heatWaves(t,540,560,6,420,'#FFB35A',.7);}
+  top+=headline('THE PROBLEM','CEMENT MAKES HEAT',eo(lt/.4));
+ }
+ if(i===5){ // 125 years to cool; stress would crack it (hypothetical)
+  const yrs=Math.round(lerp(0,125,eio(cl(lt/(dur*.45)))));
+  const q=cl((lt-dur*.5)/(dur*.4));
+  w+=`<rect x="240" y="520" width="600" height="560" fill="url(#hot)" stroke="${CR}" stroke-width="6"/>`;
+  w+=`<rect x="240" y="520" width="600" height="560" fill="${TEAL}" opacity="${.55*eio(cl(lt/(dur*.45)))}"/>`;
+  if(q>0){for(let n=0;n<6;n++){const d=crackPath(lerp(260,820,(n*37%100)/100),n%2?530:1070,n*77+11,lerp(0,520,eo(q*1.4-n*.08)),n%2?1.2:-1.9);
+   w+=`<path d="${d}" fill="none" stroke="${DK}" stroke-width="9" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${RD}" stroke-width="3"/>`;}
+   shake=q<.3?(.3-q)*20:0;}
+  w+=`<g transform="translate(540 1150)"><rect x="-250" y="-46" width="500" height="92" fill="${DK}" fill-opacity=".9" stroke="${GD}" stroke-width="3"/>`+T(0,20,`1933 → ${1933+yrs}`,52,'#FFD27A','middle','m')+'</g>';
+  if(q>.15) w+=`<g transform="translate(540 790) rotate(-8) scale(${eob((q-.15)/.25)})"><rect x="-230" y="-56" width="460" height="104" fill="none" stroke="${RD}" stroke-width="8"/>`+T(0,24,'WOULD CRACK',68,RD,'middle','a','letter-spacing="6"')+'</g>';
+  top+=headline('IF POURED IN ONE PIECE','125 YEARS TO COOL',eo(lt/.4));
+ }
+ if(i===6){ // archive: the real columns from the air, then the count
+  const AF=Math.min(2.8,dur*.62);
+  if(lt<AF){const f=cl(Math.floor(lt*24)+1,1,ARCH.columns);film=setFilm(`assets/columns/f${pad(f)}.jpg`,1.02+.04*lt/AF);w+=filmFrame('ARCHIVE FILM · US BUREAU OF RECLAMATION');}
+  else{const k=cl((lt-AF)/(dur-AF-.1));let n=0;
+   for(let r=0;r<14;r++) for(let c=0;c<16;c++){n++;if(n>215) break;const show=n<=Math.round(215*k);if(!show) continue;
+    const hh=18+((r*7+c*13)%5)*7;w+=`<rect x="${130+c*52}" y="${990-r*34-hh*.2}" width="46" height="30" fill="${((r+c)%2)?'#E9DDC2':'#D8C9A8'}" stroke="${TEAL}" stroke-width="2"/>`;}
+   w+=`<g transform="translate(540 1150)"><rect x="-190" y="-50" width="380" height="100" fill="${DK}" fill-opacity=".9" stroke="${GD}" stroke-width="3"/>`+T(0,24,`${Math.round(215*k)} BLOCKS`,58,'#FFD27A','middle','m')+'</g>';}
+  top+=headline('NOT ONE DAM','ABOUT 215 BLOCKS',eo(lt/.4));
+ }
+ if(i===7){ // Blender: columns rising in 5 ft lifts
+  base=false; fr=decoFrame(GD,.55); $('vg').style.display='block';
+  const f=cl(Math.floor(lt*24)+1,1,SHOT.cols); bg=setBg(`shots/cols/f${pad(f)}.png`);
+  top+=headline('ONE LIFT AT A TIME','5 FT EVERY 3 DAYS',eo(lt/.4));
+  w+=plaque(540,1150,'COLUMNS UP TO 60 FT SQUARE',cl((lt-.6)/.4));
+ }
+ if(i===8){ // re-hook: an ice plant by the river
+  w+=`<path d="M60 1080 C300 1060 600 1100 1020 1075 L1020 1130 L60 1130 Z" fill="${BL}" fill-opacity=".35"/>`;
+  w+=`<line x1="60" y1="1060" x2="1020" y2="1060" stroke="${TC}" stroke-width="6"/>`;
+  w+=factory(560,1060,1.25);
+  const tons=Math.round(lerp(0,1000,eio(cl((lt-.3)/(dur*.7)))));
+  const nb=Math.floor(tons/125);
+  const PILE=[[0,0],[1,0],[2,0],[.5,1],[1.5,1],[1,2],[3,0],[2.5,1]];for(let b=0;b<nb;b++){const [px,py]=PILE[b];w+=iceBlock(110+px*80,1010-py*66,1);}
+  w+=`<g transform="translate(860 640)"><rect x="-150" y="-70" width="300" height="160" fill="${DK}" fill-opacity=".9" stroke="${BL}" stroke-width="4"/>`+T(0,-30,'ICE PER DAY',22,CR,'middle','m')+T(0,40,`${tons.toLocaleString('en-US')}`,72,BL,'middle','m')+T(0,74,'TONS',22,CR,'middle','m')+'</g>';
+  for(let s=0;s<8;s++){const ph=(t*.5+s*.13)%1;w+=`<circle cx="${660+Math.sin(s+t)*20}" cy="${700-ph*220}" r="${12+ph*26}" fill="${CR}" opacity="${.35*(1-ph)}"/>`;}
+  top+=headline('SO WHY BUILD','AN ICE PLANT?',eo(lt/.4));
+  w+=plaque(540,1190,'1,000 TONS OF ICE A DAY',cl((lt-.8)/.4),BL);
+ }
+ if(i===9){ // Blender: cutaway reveals the cooling coils (payoff)
+  base=false; fr=decoFrame(GD,.55); $('vg').style.display='block';
+  const f=cl(Math.floor(lt*24)+1,1,SHOT.pa); bg=setBg(`shots/pipes/f${pad(f)}.png`);
+  const rv=cl((lt-1.7)/.35);
+  if(rv<1) top+=headline('INSIDE EVERY BLOCK','',1-rv);
+  if(rv>0) top+=headline('THE HIDDEN PART','582 MILES OF PIPE',rv);
+  w+=plaque(540,1150,'1-INCH STEEL PIPE · SHOWN LARGER',cl((lt-2.2)/.4));
+ }
+ if(i===10){ // Blender: chilled water, cooling, grout (frames mapped across the line)
+  base=false; fr=decoFrame(GD,.55); $('vg').style.display='block';
+  const f=cl(SHOT.pa+1+Math.floor(p*(SHOT.pb-SHOT.pa-1)),SHOT.pa+1,SHOT.pb); bg=setBg(`shots/pipes/f${pad(f)}.png`);
+  const g2=cl((p-.5)/.08);
+  if(g2<1) top+=headline('RIVER WATER, THEN','ICE WATER',1-g2*(p>.5?1:0));
+  if(g2>0) top+=headline('COOL BY','MARCH 1935',g2);
+  w+=plaque(540,1150,g2>0?'PIPES FILLED WITH GROUT':'COOLING THE CONCRETE',1,g2>0?GD:BL);
+ }
+ if(i===11){ // end line over the finished dam (archive), silent follow badge
+  const f=cl(Math.floor(lt*24)+1,1,ARCH.dam);film=setFilm(`assets/dam/f${pad(f)}.jpg`,1+.03*cl(lt/3));
+  w+=filmFrame('ARCHIVE FILM · US BUREAU OF RECLAMATION');
+  top+=TS(540,250,'SMALL DETAIL.',96,CR,'middle','a',14,'letter-spacing="3"');
+  top+=TS(540,375,'BIG CHANGE.',130,OR,'middle','a',16,'letter-spacing="3"');
+  const fb=eob(cl((lt-.5)/.35));
+  if(lt>.5) w+=`<g transform="translate(540 1520) scale(${fb})"><rect x="-290" y="-48" width="580" height="96" rx="48" fill="${OR}"/><circle cx="-232" cy="0" r="30" fill="${CR}"/><path d="M-232 -16 V16 M-248 0 H-216" stroke="${OR}" stroke-width="7"/>`+T(28,13,'FOLLOW FORGELORE',34,CR,'middle','mo','letter-spacing="2"')+'</g>';
+ }
+ // layers
+ if(!film) setFilm(null); if(i!==2&&i!==7&&i!==9&&i!==10) setBg(null);
+ if(i!==7&&i!==9&&i!==10) $('vg').style.display='none';
+ $('sky').style.display=sky?'block':'none'; $('base').style.display=base?'block':'none'; $('paper').style.display=base?'block':'none'; $('rays').style.display=film?'none':'block';
+ $('world').innerHTML=w;
+ const sx=(Math.sin(t*91)*.5)*shake, sy=(Math.cos(t*77)*.5)*shake;
+ $('world').setAttribute('transform',`translate(${sx} ${sy}) translate(${cx} ${cy}) scale(${cam}) translate(${-cx} ${-cy})`);
+ $('frame').innerHTML=fr; $('top').innerHTML=top;
+ $('ui').innerHTML=progress(t)+mark();
+ // captions (frame 0 already shows the first chunk)
+ let c=D.caps.find(c=>t>=c[0]&&t<c[1]); if(!c&&t<D.caps[0][0]) c=D.caps[0];
+ const ce=$('capt');
+ if(c&&i!==11){ce.textContent=c[2];const k=t<D.caps[0][0]?1:eob((t-c[0])/.12);ce.setAttribute('transform',`translate(540 1275) scale(${.85+.15*k}) translate(-540 -1275)`);ce.setAttribute('fill',c[3]?OR:CR);
+  ce.removeAttribute('textLength');if(ce.getComputedTextLength()>960){ce.setAttribute('textLength',960);ce.setAttribute('lengthAdjust','spacingAndGlyphs');}}
+ else ce.textContent='';
+ const pr=[bg,film].filter(Boolean); return pr.length?Promise.all(pr):null;
+}
+window.draw=draw;draw(0);
+</script></body></html>
