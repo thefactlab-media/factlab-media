@@ -1,0 +1,183 @@
+{
+  "file_name": "There Is No Basement in This Building",
+  "voice": "af_nicole",
+  "speed": 1.0,
+  "gap": 0.4,
+  "seed": 29,
+  "hit_line": 3,
+  "cover": {
+    "lines": [
+      "NO BASEMENT",
+      "IN THIS BUILDING"
+    ],
+    "red_line": 1,
+    "line": 4,
+    "offset": 3.9
+  },
+  "lines": [
+    {
+      "say": "Twelve floors. One old elevator. And every night at midnight, I ride it alone.",
+      "cap": "[Twelve floors]. One old elevator. Every night at [midnight] I ride it alone",
+      "sfx": [
+        [
+          "riser",
+          0.2
+        ]
+      ]
+    },
+    {
+      "say": "Tonight, I pressed L for the lobby. The doors closed.",
+      "cap": "Tonight I pressed [L] for the lobby. The doors closed.",
+      "sfx": [
+        [
+          "boom",
+          0.0
+        ],
+        [
+          "thud",
+          2.2
+        ]
+      ]
+    },
+    {
+      "say": "Eleven. Ten. Nine. Eight. All normal.",
+      "cap": "Eleven. Ten. Nine. Eight. [All normal]",
+      "sfx": [
+        [
+          "thud",
+          0.2
+        ]
+      ]
+    },
+    {
+      "say": "Then the display hit L... and the elevator didn't stop.",
+      "cap": "Then the display hit [L] and the elevator [didn't stop]",
+      "sfx": [
+        [
+          "ding",
+          1.2
+        ],
+        [
+          "hit",
+          2.4
+        ]
+      ]
+    },
+    {
+      "say": "The display flickered. B1. B2. B3.",
+      "cap": "The display flickered. [B1]. [B2]. [B3].",
+      "sfx": [
+        [
+          "thud",
+          1.8
+        ],
+        [
+          "thud",
+          2.8
+        ],
+        [
+          "thud",
+          3.7
+        ]
+      ]
+    },
+    {
+      "say": "This building has no basement. I've seen the plans.",
+      "cap": "This building has [no basement]. I've seen the plans.",
+      "sfx": [
+        [
+          "heart",
+          0.0
+        ]
+      ]
+    },
+    {
+      "say": "The doors opened. Cold air. A concrete hallway. One flickering bulb.",
+      "cap": "The doors opened. [Cold air]. A concrete hallway. One flickering bulb.",
+      "sfx": [
+        [
+          "ding",
+          0.0
+        ],
+        [
+          "creak",
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "At the far end, someone stood facing the wall. Perfectly still.",
+      "cap": "At the far end, someone stood [facing the wall]. Perfectly still.",
+      "sfx": [
+        [
+          "riser",
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "I hammered the close button. Again and again. The doors finally shut.",
+      "cap": "I hammered the [close button]. Again and again. The doors finally [shut]",
+      "sfx": [
+        [
+          "thud",
+          0.8
+        ],
+        [
+          "thud",
+          1.3
+        ],
+        [
+          "thud",
+          2.0
+        ],
+        [
+          "thud",
+          2.6
+        ],
+        [
+          "thud",
+          3.2
+        ],
+        [
+          "slam",
+          5.4
+        ]
+      ]
+    },
+    {
+      "say": "The elevator rose. All the way back to twelve. My floor. The doors opened.",
+      "cap": "The elevator rose. Back to [twelve]. My floor. The doors opened.",
+      "sfx": [
+        [
+          "riser",
+          0.0
+        ],
+        [
+          "ding",
+          5.5
+        ]
+      ]
+    },
+    {
+      "say": "Same office. Same desks. But someone was sitting at mine. Facing the wall.",
+      "cap": "Same office. Same desks. But someone was [sitting at mine]. Facing the wall.",
+      "sfx": [
+        [
+          "hit",
+          6.3
+        ]
+      ]
+    },
+    {
+      "say": "If your elevator ever goes past the lobby... don't get out.",
+      "cap": "If your elevator ever goes past the lobby... [don't get out]",
+      "sfx": [
+        [
+          "heart",
+          0.0
+        ]
+      ]
+    }
+  ]
+}

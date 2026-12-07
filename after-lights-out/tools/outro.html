@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:PB;src:url('file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf');}
+@font-face{font-family:AN;src:url('file:///usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf');}
+*{margin:0;padding:0}body{background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<div style="font-family:AN;position:absolute;opacity:0">a</div>
+<script>
+const x=document.getElementById('c').getContext('2d');const W=1080,H=1920;
+const PALE='#E9EADF',RED='#D7263D';const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const grains=[];for(let g=0;g<6;g++){const c=document.createElement('canvas');c.width=540;c.height=960;const gx=c.getContext('2d');const im=gx.createImageData(540,960);for(let p=0;p<im.data.length;p+=4){const v=Math.random()*255;im.data[p]=im.data[p+1]=im.data[p+2]=v;im.data[p+3]=Math.random()<.5?22:0;}gx.putImageData(im,0,0);grains.push(c);}
+const OFF=1.25; // moment the bulb dies
+function lit(t){ if(t<.55) return .9+.1*Math.sin(t*60); if(t<OFF){const f=Math.sin(t*47)*Math.sin(t*23);return f>.1?.8:.15;} return 0;}
+function bulb(cx,cy,s,L){
+ const g=x.createRadialGradient(cx,cy,10*s,cx,cy,620*s);g.addColorStop(0,`rgba(235,230,175,${.42*L})`);g.addColorStop(.35,`rgba(203,213,160,${.14*L})`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle='#22262A';x.lineWidth=8*s;x.beginPath();x.moveTo(cx,0);x.lineTo(cx,cy-120*s);x.stroke();
+ const sg=x.createLinearGradient(cx-34*s,0,cx+34*s,0);sg.addColorStop(0,'#1A1D20');sg.addColorStop(.45,'#4A5054');sg.addColorStop(1,'#141618');
+ x.fillStyle=sg;x.beginPath();x.roundRect(cx-34*s,cy-125*s,68*s,62*s,8*s);x.fill();
+ for(let k=0;k<3;k++){x.fillStyle='rgba(0,0,0,.5)';x.fillRect(cx-34*s,cy-110*s+k*16*s,68*s,4*s);}
+ x.save();
+ const gl=x.createRadialGradient(cx-24*s,cy,8*s,cx,cy+20*s,130*s);gl.addColorStop(0,`rgba(250,245,200,${.18+.7*L})`);gl.addColorStop(.6,`rgba(190,190,140,${.10+.35*L})`);gl.addColorStop(1,`rgba(60,66,58,${.10+.1*L})`);
+ x.fillStyle=gl;x.strokeStyle=`rgba(203,213,160,${.4+.3*L})`;x.lineWidth=3*s;
+ x.beginPath();x.moveTo(cx-26*s,cy-64*s);x.bezierCurveTo(cx-26*s,cy-30*s,cx-85*s,cy-20*s,cx-85*s,cy+50*s);x.bezierCurveTo(cx-85*s,cy+165*s,cx+85*s,cy+165*s,cx+85*s,cy+50*s);x.bezierCurveTo(cx+85*s,cy-20*s,cx+26*s,cy-30*s,cx+26*s,cy-64*s);x.closePath();x.fill();x.stroke();
+ x.strokeStyle='rgba(240,245,220,.35)';x.lineWidth=6*s;x.beginPath();x.arc(cx-12*s,cy+55*s,55*s,Math.PI*1.05,Math.PI*1.45);x.stroke();
+ x.strokeStyle='rgba(120,125,110,.7)';x.lineWidth=2.5*s;x.beginPath();x.moveTo(cx-10*s,cy-60*s);x.lineTo(cx-22*s,cy+30*s);x.moveTo(cx+10*s,cy-60*s);x.lineTo(cx+22*s,cy+30*s);x.stroke();
+ x.shadowColor='#FF5A2A';x.shadowBlur=(8+30*L)*s;x.strokeStyle=`rgba(255,${110+100*L|0},${60+90*L|0},${.35+.65*L})`;x.lineWidth=3.5*s;x.beginPath();
+ for(let k=0;k<=24;k++){const xx=cx-22*s+44*s*k/24,yy=cy+30*s+Math.sin(k*1.6)*6*s;k?x.lineTo(xx,yy):x.moveTo(xx,yy);}x.stroke();x.restore();
+}
+function eyes(cx,cy,s,a){for(const d of[-1,1]){const ex=cx+d*46*s;
+ const g=x.createRadialGradient(ex,cy,2*s,ex,cy,40*s);g.addColorStop(0,`rgba(225,232,190,${.25*a})`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(ex-50*s,cy-50*s,100*s,100*s);
+ x.fillStyle=`rgba(232,238,205,${.92*a})`;x.beginPath();x.moveTo(ex-20*s,cy);x.quadraticCurveTo(ex,cy-(d<0?11:9)*s,ex+20*s,cy+(d<0?-2:2)*s);x.quadraticCurveTo(ex,cy+7*s,ex-20*s,cy);x.fill();
+ x.fillStyle=`rgba(10,10,10,${a})`;x.beginPath();x.ellipse(ex+3*s*d,cy-1*s,3*s,5.5*s,0,0,Math.PI*2);x.fill();}}
+function draw(t){
+ x.fillStyle='#050607';x.fillRect(0,0,W,H);
+ const L=lit(t);bulb(540,520,2.1,L);
+ // title
+ const ta=cl((t-2.0)/.8);x.save();x.globalAlpha=ta;x.textAlign='center';x.lineJoin='round';
+ x.font='170px AN';x.fillStyle=PALE;x.fillText('AFTER LIGHTS',540,1180);x.fillStyle=RED;x.fillText('OUT',540,1360);
+ x.font='40px PB';x.fillStyle='#B8BFA2';x.fillText('Short horror stories. Best heard in the dark.',540,1450);x.restore();
+ eyes(540,1640,1.6,cl((t-2.9)/.5));
+ const v=x.createRadialGradient(540,900,300,540,960,1300);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.85)');x.fillStyle=v;x.fillRect(0,0,W,H);
+ x.drawImage(grains[Math.floor(t*30)%6],0,0,W,H);
+}
+document.fonts.ready.then(()=>draw(0));window.draw=draw;
+</script></body></html>

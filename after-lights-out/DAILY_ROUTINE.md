@@ -1,0 +1,63 @@
+# After Lights Out: daily routine
+
+Goal: every day make ONE new original short horror story video (about 60-75 s, vertical 1080x1920),
+push it to this repo, and schedule it in Buffer for the channel "afterlightsouttales." at 6:30 PM
+America/Toronto. Never publish immediately (shareNow); always schedule, so the owner can review or delete
+the post in Buffer before it goes out. Everything lives in this folder: `after-lights-out/`.
+
+## 0. Setup
+- Work in a clone of this repo (clone with git, shallow is fine). Do everything inside `after-lights-out/`.
+- `pip install --break-system-packages kokoro-onnx soundfile playwright pillow numpy` (the builder also downloads the
+  voice model by itself on first run). Chrome must be at /usr/bin/google-chrome; ffmpeg must exist.
+- Read `posted.md` and the last 3 folders in `stories/` (story.json + scene.html) so you reuse the code helpers but NOT the setting or twist.
+
+## 1. Pick the day
+- Call Buffer `get_account` for the current time, then `list_posts` for channel id `6b15ede75ead0a865d3aa5a5`
+  (status scheduled or sent). Find the earliest date D (starting today; if today's 6:30 PM has passed, start tomorrow)
+  that has no post at 18:30 Toronto time. Make the story for D. If the next 3 days already have posts, stop and say so.
+
+## 2. Write the story (original fiction only)
+- 55-75 seconds spoken, 10-13 lines, first person, plain spoken sentences. Never retell creepypasta, news or someone's story.
+- Line 0 is the hook: a specific number or oddity, NOT the twist. The cause/reveal comes in the last third.
+- One ordinary place + one small thing that is wrong, escalating, a twist, and a short closing line that talks to the viewer.
+- Vary the setting every day (stairwell, elevator, hospital night shift, road trip, laundromat, school, farmhouse, phone call, baby monitor,
+  rest stop, train, hotel, basement, forest cabin, ...). No gore, no real people or brands, nothing sexual, no self-harm.
+- No emojis anywhere. Do not advertise a posting schedule in any text.
+- Write `stories/YYYY-MM-DD-slug/story.json` like the earlier ones: voice `af_nicole`, speed 1.0, gap 0.4, a new `seed`,
+  `hit_line` (the line where the scare lands), per-line `say`, `cap` with [highlighted] words in red, `sfx` offsets in seconds
+  (names: boom, hit, heart, creak, step, slam, riser, ding, thud), and a `cover` block (title lines, red_line, line, offset).
+- Captions in `cap` must not leave stray punctuation alone; keep `cap` equal to `say` plus highlights.
+
+## 3. Design the scene (new look every day)
+- Write a NEW `scene.html` for this story (canvas 2D, 1080x1920, `window.draw(t)`, `D.lines` and `D.caps` as in earlier stories).
+  Design a fresh setting; do not reuse a previous drawing. Reuse only the helpers: flick(), grain, fitText(), hookText(), counter(), caption(), vignette.
+- Fixed brand elements in EVERY video: Poppins Bold captions (white, key words red #D7263D, dark stroke) near y=1640-1680; a drawn
+  anticipation hook for line 0 with two hook-text lines at the top (Poppins Bold line, red Anton line); a 2-frame white flash on the cut to line 1;
+  film grain and a dark vignette; dark palette with the pale green-yellow light (#CBD5A0) and red accent; the final line fades to black.
+- The hook must not reveal the twist. Cut before the scare.
+
+## 4. Build
+```
+python3 after-lights-out/tools/build_horror.py after-lights-out/stories/<dir>     # STORY_TEST_FRAMES=1 first for a quick preview
+python3 after-lights-out/tools/preview.py <story dir> <times...>                 # look at stills: hook, middle, scare, last line
+```
+- Full render takes 20-25 minutes. Run it in the background (nohup) and poll; it resumes and skips finished frames.
+- Then: `python3 after-lights-out/tools/finish.py <story dir> after-lights-out/videos <date>-<slug>` (adds the bulb-goes-out ending and the cover frame).
+- CHECK before anything is scheduled: look at 6+ frames (no overlapping or cut-off text, nothing spoils the twist in the hook, captions readable),
+  loudness about -14 to -16 LUFS (`ffmpeg -i f.mp4 -af ebur128 -f null -`), duration under 90 s. Fix problems first. If you cannot get a good video, do NOT schedule; log it in posted.md.
+
+## 5. Push
+- Write `stories/<dir>/captions.txt` (YouTube title, description, pinned-comment question, 3-5 hashtags).
+- Commit the story folder, the final mp4 and the cover to `main` and push. The public video URL is
+  `https://raw.githubusercontent.com/thefactlab-media/factlab-media/main/after-lights-out/videos/<date>-<slug>.mp4` (check it returns 200).
+
+## 6. Schedule in Buffer
+- `create_post` with channelId `6b15ede75ead0a865d3aa5a5`, schedulingType `automatic`, mode `customScheduled`, `dueAt` = D at 18:30:00
+  with the correct Toronto UTC offset (-05:00 in winter, -04:00 in daylight time; take it from get_account's currentTime), the mp4 URL as the video asset,
+  `text` = the description, metadata.youtube = { type: "short", title, categoryId: "24", madeForKids: false, privacy: "public", isAiGenerated: false }.
+- Title: curiosity, no spoiler, under 100 characters. Description: 1-2 sentences about the story, "An original short horror story. Fiction. Narrated by an AI voice.",
+  the line "Short horror stories. Best heard in the dark.", then 3-5 hashtags (#horrorstories #scarystories #creepy #horrorshorts plus one specific).
+- Buffer cannot set a pinned comment or a custom Shorts thumbnail; put the pinned-comment question in captions.txt.
+
+## 7. Log
+- Add a row to `posted.md` (date, title, setting, twist, scheduled) and push it. Finish with a short message: title, date/time, video URL, and anything that went wrong.

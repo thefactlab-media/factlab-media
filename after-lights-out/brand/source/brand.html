@@ -1,0 +1,112 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:PB;src:url('file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf');}
+@font-face{font-family:PM;src:url('file:///usr/share/fonts/truetype/google-fonts/Poppins-Medium.ttf');}
+@font-face{font-family:AN;src:url('file:///usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf');}
+*{margin:0;padding:0}body{background:#000}
+</style></head><body>
+<canvas id="c"></canvas>
+<div style="font-family:PB;position:absolute;opacity:0">a</div><div style="font-family:AN;position:absolute;opacity:0">a</div><div style="font-family:PM;position:absolute;opacity:0">a</div>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+const LIGHT='#CBD5A0',RED='#D7263D',PALE='#E9EADF';
+let seed=11;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+function grain(W,H,a=20){const im=x.getImageData(0,0,W,H);for(let p=0;p<im.data.length;p+=4){const n=(Math.random()-.5)*a;im.data[p]+=n;im.data[p+1]+=n;im.data[p+2]+=n;}x.putImageData(im,0,0);}
+// stairs rising to a door with light leaking underneath. cx,base = bottom centre; s = scale
+function scene(cx,base,s,n=9){
+ const doorW=150*s,doorH=300*s,topY=base-520*s;
+ // back wall glow behind the door
+ const g=x.createRadialGradient(cx,topY-doorH*.4,10*s,cx,topY-doorH*.3,520*s);g.addColorStop(0,'rgba(203,213,160,.20)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(cx-900*s,topY-900*s,1800*s,1500*s);
+ // door frame + door slightly open
+ x.fillStyle='#1E2226';x.fillRect(cx-doorW/2-12*s,topY-doorH-12*s,doorW+24*s,doorH+12*s);
+ x.fillStyle='#0D0F11';x.fillRect(cx-doorW/2,topY-doorH,doorW,doorH);
+ // the gap of light down the right edge (door ajar)
+ const gg=x.createLinearGradient(cx+doorW/2-26*s,0,cx+doorW/2,0);gg.addColorStop(0,'rgba(225,232,190,0)');gg.addColorStop(1,'rgba(235,240,200,.95)');
+ x.fillStyle=gg;x.fillRect(cx+doorW/2-26*s,topY-doorH,26*s,doorH);
+ // light strip under the door spilling on the top step
+ x.fillStyle='rgba(235,240,200,.95)';x.fillRect(cx-doorW/2,topY-6*s,doorW,6*s);
+ const sp=x.createLinearGradient(0,topY,0,topY+150*s);sp.addColorStop(0,'rgba(225,232,190,.55)');sp.addColorStop(1,'rgba(225,232,190,0)');
+ x.fillStyle=sp;x.beginPath();x.moveTo(cx-doorW/2,topY);x.lineTo(cx+doorW/2,topY);x.lineTo(cx+doorW*1.1,topY+150*s);x.lineTo(cx-doorW*1.1,topY+150*s);x.fill();
+ // steps: widen and get taller toward the viewer
+ let y=topY;
+ for(let i=0;i<n;i++){
+  const k=i/(n-1), w=lerp(doorW*1.25,doorW*4.4,Math.pow(k,1.25)), tread=lerp(12,46,k)*s, riser=lerp(16,62,k)*s;
+  const lightK=Math.max(0,1-k*1.15);
+  x.fillStyle=`rgb(${Math.round(30+70*lightK)},${Math.round(34+76*lightK)},${Math.round(32+56*lightK)})`;x.fillRect(cx-w/2,y,w,tread);
+  x.fillStyle=`rgb(${Math.round(18+40*lightK)},${Math.round(21+44*lightK)},${Math.round(22+34*lightK)})`;x.fillRect(cx-w/2,y+tread,w,riser);
+  x.strokeStyle=`rgba(203,213,160,${.15+.55*lightK})`;x.lineWidth=Math.max(2,3*s);x.beginPath();x.moveTo(cx-w/2,y);x.lineTo(cx+w/2,y);x.stroke();
+  y+=tread+riser;
+ }
+ // one step on the way up is wrong: darker, a red edge (the "extra" step)
+ return y;
+}
+function lerp(a,b,k){return a+(b-a)*k;}
+function vign(W,H,cx,cy,r0,r1,a){const v=x.createRadialGradient(cx,cy,r0,cx,cy,r1);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,`rgba(0,0,0,${a})`);x.fillStyle=v;x.fillRect(0,0,W,H);}
+
+
+// bare hanging bulb, just switched off: faint glass, dying filament glow
+function bulb(cx,cy,s,top){
+ // residual warm glow around the bulb
+ const g=x.createRadialGradient(cx,cy,10*s,cx,cy,330*s);g.addColorStop(0,'rgba(203,213,160,.16)');g.addColorStop(.4,'rgba(203,213,160,.05)');g.addColorStop(1,'rgba(0,0,0,0)');
+ x.fillStyle=g;x.fillRect(cx-400*s,cy-400*s,800*s,800*s);
+ // cord
+ x.strokeStyle='#22262A';x.lineWidth=7*s;x.beginPath();x.moveTo(cx,top);x.lineTo(cx,cy-120*s);x.stroke();
+ // socket
+ const sg=x.createLinearGradient(cx-34*s,0,cx+34*s,0);sg.addColorStop(0,'#1A1D20');sg.addColorStop(.45,'#4A5054');sg.addColorStop(1,'#141618');
+ x.fillStyle=sg;x.beginPath();x.roundRect(cx-34*s,cy-125*s,68*s,62*s,8*s);x.fill();
+ for(let k=0;k<3;k++){x.fillStyle='rgba(0,0,0,.5)';x.fillRect(cx-34*s,cy-110*s+k*16*s,68*s,4*s);}
+ // glass: neck + bulb
+ x.save();
+ const gl=x.createRadialGradient(cx-30*s,cy-10*s,8*s,cx,cy+10*s,120*s);gl.addColorStop(0,'rgba(225,230,200,.30)');gl.addColorStop(.6,'rgba(150,160,130,.12)');gl.addColorStop(1,'rgba(60,66,58,.10)');
+ x.fillStyle=gl;x.strokeStyle='rgba(203,213,160,.45)';x.lineWidth=3*s;
+ x.beginPath();x.moveTo(cx-26*s,cy-64*s);x.bezierCurveTo(cx-26*s,cy-30*s,cx-85*s,cy-20*s,cx-85*s,cy+50*s);
+ x.bezierCurveTo(cx-85*s,cy+165*s,cx+85*s,cy+165*s,cx+85*s,cy+50*s);x.bezierCurveTo(cx+85*s,cy-20*s,cx+26*s,cy-30*s,cx+26*s,cy-64*s);x.closePath();x.fill();x.stroke();
+ // highlight
+ x.strokeStyle='rgba(240,245,220,.35)';x.lineWidth=6*s;x.beginPath();x.arc(cx-12*s,cy+55*s,55*s,Math.PI*1.05,Math.PI*1.45);x.stroke();
+ // filament stems and the dying red-orange coil
+ x.strokeStyle='rgba(120,125,110,.7)';x.lineWidth=2.5*s;x.beginPath();x.moveTo(cx-10*s,cy-60*s);x.lineTo(cx-22*s,cy+30*s);x.moveTo(cx+10*s,cy-60*s);x.lineTo(cx+22*s,cy+30*s);x.stroke();
+ x.shadowColor='#FF5A2A';x.shadowBlur=22*s;x.strokeStyle='rgba(255,110,60,.9)';x.lineWidth=3.5*s;x.beginPath();
+ for(let k=0;k<=24;k++){const xx=cx-22*s+44*s*k/24, yy=cy+30*s+Math.sin(k*1.6)*6*s;k?x.lineTo(xx,yy):x.moveTo(xx,yy);}x.stroke();
+ x.restore();
+}
+// a pair of eyes in the dark
+function eyes(cx,cy,s,a=1){
+ for(const d of[-1,1]){const ex=cx+d*46*s;
+  const g=x.createRadialGradient(ex,cy,2*s,ex,cy,40*s);g.addColorStop(0,`rgba(225,232,190,${.25*a})`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(ex-50*s,cy-50*s,100*s,100*s);
+  x.fillStyle=`rgba(232,238,205,${.92*a})`;x.beginPath();x.moveTo(ex-20*s,cy);x.quadraticCurveTo(ex,cy-(d<0?11:9)*s,ex+20*s,cy+(d<0?-2:2)*s);x.quadraticCurveTo(ex,cy+7*s,ex-20*s,cy);x.fill();
+  x.fillStyle=`rgba(10,10,10,${a})`;x.beginPath();x.ellipse(ex+3*s*d,cy-1*s,3*s,5.5*s,0,0,Math.PI*2);x.fill();}
+}
+function profile(){
+ const W=800,H=800;cv.width=W;cv.height=H;
+ x.fillStyle='#060708';x.fillRect(0,0,W,H);
+ for(let i=0;i<5000;i++){x.fillStyle=rnd()<.5?'rgba(0,0,0,.25)':'rgba(255,255,255,.035)';x.fillRect(rnd()*W,rnd()*H,1+rnd()*3,1+rnd()*3);}
+ // faint glow behind the text, like a dying bulb
+ const g=x.createRadialGradient(400,400,20,400,400,380);g.addColorStop(0,'rgba(203,213,160,.10)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.textAlign='center';x.textBaseline='alphabetic';
+ x.font='190px AN';x.fillStyle=PALE;x.fillText('AFTER',400,290);x.fillText('LIGHTS',400,470);
+ x.fillStyle=RED;x.fillText('OUT',400,650);
+ // the two eyes watching from under the title
+ eyes(400,712,1.0,.9);
+ vign(W,H,400,400,260,470,.85);
+ grain(W,H,20);
+}
+function banner(){
+ const W=2560,H=1440;cv.width=W;cv.height=H;
+ const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0B0D10');bg.addColorStop(1,'#050607');x.fillStyle=bg;x.fillRect(0,0,W,H);
+ // concrete speckle
+ for(let i=0;i<14000;i++){x.fillStyle=rnd()<.5?'rgba(0,0,0,.25)':'rgba(255,255,255,.035)';x.fillRect(rnd()*W,rnd()*H,1+rnd()*3,1+rnd()*3);}
+ // stairwell scene on the right side of the safe area (safe area: x 507-2053, y 508-931)
+ bulb(1940,560,1.1,0);
+ eyes(1940,880,1.4,.9);
+ // title block, left of centre inside the safe area
+ x.textAlign='left';x.textBaseline='alphabetic';
+ x.font='190px AN';x.fillStyle=PALE;x.fillText('AFTER LIGHTS',560,760);
+ const w1=x.measureText('AFTER LIGHTS ').width;
+ x.fillStyle=RED;x.fillText('OUT',560+w1,760);
+ x.font='54px PM';x.fillStyle='#B8BFA2';x.fillText('Short horror stories. Best heard in the dark.',566,850);
+ // thin rule
+ x.fillStyle='rgba(203,213,160,.35)';x.fillRect(566,885,520,3);
+ vign(W,H,1280,720,500,1500,.85);
+ grain(W,H,18);
+}
+window.render=(which)=>{which==='profile'?profile():banner();};
+</script></body></html>
