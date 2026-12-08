@@ -86,6 +86,10 @@ the post in Buffer before it goes out. Everything lives in this folder: `after-l
 ## 3c. One 3D shot, real textures and sound design (use them every day where they make the story better)
 The fixed brand look (section 3) always wins: everything below is graded into the dark palette with the pale light #CBD5A0,
 grain and vignette, and captions stay on top. These are the same free tools the Forgelore channel uses.
+- SHOT TEMPLATES FIRST (saves most of the cost of a 3D shot): read `tools/blender_shots/README.md` and use one of its five templates
+  (push_in, orbit, collapse, flyover, walk_in) with `"look": "real"`, a night HDRI and `"hdri_strength": 0.4`. Write
+  `shots/<name>.json`, run `--preview` once, look at that ONE preview.png, adjust, then render in the background. Write a custom
+  `shots/<name>.py` (below) only when no template can show the moment (e.g. a flashlight beam or fog).
 - BLENDER 3D SHOT: `pip install --break-system-packages bpy` (Blender as a Python module). Make AT MOST ONE short 3D shot per story
   (up to about 6 s, rendering under about 30 minutes in total) for the moment where depth and real light sell the fear better than a drawing: a slow push toward a door
   left ajar, a flashlight beam sweeping a barn, fog rolling over a frozen lake, headlights finding something in the road, a bell
