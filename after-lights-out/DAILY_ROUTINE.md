@@ -88,10 +88,16 @@ the post in Buffer before it goes out. Everything lives in this folder: `after-l
 python3 after-lights-out/tools/build_horror.py after-lights-out/stories/<dir>     # STORY_TEST_FRAMES=1 first for a quick preview
 python3 after-lights-out/tools/preview.py <story dir> <times...>                 # look at stills: hook, middle, scare, last line
 ```
-- VOICE: if the GEMINI_API_KEY environment variable is set, use the Gemini voice. After the STORY_TEST_FRAMES=1 pass (which writes the Kokoro
-  reference in vo/), run `python3 after-lights-out/tools/gemini_tts.py <story dir>` (one request for the whole story, split into vo_ext/;
-  add `--per-line` if the split printout looks wrong), then run STORY_TEST_FRAMES=1 again so the timings follow the Gemini voice.
-  If the variable is not set or the script exits with code 2 (quota or API error), delete vo_ext/ and keep the Kokoro voice; mention it in the report.
+- VOICE (Gemini): if the GEMINI_API_KEY environment variable is set, narrate with a Gemini voice chosen for THIS story.
+  Run `python3 tools/gemini_tts.py --voices`, pick the voice from the "after-lights-out (horror)" list that best fits today's
+  setting and mood, and do not use the same voice as the previous story unless it clearly fits better. Put it in story.json as
+  "gemini_voice", and add "gemini_style": one sentence on how to read this story (mood, pace, where to hold back), keeping a steady
+  natural pace. After the STORY_TEST_FRAMES=1 pass (which writes the Kokoro reference in vo/), run
+  `python3 tools/gemini_tts.py <story dir>` (ONE request for the whole story, split into vo_ext/), read the split printout
+  (each line's time range should fit its text), then run STORY_TEST_FRAMES=1 again so the timings follow the Gemini voice.
+  The free tier allows only about 10 requests a day per model and 3 a minute, shared with Forgelore: never use --per-line unless
+  the split is clearly wrong. If the variable is not set or the script exits with code 2 (every model refused), delete vo_ext/ and
+  keep the Kokoro voice; mention it in the report. Note the voice used in posted.md (e.g. "voice: Algenib").
   Never print, log or commit the key.
 - Full render takes 20-25 minutes. Run it in the background (nohup) and poll; it resumes and skips finished frames.
 - Then: `python3 after-lights-out/tools/finish.py <story dir> after-lights-out/videos <date>-<slug>` (adds the bulb-goes-out ending and the cover frame).

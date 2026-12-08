@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Narrate a story with the Gemini API (text-to-speech) instead of Kokoro. Used by Forgelore and After Lights Out.
+
+Usage:
+  python3 tools/gemini_tts.py <story_dir> [--voice NAME] [--style TEXT] [--model NAME] [--per-line]
+  python3 tools/gemini_tts.py --voices          # print the voice guide (which voice suits which story)
+
+The key is read only from the GEMINI_API_KEY environment variable. Never print, log or commit it.
+
+story.json sets the voice for that video: "gemini_voice" (pick from the guide for THIS story) and optionally
+"gemini_style" (a one-sentence reading instruction written for this story). --voice / --style override them.
+
+Default mode: ONE request for the whole story (the free tier allows about 10 requests a day per model and
+3 a minute), written to <story_dir>/gemini_voice.wav, then split into <story_dir>/vo_ext/l<n>.wav with
+tools/muse_split.py, aligned against the Kokoro reading in <story_dir>/vo/ (so run the builder once with
+STORY_TEST_FRAMES=1 first). The builders use vo_ext/ instead of Kokoro when it exists.
+--per-line: one request per line (exact boundaries, but uses a request per line: only if quota allows).
+
+Models are tried in order (GEMINI_TTS_MODEL or --model first). A model whose daily quota is used up is
+skipped; a per-minute limit is waited out. Exit code 2 = no key, or every model refused: keep Kokoro.
+"""
+import base64, json, os, subprocess, sys, time, urllib.error, urllib.request, wave
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools" / "studio"))
+from speech import say_like_a_person  # noqa: E402
+
+API = "https://generativelanguage.googleapis.com/v1beta"
+MODELS = ["gemini-3.8-flash-tts", "gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview",
+          "gemini-2.5-pro-preview-tts", "gemini-3.8-flash-lite-tts"]
+
+# Prebuilt Gemini voices, with Google's one-word character, grouped by where they fit.
+VOICES = {
+    "after-lights-out (horror)": {
+        "Enceladus": "breathy, close to the mic: confessions, whispered dread, someone alone at night",
+        "Achernar": "soft: lonely or sad stories, quiet slow-burn dread",
+        "Algenib": "gravelly: rural places, barns, back roads, cabins, folk horror",
+        "Gacrux": "mature: old houses, churches, lighthouses, a story told as a memory",
+        "Schedar": "even, flat: hospitals, motels, clinical or 'too calm' stories",
+        "Vindemiatrix": "gentle: children, schools, lullaby-style creepiness",
+    },
+    "forgelore failure stories": {
+        "Charon": "informative: classic documentary narrator",
+        "Sadaltager": "knowledgeable: technical causes, investigations",
+        "Gacrux": "mature: old historical disasters (1800s to 1950s)",
+        "Alnilam": "firm: tense, fast build-ups, aviation and industrial accidents",
+        "Algieba": "smooth: calm, respectful tone for stories with many deaths",
+        "Rasalgethi": "informative: bridges, dams, buildings, public works",
+    },
+    "forgelore everyday secrets": {
+        "Puck": "upbeat: playful surprises",
+        "Achird": "friendly: kitchen, home and everyday objects",
+        "Despina": "smooth: products, brands, 'the same factory' stories",
+        "Sulafat": "warm: food, comfort objects, nostalgia",
+        "Iapetus": "clear: physics and how-it-works explanations",
+        "Laomedeia": "upbeat: gadgets, cars, tech",
+    },
+}
+
+STYLES = {
+    "horror": ("Read this as a short horror story told late at night: quiet, calm and close to the microphone, "
+               "slow and unhurried, with a real pause between paragraphs. Read only the story text, nothing else."),
+    "forgelore": ("Read this as a short documentary narration: clear, confident and natural, like a person telling "
+                  "a true story they find fascinating, with a short pause between paragraphs. "
+                  "Read only the text, nothing else."),
+}
+
+
+def call(url, key, body=None):
+    req = urllib.request.Request(url, data=json.dumps(body).encode() if body else None,
+                                 headers={"Content-Type": "application/json", "x-goog-api-key": key})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        return json.loads(r.read())
+
+
+def available(key):
+    try:
+        return {m["name"].split("/")[-1] for m in call(f"{API}/models?pageSize=200", key).get("models", [])
+                if "generateContent" in m.get("supportedGenerationMethods", []) and "tts" in m["name"]}
+    except Exception as e:  # listing failed: just try the known names
+        print(f"could not list models ({e}); trying the known ones")
+        return set(MODELS)
+
+
+def tts(key, models, voice, text):
+    """Try each model in turn. Returns (pcm, rate, model) or exits with code 2."""
+    body = {"contents": [{"parts": [{"text": text}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    for model in list(models):
+        for attempt in range(3):
+            try:
+                r = call(f"{API}/models/{model}:generateContent", key, body)
+                part = r["candidates"][0]["content"]["parts"][0]["inlineData"]
+                raw = base64.b64decode(part["data"])
+                if raw[:4] == b"RIFF":  # some models return a WAV file, others raw 16-bit PCM
+                    import io
+                    with wave.open(io.BytesIO(raw)) as w:
+                        return w.readframes(w.getnframes()), w.getframerate(), model
+                rate = int(part.get("mimeType", "rate=24000").split("rate=")[-1].split(";")[0] or 24000)
+                return raw, rate, model
+            except urllib.error.HTTPError as e:
+                msg = e.read().decode(errors="replace")
+                if e.code == 429 and "per minute" in msg and attempt < 2:
+                    print(f"{model}: per-minute limit, waiting 45 s"); time.sleep(45); continue
+                why = "daily quota used up" if e.code == 429 else f"error {e.code}"
+                print(f"{model}: {why}; trying the next model"); break
+            except (KeyError, IndexError, urllib.error.URLError, TimeoutError) as e:
+                print(f"{model}: no audio ({type(e).__name__}); trying the next model"); break
+        models.remove(model)
+    print("Every Gemini voice model refused (quota or API error): keep the Kokoro voice."); sys.exit(2)
+
+
+def write_wav(path, pcm, rate):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(pcm)
+
+
+def main():
+    args = sys.argv[1:]
+    if not args: sys.exit(__doc__)
+    if args[0] == "--voices":
+        for group, vs in VOICES.items():
+            print(f"\n{group}:")
+            for n, desc in vs.items(): print(f"  {n:13s} {desc}")
+        return
+    d = Path(args[0]).resolve(); S = json.loads((d / "story.json").read_text())
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key: print("GEMINI_API_KEY is not set; keep Kokoro."); sys.exit(2)
+    opt = lambda flag: args[args.index(flag) + 1] if flag in args else None
+    horror = "after-lights-out" in str(d)
+    voice = opt("--voice") or S.get("gemini_voice") or ("Achernar" if horror else "Charon")
+    style = opt("--style") or S.get("gemini_style") or STYLES["horror" if horror else "forgelore"]
+    first = [m for m in (opt("--model"), os.environ.get("GEMINI_TTS_MODEL")) if m]
+    have = available(key)
+    models = list(dict.fromkeys(first + [m for m in MODELS if m in have] + sorted(have - set(MODELS))))
+    lines = [say_like_a_person(l["say"]) for l in S["lines"]]
+    print(f"voice {voice}; models to try: {', '.join(models)}")
+    if "--per-line" in args:
+        (d / "vo_ext").mkdir(exist_ok=True)
+        for n, t in enumerate(lines):
+            pcm, rate, model = tts(key, models, voice, f"{style}\n\n{t}")
+            write_wav(d / "vo_ext" / f"l{n}.wav", pcm, rate); print(f"line {n} ok ({model})")
+            time.sleep(21)  # free tier: 3 requests a minute
+        return
+    pcm, rate, model = tts(key, models, voice, style + "\n\n" + "\n\n".join(lines))
+    out = d / "gemini_voice.wav"; write_wav(out, pcm, rate)
+    print(f"wrote {out} ({len(pcm) / 2 / rate:.1f} s, model {model}, voice {voice}); splitting into lines")
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "librosa"], check=True)
+    subprocess.run([sys.executable, str(ROOT / "tools" / "muse_split.py"), str(out), str(d)], check=True)
+
+
+if __name__ == "__main__":
+    main()
