@@ -83,11 +83,11 @@ the post in Buffer before it goes out. Everything lives in this folder: `after-l
   guides and other .md files are CC BY-NC (non-commercial): read them only, never copy their text into this repo. The fixed brand
   look above always wins.
 
-## 3c. 3D shots, real textures, sound design and atmosphere footage (use them every day where they make the story better)
+## 3c. One 3D shot, real textures and sound design (use them every day where they make the story better)
 The fixed brand look (section 3) always wins: everything below is graded into the dark palette with the pale light #CBD5A0,
 grain and vignette, and captions stay on top. These are the same free tools the Forgelore channel uses.
-- BLENDER 3D SHOTS: `pip install --break-system-packages bpy` (Blender as a Python module). Make 1-2 short 3D shots per story
-  (up to about 15 s in total) for moments where depth and real light sell the fear better than a drawing: a slow push toward a door
+- BLENDER 3D SHOT: `pip install --break-system-packages bpy` (Blender as a Python module). Make AT MOST ONE short 3D shot per story
+  (up to about 6 s, rendering under about 30 minutes in total) for the moment where depth and real light sell the fear better than a drawing: a slow push toward a door
   left ajar, a flashlight beam sweeping a barn, fog rolling over a frozen lake, headlights finding something in the road, a bell
   tower seen from below. Never show the twist or the creature in full; keep it in shadow, out of focus or cut away. Realistic
   materials, a dark Poly Haven HDRI (night, overcast or dusk) turned well down, one motivated light source in #CBD5A0, volumetric
@@ -109,15 +109,7 @@ grain and vignette, and captions stay on top. These are the same free tools the 
   (boom, hit, heart, creak, step, slam, riser, ding, thud, toll). Keep the built-in "hit" on the scare beat. After the build, run
   `earshot critique` on the final MP4 (step 4) and `earshot measure` on gemini_voice.wav. If Earshot fails to install or run,
   use the built-in effects and say so in the report.
-- ATMOSPHERE FOOTAGE (optional, at most 1-2 clips of 1.5-3 s): public-domain or CC0/CC BY/CC BY-SA clips or photos of PLACES and
-  WEATHER only (an empty road at night, fog in trees, snow falling, an old church exterior, a dark field), from Wikimedia Commons
-  (commons.wikimedia.org, upload.wikimedia.org), archive.org (only items clearly marked Public Domain or US federal works) or NASA
-  (images-api.nasa.gov: night skies, storms), with a User-Agent header. These stories are fiction: never footage of real people,
-  real crimes, real disasters, news, TV, films or anything from YouTube, TikTok or Instagram, and never anything that suggests the
-  story really happened. Check the licence on the file's own page (Openverse does not verify licences), never CC NC/ND, credit
-  every non-public-domain file (author, licence, link) in credits.txt and in the YouTube description. Grade it into the brand look
-  (dark, desaturated, the #CBD5A0 light, grain), cut with ffmpeg, extract to `assets/<name>/` frames and draw it as that line's
-  background. Never in the hook. If nothing with a clear licence fits, skip it.
+- No stock or archive footage for this channel: it is fiction, and searching for footage costs time. Draw or render every scene.
 - Do not commit rendered frames, downloaded assets or sfx .wav files; commit the .py scripts, story.json, scene.html and credits.txt.
 
 ## 4. Build
@@ -138,7 +130,7 @@ python3 after-lights-out/tools/preview.py <story dir> <times...>                
   Never print, log or commit the key.
 - Full render takes 20-25 minutes. Run it in the background (nohup) and poll; it resumes and skips finished frames.
 - Then: `python3 after-lights-out/tools/finish.py <story dir> after-lights-out/videos <date>-<slug>` (adds the bulb-goes-out ending and the cover frame).
-- CHECK before anything is scheduled: look at 6+ frames, including one from each 3D shot and footage clip (no overlapping or cut-off text, nothing spoils the twist in the hook, captions readable), run `earshot critique` on the final MP4 (fix clipping, dead air at the start, or effects loud enough to bury the voice),
+- CHECK before anything is scheduled: look at ONE contact sheet of 4 frames (hook, middle, the 3D shot or scare, last line), (no overlapping or cut-off text, nothing spoils the twist in the hook, captions readable), run `earshot critique` on the final MP4 (fix clipping, dead air at the start, or effects loud enough to bury the voice),
   loudness about -14 to -16 LUFS (`ffmpeg -i f.mp4 -af ebur128 -f null -`), duration under 90 s. Fix problems first. If you cannot get a good video, do NOT schedule; log it in posted.md.
 
 ## 5. Push
@@ -156,3 +148,10 @@ python3 after-lights-out/tools/preview.py <story dir> <times...>                
 
 ## 7. Log
 - Add a row to `posted.md` (date, title, setting, twist or "series part N", scheduled) and push it. Finish with a short message: title, date/time, video URL, and anything that went wrong.
+
+## Keep runs light (saves usage)
+- Send long command output to a log file and read only the end: `... > build.log 2>&1; tail -5 build.log`. Never print whole render
+  logs, pip installs or file listings.
+- Poll background renders every 3-5 minutes with one short command (`tail -2 build.log; ls frames | wc -l`), not continuously.
+- Look at images sparingly: combine preview frames into ONE contact sheet (ffmpeg tile) and view that, at most 2-3 image views per run.
+- Read only the files and sections you need (posted.md, the last 2 story.json files); do not re-read files you already read.
