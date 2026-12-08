@@ -34,7 +34,8 @@ Spec (only "template", "out" and "subject" are required; everything else has a s
 Template extras:
   orbit:    camera.from = start angle offset (deg, default 0), camera.to = degrees travelled (default 120)
   collapse: "collapse": {"at": 0.3, "push": 1.0, "pieces": 3}  at = fraction of the shot when it breaks,
-            push = 0 just crumbles, 3+ blows apart; pieces = grid cuts per side for a single solid model
+            push = 0 just crumbles, 3+ blows apart; pieces = grid cuts per side for a single solid model;
+            top-level "gravity": 0 makes the pieces drift apart (space), 1 is normal
   flyover:  "scatter": {"models": ["kenney:nature-kit/tree_oak", ...], "count": 120, "size": [1, 3]},
             "length": 40 (metres flown), "height": 3 (camera height at the start)
   walk_in:  "walk": "walk", "then": "wave" (animation name parts), "stop": 0.6 (fraction of the shot spent
@@ -52,7 +53,9 @@ args = [a for a in sys.argv[1:] if not a.startswith("--")]
 if not args: sys.exit(__doc__)
 SPEC_PATH = Path(args[0]).resolve(); S = json.loads(SPEC_PATH.read_text())
 PREVIEW = "--preview" in sys.argv
-OUT = (SPEC_PATH.parent / S["out"]).resolve()
+BASE = SPEC_PATH.parent  # "out" is relative to the story folder when the spec sits in <story>/shots/
+if BASE.name == "shots" and S["out"].startswith("shots/"): BASE = BASE.parent
+OUT = (BASE / S["out"]).resolve()
 FPS = S.get("fps", 24); N = int(round(S.get("seconds", 6) * FPS))
 LOOK = S.get("look", "cartoon"); SIZE = float(S.get("size", 2)); CAM = S.get("camera", {})
 random.seed(S.get("seed", 7))
@@ -252,6 +255,7 @@ def t_collapse(sc):
     pl = ground(sc, SIZE * 40)
     bpy.ops.rigidbody.world_add(); rw = sc.rigidbody_world; rw.point_cache.frame_start = 1; rw.point_cache.frame_end = N
     rw.substeps_per_frame = 10; rw.solver_iterations = 10
+    sc.gravity = (0, 0, -9.81 * S.get("gravity", 1.0))  # "gravity": 0 for space (pieces drift apart)
     if pl is None:
         bpy.ops.mesh.primitive_plane_add(size=SIZE * 80); pl = bpy.context.object; pl.hide_render = True
     with bpy.context.temp_override(object=pl, active_object=pl, selected_objects=[pl]):

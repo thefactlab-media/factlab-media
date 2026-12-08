@@ -48,6 +48,14 @@ VOICES = {
         "Algieba": "smooth: calm, respectful tone for stories with many deaths",
         "Rasalgethi": "informative: bridges, dams, buildings, public works",
     },
+    "what if (funny)": {
+        "Puck": "upbeat: the default funny-explainer voice",
+        "Fenrir": "excitable: chaotic, escalating 'and then it gets worse' stories",
+        "Sadachbia": "lively: silly everyday what-ifs (food, pets, school)",
+        "Zubenelgenubi": "casual: deadpan, dry jokes, 'technically yes' answers",
+        "Leda": "youthful: playful space and animal what-ifs",
+        "Autonoe": "bright: cheerful 'good news, bad news' stories",
+    },
     "forgelore everyday secrets": {
         "Puck": "upbeat: playful surprises",
         "Achird": "friendly: kitchen, home and everyday objects",
@@ -118,6 +126,31 @@ def write_wav(path, pcm, rate):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(pcm)
 
 
+def trim_spoken_instructions(d):
+    """Some models read the style instruction aloud before the script; the split then puts it all in line 1.
+    If line 1 is far longer than the Kokoro reading of it, cut its start at a pause so the rest fits."""
+    import numpy as np, soundfile as sf
+    l0, k0 = d / "vo_ext" / "l0.wav", d / "vo" / "l0.wav"
+    if not (l0.exists() and k0.exists()): return
+    a, sr = sf.read(l0); kd = sf.info(str(k0)).duration; du = len(a) / sr
+    if a.ndim > 1: a = a.mean(axis=1)
+    if du < max(2.2 * kd, kd + 3): return
+    hop = int(sr * .02); rms = np.array([np.sqrt(np.mean(a[i:i + hop] ** 2)) for i in range(0, len(a) - hop, hop)])
+    quiet = rms < max(rms.max() * .03, 1e-4); pauses, run = [], 0  # (pause length, where speech resumes)
+    for i, q in enumerate(quiet):
+        if q: run += 1
+        else:
+            if run >= 12: pauses.append((run, i * hop))  # a pause of 0.24 s or more
+            run = 0
+    # the switch from instructions to script is the longest pause that leaves a plausible line length
+    good = [p for p in pauses if .9 * kd <= (len(a) - p[1]) / sr <= 2.6 * kd]
+    if not good: return
+    c = max(good)[1]
+    sf.write(l0, a[max(0, c - int(.05 * sr)):], sr)
+    print(f"WARNING: line 1 was {du:.1f} s (the Kokoro reading is {kd:.1f} s): the model seems to have read the style "
+          f"instruction aloud. Cut the first {c / sr:.1f} s; line 1 is now {(len(a) - c) / sr:.1f} s. Check it.")
+
+
 def main():
     args = sys.argv[1:]
     if not args: sys.exit(__doc__)
@@ -150,6 +183,7 @@ def main():
     print(f"wrote {out} ({len(pcm) / 2 / rate:.1f} s, model {model}, voice {voice}); splitting into lines")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "librosa"], check=True)
     subprocess.run([sys.executable, str(ROOT / "tools" / "muse_split.py"), str(out), str(d)], check=True)
+    trim_spoken_instructions(d)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,5 @@
+{"template": "collapse", "out": "shots/boom", "seconds": 4.5, "look": "cartoon",
+ "subject": "kenney:space-kit/craft_cargoA", "size": 3, "rot": 30,
+ "ground": "none", "gravity": 0, "transparent": true,
+ "collapse": {"at": 0.22, "push": 1.2, "pieces": 3},
+ "camera": {"angle": 20, "tilt": 14, "from": 2.6, "to": 3.4}}

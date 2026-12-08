@@ -1,0 +1,15 @@
+{
+ "mood": "curious",
+ "key": 62,
+ "bpm": 111,
+ "kit": {
+  "pad": 45,
+  "ost": 13,
+  "motif": 10,
+  "perc": null,
+  "swell": 48,
+  "hit": null
+ },
+ "hit_t": 30.66,
+ "calm_t": 40.59
+}

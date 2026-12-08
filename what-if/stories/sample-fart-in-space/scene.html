@@ -1,0 +1,145 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('file:///usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf');}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#141040}
+.l{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#shot{display:none;object-fit:cover}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}
+</style></head><body>
+<svg id="back" class="l" viewBox="0 0 1080 1920"></svg>
+<img id="shot" class="l" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<svg id="front" class="l" viewBox="0 0 1080 1920"></svg>
+<script>
+const D=__DATA__, L=D.lines, TOTAL=L[L.length-1][1]+1.6;
+const INK='#1d1a2e', YEL='#ffd23f', GAS='#9be15d', GASD='#4f8a2b', RED='#ff4d4d', WALL='#dfe7f2', PANEL='#c4d0e0';
+const $=id=>document.getElementById(id), cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=x=>{x=cl(x);return x*x*(3-2*x)}, pop=(x)=>{x=cl(x);return 1+Math.sin(x*Math.PI)*0.25*(1-x)+0*x}, back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.15) return i; return 0;}
+const STARS=[...Array(90)].map((_,i)=>[(i*397)%1080,(i*733)%1920,1+(i%3)]);
+function stars(t){return STARS.map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r+0.8*Math.sin(t*2+i)}" fill="#fff" opacity="${.5+.4*Math.sin(t*1.3+i)}"/>`).join('');}
+// --- the station module interior (a tube seen from inside) ---
+function module(t,dark=0){let s=`<rect width="1080" height="1920" fill="${WALL}"/>`;
+ s+=`<path d="M0 330 Q540 250 1080 330 L1080 1590 Q540 1670 0 1590Z" fill="#eef3fa" stroke="${INK}" stroke-width="8"/>`;
+ for(let i=0;i<4;i++){const x=70+i*250;s+=`<rect x="${x}" y="420" width="190" height="170" rx="22" fill="${PANEL}" stroke="${INK}" stroke-width="6"/><circle cx="${x+40}" cy="460" r="10" fill="${i%2?'#7bd389':'#ff9f43'}"/><rect x="${x+70}" y="500" width="90" height="14" rx="7" fill="#9fb0c8"/>`;
+  s+=`<rect x="${x}" y="1330" width="190" height="150" rx="22" fill="${PANEL}" stroke="${INK}" stroke-width="6"/>`;}
+ s+=`<rect x="80" y="650" width="920" height="22" rx="11" fill="#ffb347" stroke="${INK}" stroke-width="5"/>`; // handrail
+ s+=`<circle cx="880" cy="1120" r="95" fill="#141040" stroke="${INK}" stroke-width="10"/><circle cx="880" cy="1120" r="95" fill="url(#none)"/>`;
+ s+=`<g clip-path="url(#win)">${STARS.slice(0,12).map(([x,y],i)=>`<circle cx="${800+(x%160)}" cy="${1040+(y%160)}" r="3" fill="#fff"/>`).join('')}<circle cx="${905}" cy="${1150}" r="55" fill="#4aa3ff"/><path d="M870 1130 q20 -20 40 0 q10 20 -10 30z" fill="#7cc96b"/></g>`;
+ s+=`<defs><clipPath id="win"><circle cx="880" cy="1120" r="88"/></clipPath></defs>`;
+ if(dark) s+=`<rect width="1080" height="1920" fill="#000" opacity="${dark}"/>`;
+ return s;}
+// --- a cartoon astronaut (helmet off inside the station; helmet on for the spacesuit scene) ---
+function astro(x,y,s=1,mood='happy',rot=0,run=0,t=0){const sw=7;let g=`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">`;
+ const lg=run?Math.sin(t*16)*28:0;
+ g+=`<path d="M-40 80 l${-10+lg} 110" stroke="${INK}" stroke-width="40" stroke-linecap="round"/><path d="M-40 80 l${-10+lg} 110" stroke="#f4f6fb" stroke-width="26" stroke-linecap="round"/>`;
+ g+=`<path d="M40 80 l${10-lg} 110" stroke="${INK}" stroke-width="40" stroke-linecap="round"/><path d="M40 80 l${10-lg} 110" stroke="#f4f6fb" stroke-width="26" stroke-linecap="round"/>`;
+ const arm=mood==='shock'?-60:(run?Math.sin(t*16)*30:20);
+ g+=`<path d="M-75 -10 l-55 ${arm}" stroke="${INK}" stroke-width="40" stroke-linecap="round"/><path d="M-75 -10 l-55 ${arm}" stroke="#f4f6fb" stroke-width="26" stroke-linecap="round"/>`;
+ g+=`<path d="M75 -10 l55 ${arm}" stroke="${INK}" stroke-width="40" stroke-linecap="round"/><path d="M75 -10 l55 ${arm}" stroke="#f4f6fb" stroke-width="26" stroke-linecap="round"/>`;
+ g+=`<rect x="-85" y="-60" width="170" height="170" rx="60" fill="#f4f6fb" stroke="${INK}" stroke-width="${sw}"/><rect x="-35" y="-20" width="70" height="45" rx="10" fill="#ff9f43" stroke="${INK}" stroke-width="5"/><circle cx="-15" cy="2" r="7" fill="${RED}"/><circle cx="12" cy="2" r="7" fill="#4aa3ff"/>`;
+ g+=`<circle cx="0" cy="-130" r="78" fill="#f2c79b" stroke="${INK}" stroke-width="${sw}"/><path d="M-78 -140 q10 -75 80 -72 q70 -2 76 70 q-30 -40 -80 -38 q-50 0 -76 40z" fill="#4a3428" stroke="${INK}" stroke-width="5"/>`;
+ const eye=(ex)=>mood==='shock'?`<circle cx="${ex}" cy="-130" r="17" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="${ex}" cy="-128" r="7" fill="${INK}"/>`
+   :mood==='gross'?`<path d="M${ex-14} -138 l28 10 M${ex-14} -122 l28 -10" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`
+   :`<ellipse cx="${ex}" cy="-130" rx="9" ry="13" fill="${INK}"/>`;
+ g+=eye(-28)+eye(28);
+ g+=mood==='shock'?`<ellipse cx="0" cy="-85" rx="16" ry="20" fill="${INK}"/>`:mood==='gross'?`<path d="M-25 -85 q12 -14 25 0 q12 14 25 0" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M8 -78 q6 18 14 4" fill="#ff8fa3" stroke="${INK}" stroke-width="4"/>`
+   :`<path d="M-28 -92 q28 28 56 0" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+ g+=`<circle cx="-50" cy="-100" r="10" fill="#ff8fa3" opacity=".6"/><circle cx="50" cy="-100" r="10" fill="#ff8fa3" opacity=".6"/>`;
+ return g+'</g>';}
+// --- the green cloud ---
+function cloud(x,y,r,t,a=1,lines=1){if(a<=0||r<=0) return '';let g=`<g opacity="${a}">`;
+ const pts=[[0,0,1],[-.75,.15,.7],[.75,.1,.72],[-.35,-.55,.66],[.4,-.5,.62],[-.2,.55,.6],[.35,.5,.58]];
+ g+=pts.map(([dx,dy,k],i)=>`<circle cx="${x+dx*r+6*Math.sin(t*3+i)}" cy="${y+dy*r+6*Math.cos(t*2.6+i)}" r="${k*r*0.62*(1+.05*Math.sin(t*4+i))}" fill="${GAS}" stroke="${GASD}" stroke-width="6"/>`).join('');
+ g+=pts.map(([dx,dy,k],i)=>`<circle cx="${x+dx*r+6*Math.sin(t*3+i)}" cy="${y+dy*r+6*Math.cos(t*2.6+i)}" r="${k*r*0.62*(1+.05*Math.sin(t*4+i))-5}" fill="${GAS}"/>`).join('');
+ if(lines) for(let i=-1;i<=1;i++){const lx=x+i*r*.45, ly=y-r*.95-((t*60+i*30)%40);
+  g+=`<path d="M${lx} ${ly} q-14 -22 0 -44 q14 -22 0 -44" stroke="${GASD}" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/>`;}
+ return g+'</g>';}
+function tag(x,y,txt,col=YEL,tc=INK,sz=46,rot=-3,a=1){if(a<=0) return '';const w=txt.length*sz*.62+50;
+ return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${a})"><rect x="${-w/2}" y="${-sz*.95}" width="${w}" height="${sz*1.5}" rx="18" fill="${col}" stroke="${INK}" stroke-width="6"/><text x="0" y="${sz*.12}" font-size="${sz}" text-anchor="middle" fill="${tc}">${txt}</text></g>`;}
+function arrow(x1,y1,x2,y2,col=INK,w=14){const a=Math.atan2(y2-y1,x2-x1),h=w*2.6;
+ return `<path d="M${x1} ${y1} L${x2-Math.cos(a)*h*.6} ${y2-Math.sin(a)*h*.6}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.5)} ${y2-h*Math.sin(a-.5)} L${x2-h*Math.cos(a+.5)} ${y2-h*Math.sin(a+.5)}Z" fill="${col}"/>`;}
+function fan(x,y,r,t){let s=`<circle cx="${x}" cy="${y}" r="${r}" fill="#b8c6da" stroke="${INK}" stroke-width="8"/>`;
+ for(let i=0;i<4;i++){const a=t*14+i*Math.PI/2;s+=`<ellipse cx="${x+Math.cos(a)*r*.45}" cy="${y+Math.sin(a)*r*.45}" rx="${r*.42}" ry="${r*.17}" transform="rotate(${a*180/Math.PI} ${x+Math.cos(a)*r*.45} ${y+Math.sin(a)*r*.45})" fill="#6c7a93" stroke="${INK}" stroke-width="4"/>`;}
+ return s+`<circle cx="${x}" cy="${y}" r="${r*.14}" fill="${INK}"/>`;}
+function flame(x,y,s,t){const k=1+.12*Math.sin(t*18);return `<g transform="translate(${x} ${y}) scale(${s*k} ${s/k})"><path d="M0 60 C-50 60 -55 10 -25 -20 C-20 0 -5 0 -5 -15 C-5 -50 20 -60 15 -90 C55 -55 55 0 45 25 C40 50 25 60 0 60Z" fill="#ff7b2c" stroke="${INK}" stroke-width="6"/><path d="M0 50 C-22 50 -22 20 -6 5 C0 20 12 15 10 0 C30 20 25 50 0 50Z" fill="${YEL}"/></g>`;}
+function headline(a,b,k=1){return `<g opacity="${k}"><text x="540" y="230" font-size="70" text-anchor="middle" fill="#fff" stroke="${INK}" stroke-width="10" paint-order="stroke" class="a">${a}</text><text x="540" y="318" font-size="78" text-anchor="middle" fill="${YEL}" stroke="${INK}" stroke-width="10" paint-order="stroke" class="a">${b}</text></g>`;}
+function caption(t){const c=D.caps.find(c=>t>=c[0]&&t<c[1]);if(!c) return '';const k=back((t-c[0])/.16),sz=Math.min(104,900/(c[2].length*.6));
+ return `<g transform="translate(540 1500) scale(${k})"><text x="0" y="0" font-size="${sz}" text-anchor="middle" fill="${c[3]?YEL:'#fff'}" stroke="${INK}" stroke-width="18" paint-order="stroke">${c[2]}</text></g>`;}
+function chrome(t){const p=cl(t/TOTAL);return `<rect x="0" y="0" width="1080" height="14" fill="${INK}" opacity=".5"/><rect x="0" y="0" width="${1080*p}" height="14" fill="${YEL}"/>`
+ +`<g transform="translate(540 92)"><rect x="-150" y="-34" width="300" height="56" rx="28" fill="${INK}" opacity=".85"/><text x="0" y="6" font-size="30" text-anchor="middle" fill="${YEL}">WAIT, WHAT IF?</text></g>`;}
+let shotSrc='';
+function setShot(src){const im=$('shot');if(!src){im.style.display='none';return null;}im.style.display='block';if(src===shotSrc) return null;shotSrc=src;im.src=src;return im.decode().catch(()=>{});}
+function draw(t){const i=seg(t), lt=t-L[i][0], du=L[i][1]-L[i][0];let B='',F='',wait=null;
+ const bob=Math.sin(t*2.2)*14, rot=Math.sin(t*1.4)*6;
+ if(i===0){ B=module(t); const puff=ease((lt-.8)/.5);
+   F+=cloud(390,930,150*puff,t,puff);
+   F+=astro(560+bob*.3,980+bob,1.15,lt>.9?'shock':'happy',rot);
+   F+=headline('WHAT IF YOU FARTED','ON THE SPACE STATION?');
+   if(lt>.9) F+=`<text x="${800}" y="${760}" font-size="150" class="a" fill="${RED}" stroke="${INK}" stroke-width="10" paint-order="stroke" transform="rotate(12 800 760)">!?</text>`;}
+ else if(i===1){ B=`<rect width="1080" height="1920" fill="#8fd3ff"/><circle cx="880" cy="420" r="90" fill="${YEL}" stroke="${INK}" stroke-width="8"/><path d="M0 1250 Q270 1120 540 1220 T1080 1180 L1080 1920 L0 1920Z" fill="#7cc96b" stroke="${INK}" stroke-width="8"/>`;
+   const up=ease(lt/du); F+=astro(420,1130,1,'happy',0); F+=cloud(560,1000-up*520,110+up*30,t,1-up*.6);
+   F+=arrow(800,1050,800,700,INK,16)+tag(800,630,'WARM AIR RISES',YEL,INK,40,0,ease(lt/.4));
+   F+=headline('ON EARTH','IT FLOATS AWAY');}
+ else if(i===2){ B=module(t); const k=ease(lt/.6);
+   F+=cloud(540,960,250*k,t,k);
+   F+=astro(540+bob*.2,1010+bob,1.1,'gross',rot);
+   F+=tag(540,620,'NO "UP" IN ORBIT',YEL,INK,44,-3,ease((lt-.5)/.4));
+   F+=headline('IN SPACE','IT JUST HANGS THERE');}
+ else if(i===3){ B=module(t); const x=180+ease(lt/du)*720;
+   F+=cloud(x-30,980,230,t,1); F+=astro(x,1010+bob,.95,'gross',8+rot);
+   F+=arrow(x+170,1260,x+300,1260,INK,12);
+   F+=headline('A STINK BUBBLE','THAT FOLLOWS YOU');}
+ else if(i===4){ B=module(t); const pull=ease(lt/du);
+   F+=fan(840,860,150,t)+`<rect x="660" y="680" width="360" height="360" rx="30" fill="none" stroke="${INK}" stroke-width="8"/>`;
+   F+=cloud(360+pull*330,980-pull*80,210*(1-pull*.55),t,1-pull*.35);
+   for(let k=0;k<3;k++){const ph=((t*1.3+k/3)%1);F+=`<g opacity="${Math.sin(ph*Math.PI)}">${arrow(120+ph*420,760+k*170,230+ph*420,760+k*170,'#4aa3ff',12)}</g>`;}
+   F+=astro(260,1270+bob*.4,.7,'happy',rot);
+   F+=headline('THE FANS','NEVER STOP');}
+ else if(i===5){ B=module(t,.0);
+   F+=`<rect x="300" y="700" width="480" height="420" rx="34" fill="#55606f" stroke="${INK}" stroke-width="9"/>`;
+   for(let r=0;r<5;r++) for(let c=0;c<6;c++) F+=`<circle cx="${350+c*76}" cy="${760+r*76}" r="22" fill="#262b33"/>`;
+   F+=tag(540,1180,'CHARCOAL FILTER','#fff',INK,42,0,1);
+   const ph=(lt*.9)%1; F+=cloud(160+ph*180,900,90*(1-ph),t,1-ph,0);
+   for(let k=0;k<4;k++){const q=((lt*.8+k/4)%1);F+=`<text x="${820+q*160}" y="${900+Math.sin(k*2)*90}" font-size="${50+20*Math.sin(t*6+k)}" fill="${YEL}" stroke="${INK}" stroke-width="5" paint-order="stroke" opacity="${1-q}">✦</text>`;}
+   F+=tag(920,760,'FRESH!',YEL,INK,40,8,ease((lt-1)/.4));
+   F+=headline('CHARCOAL','EATS THE SMELL');}
+ else if(i===6){ const fl=(Math.sin(t*10)>0)?.18:0; B=`<rect width="1080" height="1920" fill="#2b1d3a"/>`+`<rect width="1080" height="1920" fill="${RED}" opacity="${fl}"/>`;
+   for(let k=0;k<16;k++) B+=`<rect x="${k*100-40}" y="1640" width="50" height="120" fill="${YEL}" transform="skewX(-25)"/>`;
+   F+=cloud(540,950,240,t,1,1);
+   F+=tag(400,900,'H₂',"#fff",INK,64,-8,ease((lt-.9)/.3))+tag(690,1010,'CH₄',"#fff",INK,64,6,ease((lt-1.4)/.3));
+   const fk=ease((lt-2.2)/.3); if(fk>0){F+=flame(260,1260,1.3*fk,t)+flame(820,1240,1.5*fk,t);}
+   F+=headline('BUT WAIT...','FARTS CAN BURN');}
+ else if(i===7){ B=`<rect width="1080" height="1920" fill="#141040"/>`+stars(t);
+   const f=Math.min(108,Math.floor(lt*24)+1); wait=setShot(`shots/boom/f${String(f).padStart(4,'0')}.png`);
+   const bk=lt-0.92; if(bk>0&&bk<1.4){const k=back(bk/.25);
+     F+=`<g transform="translate(540 820) scale(${k}) rotate(-8)"><path d="M0 -230 L60 -100 L210 -150 L120 -30 L240 40 L90 70 L120 220 L0 110 L-120 220 L-90 70 L-240 40 L-120 -30 L-210 -150 L-60 -100Z" fill="${YEL}" stroke="${INK}" stroke-width="10" opacity="${cl(1.6-bk)}"/><text x="0" y="40" font-size="130" text-anchor="middle" class="a" fill="${RED}" stroke="${INK}" stroke-width="10" paint-order="stroke" opacity="${cl(1.6-bk)}">BOOM?</text></g>`;}
+   if(bk>-.3&&bk<.12) F+=`<rect width="1080" height="1920" fill="#fff" opacity="${1-Math.abs(bk)/.3}"/>`;
+   F+=tag(540,560,'IMAGINE...',"#fff",INK,44,-3,1);
+   F+=headline('COULD ONE FART','BLOW UP A SHIP?');}
+ else if(i===8){ B=`<rect width="1080" height="1920" fill="#141040"/>`+stars(t);
+   F+=`<g transform="translate(540 980)"><path d="M-330 60 L-200 -60 L260 -60 L330 0 L260 60Z" fill="#cfe0f5" stroke="${INK}" stroke-width="9"/><rect x="-140" y="-120" width="200" height="62" rx="14" fill="#ff9f43" stroke="${INK}" stroke-width="7"/><circle cx="170" cy="-10" r="26" fill="#4aa3ff" stroke="${INK}" stroke-width="6"/></g>`;
+   F+=cloud(820,1120,32,t,1,0)+arrow(760,1200,800,1150,YEL,8)+tag(700,1260,'one fart',YEL,INK,32,0,1);
+   const k=back(lt/.25); F+=`<g transform="translate(540 700) rotate(-12) scale(${k})"><rect x="-260" y="-95" width="520" height="190" rx="26" fill="none" stroke="${RED}" stroke-width="18"/><text x="0" y="62" font-size="170" text-anchor="middle" class="a" fill="${RED}">NOPE</text></g>`;
+   F+=headline('ONE FART IS','WAY TOO SMALL');}
+ else if(i===9){ B=module(t); const x=300+lt*14;
+   F+=cloud(x-200,1010,80,t,ease(lt/.4)*(1-ease((lt-1.5)/.8)),0)+astro(x,1000+bob,1,'happy',rot);
+   F+=arrow(x+150,1000,x+250,1000,INK,10)+tag(x+200,890,'tiny push',YEL,INK,36,0,ease((lt-1.2)/.3));
+   F+=`<text x="830" y="1320" font-size="90">🐌</text>`;
+   F+=headline('IT PUSHES YOU','...BARELY');}
+ else if(i===10){ B=`<rect width="1080" height="1920" fill="#141040"/>`+stars(t);
+   F+=`<rect x="250" y="1250" width="580" height="400" rx="90" fill="#f4f6fb" stroke="${INK}" stroke-width="10"/>`;
+   F+=`<circle cx="540" cy="930" r="330" fill="#f4f6fb" stroke="${INK}" stroke-width="12"/><circle cx="540" cy="940" r="270" fill="#a9d8ff" stroke="${INK}" stroke-width="8"/>`;
+   F+=`<g clip-path="url(#hel)">`+astro(540,1130,1.6,'gross',0).replace('<g ','<g ')+cloud(540+Math.cos(t*2.2)*150,940+Math.sin(t*2.2)*120,95,t,ease((lt-.6)/.6),0)+`</g><defs><clipPath id="hel"><circle cx="540" cy="940" r="266"/></clipPath></defs>`;
+   F+=`<path d="M380 760 q60 -60 120 -40" stroke="#fff" stroke-width="18" fill="none" stroke-linecap="round" opacity=".7"/>`;
+   const fp=cl((lt-2)/(du-2)); F+=`<g transform="translate(540 1330)"><rect x="-210" y="0" width="420" height="50" rx="25" fill="${INK}"/><rect x="-200" y="10" width="${400*fp}" height="30" rx="15" fill="${GAS}"/><text x="0" y="-20" font-size="34" text-anchor="middle" fill="${INK}">FILTER WORKING...</text></g>`;
+   F+=headline('INSIDE YOUR','SPACESUIT?');}
+ else { B=module(t); const x=860-ease(lt/du)*640;
+   F+=cloud(x+170,990,170,t,1)+astro(x,1010+Math.abs(Math.sin(t*8))*-30,1,'gross',-10,1,t);
+   if(lt>2.4){const k=back((lt-2.4)/.3);F+=`<g transform="translate(540 1720) scale(${k})"><rect x="-300" y="-55" width="600" height="96" rx="48" fill="${RED}" stroke="${INK}" stroke-width="7"/><text x="0" y="12" font-size="44" text-anchor="middle" fill="#fff">+ FOLLOW FOR MORE</text></g>`;}
+   F+=headline('YOU CAN’T','RUN AWAY FROM IT');}
+ if(i!==7) setShot(null);
+ $('back').innerHTML=B; $('front').innerHTML=F+caption(t)+chrome(t);
+ return wait;}
+window.draw=draw;draw(0);
+</script></body></html>

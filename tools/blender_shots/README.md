@@ -27,7 +27,14 @@ python3 tools/blender_shots/shot.py <story>/shots/<name>.json > /tmp/shot.log 2>
 | `flyover` | camera flies low over scattered models toward the subject | landscapes, cities, planets, "imagine flying over..." |
 | `walk_in` | animated character walks in, stops, turns to camera, plays a 2nd animation | the "what if" channel's character, any human-scale scene |
 
-If none of them fits the story, a custom Blender script is still fine (still at most ONE 3D shot a video).
+## When a template (or a clip) does not fit: make the shot yourself
+Never force a template, a stock model or a real clip onto a moment it does not really show. A wrong-looking shot
+is worse than none. Pick one, in this order:
+1. A template with different settings (camera angle, size, props, push, gravity, transparent background).
+2. A custom Blender script for that one shot (`shots/<name>.py`, using any of the free assets below).
+3. Draw the moment in 2D in scene.html, which the builder renders here. Always fine, costs nothing extra.
+Still at most ONE 3D shot a video. A shot can also mix both: render the 3D part with `"transparent": true`
+and draw the background, effects ("BOOM", stink lines, arrows) and labels in 2D around it.
 
 ## Free assets (CC0: free for monetized videos, no credit needed, no login)
 
