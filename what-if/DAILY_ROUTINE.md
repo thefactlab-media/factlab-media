@@ -1,9 +1,9 @@
 # Wait, What If?: routine
 
-Goal: each run, make ONE new funny-but-true "what if" Short (35-45 s, vertical 1080x1920), push it to this repo,
-and schedule it in Buffer for the channel's next posting day at 6:30 PM America/Toronto. Never publish
+Goal: every day, make ONE new funny-but-true "what if" Short (35-45 s, vertical 1080x1920), push it to this repo,
+and schedule it in Buffer for the next free day at 6:30 PM America/Toronto. Never publish
 immediately (no shareNow, no publishPostNow); always schedule, so the owner can watch, edit or delete it in Buffer
-first. The Buffer channel id is given in the scheduled task's prompt; never post, draft or change anything on any
+first. The Buffer channel is "Wait, What If?", channel id `6b183d535ead0a865d5c9f48` (organization `6b149bb01b96fdd2e6db47ae`); never post, draft or change anything on any
 other Buffer channel. Everything lives in this folder: `what-if/`. Keep the channel anonymous: never mention the
 owner's name, job or workplace.
 
@@ -17,9 +17,10 @@ checked; the jokes come from the situation, the drawings and the sound effects, 
   topic, setting or jokes.
 
 ## 1. Pick the day and the topic
-- Posting days: Monday, Wednesday and Friday (America/Toronto). Call Buffer `get_account` for the current time, then
-  `list_posts` for the channel (status scheduled or sent). Find the earliest posting day D, starting tomorrow, with no post at
-  18:30 Toronto time. If the next 3 posting days already have posts, stop and say so.
+- One video a day. Call Buffer `get_account` for the current time, then `list_posts` for the channel (status scheduled or sent).
+  Find the earliest day D, starting tomorrow (America/Toronto), with no post at 18:30 Toronto time. If the next 3 days already have
+  posts, stop and say so. The Buffer organization allows only 10 scheduled posts in total across all channels: never schedule
+  more than one post ahead for this channel.
 - Open `topics.md` and take the FIRST line starting with "- [ ]" (any section; prefer a different section from the previous video).
   If research shows its answer is false or can't be confirmed, tick it "- [x] YYYY-MM-DD skipped (unconfirmed)" and take the next.
   If fewer than 8 unchecked topics are left, add 10 new ones in the same style at the end of the right sections (funny question,
@@ -91,7 +92,7 @@ python3 tools/studio/story/preview.py what-if/stories/<dir> <times>   # stills t
   `https://raw.githubusercontent.com/thefactlab-media/factlab-media/main/what-if/videos/<file>.mp4` returns 200.
 
 ## 7. Schedule in Buffer
-- `create_post` ONCE with the channel id from the task prompt, schedulingType `automatic`, mode `customScheduled`, `dueAt` = D at
+- `create_post` ONCE with channelId `6b183d535ead0a865d5c9f48`, schedulingType `automatic`, mode `customScheduled`, `dueAt` = D at
   18:30:00 with the correct Toronto UTC offset (-05:00 in winter, -04:00 in daylight time; from get_account's currentTime), the mp4 URL
   as the video asset, metadata.youtube = { type: "short", title, categoryId: "28", madeForKids: false, privacy: "public",
   isAiGenerated: true }. Do not use firstComment (paid plan only). If Buffer refuses, don't retry another way; report it.
