@@ -5,7 +5,7 @@ before scripting; drop it if it can't be confirmed. The hook teases, the funnies
 Keep it gross-out light (fart and burp jokes are fine), never mean, never about real tragedies.
 
 ## Space (the body does weird things)
-- [x] 2026-12-08 sample: What if you farted on the space station? Hook: "It's worse than you think." Payoff: no gravity, so the cloud hangs around you; in a spacesuit it circles your head.
+- [x] 2026-12-08 What if you farted on the space station? Hook: "It's worse than you think." Payoff: no gravity, so the cloud hangs around you; in a spacesuit it circles your head.
 - [ ] What if you cried in space? Hook: "Your tears would refuse to leave." Payoff: they ball up and stick to your eye (astronauts have filmed it).
 - [ ] What if you burped in space? Hook: "Astronauts have a name for this, and it's gross." Payoff: with no gravity, gas and food don't separate, so burps come out wet.
 - [ ] What if you ate crisps on the space station? Hook: "One crumb could cause a real problem." Payoff: crumbs float into eyes and air filters, which is why astronauts use tortillas instead of bread.
