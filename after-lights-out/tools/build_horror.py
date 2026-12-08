@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Horror story Short builder: Kokoro voice + scene.html frames + horror drone score and sfx.
+"""Horror story Short builder: Kokoro voice (or vo_ext/) + scene.html frames + horror drone score and sfx
+(built-in names, or <story>/sfx/<name>.wav files made with Earshot).
 Usage: python3 build_horror.py story_dir   (STORY_TEST_FRAMES=N renders only N frames)
 """
 import asyncio, json, os, re, shutil, subprocess, sys
@@ -160,8 +161,13 @@ def main():
         s += lp(rng.normal(0, 1, n), 3) * np.exp(-60*tt) * .5
         return s * .17
     SFX = {"boom": boom, "hit": hit, "heart": heart, "creak": creak, "step": step, "slam": slam, "riser": riser, "ding": ding, "thud": thud, "toll": toll}
+    def custom(name):  # a story-made effect (e.g. from Earshot) in <story>/sfx/<name>.wav
+        a, sr2 = sf.read(d / "sfx" / f"{name}.wav")
+        if a.ndim > 1: a = a.mean(axis=1)
+        if sr2 != SR: a = np.interp(np.linspace(0, len(a) - 1, int(len(a) * SR / sr2)), np.arange(len(a)), a)
+        return a / (np.max(np.abs(a)) + 1e-9) * .6
     for n, ((s, e), ln) in enumerate(zip(lines, S["lines"])):
-        for name, off in ln.get("sfx", []): add(fx, SFX[name](), s + off)
+        for name, off in ln.get("sfx", []): add(fx, SFX[name]() if name in SFX else custom(name), s + off)
         add(vo, sf.read(vo_dir / "use" / f"l{n}.wav")[0], s)
     # silence the music a beat before the big hit (dead air = scarier)
     for n, ln in enumerate(S["lines"]):

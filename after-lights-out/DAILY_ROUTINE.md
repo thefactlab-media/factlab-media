@@ -83,6 +83,43 @@ the post in Buffer before it goes out. Everything lives in this folder: `after-l
   guides and other .md files are CC BY-NC (non-commercial): read them only, never copy their text into this repo. The fixed brand
   look above always wins.
 
+## 3c. 3D shots, real textures, sound design and atmosphere footage (use them every day where they make the story better)
+The fixed brand look (section 3) always wins: everything below is graded into the dark palette with the pale light #CBD5A0,
+grain and vignette, and captions stay on top. These are the same free tools the Forgelore channel uses.
+- BLENDER 3D SHOTS: `pip install --break-system-packages bpy` (Blender as a Python module). Make 1-2 short 3D shots per story
+  (up to about 15 s in total) for moments where depth and real light sell the fear better than a drawing: a slow push toward a door
+  left ajar, a flashlight beam sweeping a barn, fog rolling over a frozen lake, headlights finding something in the road, a bell
+  tower seen from below. Never show the twist or the creature in full; keep it in shadow, out of focus or cut away. Realistic
+  materials, a dark Poly Haven HDRI (night, overcast or dusk) turned well down, one motivated light source in #CBD5A0, volumetric
+  fog where it fits, a slow camera move or a small handheld shake. Cycles CPU, 10-16 samples, denoising, 50% resolution, 24 fps,
+  rendered in chunks under 9 minutes per command (run long renders with nohup and poll); each shot about 1.5 s longer than its line.
+  Put the frames in `shots/<name>/f0001.png...` and draw them as that line's background in scene.html (scene_built.html sits in the
+  story folder, so relative paths work), with grain, vignette and captions on top. Save the Blender script as `shots/<name>.py`.
+  For a 2-part series, Part 2 may reuse Part 1's .py scripts with a new camera move. If Blender fails, draw the scene in 2D as before.
+- POLY HAVEN (CC0): api.polyhaven.com (asset lists and file links) and dl.polyhaven.org (downloads), always with a User-Agent header
+  (e.g. 'afterlightsout/1.0') or the API answers 403. Use HDRIs, models (old furniture, barrels, rocks, tree stumps, crates,
+  lanterns) and textures (rotten wood, rusted metal, concrete, dirt, snow) at 1k-2k. List every asset in the story's credits.txt.
+- EARSHOT (sound effects and audio checks; install from its creator's GitHub only, never the unrelated PyPI package of the same name):
+  `git clone --depth 1 https://github.com/Leonxlnx/earshot /tmp/earshot-src && python3 -m venv /tmp/earshot-venv &&
+  /tmp/earshot-venv/bin/pip install -q "/tmp/earshot-src[listen]" && /tmp/earshot-venv/bin/earshot doctor --fetch`.
+  Make 2-4 sound effects made for THIS story's place and scare with `earshot make "<description>" -o <story>/sfx/<name>.wav`
+  (e.g. "wooden barn door creaking slowly in wind", "ice cracking under a boot on a frozen lake", "distant church bell, one strike,
+  long decay"; see `earshot sounds` for the catalogue) and check each with `earshot match <file> "<description>"`. Use them in a
+  line's `sfx` list by file name (["barn-door", 1.2]): the builder loads `sfx/<name>.wav` for any name that is not built in
+  (boom, hit, heart, creak, step, slam, riser, ding, thud, toll). Keep the built-in "hit" on the scare beat. After the build, run
+  `earshot critique` on the final MP4 (step 4) and `earshot measure` on gemini_voice.wav. If Earshot fails to install or run,
+  use the built-in effects and say so in the report.
+- ATMOSPHERE FOOTAGE (optional, at most 1-2 clips of 1.5-3 s): public-domain or CC0/CC BY/CC BY-SA clips or photos of PLACES and
+  WEATHER only (an empty road at night, fog in trees, snow falling, an old church exterior, a dark field), from Wikimedia Commons
+  (commons.wikimedia.org, upload.wikimedia.org), archive.org (only items clearly marked Public Domain or US federal works) or NASA
+  (images-api.nasa.gov: night skies, storms), with a User-Agent header. These stories are fiction: never footage of real people,
+  real crimes, real disasters, news, TV, films or anything from YouTube, TikTok or Instagram, and never anything that suggests the
+  story really happened. Check the licence on the file's own page (Openverse does not verify licences), never CC NC/ND, credit
+  every non-public-domain file (author, licence, link) in credits.txt and in the YouTube description. Grade it into the brand look
+  (dark, desaturated, the #CBD5A0 light, grain), cut with ffmpeg, extract to `assets/<name>/` frames and draw it as that line's
+  background. Never in the hook. If nothing with a clear licence fits, skip it.
+- Do not commit rendered frames, downloaded assets or sfx .wav files; commit the .py scripts, story.json, scene.html and credits.txt.
+
 ## 4. Build
 ```
 python3 after-lights-out/tools/build_horror.py after-lights-out/stories/<dir>     # STORY_TEST_FRAMES=1 first for a quick preview
@@ -101,7 +138,7 @@ python3 after-lights-out/tools/preview.py <story dir> <times...>                
   Never print, log or commit the key.
 - Full render takes 20-25 minutes. Run it in the background (nohup) and poll; it resumes and skips finished frames.
 - Then: `python3 after-lights-out/tools/finish.py <story dir> after-lights-out/videos <date>-<slug>` (adds the bulb-goes-out ending and the cover frame).
-- CHECK before anything is scheduled: look at 6+ frames (no overlapping or cut-off text, nothing spoils the twist in the hook, captions readable),
+- CHECK before anything is scheduled: look at 6+ frames, including one from each 3D shot and footage clip (no overlapping or cut-off text, nothing spoils the twist in the hook, captions readable), run `earshot critique` on the final MP4 (fix clipping, dead air at the start, or effects loud enough to bury the voice),
   loudness about -14 to -16 LUFS (`ffmpeg -i f.mp4 -af ebur128 -f null -`), duration under 90 s. Fix problems first. If you cannot get a good video, do NOT schedule; log it in posted.md.
 
 ## 5. Push
