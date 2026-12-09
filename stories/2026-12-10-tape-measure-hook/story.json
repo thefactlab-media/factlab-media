@@ -1,0 +1,209 @@
+{
+ "file_name": "tape-measure-hook",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.38,
+ "start": 0.15,
+ "gemini_voice": "Iapetus",
+ "gemini_style": "A clear, friendly explainer with a steady pace, curious on the opening, a small pause before the answer, and slower on the reveal line.",
+ "lines": [
+  {
+   "say": "Your tape measure is loose on purpose.",
+   "cap": "Your tape measure is [loose on purpose]",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "Tighten it, and it's off by a sixteenth of an inch.",
+   "cap": "Tighten it and it's off by [1/16 of an inch]",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ],
+    [
+     "sfx/whoosh.wav",
+     0.05,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "That metal hook at the end wiggles. Most people think it's broken.",
+   "cap": "That metal hook [wiggles] most people think it's [broken]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ],
+    [
+     "sfx/clack.wav",
+     0.7,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "Why have a hook at all? So one person can measure alone. It grabs the edge for you.",
+   "cap": "Why a hook? So [one person] can measure [alone]",
+   "sfx": [
+    [
+     "sfx/clink.wav",
+     1.8,
+     0.4
+    ],
+    [
+     "sfx/clink.wav",
+     2.8,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "It's held on by rivets, sitting in slots that are slightly too long.",
+   "cap": "Held by [rivets] in slots that are slightly [too long]"
+  },
+  {
+   "say": "The slack is about one sixteenth of an inch. About two credit cards thick.",
+   "cap": "The slack is [1/16 inch] about [2 credit cards] thick",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.5,
+     0.45
+    ],
+    [
+     "sfx/clink.wav",
+     2.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Here's the catch. The hook is metal, so it has a thickness of its own.",
+   "cap": "Here's the catch the hook has a [thickness] of its own"
+  },
+  {
+   "say": "Measuring a board? You hook the edge and pull. The hook slides out.",
+   "cap": "Measuring a board? You pull and the hook slides [out]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.9,
+     0.55
+    ]
+   ]
+  },
+  {
+   "say": "Measuring a window frame? You push the tape to the wall. The hook slides in.",
+   "cap": "Measuring a window? You push and the hook slides [in]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     1.0,
+     0.55
+    ]
+   ]
+  },
+  {
+   "say": "So how can a loose hook be more accurate than a tight one?",
+   "cap": "So how can a [loose hook] beat a [tight one]?",
+   "sfx": [
+    [
+     "sfx/whoosh.wav",
+     0.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "Both times, it slides exactly its own thickness. So zero lands right on the edge.",
+   "cap": "Both times it slides exactly its [own thickness] so zero lands [right on the edge]",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ],
+    [
+     "sfx/clack.wav",
+     1.0,
+     0.55
+    ],
+    [
+     "sfx/clack.wav",
+     2.3,
+     0.55
+    ],
+    [
+     "sfx/clack.wav",
+     3.8,
+     0.55
+    ]
+   ]
+  },
+  {
+   "say": "A tight hook is right for one job, and off by a sixteenth on the other.",
+   "cap": "A tight hook is right for [one job] and [1/16 off] on the other",
+   "sfx": [
+    [
+     "sfx/clink.wav",
+     0.5,
+     0.4
+    ],
+    [
+     "sfx/clink.wav",
+     1.1,
+     0.4
+    ],
+    [
+     "sfx/clink.wav",
+     1.8,
+     0.4
+    ],
+    [
+     "sfx/buzz.wav",
+     2.5,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "Ever tried to tighten yours?",
+   "cap": "Ever tried to [tighten] yours?",
+   "sfx": [
+    [
+     "sfx/clink.wav",
+     0.1,
+     0.4
+    ],
+    [
+     "sfx/clink.wav",
+     0.3,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "Small detail. Big difference.",
+   "cap": "Small detail [Big difference]",
+   "sfx": [
+    [
+     "sfx/twinkle.wav",
+     0.55,
+     0.4
+    ]
+   ]
+  }
+ ],
+ "music": {
+  "mood": "curious",
+  "hit_line": 10,
+  "calm_from": 11,
+  "seed": 1868
+ }
+}

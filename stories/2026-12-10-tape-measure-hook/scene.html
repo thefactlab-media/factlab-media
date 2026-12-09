@@ -1,0 +1,225 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('file:///usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf');}
+@font-face{font-family:Mono;src:url('file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf');}
+*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#E7CB98;position:relative}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none;object-fit:cover}
+svg{position:absolute;left:0;top:0}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}.m{font-family:Mono,monospace;font-weight:700}
+</style></head><body>
+<img id="bg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.003 0.07" numOctaves="4" seed="7"/><feColorMatrix values="0 0 0 0 .42  0 0 0 0 .27  0 0 0 0 .12  0 0 0 1.5 -.55"/></filter>
+ <radialGradient id="vign" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#3B2410" stop-opacity="0"/><stop offset="1" stop-color="#3B2410" stop-opacity=".38"/></radialGradient>
+ <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#2B2622" stroke-width="2" opacity=".35"/></pattern>
+ <pattern id="hatch2" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="18" stroke="#2B2622" stroke-width="2" opacity=".28"/></pattern>
+</defs>
+<g id="base"><rect width="1080" height="1920" filter="url(#grain)" opacity=".55"/>
+ <g id="ruler" opacity=".55"></g><rect width="1080" height="1920" fill="url(#vign)"/></g>
+<g id="world"></g>
+<g id="top"></g>
+<g id="cap"><text id="capt" x="540" y="1275" text-anchor="middle" font-size="80" fill="#FFF6E2" stroke="#2B2622" stroke-width="16" paint-order="stroke" letter-spacing="1"></text></g>
+<g id="ui"></g>
+</svg>
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
+const eio=x=>{x=cl(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2},eo=x=>1-Math.pow(1-cl(x),3),ei=x=>Math.pow(cl(x),2.2);
+const eob=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// look: carpenter's pine workbench, pencil layout lines, tape yellow, steel, carpenter red
+const GR='#2B2622',PINE='#E7CB98',WOOD='#C99E62',WOODD='#9C7440',YEL='#F6C418',STEEL='#B7BFC8',STEELD='#6B7480',CR='#FFF6E2',OR='#FF6A1A',RD='#C7372F',GRN='#3E9B5B',CARD='#FBF1D9',SLOT='#2E2118',PLASTER='#D8D2C4';
+const L=D.lines, TOTAL=L[L.length-1][1]+1.6;
+const T_=(x,y,txt,sz,col=CR,anc='middle',cls='',extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" ${extra}>${txt}</text>`;
+const TS=(x,y,txt,sz,col=CR,anc='middle',cls='',sw=12,extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" stroke="${GR}" stroke-width="${sw}" paint-order="stroke" stroke-linejoin="round" ${extra}>${txt}</text>`;
+function fit(txt,sz,maxw,ratio){return Math.min(sz,maxw/(txt.length*ratio));}
+const BOX={y:'#F2C14E',g:'#7BC47F',r:'#E5533D'};
+function headline(k1,k2,a=1,kind='y',y=228){ if(a<=0) return '';
+ const s1=fit(k1,54,940,.64), s2=fit(k2,70,880,.66), w=Math.min(960,k2.length*s2*.66+70), dy=(1-eo(a))*30;
+ return `<g opacity="${eo(a)}" transform="translate(0 ${dy})">`+TS(540,y,k1,s1,CR,'middle','',12,'letter-spacing="3"')
+  +`<rect x="${540-w/2}" y="${y+22}" width="${w}" height="${s2+34}" rx="18" fill="${BOX[kind]}" stroke="${GR}" stroke-width="6"/>`+T_(540,y+22+s2+4,k2,s2,GR,'middle','','letter-spacing="1"')+'</g>';}
+function tag(cx,cy,txt,a=1,sz=30,col=CARD,tcol=GR,rot=0){ if(a<=0) return '';
+ const w=Math.min(1000,txt.length*sz*.68+50),h=sz*1.75;
+ return `<g opacity="${eo(a)}" transform="translate(${cx} ${cy}) rotate(${rot}) scale(${.85+.15*eob(a)}) translate(${-cx} ${-cy})">
+ <rect x="${cx-w/2+5}" y="${cy-h/2+6}" width="${w}" height="${h}" rx="10" fill="${GR}" opacity=".35"/>
+ <rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="10" fill="${col}" stroke="${GR}" stroke-width="4"/>`+T_(cx,cy+sz*.35,txt,sz,tcol,'middle','m')+'</g>';}
+function mark(){ return `<g transform="translate(905 1852)"><rect x="-130" y="-30" width="260" height="60" rx="10" fill="${CARD}" stroke="${GR}" stroke-width="4" transform="rotate(-2)"/>`
+ +`<path d="M-108 8 h22 v-24 h8" fill="none" stroke="${GR}" stroke-width="5" stroke-linejoin="round"/>`+T_(14,9,'FORGELORE',26,GR,'middle','m','letter-spacing="4"')+'</g>';}
+function progress(t){const p=cl(t/TOTAL);return `<rect x="0" y="0" width="1080" height="10" fill="${GR}" fill-opacity=".45"/><rect x="0" y="0" width="${1080*p}" height="10" fill="${OR}"/>`;}
+const arrow=(x1,y1,x2,y2,col=OR,w=8)=>{const a=Math.atan2(y2-y1,x2-x1),h=22;return `<line x1="${x1}" y1="${y1}" x2="${x2-Math.cos(a)*h*.6}" y2="${y2-Math.sin(a)*h*.6}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2} ${y2} L${x2-Math.cos(a-.45)*h} ${y2-Math.sin(a-.45)*h} L${x2-Math.cos(a+.45)*h} ${y2-Math.sin(a+.45)*h} Z" fill="${col}"/>`;};
+const check=(x,y,s=1,col=GRN)=>`<path d="M${x-20*s} ${y} l${17*s} ${19*s} l${34*s} ${-40*s}" stroke="${col}" stroke-width="${9*s}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const cross=(x,y,s=1,col=RD)=>`<path d="M${x-20*s} ${y-20*s} L${x+20*s} ${y+20*s} M${x+20*s} ${y-20*s} L${x-20*s} ${y+20*s}" stroke="${col}" stroke-width="${9*s}" stroke-linecap="round"/>`;
+// the cutaway of the hook (side view, NOT to scale): bx = blade end, by = blade top, T = px per 1/16 in, s = 0 pushed in .. 1 pulled out
+function xsec(o){
+ const T=o.T||60,s=o.s,bx=o.bx,by=o.by,bt=Math.max(8,T*.16),xi=bx+s*T,tabL=T*5.2,lipH=T*3.1,r=T*.37;let g='';
+ // surface the tape sits on
+ if(o.board){const ex=xi;g+=`<rect x="${ex-760}" y="${by+bt}" width="760" height="${T*2.8}" fill="${WOOD}" stroke="${GR}" stroke-width="4"/><rect x="${ex-760}" y="${by+bt}" width="760" height="${T*2.8}" fill="url(#hatch2)"/>`;
+   for(let k=0;k<4;k++) g+=`<path d="M${ex-700+k*40} ${by+bt+T*(.5+k*.6)} h${420-k*30}" stroke="${WOODD}" stroke-width="3" fill="none" opacity=".7"/>`;}
+ if(o.wall){const wx=xi+T;g+=`<rect x="${bx-760}" y="${by+bt}" width="${wx-bx+760}" height="${T*1.2}" fill="${WOOD}" stroke="${GR}" stroke-width="4"/>`
+   +`<rect x="${wx}" y="${by-T-120}" width="420" height="${T*5.4}" fill="${PLASTER}" stroke="${GR}" stroke-width="4"/><rect x="${wx}" y="${by-T-120}" width="420" height="${T*5.4}" fill="url(#hatch)"/>`;}
+ // blade (yellow) + printed marks
+ g+=`<rect x="${bx-700}" y="${by}" width="700" height="${bt}" fill="${YEL}" stroke="${GR}" stroke-width="3"/>`;
+ for(let k=0;k<12;k++){const x=bx-k*T;g+=`<line x1="${x}" y1="${by-6}" x2="${x}" y2="${by-(k%4==0?26:14)}" stroke="${GR}" stroke-width="3"/>`;}
+ // slot gaps, tab, lip
+ g+=`<rect x="${xi-tabL}" y="${by-T}" width="${tabL+T}" height="${T}" fill="${STEEL}" stroke="${GR}" stroke-width="4"/><rect x="${xi-tabL}" y="${by-T}" width="${tabL+T}" height="${T}" fill="url(#hatch)"/>`;
+ g+=`<rect x="${xi}" y="${by-T}" width="${T}" height="${lipH+T}" fill="${o.lipCol||STEEL}" stroke="${GR}" stroke-width="4"/><rect x="${xi}" y="${by-T}" width="${T}" height="${lipH+T}" fill="url(#hatch)"/>`;
+ for(const d of [T*2.0,T*4.0]){const rx=bx-d;
+  g+=`<rect x="${rx-r-(1-s)*T}" y="${by-T+3}" width="${2*r+T}" height="${T-3}" fill="${SLOT}"/>`
+   +`<rect x="${rx-r}" y="${by-T-4}" width="${2*r}" height="${T+bt+12}" fill="${STEELD}" stroke="${GR}" stroke-width="3"/>`
+   +`<path d="M${rx-r*1.8} ${by-T} v${-T*.18} q${r*1.8} ${-T*.4} ${r*3.6} 0 v${T*.18} Z" fill="${STEELD}" stroke="${GR}" stroke-width="4"/>`
+   +`<rect x="${rx-r*1.5}" y="${by+bt+2}" width="${r*3}" height="${T*.2}" rx="4" fill="${STEELD}" stroke="${GR}" stroke-width="3"/>`;}
+ if(o.zero!==false){const zx=bx+T;g+=`<line x1="${zx}" y1="${by-T-110}" x2="${zx}" y2="${by+lipH+40}" stroke="${RD}" stroke-width="5" stroke-dasharray="14 10"/>`+T_(zx,by-T-125,'ZERO',28,RD,'middle','m');}
+ return g;}
+function dimGap(bx,by,T,s,a=1,txt='1/16 IN'){ if(a<=0||s<.02) return '';const xi=bx+s*T,y=by+T*3.3;
+ return `<g opacity="${eo(a)}">`+`<rect x="${bx}" y="${by+10}" width="${xi-bx}" height="${T*3.1}" fill="${OR}" opacity=".45"/>`+arrow(xi+70,y,xi,y,OR,6)+arrow(bx-70,y,bx,y,OR,6)
+  +T_(bx+(xi-bx)/2,y+56,txt,40,GR,'middle','m')+'</g>';}
+// pale pencil-ruler down the left edge
+(function(){let s='';for(let y=40;y<1900;y+=24){const long=((y-40)/24)%5==0;s+=`<line x1="0" y1="${y}" x2="${long?46:26}" y2="${y}" stroke="${GR}" stroke-width="3"/>`;}$('ruler').innerHTML=s;})();
+const pad=n=>String(n).padStart(4,'0');
+let curBg='';
+function setBg(src){const im=$('bg');if(!src){im.style.display='none';return null;}im.style.display='block';if(src===curBg) return null;curBg=src;im.src=src;return im.decode().catch(()=>{});}
+function flash(lt,d=.12){return lt<d?`<rect width="1080" height="1920" fill="#fff" opacity="${1-lt/d}"/>`:'';}
+const KEYS=[[0,0],[0.5,0],[1.1,1],[1.8,1],[2.4,0],[3.2,0],[3.9,1],[7.5,1]];
+function slide3d(lt){for(let k=0;k<KEYS.length-1;k++){const [a,va]=KEYS[k],[b,vb]=KEYS[k+1];if(lt<=b) return lerp(va,vb,eio((lt-a)/(b-a)));}return 1;}
+function tapeBig(x0,y0,s,shake){ // the tape and its hook seen from the side, big
+ let g=`<rect x="${x0}" y="${y0}" width="330" height="250" rx="46" fill="${YEL}" stroke="${GR}" stroke-width="7"/><rect x="${x0+30}" y="${y0+34}" width="150" height="100" rx="14" fill="${CARD}" stroke="${GR}" stroke-width="5"/>`
+  +`<rect x="${x0+236}" y="${y0+30}" width="62" height="30" rx="8" fill="${GR}"/><rect x="${x0+236}" y="${y0+190}" width="62" height="30" rx="8" fill="${GR}"/>`;
+ const bx=x0+330,by=y0+96,ex=bx+420;
+ g+=`<rect x="${bx}" y="${by}" width="${ex-bx}" height="26" fill="${YEL}" stroke="${GR}" stroke-width="5"/>`;
+ for(let x=bx+20;x<ex-30;x+=14) g+=`<line x1="${x}" y1="${by}" x2="${x}" y2="${by-((x-bx)%56<14?22:11)}" stroke="${GR}" stroke-width="3"/>`;
+ g+=`<g transform="translate(${shake} 0)"><rect x="${ex-70}" y="${by-14}" width="70" height="14" fill="${STEEL}" stroke="${GR}" stroke-width="4"/><rect x="${ex}" y="${by-14}" width="18" height="${150}" fill="${STEEL}" stroke="${GR}" stroke-width="4"/><rect x="${ex}" y="${by-14}" width="18" height="150" fill="url(#hatch)"/></g>`;
+ return {g,ex,by};}
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.2) return i; return 0;}
+function draw(t){
+ const i=seg(t), lt=Math.max(0,t-L[i][0]), dur=L[i][1]-L[i][0], p=cl(lt/dur);
+ let w='', top='', bg=null, tint=0;
+ const BX=540, BY=790; // shared origin of the cutaway so the zero line stays put from line to line
+ if(i===0){ // HOOK: the tape, its hook rattling, play counting up (no explanation yet)
+  const sh=Math.sin(t*26)*8*(0.6+0.4*Math.min(1,t)), tp=tapeBig(110,780,0,sh);
+  w+=`<g transform="translate(-70 -250) scale(1.22)">`+tp.g+arrow(tp.ex-30,tp.by-150,tp.ex-110,tp.by-150,OR,10)+arrow(tp.ex+50,tp.by-150,tp.ex+130,tp.by-150,OR,10)+'</g>';
+  const a=.55+.45*Math.sin(t*13);
+  const val=(0.0625*(0.16+0.84*eio(t/2.6))).toFixed(4);
+  w+=`<g transform="translate(580 960)"><rect width="400" height="150" fill="${GR}" fill-opacity=".88" stroke="${OR}" stroke-width="4"/>`+T_(200,36,'HOOK PLAY',24,CR,'middle','m','letter-spacing="3"')+T_(200,112,val+' IN',58,OR,'middle','m')+'</g>';
+  w+=`<g opacity="${.5+.5*Math.round(a)}">`+tag(250,1105,'LOOSE?',1,40,'#E5533D',CR,-3)+'</g>';
+  top+=TS(540,214,'YOUR TAPE MEASURE IS',fit('YOUR TAPE MEASURE IS',66,960,.6),CR,'middle','',14,'letter-spacing="2"')
+     +TS(540,370,'LOOSE ON PURPOSE',fit('LOOSE ON PURPOSE',150,960,.66),OR,'middle','a',16,'letter-spacing="3"');
+ }
+ if(i===1){ // two lines 1/16 apart under a loupe
+  const a=eo(lt/.35);
+  w+=flash(lt)+`<rect x="70" y="730" width="940" height="170" fill="${WOOD}" stroke="${GR}" stroke-width="5"/><rect x="70" y="730" width="940" height="170" fill="url(#hatch2)"/>`;
+  w+=`<line x1="534" y1="710" x2="534" y2="920" stroke="${GR}" stroke-width="3"/><line x1="539" y1="710" x2="539" y2="920" stroke="${RD}" stroke-width="3"/>`;
+  const cx=540,cy=840,rr=215,k=eo((lt-.25)/.5);
+  w+=`<g opacity="${eo(lt/.3)}"><clipPath id="lp"><circle cx="${cx}" cy="${cy}" r="${rr}"/></clipPath><circle cx="${cx}" cy="${cy}" r="${rr}" fill="${WOOD}"/><g clip-path="url(#lp)"><rect x="${cx-rr}" y="${cy-rr}" width="${2*rr}" height="${2*rr}" fill="url(#hatch2)"/>`
+    +`<line x1="${cx-90}" y1="${cy-rr}" x2="${cx-90}" y2="${cy+rr}" stroke="${GR}" stroke-width="7"/><line x1="${cx+90}" y1="${cy-rr}" x2="${cx+90}" y2="${cy+rr}" stroke="${RD}" stroke-width="7"/></g>`
+    +`<circle cx="${cx}" cy="${cy}" r="${rr}" fill="none" stroke="${GR}" stroke-width="14"/><line x1="${cx+rr*.7}" y1="${cy+rr*.7}" x2="${cx+rr*1.2}" y2="${cy+rr*1.2}" stroke="${GR}" stroke-width="26" stroke-linecap="round"/></g>`;
+  w+=`<g opacity="${k}">`+arrow(cx-18,cy,cx-90,cy,OR,7)+arrow(cx+18,cy,cx+90,cy,OR,7)+T_(cx,cy+6,'1/16',44,GR,'middle','m')+'</g>';
+  w+=tag(300,540,'WHAT YOU MEANT',cl((lt-.6)/.3),32,CARD,GR,-3)+tag(790,540,'WHAT YOU CUT',cl((lt-.9)/.3),32,'#F4C7BE',GR,3);
+  top+=headline('TIGHTEN THE HOOK','OFF BY 1/16 INCH',a,'r');
+ }
+ if(i===2){ // wiggle: most people think it's broken
+  const sh=Math.sin(t*20)*8, tp=tapeBig(110,800,0,sh); w+=`<g transform="translate(-60 -230) scale(1.18)">`+tp.g+arrow(tp.ex-30,tp.by-170,tp.ex-110,tp.by-170,OR,10)+arrow(tp.ex+50,tp.by-170,tp.ex+130,tp.by-170,OR,10)+'</g>';
+  const b=eob((lt-.9)/.4);
+  w+=`<g transform="translate(790 560) scale(${b}) translate(-790 -560)"><path d="M590 480 h400 a24 24 0 0 1 24 24 v110 a24 24 0 0 1 -24 24 h-250 l-40 50 l5 -50 h-115 a24 24 0 0 1 -24 -24 v-110 a24 24 0 0 1 24 -24 Z" fill="${CARD}" stroke="${GR}" stroke-width="6"/>`+T_(790,578,'"IT\'S BROKEN"',44,GR,'middle','m')+'</g>';
+  if(lt>2.0) w+=`<g transform="translate(790 570) scale(${eob((lt-2)/.3)*2.2})" opacity=".9">${cross(0,0,1.6)}</g>`;
+  w+=tag(540,1000,'LOOSE HOOK, SLOPPY FIX?',cl((lt-.3)/.3),34,CARD,GR,-2);
+  top+=headline('THE HOOK AT THE END','MOST THINK IT\'S BROKEN',eo(lt/.35),'y');
+ }
+ if(i===3){ // why a hook at all: it grabs the edge so one person can measure alone
+  const a=eo(lt/.4), ex=640;
+  w+=`<g transform="translate(540 900) scale(1.15) translate(-540 -900) translate(0 -90)"><rect x="120" y="940" width="${ex-120}" height="190" fill="${WOOD}" stroke="${GR}" stroke-width="5"/><rect x="120" y="940" width="${ex-120}" height="190" fill="url(#hatch2)"/>`
+   +`<rect x="150" y="900" width="${ex+60-150}" height="30" fill="${YEL}" stroke="${GR}" stroke-width="5"/><rect x="${ex}" y="880" width="24" height="170" fill="${STEEL}" stroke="${GR}" stroke-width="5"/><rect x="${ex}" y="880" width="24" height="170" fill="url(#hatch)"/>`;
+  w+=`<rect x="150" y="700" width="330" height="170" rx="40" fill="${YEL}" stroke="${GR}" stroke-width="6"/>`;
+  const p2=eo((lt-.5)/.5); w+=arrow(ex+190,980,ex+20,980,OR,10)+'</g>';
+  w+=tag(420,1130,'THE HOOK GRABS THE EDGE',cl((lt-.6)/.3),34);
+  const c1=cl((lt-1.7)/.4),c2=cl((lt-2.7)/.4);
+  w+=`<g transform="translate(760 600)" opacity="${eo(c1)}"><rect x="-190" y="-48" width="380" height="96" rx="48" fill="${CARD}" stroke="${GR}" stroke-width="5"/>`+T_(-20,12,'ONE PERSON',34,GR,'middle','m')+`<g transform="translate(130 0)">${check(0,0,.9)}</g></g>`;
+  w+=`<g transform="translate(760 700)" opacity="${eo(c2)*.8}"><rect x="-190" y="-40" width="380" height="80" rx="40" fill="none" stroke="${GR}" stroke-width="4" stroke-dasharray="10 8"/>`+T_(-20,10,'NO HELPER',30,GR,'middle','m')+`</g>`;
+  top+=headline('WHY A HOOK AT ALL?','MEASURE ALONE',a,'y');
+ }
+ if(i===4||i===5||i===6){ // the cutaway: rivets in slots, the slack, the thickness
+  let s=(i===4)?.5+.5*Math.sin(t*5.5):(i===5?eio((lt-.2)/.8):1);
+  if(i===6) s=1;
+  const T=84, bx=BX+60, by=BY+40;
+  w+=`<g transform="translate(0 0)">`+xsec({bx,by,T,s,zero:i===6,lipCol:i===6?'#FFB074':STEEL})+'</g>';
+  if(i===4){ w+=tag(bx-380,by-T-170,'RIVET',cl((lt-.5)/.3),34,CARD,GR,-3)+`<line x1="${bx-330}" y1="${by-T-140}" x2="${bx-T*2}" y2="${by-T-40}" stroke="${GR}" stroke-width="4"/>`;
+    w+=tag(bx-140,by+T*3.5,'SLOT, A BIT TOO LONG',cl((lt-1.4)/.3),32,CARD,GR,2);
+    w+=tag(bx+T+150,by+T*2.2,'HOOK',cl((lt-2.2)/.3),34,CARD,GR,3);
+    w+=tag(540,480,'CUTAWAY, NOT TO SCALE',cl((lt-.2)/.3),26,'#E7DCC0',GR);}
+  if(i===5){ w+=dimGap(bx,by,T,s,cl((lt-.9)/.3),'1/16 IN');
+    const c=cl((lt-2.2)/.4),cx=925,cy=by+T*.9; // two credit cards edge-on
+    w+=`<g opacity="${eo(c)}" transform="translate(0 ${(1-eo(c))*30})"><rect x="${cx-130}" y="${cy-T*.46}" width="260" height="${T*.46}" rx="6" fill="#7BA7D8" stroke="${GR}" stroke-width="4"/><rect x="${cx-130}" y="${cy}" width="260" height="${T*.46}" rx="6" fill="#E5A28A" stroke="${GR}" stroke-width="4"/>`
+      +`<path d="M${cx+145} ${cy-T*.46} q18 ${T*.46} 0 ${T*.92}" fill="none" stroke="${OR}" stroke-width="6"/>`+T_(cx,cy+T*1.4,'2 CARDS',34,GR,'middle','m')+'</g>';}
+  if(i===6){ w+=dimGap(bx,by,T,1,1,'');
+    w+=`<g opacity="${eo((lt-.3)/.3)}">`+arrow(800,by+T*1.6,bx+T*2+8,by+T*1.6,OR,6)+'</g>'+tag(930,by+T*1.6,'1/16 IN THICK',cl((lt-.4)/.3),26,CARD,GR,2);
+    w+=tag(bx+T+130,by-T-185,'ZERO MARK',cl((lt-1.4)/.3),28,'#F4C7BE',GR);}
+  top+=i===4?headline('HELD ON BY','RIVETS IN SLOTS',eo(lt/.35),'y'):i===5?headline('THE SLACK','ABOUT 1/16 INCH',eo(lt/.35),'y'):headline('HERE\'S THE CATCH','THE HOOK HAS THICKNESS',eo(lt/.35),'r');
+ }
+ if(i===7){ // outside job: pull, hook slides out, board end lands on the zero line
+  const s=eio((lt-.4)/1.1), T=84, bx=BX+60, by=BY+40, mis=(1-s);
+  w+=xsec({bx,by,T,s,board:true});
+  w+=arrow(bx+T+150,by-T-60,bx+T+330,by-T-60,OR,12)+tag(bx+T+240,by-T-130,'PULL',1,34,CARD,GR);
+  if(mis>.05) w+=`<g opacity="${cl(mis*2)}">`+tag(bx-110,by+T*3.5,'OFF BY 1/16',1,32,'#F4C7BE',GR)+'</g>'; else w+=`<g transform="translate(${bx+T},${by+T*3.5})">${check(0,0,1.3)}</g>`;
+  w+=tag(540,480,'OUTSIDE JOB: BOARD END = ZERO',cl((lt-1.4)/.3),30);
+  top+=headline('MEASURING A BOARD','THE HOOK SLIDES OUT',eo(lt/.35),'y');
+ }
+ if(i===8){ // inside job: push to the wall, hook slides in
+  const s=1-eio((lt-.5)/1.1), T=84, bx=BX+60, by=BY+40, mis=s;
+  w+=xsec({bx,by,T,s,wall:true});
+  w+=arrow(bx-420,by-T-60,bx-200,by-T-60,OR,12)+tag(bx-310,by-T-130,'PUSH',1,34,CARD,GR);
+  if(mis>.05) w+=`<g opacity="${cl(mis*2)}">`+tag(bx-110,by+T*3.5,'OFF BY 1/16',1,32,'#F4C7BE',GR)+'</g>'; else w+=`<g transform="translate(${bx+T},${by+T*3.5})">${check(0,0,1.3)}</g>`;
+  w+=tag(540,480,'INSIDE JOB: WALL FACE = ZERO',cl((lt-1.6)/.3),30);
+  top+=headline('MEASURING A WINDOW','THE HOOK SLIDES IN',eo(lt/.35),'y');
+ }
+ if(i===9){ // re-hook: loose vs tight
+  tint=.14;
+  const wig=.5+.5*Math.sin(t*9);
+  const panel=(cx,lab,s,col)=>`<g transform="translate(${cx} 0)"><rect x="-245" y="560" width="490" height="540" rx="20" fill="${CARD}" stroke="${GR}" stroke-width="6"/>`+T_(0,640,lab,40,GR,'middle','m')
+    +`<g transform="translate(-70 480) scale(.55)" >${xsec({bx:250,by:700,T:84,s,zero:false})}</g></g>`;
+  w+=panel(280,'LOOSE',wig,0)+panel(800,'TIGHT',1,0);
+  const q=eob((lt-.5)/.4);
+  w+=`<g transform="translate(540 830) scale(${q}) rotate(${Math.sin(t*6)*6})"><circle r="74" fill="${OR}" stroke="${GR}" stroke-width="7"/>`+T_(0,32,'?',104,GR,'middle','a')+'</g>';
+  top+=headline('BUT HOW?','LOOSE BEATS TIGHT?',eo(lt/.35),'r');
+ }
+ if(i===10){ // REVEAL: the 3D macro of the hook sliding its own thickness
+  const f=Math.min(170,Math.floor(lt*24)+1); bg=setBg(`shots/hook/f${pad(f)}.png`);
+  const s=slide3d(lt);
+  w+=flash(lt,.18);
+  top+=headline('THE ANSWER','IT SLIDES ITS OWN THICKNESS',eo((lt-.1)/.35),'g');
+  const out=s>.5;
+  w+=tag(540,1030,out?'PULLED OUT: ZERO AT THE INNER FACE':'PUSHED IN: ZERO AT THE OUTER FACE',cl((lt-.3)/.3),26,CARD,GR);
+  w+=tag(540,1110,'SLIDE = 1/16 IN = HOOK THICKNESS',cl((lt-1.4)/.3),26,'#CBE8C4',GR);
+ }
+ if(i===11){ // tight vs loose, proof boxes
+  const card=(cx,lab,rows)=>`<g transform="translate(${cx} 0)"><rect x="-245" y="520" width="490" height="640" rx="20" fill="${CARD}" stroke="${GR}" stroke-width="6"/>`+T_(0,600,lab,40,GR,'middle','m')
+   +rows.map((r,k)=>{const on=cl((lt-r[2])/.3);if(on<=0) return '';return `<g opacity="${eo(on)}" transform="translate(0 ${760+k*170})"><rect x="-210" y="-60" width="420" height="120" rx="16" fill="${r[1]?'#CBE8C4':'#F4C7BE'}" stroke="${GR}" stroke-width="5"/>`+T_(-60,12,r[0],32,GR,'middle','m')+`<g transform="translate(150 0)">${r[1]?check(0,0,1):cross(0,0,1)}</g></g>`;}).join('')+'</g>';
+  w+=card(280,'LOOSE HOOK',[['OUTSIDE',1,.5],['INSIDE',1,1.1]])+card(800,'TIGHT HOOK',[['OUTSIDE',1,1.8],['INSIDE 1/16 OFF',0,2.4]]);
+  top+=headline('A TIGHT HOOK','RIGHT FOR ONE JOB ONLY',eo(lt/.35),'r');
+ }
+ if(i===12){ // pick a side
+  const a=eob((lt-.1)/.3),b=eob((lt-.3)/.3);
+  const btn=(cx,txt,sc,col)=>`<g transform="translate(${cx} 840) scale(${sc})"><rect x="-230" y="-120" width="460" height="240" rx="30" fill="${col}" stroke="${GR}" stroke-width="7"/>`+T_(0,-10,txt[0],44,GR,'middle','m')+T_(0,50,txt[1],44,GR,'middle','m')+'</g>';
+  w+=btn(290,['I TIGHTENED','IT'],a,'#F4C7BE')+btn(790,['I LEFT IT','LOOSE'],b,'#CBE8C4');
+  top+=headline('BE HONEST','WHICH ONE ARE YOU?',eo(lt/.3),'y');
+ }
+ if(i===13){ // end line + silent follow badge
+  const sh=Math.sin(t*16)*5*Math.max(0,1-lt/1.2), tp=tapeBig(110,940,0,sh); w+=tp.g;
+  top+=TS(540,260,'SMALL DETAIL.',104,CR,'middle','a',14,'letter-spacing="3"')+TS(540,405,'BIG DIFFERENCE.',fit('BIG DIFFERENCE.',128,980,.7),OR,'middle','a',16,'letter-spacing="3"');
+  const fb=eob(cl((lt-.5)/.35));
+  if(lt>.5) w+=`<g transform="translate(540 1520) scale(${fb})"><rect x="-290" y="-48" width="580" height="96" rx="48" fill="${OR}" stroke="${GR}" stroke-width="5"/><circle cx="-232" cy="0" r="30" fill="${CR}"/><path d="M-232 -16 V16 M-248 0 H-216" stroke="${OR}" stroke-width="7"/>`+T_(28,13,'FOLLOW FORGELORE',34,CR,'middle','')+'</g>';
+ }
+ if(tint>0) w+=`<rect width="1080" height="1920" fill="${RD}" opacity="${tint}"/>`;
+ if(i!==10) setBg(null);
+ $('base').style.display=(i===10)?'none':'block';
+ $('world').innerHTML=w; $('top').innerHTML=top;
+ $('ui').innerHTML=progress(t)+mark();
+ let c=D.caps.find(c=>t>=c[0]&&t<c[1]); if(!c&&t<D.caps[0][0]) c=D.caps[0];
+ const ce=$('capt');
+ if(c&&i!==13){ce.textContent=c[2];const k=t<D.caps[0][0]?1:eob((t-c[0])/.12);ce.setAttribute('transform',`translate(540 1275) scale(${.85+.15*k}) translate(-540 -1275)`);ce.setAttribute('fill',c[3]?OR:CR);
+  ce.removeAttribute('textLength');if(ce.getComputedTextLength()>960){ce.setAttribute('textLength',960);ce.setAttribute('lengthAdjust','spacingAndGlyphs');}}
+ else ce.textContent='';
+ return bg;
+}
+window.draw=draw;draw(0);
+</script></body></html>

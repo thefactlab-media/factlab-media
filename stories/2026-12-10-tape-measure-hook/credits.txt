@@ -1,0 +1,10 @@
+Forgelore, tape measure hook (2026-12-10)
+3D shot (line 10, Blender): Poly Haven CC0 assets, no credit required:
+  HDRI brown_photostudio_02 (https://polyhaven.com/a/brown_photostudio_02)
+  texture brown_planks_03 (https://polyhaven.com/a/brown_planks_03)
+The tape blade, hook, rivets and marks are modelled and drawn for this video (shots/hook.py, shots/blade_tex.py).
+No OpenStreetMap data, no real footage or photos, no logos used.
+Music: composed for this video with tools/music/compose.py (GeneralUser GS SoundFont, free for commercial use).
+Sound effects: made with Earshot (https://github.com/Leonxlnx/earshot).
+Voice: Gemini text-to-speech, voice Iapetus.
+Sources for the facts: Mental Floss "Why are the ends of measuring tapes so loose?"; Fine Woodworking "Does Your Tape Measure Up?" (rivet holes wear); Fine Homebuilding; Home Depot, How to read a tape measure.
