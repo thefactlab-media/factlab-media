@@ -1,14 +1,18 @@
 # Wait, What If?: routine
 
-Goal: every day, make ONE new funny-but-true "what if" Short (35-45 s, vertical 1080x1920), push it to this repo,
+Goal: every day, make ONE new funny-but-true "what if" Short (40-50 s, vertical 1080x1920), push it to this repo,
 and schedule it in Buffer for the next free day at 6:30 PM America/Toronto. Never publish
 immediately (no shareNow, no publishPostNow); always schedule, so the owner can watch, edit or delete it in Buffer
 first. The Buffer channel is "Wait, What If?", channel id `6b183d535ead0a865d5c9f48` (organization `6b149bb01b96fdd2e6db47ae`); never post, draft or change anything on any
 other Buffer channel. Everything lives in this folder: `what-if/`. Keep the channel anonymous: never mention the
 owner's name, job or workplace.
 
-The format: a silly question with a real answer. The hook makes people need the answer; the facts are true and
-checked; the jokes come from the situation, the drawings and the sound effects, never from made-up facts.
+The format: a silly (often gross) question with a real answer. The hook makes people need the answer; every video
+carries AT LEAST 3 real science facts, each checked, one per beat; the jokes come from the situation, the drawings
+and the sound effects, never from made-up facts. The owner prefers silly and gross-out topics to serious ones, and
+wants the categories mixed: never the same category two days in a row. NO STOCK FOOTAGE, ever (no video clips of any
+kind): everything moving is drawn in scene.html or rendered in Blender; free pictures and sounds come from the free
+libraries in section 4.
 
 ## 0. Setup
 - Work in a clone of this repo (shallow is fine). `pip install --break-system-packages kokoro-onnx soundfile playwright pillow numpy`.
@@ -21,23 +25,27 @@ checked; the jokes come from the situation, the drawings and the sound effects, 
   Find the earliest day D, starting tomorrow (America/Toronto), with no post at 18:30 Toronto time. If the next 3 days already have
   posts, stop and say so. The Buffer organization allows only 10 scheduled posts in total across all channels: never schedule
   more than one post ahead for this channel.
-- Open `topics.md` and take the FIRST line starting with "- [ ]" (any section; prefer a different section from the previous video).
+- Open `topics.md` and take the FIRST line in "## Queue" starting with "- [ ]". Each line starts with its category tag
+  ([gross], [body], [animals], [space], [earth], [food], [daily], [vanish]). If that tag is the same as the category of the
+  last row in `posted.md`, take the next unchecked line with a different tag instead (never two of a kind in a row).
   If research shows its answer is false or can't be confirmed, tick it "- [x] YYYY-MM-DD skipped (unconfirmed)" and take the next.
-  If fewer than 8 unchecked topics are left, add 10 new ones in the same style at the end of the right sections (funny question,
-  hook, real payoff), and say so in the report.
+  If fewer than 8 unchecked topics are left, add 10 new ones in the same style at the end of the queue (mostly [gross] and
+  silly ones, mixed categories, each with a hook and a real science fact), and say so in the report.
 
 ## 2. Research (short, but every fact checked)
-- 2-4 focused searches. Use reliable sources (NASA, ESA, universities, museums, science journals, reputable science news,
+- 3-5 focused searches. Collect AT LEAST 3 confirmed science facts for the video (the line's "Science:" note is a starting
+  point, not a checked fact). Use reliable sources (NASA, ESA, universities, museums, science journals, reputable science news,
   Guinness World Records for records). Note the 2-3 sources for the description. Drop anything you can't confirm.
 - Never show a made-up number on screen. If you don't have a confirmed number, say it without one ("way too small to notice").
 - Keep it light: no real tragedies, no real people mocked, no dangerous dares (add "don't try this" where a viewer might).
 
-## 3. Script: 35-45 seconds, 9-11 lines
+## 3. Script: 40-50 seconds, 10-12 lines
 - Each line is 1-2 short sentences, said like a funny friend, not a teacher.
 - Structure:
   a) HOOK (line 0): the question plus a tease that stops before the answer ("It's worse than you think.", "One man actually did it.").
   b) SETUP (1-2 lines): how it works normally, on Earth or in real life.
-  c) ESCALATION (3-4 lines): what actually happens, one real fact per line, each a bit more surprising or gross.
+  c) ESCALATION (3-4 lines): what actually happens, one real science fact per line (at least 3 in the video), each a bit
+     more surprising or gross, said as a joke but true.
   d) RE-HOOK at about 60%: "But wait..." with the twist that makes them stay.
   e) PAYOFF (1-2 lines): the answer, then the funniest true detail.
   f) PUNCHLINE (last line): a short joke callback to the hook. Then the silent "+ FOLLOW FOR MORE" badge (drawn, never said).
@@ -55,10 +63,36 @@ checked; the jokes come from the situation, the drawings and the sound effects, 
   Kenney models (`kenney:mini-characters/...` for characters, space-kit, food-kit, nature-kit, city-kit, car-kit...), often
   `"transparent": true` so the 2D drawing goes around it (stars, a "BOOM!", labels). Run `--preview` once, view that ONE
   preview.png, then render in the background. If no template fits, draw it in 2D instead (never force a shot that doesn't fit).
-  No stock footage on this channel.
-- Sound effects: `python3 what-if/tools/cartoon_sfx.py <story dir>` writes fart, fart_small, fart_long, pop, boing, slide_down,
-  slide_up, ding, squeak, whoosh, tada, drumroll into sfx/ (free, made from scratch). Use 1-2 per line at most, on the joke, at
-  gain 0.3-0.55; the builder's "boom" and "riser" also work. Never let an effect cover a word.
+  NO STOCK FOOTAGE on this channel: no video clips from any library or site, ever.
+- FREE PICTURES (props, food, animals, body parts, planets, faces). Draw the main character and the scene yourself, then drop in
+  free cartoon pictures as props so every scene looks full and specific:
+  * `python3 what-if/tools/free_assets.py find-icon <words>` then `icon <set>:<name> <story>/img/<name>.svg` and draw the SVG in
+    scene.html (as an Image, scaled, bobbing/popping like the rest). Sets: openmoji (outlined, closest to the channel look,
+    CC BY-SA 4.0: credit it), fluent-emoji-flat (MIT), noto (Apache 2.0), twemoji (CC BY 4.0: credit it).
+  * People: Open Peeps hand-drawn characters (npm @dicebear/open-peeps, MIT; originals CC0) when a scene needs a crowd or a
+    second person.
+  * Openverse (api.openverse.org/v1/images/?q=...&license=cc0,by&category=illustration, with a User-Agent header) and
+    Wikimedia Commons for a specific illustration or diagram no icon set has. CC0 or CC BY only (never NC, ND or unclear),
+    check the licence on the file's own page, credit CC BY authors.
+  * Space topics: the NASA Image Library (images-api.nasa.gov, public domain) for ONE real still photo as proof (an astronaut, the
+    ISS inside), shown small in a cartoon frame with a slow zoom and a "NASA PHOTO" tag, at most about 3 s. Stills only.
+  * Kenney (CC0) and Poly Haven (CC0) through tools/blender_shots/assets.py for the 3D shot.
+- FREE SOUND EFFECTS (the jokes land on them). Use 1-2 per line at most, on the joke, at gain 0.3-0.55; the builder's "boom"
+  and "riser" also work. Never let an effect cover a word. In order of preference:
+  1. Real recorded/designed CC0 effects: `python3 what-if/tools/free_assets.py find-sfx <words>` then
+     `sfx <pack>:<id> <story>/sfx/<name>.wav`. sfxmint has cartoon boing/bonk/pop/slide whistle/splat/squeak/tiptoe, clown
+     horn, crowd laughter/ooh/groan/boo/applause, hiccup, laugh, pre-sneeze, dun-dun-dun, tada, game-show win and more;
+     fastmotion has 320 whooshes, pops, impacts, boing, bonk and womp.
+  2. Openverse audio for anything missing (fart, burp, sad trombone, record scratch, animal sounds):
+     api.openverse.org/v1/audio/?q=<words>&license=cc0,by (User-Agent header). It is rate-limited: at most 3 searches per run.
+     CC0 or CC BY only; download the file from its "url"; credit CC BY authors. If the download host is blocked, move on.
+  3. Earshot: `earshot make "<description>" -o <story>/sfx/<name>.wav` (install as in after-lights-out/DAILY_ROUTINE.md 3c),
+     checked with `earshot match`.
+  4. `python3 what-if/tools/cartoon_sfx.py <story dir>` (fart, fart_small, fart_long, pop, boing, slide_down, slide_up, ding,
+     squeak, whoosh, tada, drumroll, made from scratch) as the fallback.
+- CREDITS: write credits.txt in the story folder listing every picture and sound used (pack or source, id or link, licence), and
+  put a "Credits:" line in the YouTube description for anything CC BY or CC BY-SA (e.g. "Emoji: OpenMoji (CC BY-SA 4.0); burp
+  sound: <author> via Freesound (CC BY 4.0)").
 - Music: add {"mood": "curious", "hit_line": <the payoff line>, "calm_from": <the punchline line>, "seed": <new number>} as story.json
   "music" (use "wonder" for big space or Earth topics), and "music_gain" 0.3-0.4 so the voice stays on top.
 
@@ -79,12 +113,12 @@ python3 tools/studio/story/preview.py what-if/stories/<dir> <times>   # stills t
   view it. Fix cut-off or overlapping text, captions hidden by drawings, and anything that gives the answer away in the hook.
 - Compose the music (`python3 tools/music/compose.py <story dir>`), then the full build in the background (nohup) and poll.
 - Level the audio: `ffmpeg -i in.mp4 -af "loudnorm=I=-13.5:TP=-2:LRA=11,alimiter=limit=0.7:level=false" -ar 48000 -c:v copy out.mp4`,
-  aiming at -14 to -16 LUFS and a true peak at or below -1.5 dBTP (`-af ebur128=peak=true`). Duration under 50 s.
+  aiming at -14 to -16 LUFS and a true peak at or below -1.5 dBTP (`-af ebur128=peak=true`). Duration under 55 s.
 - If you can't get a good video, do NOT schedule; log it in posted.md and say why.
 
 ## 6. Push
 - Folder: `what-if/stories/YYYY-MM-DD-slug/` (D's date) with story.json, scene.html, music.json, shots/*.json (or .py), and
-  captions.txt (title, description, pinned-comment question, hashtags). Not vo/, vo_ext/, sfx/, frames, wav or the story's MP4
+  captions.txt (title, description, pinned-comment question, hashtags) and credits.txt. Not vo/, vo_ext/, sfx/, frames, wav or the story's MP4
   (the .gitignore skips them).
 - The final video goes to `what-if/videos/YYYY-MM-DD-slug.mp4`. In topics.md tick the topic "- [x] YYYY-MM-DD".
 - Commit as user "thefactlab-media" <thescalelab.media@gmail.com> and push to main (`git -c push.negotiate=true push origin main`;
@@ -98,10 +132,10 @@ python3 tools/studio/story/preview.py what-if/stories/<dir> <times>   # stills t
   isAiGenerated: true }. Do not use firstComment (paid plan only). If Buffer refuses, don't retry another way; report it.
 - Title: the question itself, curious and fun, under 70 characters, e.g. "What If You Farted on the Space Station?". No "#shorts".
 - Description (plain, no emojis, no em dashes): 2-3 sentences that tease the answer and use the search words, one question for the
-  comments, "Sources:" with 2-3 links, then 3-5 hashtags (#whatif #science plus 1-3 specific, e.g. #space #astronaut).
+  comments, "Sources:" with 2-3 links, a "Credits:" line when any CC BY / CC BY-SA picture or sound was used, then 3-5 hashtags (#whatif #science plus 1-3 specific, e.g. #space #astronaut).
 
 ## 8. Log and report
-- Add a row to `posted.md` (date, title, topic section, voice, 3D shot or none, scheduled) and push it.
+- Add a row to `posted.md` (date, title, category tag, voice, 3D shot or none, scheduled) and push it.
 - Report in a short message: the title, the day and time it's scheduled, the voice, the 3D shot (if any), any tool that failed,
   and how many unchecked topics are left. Send the MP4 with SendUserFile, and a PushNotification with a one-line summary.
   End with: "It is scheduled, not public yet. You can watch it and edit or delete it in Buffer before 6:30 PM."

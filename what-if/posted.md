@@ -1,5 +1,5 @@
 # Posted
 
-| date | title | section | voice | 3D shot | status |
+| date | title | category | voice | 3D shot | status |
 |---|---|---|---|---|---|
-| 2026-12-08 | What If You Farted on the Space Station? | space | Puck | ship collapse (Kenney) | posted now (first video) |
+| 2026-12-08 | What If You Farted on the Space Station? | gross | Puck | ship collapse (Kenney) | posted now (first video) |
