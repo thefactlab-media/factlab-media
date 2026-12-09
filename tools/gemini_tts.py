@@ -16,13 +16,20 @@ tools/muse_split.py, aligned against the Kokoro reading in <story_dir>/vo/ (so r
 STORY_TEST_FRAMES=1 first). The builders use vo_ext/ instead of Kokoro when it exists.
 --per-line: one request per line (exact boundaries, but uses a request per line: only if quota allows).
 
-HOW THE PROMPT IS BUILT (Gemini TTS is not ElevenLabs): Gemini reads the prompt text literally, so a style sentence
-placed before the script, or a bracketed cue like [whispering] or (pause), gets read out loud. This script therefore:
-  1. turns "gemini_style" into ONE clear prefix ending in a colon, e.g. "Read aloud like a lively, sarcastic friend,
-     quick and warm, with a tiny pause before each punchline:" followed by the script (it drops brackets,
-     parentheses, quote marks, extra colons and "read only the text" style sentences from the style);
-  2. strips every [..], (..), {..}, <..> and *..* cue from the script lines before sending them, and prints which
-     lines had cues (remove them from story.json too, so the Kokoro timing reference matches).
+HOW THE PROMPT IS BUILT (Gemini TTS is not ElevenLabs): Gemini reads the prompt text literally, and its TTS models
+refuse a separate system instruction ("Developer instruction is not enabled"). A style sentence placed before the
+script, even one ending in a colon, was read out loud (a test on 2026-12-09: 13 s of story became 29.5 s of audio).
+So the prompt uses Google's director's-notes layout, which marks where the spoken part starts:
+     # AUDIO PROFILE: <who is narrating>
+     ### DIRECTOR'S NOTES
+     Style: <gemini_style, cleaned>.
+     Only the transcript below is spoken.
+     #### TRANSCRIPT
+     <the script lines>
+  (same test: 13.9 s, story only). The style is cleaned first: brackets, parentheses, quote marks, colons and
+  "read only the text" sentences are dropped. Every [..], (..), {..}, <..> and *..* cue is stripped from the script
+  lines too, and the lines that had cues are printed (remove them from story.json too, so the Kokoro timing
+  reference matches).
 Pauses come from punctuation only: full stops, commas, "..." and the blank line between lines.
 --show-prompt prints the exact text that would be sent (no key needed, no request made).
 
@@ -94,23 +101,27 @@ def strip_cues(text):
     return re.sub(r"\s{2,}", " ", out).strip()
 
 
-def style_prefix(style):
-    """One clear direction ending in a colon, so the model treats it as HOW to read, not WHAT to read."""
+def style_notes(style):
+    """The reading direction as one plain sentence for the DIRECTOR'S NOTES (no brackets, quotes or colons)."""
     s = strip_cues(style)
     s = re.sub(r"[\"\u201c\u201d\u2018\u2019]|(?<![A-Za-z])'|'(?![A-Za-z])", "", s)  # quote marks, keep apostrophes
     keep = [x for x in re.split(r"(?<=[.!?])\s+", s)
             if x.strip() and not re.match(r"(?i)\s*(read|say|speak) only\b|\s*(do not|don't|never) read\b", x)]
     s = " ".join(keep).replace(":", ",").replace(";", ",")
     s = re.sub(r"[.!?]+\s+", ", ", s).strip().rstrip(" .,!?")
-    s = re.sub(r"(?i)^read (this|the)( story| script| text| narration)?( out)?( aloud)?\b", "Read aloud", s)
-    if not s: return ""
-    if not re.match(r"(?i)(read|say|speak|narrate)\b", s): s = "Read aloud in this style, " + s[0].lower() + s[1:]
-    return s + ":"
+    s = re.sub(r"(?i)^(read|say|speak|narrate)( this| the)?( story| script| text| narration)?( out)?( aloud)?( like| as| in)?\s*",
+               "", s)  # "Read aloud as a horror story, slow" -> "a horror story, slow"
+    return s[:1].upper() + s[1:] if s else ""
 
 
-def build_prompt(style, lines):
-    head = style_prefix(style)
-    return (head + "\n\n" if head else "") + "\n\n".join(lines)
+def build_prompt(style, lines, horror=False):
+    """Google's director's-notes layout: the model reads only what follows #### TRANSCRIPT."""
+    notes = style_notes(style)
+    who = "a narrator telling a short horror story late at night" if horror else "a narrator telling a short true story"
+    head = f"# AUDIO PROFILE: {who}\n\n### DIRECTOR'S NOTES\n"
+    if notes: head += f"Style: {notes}.\n"
+    head += "Only the transcript below is spoken.\n\n#### TRANSCRIPT\n"
+    return head + "\n\n".join(lines)
 
 
 def call(url, key, body=None):
@@ -209,22 +220,22 @@ def main():
             print(f"NOTE: removed stage directions from line {n + 1} (Gemini would read them aloud); remove them from story.json too")
         lines.append(t)
     if "--show-prompt" in args:
-        print(f"voice {voice}\n---\n{build_prompt(style, lines)}\n---"); return
+        print(f"voice {voice}\n---\n{build_prompt(style, lines, horror)}\n---"); return
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key: print("GEMINI_API_KEY is not set; keep Kokoro."); sys.exit(2)
     first = [m for m in (opt("--model"), os.environ.get("GEMINI_TTS_MODEL")) if m]
     have = available(key)
     models = list(dict.fromkeys(first + [m for m in MODELS if m in have] + sorted(have - set(MODELS))))
-    print(f"style prefix: {style_prefix(style)}")
+    print(f"style: {style_notes(style)}")
     print(f"voice {voice}; models to try: {', '.join(models)}")
     if "--per-line" in args:
         (d / "vo_ext").mkdir(exist_ok=True)
         for n, t in enumerate(lines):
-            pcm, rate, model = tts(key, models, voice, build_prompt(style, [t]))
+            pcm, rate, model = tts(key, models, voice, build_prompt(style, [t], horror))
             write_wav(d / "vo_ext" / f"l{n}.wav", pcm, rate); print(f"line {n} ok ({model})")
             time.sleep(21)  # free tier: 3 requests a minute
         return
-    pcm, rate, model = tts(key, models, voice, build_prompt(style, lines))
+    pcm, rate, model = tts(key, models, voice, build_prompt(style, lines, horror))
     out = d / "gemini_voice.wav"; write_wav(out, pcm, rate)
     print(f"wrote {out} ({len(pcm) / 2 / rate:.1f} s, model {model}, voice {voice}); splitting into lines")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "librosa"], check=True)

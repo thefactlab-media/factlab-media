@@ -2,15 +2,29 @@
 
 All three channels narrate with `tools/gemini_tts.py`. Gemini TTS is NOT ElevenLabs: it reads the prompt text literally.
 A style sentence pasted above the script, or a cue like `[whispering]`, `(pause)`, `{laughs}` or `*sighs*`, is read out loud.
+The TTS models also refuse a separate system instruction ("Developer instruction is not enabled for this model").
 
-How the script sends it (automatic, nothing to do by hand):
-- `gemini_style` becomes ONE direction that ends in a colon, then the script, like Google's own examples:
-  `Read aloud slowly, close to the mic, with dread:` then a blank line, then the story lines.
-  Brackets, parentheses, quote marks, extra colons and "read only the text" sentences are dropped from the style.
+How the script sends it (automatic, nothing to do by hand), in Google's director's-notes layout:
+
+```
+# AUDIO PROFILE: a narrator telling a short horror story late at night
+
+### DIRECTOR'S NOTES
+Style: <gemini_style, cleaned>.
+Only the transcript below is spoken.
+
+#### TRANSCRIPT
+<the story lines, a blank line between them>
+```
+
+- Test on 2026-12-09 (gemini-3.8-flash-tts, voice Achernar, the same two paragraphs):
+  script alone 13.0 s; the old "style ending in a colon" prompt 29.5 s (it read the style aloud); this layout 13.9 s.
+- Brackets, parentheses, quote marks, colons and "read only the text" sentences are dropped from the style.
 - Every `[..]`, `(..)`, `{..}`, `<..>` and `*..*` cue is stripped from the script lines before sending.
+- If the style is still read aloud, `trim_spoken_instructions` cuts it from line 1 and prints a WARNING.
 
 How to write story.json:
-- `gemini_style`: one plain sentence starting with "Read aloud ..." that says tone, pace and where to slow down or pause.
+- `gemini_style`: one plain sentence that says tone, pace and where to slow down or pause.
   No examples in brackets or quotes, no "read only the text, nothing else", no stage directions.
 - `say` lines: plain spoken words only. NO ElevenLabs-style tags. Make pauses and emphasis with punctuation:
   full stops, commas, "...", a question mark, and the blank line between lines.
