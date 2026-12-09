@@ -17,8 +17,11 @@ Only the transcript below is spoken.
 <the story lines, a blank line between them>
 ```
 
+- The AUDIO PROFILE line is set per channel from the story folder: After Lights Out = horror narrator late at night,
+  Wait What If = lively, funny narrator, Forgelore = documentary narrator.
 - Test on 2026-12-09 (gemini-3.8-flash-tts, voice Achernar, the same two paragraphs):
-  script alone 13.0 s; the old "style ending in a colon" prompt 29.5 s (it read the style aloud); this layout 13.9 s.
+  script alone 13.0 s; the old "style ending in a colon" prompt 29.5 s (it read the style aloud); this layout 13.9 s,
+  and a listen confirmed it reads the story only.
 - Brackets, parentheses, quote marks, colons and "read only the text" sentences are dropped from the style.
 - Every `[..]`, `(..)`, `{..}`, `<..>` and `*..*` cue is stripped from the script lines before sending.
 - If the style is still read aloud, `trim_spoken_instructions` cuts it from line 1 and prints a WARNING.

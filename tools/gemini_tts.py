@@ -114,11 +114,22 @@ def style_notes(style):
     return s[:1].upper() + s[1:] if s else ""
 
 
-def build_prompt(style, lines, horror=False):
+PROFILES = {  # the AUDIO PROFILE line: who is narrating, per channel
+    "horror": "a narrator telling a short horror story late at night",
+    "whatif": "a lively, funny narrator telling a short what-if science story",
+    "forgelore": "a documentary narrator telling a short true story",
+}
+
+
+def channel(d):
+    s = str(d)
+    return "horror" if "after-lights-out" in s else "whatif" if "what-if" in s else "forgelore"
+
+
+def build_prompt(style, lines, chan="forgelore"):
     """Google's director's-notes layout: the model reads only what follows #### TRANSCRIPT."""
     notes = style_notes(style)
-    who = "a narrator telling a short horror story late at night" if horror else "a narrator telling a short true story"
-    head = f"# AUDIO PROFILE: {who}\n\n### DIRECTOR'S NOTES\n"
+    head = f"# AUDIO PROFILE: {PROFILES[chan]}\n\n### DIRECTOR'S NOTES\n"
     if notes: head += f"Style: {notes}.\n"
     head += "Only the transcript below is spoken.\n\n#### TRANSCRIPT\n"
     return head + "\n\n".join(lines)
@@ -210,7 +221,7 @@ def main():
         return
     d = Path(args[0]).resolve(); S = json.loads((d / "story.json").read_text())
     opt = lambda flag: args[args.index(flag) + 1] if flag in args else None
-    horror = "after-lights-out" in str(d)
+    chan = channel(d); horror = chan == "horror"
     voice = opt("--voice") or S.get("gemini_voice") or ("Achernar" if horror else "Charon")
     style = opt("--style") or S.get("gemini_style") or STYLES["horror" if horror else "forgelore"]
     lines = []
@@ -220,7 +231,7 @@ def main():
             print(f"NOTE: removed stage directions from line {n + 1} (Gemini would read them aloud); remove them from story.json too")
         lines.append(t)
     if "--show-prompt" in args:
-        print(f"voice {voice}\n---\n{build_prompt(style, lines, horror)}\n---"); return
+        print(f"voice {voice}\n---\n{build_prompt(style, lines, chan)}\n---"); return
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key: print("GEMINI_API_KEY is not set; keep Kokoro."); sys.exit(2)
     first = [m for m in (opt("--model"), os.environ.get("GEMINI_TTS_MODEL")) if m]
@@ -231,11 +242,11 @@ def main():
     if "--per-line" in args:
         (d / "vo_ext").mkdir(exist_ok=True)
         for n, t in enumerate(lines):
-            pcm, rate, model = tts(key, models, voice, build_prompt(style, [t], horror))
+            pcm, rate, model = tts(key, models, voice, build_prompt(style, [t], chan))
             write_wav(d / "vo_ext" / f"l{n}.wav", pcm, rate); print(f"line {n} ok ({model})")
             time.sleep(21)  # free tier: 3 requests a minute
         return
-    pcm, rate, model = tts(key, models, voice, build_prompt(style, lines, horror))
+    pcm, rate, model = tts(key, models, voice, build_prompt(style, lines, chan))
     out = d / "gemini_voice.wav"; write_wav(out, pcm, rate)
     print(f"wrote {out} ({len(pcm) / 2 / rate:.1f} s, model {model}, voice {voice}); splitting into lines")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "librosa"], check=True)
