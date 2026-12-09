@@ -119,7 +119,7 @@ python3 tools/studio/story/preview.py what-if/stories/<dir> <times>   # stills t
 ```
 - story.json: "voice": "am_puck", "speed": 1.1, "gap": 0.28, "start": 0.15 (Kokoro is the timing reference and the fallback).
 - Run `python3 tools/gemini_tts.py --voices` and pick from the "what if (funny)" list the voice that suits THIS topic; vary it
-  between videos. Put it in story.json as "gemini_voice", plus "gemini_style": one sentence on how to read it (playful, quick,
+  between videos. Put it in story.json as "gemini_voice", plus "gemini_style" (follow tools/GEMINI_VOICE.md: start it with "Read aloud", no brackets, no quotes, no "read only the text"; no [tags] or (cues) in the lines, pauses come from punctuation; check with --show-prompt): one sentence on how to read it (playful, quick,
   comic timing, a tiny pause before each punchline, never shouting). ORDER: STORY_TEST_FRAMES=1 build, then
   `python3 tools/gemini_tts.py <story dir>` (ONE request), read its split printout (each line's time should fit its text; if it
   prints a WARNING about trimming line 1, check that line's length makes sense), then STORY_TEST_FRAMES=1 again. The free tier

@@ -5,7 +5,7 @@
  "gap": 0.28,
  "start": 0.15,
  "gemini_voice": "Sadachbia",
- "gemini_style": "Read this like a lively, sarcastic friend telling a silly but true story about pets: playful, quick and warm, with real comic timing, a tiny pause before each punchline (like before 'Nothing.' and 'OUTSIDE.'), never shouting. Read only the text, nothing else.",
+ "gemini_style": "Read aloud like a lively, sarcastic friend telling a silly but true story about pets, playful, quick and warm, with real comic timing and a tiny pause before each punchline, never shouting.",
  "music": {
   "mood": "curious",
   "hit_line": 9,

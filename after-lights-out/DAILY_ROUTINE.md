@@ -142,7 +142,7 @@ python3 after-lights-out/tools/preview.py <story dir> <times...>                
 - VOICE (Gemini): if the GEMINI_API_KEY environment variable is set, narrate with a Gemini voice chosen for THIS story.
   Run `python3 tools/gemini_tts.py --voices`, pick the voice from the "after-lights-out (horror)" list that best fits today's
   setting and mood, and do not use the same voice as the previous story unless it clearly fits better. Put it in story.json as
-  "gemini_voice", and add "gemini_style": one sentence on how to read this story (mood, pace, where to hold back), keeping a steady
+  "gemini_voice", and add "gemini_style" (follow tools/GEMINI_VOICE.md: start it with "Read aloud", no brackets, no quotes, no "read only the text"; no [tags] or (cues) in the lines, pauses come from punctuation; check with --show-prompt): one sentence on how to read this story (mood, pace, where to hold back), keeping a steady
   natural pace. After the STORY_TEST_FRAMES=1 pass (which writes the Kokoro reference in vo/), run
   `python3 tools/gemini_tts.py <story dir>` (ONE request for the whole story, split into vo_ext/), read the split printout
   (each line's time range should fit its text), then run STORY_TEST_FRAMES=1 again so the timings follow the Gemini voice.

@@ -16,10 +16,20 @@ tools/muse_split.py, aligned against the Kokoro reading in <story_dir>/vo/ (so r
 STORY_TEST_FRAMES=1 first). The builders use vo_ext/ instead of Kokoro when it exists.
 --per-line: one request per line (exact boundaries, but uses a request per line: only if quota allows).
 
+HOW THE PROMPT IS BUILT (Gemini TTS is not ElevenLabs): Gemini reads the prompt text literally, so a style sentence
+placed before the script, or a bracketed cue like [whispering] or (pause), gets read out loud. This script therefore:
+  1. turns "gemini_style" into ONE clear prefix ending in a colon, e.g. "Read aloud like a lively, sarcastic friend,
+     quick and warm, with a tiny pause before each punchline:" followed by the script (it drops brackets,
+     parentheses, quote marks, extra colons and "read only the text" style sentences from the style);
+  2. strips every [..], (..), {..}, <..> and *..* cue from the script lines before sending them, and prints which
+     lines had cues (remove them from story.json too, so the Kokoro timing reference matches).
+Pauses come from punctuation only: full stops, commas, "..." and the blank line between lines.
+--show-prompt prints the exact text that would be sent (no key needed, no request made).
+
 Models are tried in order (GEMINI_TTS_MODEL or --model first). A model whose daily quota is used up is
 skipped; a per-minute limit is waited out. Exit code 2 = no key, or every model refused: keep Kokoro.
 """
-import base64, json, os, subprocess, sys, time, urllib.error, urllib.request, wave
+import base64, json, os, re, subprocess, sys, time, urllib.error, urllib.request, wave
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -67,12 +77,40 @@ VOICES = {
 }
 
 STYLES = {
-    "horror": ("Read this as a short horror story told late at night: quiet, calm and close to the microphone, "
-               "slow and unhurried, with a real pause between paragraphs. Read only the story text, nothing else."),
-    "forgelore": ("Read this as a short documentary narration: clear, confident and natural, like a person telling "
-                  "a true story they find fascinating, with a short pause between paragraphs. "
-                  "Read only the text, nothing else."),
+    "horror": ("Read aloud as a short horror story told late at night, quiet, calm and close to the microphone, "
+               "slow and unhurried, with a real pause between paragraphs"),
+    "forgelore": ("Read aloud as a short documentary narration, clear, confident and natural, like a person telling "
+                  "a true story they find fascinating, with a short pause between paragraphs"),
 }
+
+CUE = re.compile(r"\[[^\]]*\]|\([^)]*\)|\{[^}]*\}|<[^>]*>")
+
+
+def strip_cues(text):
+    """Remove ElevenLabs-style stage directions: [whispering], (pause), {laughs}, <break/>, *sighs*."""
+    out = CUE.sub(" ", text)
+    out = re.sub(r"\*+[^*]*\*+", " ", out)
+    out = re.sub(r"\s+([,.!?;:])", r"\1", out)
+    return re.sub(r"\s{2,}", " ", out).strip()
+
+
+def style_prefix(style):
+    """One clear direction ending in a colon, so the model treats it as HOW to read, not WHAT to read."""
+    s = strip_cues(style)
+    s = re.sub(r"[\"\u201c\u201d\u2018\u2019]|(?<![A-Za-z])'|'(?![A-Za-z])", "", s)  # quote marks, keep apostrophes
+    keep = [x for x in re.split(r"(?<=[.!?])\s+", s)
+            if x.strip() and not re.match(r"(?i)\s*(read|say|speak) only\b|\s*(do not|don't|never) read\b", x)]
+    s = " ".join(keep).replace(":", ",").replace(";", ",")
+    s = re.sub(r"[.!?]+\s+", ", ", s).strip().rstrip(" .,!?")
+    s = re.sub(r"(?i)^read (this|the)( story| script| text| narration)?( out)?( aloud)?\b", "Read aloud", s)
+    if not s: return ""
+    if not re.match(r"(?i)(read|say|speak|narrate)\b", s): s = "Read aloud in this style, " + s[0].lower() + s[1:]
+    return s + ":"
+
+
+def build_prompt(style, lines):
+    head = style_prefix(style)
+    return (head + "\n\n" if head else "") + "\n\n".join(lines)
 
 
 def call(url, key, body=None):
@@ -160,25 +198,33 @@ def main():
             for n, desc in vs.items(): print(f"  {n:13s} {desc}")
         return
     d = Path(args[0]).resolve(); S = json.loads((d / "story.json").read_text())
-    key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not key: print("GEMINI_API_KEY is not set; keep Kokoro."); sys.exit(2)
     opt = lambda flag: args[args.index(flag) + 1] if flag in args else None
     horror = "after-lights-out" in str(d)
     voice = opt("--voice") or S.get("gemini_voice") or ("Achernar" if horror else "Charon")
     style = opt("--style") or S.get("gemini_style") or STYLES["horror" if horror else "forgelore"]
+    lines = []
+    for n, l in enumerate(S["lines"]):
+        t = strip_cues(say_like_a_person(l["say"]))
+        if t != say_like_a_person(l["say"]).strip():
+            print(f"NOTE: removed stage directions from line {n + 1} (Gemini would read them aloud); remove them from story.json too")
+        lines.append(t)
+    if "--show-prompt" in args:
+        print(f"voice {voice}\n---\n{build_prompt(style, lines)}\n---"); return
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key: print("GEMINI_API_KEY is not set; keep Kokoro."); sys.exit(2)
     first = [m for m in (opt("--model"), os.environ.get("GEMINI_TTS_MODEL")) if m]
     have = available(key)
     models = list(dict.fromkeys(first + [m for m in MODELS if m in have] + sorted(have - set(MODELS))))
-    lines = [say_like_a_person(l["say"]) for l in S["lines"]]
+    print(f"style prefix: {style_prefix(style)}")
     print(f"voice {voice}; models to try: {', '.join(models)}")
     if "--per-line" in args:
         (d / "vo_ext").mkdir(exist_ok=True)
         for n, t in enumerate(lines):
-            pcm, rate, model = tts(key, models, voice, f"{style}\n\n{t}")
+            pcm, rate, model = tts(key, models, voice, build_prompt(style, [t]))
             write_wav(d / "vo_ext" / f"l{n}.wav", pcm, rate); print(f"line {n} ok ({model})")
             time.sleep(21)  # free tier: 3 requests a minute
         return
-    pcm, rate, model = tts(key, models, voice, style + "\n\n" + "\n\n".join(lines))
+    pcm, rate, model = tts(key, models, voice, build_prompt(style, lines))
     out = d / "gemini_voice.wav"; write_wav(out, pcm, rate)
     print(f"wrote {out} ({len(pcm) / 2 / rate:.1f} s, model {model}, voice {voice}); splitting into lines")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "librosa"], check=True)
