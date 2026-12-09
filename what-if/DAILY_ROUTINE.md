@@ -52,6 +52,7 @@ libraries in section 4.
 - Never ask for likes or follows out loud.
 
 ## 3b. Director mode (every video, before any drawing)
+**MANDATORY ORDER (never skip): write `director.md` FIRST, with a full block for EVERY line (SHOT, ACTION, GAG, SOUND, CUT), and only then create scene.html. Do not write scene.html or run any build until director.md exists. Write it in the story folder before drawing, never afterwards as a summary. Before building, check it against the rules below: hook is a close-up, framing varies every line, payoff has the biggest shot, a beat of silence or music drop right before the punchline. Then build scene.html line by line from the blocks.**
 Work like a comedy director, not a slideshow maker. Before writing scene.html, write `director.md` in the story folder
 (it is committed with the story) with one block per line:
 - SHOT: what the viewer sees, framing (wide / medium / close-up / extreme close-up on a face or object) and the camera
