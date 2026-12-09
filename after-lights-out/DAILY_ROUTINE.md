@@ -114,7 +114,25 @@ grain and vignette, and captions stay on top. These are the same free tools the 
   `earshot critique` on the final MP4 (step 4) and `earshot measure` on gemini_voice.wav. If Earshot fails to install or run,
   use the built-in effects and say so in the report.
 - No stock or archive footage for this channel: it is fiction, and searching for footage costs time. Draw or render every scene.
-- Do not commit rendered frames, downloaded assets or sfx .wav files; commit the .py scripts, story.json, scene.html and credits.txt.
+- Do not commit rendered frames, downloaded assets or sfx .wav files; commit the .py scripts, story.json, scene.html, director.md and credits.txt.
+
+## 3d. Director mode (every story, before writing scene.html)
+Direct it like a horror film, not a slideshow. Write `director.md` in the story folder (commit it with the story) with one
+block per line:
+- SHOT: framing (wide with lots of dark negative space / medium / close-up / extreme close-up on a hand, a door handle, an
+  eye) and the camera move (slow creeping push-in, slow pull-back that reveals more room, handheld drift, a sudden snap on the
+  scare, a long static hold that makes the viewer search the frame).
+- ACTION: what moves, beat by beat, timed to the words (a door opening an inch on "behind", the light flickering on "stopped").
+- LIGHT: what the light shows and what it hides; where the darkness sits in the frame.
+- PLANT: one small wrong detail a viewer may only catch on a second watch (a shape in the treeline, one extra footprint, a
+  reflection that doesn't match), never the twist itself.
+- SOUND: the effect and the exact word it lands on; where the room tone drops to near silence before the scare.
+- CUT: hard cut, cut to black, white flash, or a slow fade.
+Rules: fear comes from what is NOT shown, so never show the creature or the twist in full; vary the framing every line
+(never two identical shots in a row); line 0 is a close-up with motion at t=0; the scare or reveal line gets the biggest
+shot of the video and a beat of silence right before it; the 3D shot (if any) is planned here too. Build scene.html from
+director.md, and when you view the preview contact sheet, review it as the director: does each still feel uneasy with the
+sound off, and is anything giving the twist away? Fix the shot before the full build.
 
 ## 4. Build
 ```
