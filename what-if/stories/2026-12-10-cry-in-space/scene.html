@@ -1,0 +1,142 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('file:///usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf');}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#141040}
+.l{position:absolute;left:0;top:0;width:1080px;height:1920px}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}
+</style></head><body>
+<svg id="back" class="l" viewBox="0 0 1080 1920"></svg>
+<svg id="front" class="l" viewBox="0 0 1080 1920"></svg>
+<script>
+const ICONS={"droplet": ["0 0 32 32", "<path fill=\"#26c9fc\" d=\"M18.27 3.388c-.991-1.85-3.663-1.85-4.643 0l-6.273 11.8c-3.842 6.58.95 14.81 8.614 14.81h.21c7.554 0 12.266-8.1 8.494-14.58z\"/>"], "ear": ["0 0 32 32", "<g fill=\"none\"><path fill=\"#ffc83d\" d=\"M7.125 23.156V11.094c0-4.844 3.75-9.063 9.344-9.063c7.14 0 9.531 6.156 9.531 9.063c0 3.328-1.564 5.434-3.094 8.015l-2.686 4.854q-.314.576-.626 1.13c-.922 1.532-2.61 4.938-6.532 4.938c-3.124 0-5.937-2.89-5.937-6.875\"/><path fill=\"#d67d00\" d=\"M10.992 9.844q0-.02.002-.039c.06-1.908 1.932-4.774 5.99-4.774c4.125 0 6 5.032 6 6.969c0 1.344-1.984 1.328-1.984 0c0-1.687-1.547-4.984-4.344-4.984c-2.139 0-4.558 1.36-4.664 2.81v2.308a5149 5149 0 0 0 7.79 7.272c.327.297.109.64-.22.5c-.295-.126-6.355-4.121-7.57-4.923v3.013l.04-.002c.423-.011 1.015-.027 1.643.102c.815.169 1.709.576 2.58 1.498a.5.5 0 1 1-.728.687c-.723-.766-1.43-1.077-2.054-1.205c-.503-.104-.942-.093-1.357-.082q-.063 0-.124.003v6.206c0 .077.019.126.049.168a.5.5 0 0 0 .131.116c1.843.182 2.593-1.278 3.217-2.492c.426-.828.793-1.542 1.408-1.542c1.187 0 1.384 1.001 1.187 2.375C17.641 26.234 15.125 27 13.97 27c-1.069 0-2.704-.357-2.946-1.508a1.4 1.4 0 0 1-.03-.289z\"/></g>"], "satellite": ["0 0 32 32", "<g fill=\"none\"><path fill=\"#635994\" d=\"M14.368 5.874L10.662 3.3a.883.883 0 0 0-1.22.22l-7.67 11.045a.877.877 0 0 0 .219 1.218l3.706 2.575a.877.877 0 0 0 1.219-.22l7.671-11.045a.877.877 0 0 0-.22-1.219m2.313 20.102l3.706 2.574a.87.87 0 0 0 1.214-.212l7.671-11.045a.877.877 0 0 0-.22-1.219L25.346 13.5a.877.877 0 0 0-1.218.22L16.46 24.757a.877.877 0 0 0 .22 1.22\"/><path fill=\"#998ea4\" d=\"m21.487 12.995l-2.118-2.363l-3.166-1.307l-1.02 1.468l2.337 2.435l2.948 1.235z\"/><path fill=\"#1c1c1c\" d=\"m12.477 13.265l-1.468-1.02l-.51.734l1.468 1.02zm6.612 4.592l1.468 1.02l-.51.733l-1.468-1.02zm-5.504 1.628l-.734-.51l-1.53 2.202l.735.51zm-4.29 4.625l.742.515l-1.53 2.201l-.74-.515z\"/><path fill=\"#bca4eb\" d=\"m12.6 6.822l-2.202-1.529l-1.53 2.202l2.202 1.529zm-4.75 2.14l2.201 1.53l-1.53 2.202l-2.2-1.53zm-.348 5.2l-2.201-1.53l-1.53 2.202l2.202 1.529zm17.58 1.33l2.202 1.53l-1.529 2.202l-2.201-1.53zm-2.548 3.67l2.202 1.53l-1.53 2.201l-2.201-1.529zm-.347 5.199l-2.202-1.53l-1.529 2.202l2.202 1.53z\"/><path fill=\"#b4acbc\" d=\"m16.137 9.28l5.409 3.756c.33.23.785.154 1.007-.181l.698-1.006a.72.72 0 0 0-.181-1.007l-5.41-3.757a.72.72 0 0 0-1.007.182l-.698 1.005a.72.72 0 0 0 .181 1.007m-7.15 18.423a1.34 1.34 0 1 1-2.202-1.53a1.34 1.34 0 0 1 2.202 1.53m3.369-1.467l-5.38-3.737a1.038 1.038 0 0 1-.05-1.666a4.468 4.468 0 0 1 7.002 4.863c-.206.672-1 .937-1.572.54m-1.826-8.884l5.409 3.757c.33.23.785.153 1.007-.182l3.757-5.408a.72.72 0 0 0-.182-1.008l-5.408-3.757a.72.72 0 0 0-1.008.182l-3.757 5.409a.72.72 0 0 0 .182 1.007\"/></g>"], "rocket": ["0 0 32 32", "<g fill=\"none\"><path fill=\"#ca0b4a\" d=\"M29.2 2.95c-.947-.947-2.7-.998-3.818-.425c-.913.314-1.874.667-2.854 1.063l.01.01c-2.575 1.095-6.427 3.04-9.51 5.902c-2.164 2.01-3.404 3.556-4.235 4.965l-5.298 1.95a1 1 0 0 0-.362 1.646l11.138 11.137a1 1 0 0 0 1.645-.362l2.204-5.986c1.608-.958 3.223-2.165 4.908-3.85c2.39-2.39 4.366-6.56 5.513-9.357l.009.008c.4-.99.758-1.961 1.074-2.883c.573-1.118.74-2.654-.424-3.818\"/><path fill=\"#f4f4f4\" d=\"M23.299 4.365c-2.517 1.04-6.478 2.978-9.59 5.868c-2.015 1.87-3.172 3.294-3.94 4.55c-.769 1.255-1.175 2.38-1.663 3.74l-.002.007c-.17.474-.35.977-.559 1.514l4.556 4.556c3.602-1.48 6.74-2.828 10.22-6.307c2.351-2.352 4.339-6.642 5.454-9.421z\"/><path fill=\"#9b9b9b\" d=\"M24.528 11.25a3.25 3.25 0 1 1-6.5 0a3.25 3.25 0 0 1 6.5 0\"/><path fill=\"#83cbff\" d=\"M23.528 11.25a2.25 2.25 0 1 1-4.5 0a2.25 2.25 0 0 1 4.5 0\"/><path fill=\"#ff8257\" d=\"M2.451 29.61C1.744 28.905 2.028 24 4.528 23c0 0 2.5-1 4.11.6c1.612 1.601.89 3.4.89 3.4c-.707 2.121-3.718 2.965-4.071 2.61c-.195-.194.156-.55 0-.706c-.157-.157-.398.022-1.06.353c-.472.236-1.663.637-1.946.354\"/><path fill=\"#533566\" d=\"M6.088 21.06a1.5 1.5 0 0 1 2.122 0l3.535 3.536a1.5 1.5 0 1 1-2.121 2.122l-3.536-3.536a1.5 1.5 0 0 1 0-2.121\"/><path fill=\"#f92f60\" d=\"M15.535 18.722c.442-1.2-.725-2.368-1.926-1.926l-7.114 2.619a1 1 0 0 0-.362 1.646l5.138 5.137a1 1 0 0 0 1.645-.362z\"/></g>"], "eye": ["0 0 32 32", "<g fill=\"none\"><path fill=\"#9b9b9b\" d=\"M16.184 1C7.814 1 1.028 7.786 1.028 16.156s6.785 15.157 15.156 15.157c8.37 0 15.156-6.786 15.156-15.157C31.34 7.786 24.555 1 16.184 1\"/><path fill=\"#fff\" d=\"M30.34 16.156c0 7.819-6.338 14.157-14.156 14.157S2.028 23.975 2.028 16.156C2.028 8.338 8.366 2 16.184 2S30.34 8.338 30.34 16.156\"/><path fill=\"#7d4533\" d=\"M24.997 15.984a8.984 8.984 0 1 1-17.97 0a8.984 8.984 0 0 1 17.97 0\"/><path fill=\"#1c1c1c\" d=\"M21.028 16a5 5 0 1 1-10 0a5 5 0 0 1 10 0\"/><path fill=\"#fff\" d=\"M15.028 13a2 2 0 1 1-4 0a2 2 0 0 1 4 0\"/></g>"], "loudly-crying-face": ["0 0 32 32", "<g fill=\"none\"><path fill=\"#ffb02e\" d=\"M15.999 29.998c9.334 0 13.999-6.268 13.999-14c0-7.73-4.665-13.998-14-13.998C6.665 2 2 8.268 2 15.999s4.664 13.999 13.999 13.999\"/><path fill=\"#5092ff\" d=\"M11 29.297V8H7.5A1.5 1.5 0 0 0 6 9.5v16.91c1.333 1.28 3 2.273 5 2.887m15-2.89c-1.333 1.282-3 2.275-5 2.89V8h3.5A1.5 1.5 0 0 1 26 9.5z\"/><path fill=\"#402a32\" d=\"M6.949 9.316c.048-.145.435-.816 1.551-.816s1.503.67 1.551.816a1 1 0 0 0 1.898-.632C11.664 7.829 10.585 6.5 8.5 6.5S5.336 7.83 5.051 8.684a1 1 0 0 0 1.898.632m15 0c.048-.145.435-.816 1.551-.816s1.503.67 1.551.816a1 1 0 0 0 1.898-.632C26.664 7.829 25.584 6.5 23.5 6.5s-3.164 1.33-3.449 2.184a1 1 0 0 0 1.898.632\"/><path fill=\"#bb1d80\" d=\"M12 15a4 4 0 0 1 8 0v2a4 4 0 0 1-8 0z\"/></g>"], "roll-of-paper": ["0 0 32 32", "<g fill=\"none\"><path fill=\"#9b9b9b\" d=\"M15.028 14h10v10h-10z\"/><path fill=\"#f4f4f4\" d=\"M25.028 24c2.761 0 5-4.477 5-10s-2.239-10-5-10h-5v10c0 5.523 2.238 10 5 10\"/><path fill=\"#d3d3d3\" d=\"M7.028 4h18c-2.762 0-5 4.477-5 10v14a1 1 0 0 1-1 1h-16a1 1 0 0 1-1-1V14c0-9 4.5-10 5-10\"/><path fill=\"#7d4533\" d=\"M27.028 14c0 2.21-.896 4-2 4s-2-1.79-2-4s.895-4 2-4s2 1.79 2 4\"/></g>"], "pensive-face": ["0 0 32 32", "<g fill=\"none\"><path fill=\"#ffb02e\" d=\"M15.999 29.998c9.334 0 13.999-6.268 13.999-14c0-7.73-4.665-13.998-14-13.998C6.665 2 2 8.268 2 15.999s4.664 13.999 13.999 13.999\"/><path fill=\"#402a32\" d=\"M10.985 8.621a.5.5 0 0 0-.97-.242c-.225.9-.665 1.544-1.247 1.967c-.585.425-1.35.654-2.268.654a.5.5 0 0 0 0 1c1.083 0 2.067-.271 2.857-.846c.793-.577 1.353-1.433 1.628-2.533m-4.692 7.672a1 1 0 0 1 1.414 0C7.85 16.435 8.66 17 10 17s2.15-.565 2.293-.707a1 1 0 0 1 1.414 1.414C13.182 18.232 11.86 19 10 19s-3.182-.768-3.707-1.293a1 1 0 0 1 0-1.414m12 0a1 1 0 0 1 1.414 0c.142.142.953.707 2.293.707s2.15-.565 2.293-.707a1 1 0 0 1 1.414 1.414C25.182 18.232 23.86 19 22 19s-3.182-.768-3.707-1.293a1 1 0 0 1 0-1.414m3.086-8.278a.5.5 0 0 0-.364.606c.275 1.1.835 1.956 1.628 2.533c.79.575 1.774.846 2.857.846a.5.5 0 1 0 0-1c-.917 0-1.683-.229-2.268-.654c-.582-.423-1.022-1.067-1.247-1.967a.5.5 0 0 0-.606-.364M13 24a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2z\"/></g>"]};
+const D=__DATA__, L=D.lines, TOTAL=L[L.length-1][1]+1.6;
+const INK='#1d1a2e', YEL='#ffd23f', RED='#ff4d4d', BLU='#4aa3ff', SKIN='#f2c79b', WAT='#a9e4ff', WATD='#3b9be0';
+const $=id=>document.getElementById(id), cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=x=>{x=cl(x);return x*x*(3-2*x)}, back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.15) return i; return 0;}
+function icon(n,x,y,sz,rot=0,a=1){const I=ICONS[n];if(!I||a<=0) return '';
+ return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${a})"><svg x="${-sz/2}" y="${-sz/2}" width="${sz}" height="${sz}" viewBox="${I[0]}">${I[1]}</svg></g>`;}
+function tag(x,y,txt,col=YEL,tc=INK,sz=46,rot=-3,a=1){if(a<=0) return '';const w=txt.length*sz*.62+50;
+ return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${a})"><rect x="${-w/2}" y="${-sz*.95}" width="${w}" height="${sz*1.5}" rx="18" fill="${col}" stroke="${INK}" stroke-width="6"/><text x="0" y="${sz*.12}" font-size="${sz}" text-anchor="middle" fill="${tc}">${txt}</text></g>`;}
+function arrow(x1,y1,x2,y2,col=INK,w=14){const a=Math.atan2(y2-y1,x2-x1),h=w*2.6;
+ return `<path d="M${x1} ${y1} L${x2-Math.cos(a)*h*.6} ${y2-Math.sin(a)*h*.6}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.5)} ${y2-h*Math.sin(a-.5)} L${x2-h*Math.cos(a+.5)} ${y2-h*Math.sin(a+.5)}Z" fill="${col}"/>`;}
+function headline(a,b,k=1){return `<g opacity="${k}"><text x="540" y="230" font-size="70" text-anchor="middle" fill="#fff" stroke="${INK}" stroke-width="10" paint-order="stroke" class="a">${a}</text><text x="540" y="318" font-size="78" text-anchor="middle" fill="${YEL}" stroke="${INK}" stroke-width="10" paint-order="stroke" class="a">${b}</text></g>`;}
+function caption(t){const c=D.caps.find(c=>t>=c[0]&&t<c[1]);if(!c) return '';const k=back((t-c[0])/.16),sz=Math.min(104,900/(c[2].length*.6));
+ return `<g transform="translate(540 1500) scale(${k})"><text x="0" y="0" font-size="${sz}" text-anchor="middle" fill="${c[3]?YEL:'#fff'}" stroke="${INK}" stroke-width="18" paint-order="stroke">${c[2]}</text></g>`;}
+function chrome(t){const p=cl(t/TOTAL);return `<rect x="0" y="0" width="1080" height="14" fill="${INK}" opacity=".5"/><rect x="0" y="0" width="${1080*p}" height="14" fill="${YEL}"/>`
+ +`<g transform="translate(540 92)"><rect x="-150" y="-34" width="300" height="56" rx="28" fill="${INK}" opacity=".85"/><text x="0" y="6" font-size="30" text-anchor="middle" fill="${YEL}">WAIT, WHAT IF?</text></g>`;}
+// ---------- backgrounds ----------
+function bgStation(t){let s=`<rect width="1080" height="1920" fill="#c9d3e8"/><rect y="1280" width="1080" height="640" fill="#9fb0cf"/><rect y="1270" width="1080" height="18" fill="${INK}"/>`;
+ for(let i=0;i<5;i++)s+=`<rect x="${i*270-30}" y="360" width="10" height="910" fill="#aebbd8"/>`;
+ s+=`<circle cx="180" cy="720" r="95" fill="#14224f" stroke="${INK}" stroke-width="12"/><circle cx="180" cy="720" r="95" fill="none" stroke="#e9eef9" stroke-width="10"/>`;
+ for(let i=0;i<4;i++){const x=120+(i*97+t*20)%160,y=690+i*22;s+=`<circle cx="${(120+(i*53)%120)+Math.sin(t+i)*4}" cy="${690+i*20}" r="4" fill="#fff"/>`;}
+ s+=`<rect x="800" y="470" width="190" height="130" rx="14" fill="#eef2fa" stroke="${INK}" stroke-width="7"/><text x="895" y="560" font-size="40" text-anchor="middle" fill="${INK}">ISS</text>`;
+ return s;}
+function bgRoom(t){return `<rect width="1080" height="1920" fill="#ffe9a8"/><rect y="1300" width="1080" height="620" fill="#c98a57"/><rect y="1290" width="1080" height="20" fill="${INK}"/><rect x="120" y="520" width="230" height="300" rx="14" fill="#9fd8ff" stroke="${INK}" stroke-width="8"/><path d="M235 520 v300 M120 670 h230" stroke="${INK}" stroke-width="6"/>`;}
+function bgSpace(t,earth=0){let s=`<rect width="1080" height="1920" fill="#0e0b2e"/>`;
+ for(let i=0;i<40;i++){const x=(i*173)%1080,y=(i*311)%1900,r=2+(i%3)*1.4;s+=`<circle cx="${x}" cy="${y}" r="${r*(1+.4*Math.sin(t*3+i))}" fill="#fff" opacity=".85"/>`;}
+ if(earth)s+=`<circle cx="540" cy="2300" r="900" fill="#3b86d9" stroke="${INK}" stroke-width="12"/><path d="M200 1500 q120 -60 240 0 q60 40 140 -20 q140 -50 220 40" stroke="#6bd06b" stroke-width="60" fill="none" stroke-linecap="round" opacity=".9"/>`;
+ return s;}
+// ---------- water ball ----------
+function ball(x,y,r,t,ph=0){if(r<=1) return '';const sx=1+.07*Math.sin(t*7+ph),sy=1-.07*Math.sin(t*7+ph);
+ return `<g transform="translate(${x} ${y}) scale(${sx} ${sy})"><circle r="${r}" fill="${WAT}" stroke="${INK}" stroke-width="${Math.max(4,r*.09)}"/><path d="M${-r*.55} ${-r*.2} q${r*.1} ${-r*.5} ${r*.5} ${-r*.55}" stroke="#fff" stroke-width="${Math.max(3,r*.12)}" fill="none" stroke-linecap="round"/><circle cx="${r*.35}" cy="${r*.35}" r="${r*.12}" fill="#fff" opacity=".7"/></g>`;}
+// ---------- Astro: head-centred hero ----------
+// o: {mood, tl, tr, mid, cross, redEye, hands, body}
+function astro(x,y,s,rot,t,o={}){const m=o.mood||'happy';let g=`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">`;
+ if(o.body!==false){g+=`<path d="M-62 150 l-22 140 M62 150 l22 140" stroke="${INK}" stroke-width="52" stroke-linecap="round"/><path d="M-62 150 l-22 140 M62 150 l22 140" stroke="#f4f4fb" stroke-width="36" stroke-linecap="round"/>`
+  +`<path d="M-100 120 l-70 ${o.armUp?-40:50} M100 120 l70 ${o.armUp?-40:50}" stroke="${INK}" stroke-width="50" stroke-linecap="round"/><path d="M-100 120 l-70 ${o.armUp?-40:50} M100 120 l70 ${o.armUp?-40:50}" stroke="#f4f4fb" stroke-width="34" stroke-linecap="round"/>`
+  +`<rect x="-105" y="95" width="210" height="200" rx="60" fill="#f4f4fb" stroke="${INK}" stroke-width="8"/><rect x="-45" y="150" width="90" height="60" rx="12" fill="${BLU}" stroke="${INK}" stroke-width="6"/><circle cx="-20" cy="180" r="10" fill="${RED}"/><circle cx="18" cy="180" r="10" fill="${YEL}"/>`;}
+ g+=`<circle r="118" fill="#f4f4fb" stroke="${INK}" stroke-width="9"/><circle r="92" fill="#8fd0ff" stroke="${INK}" stroke-width="7"/><circle r="80" fill="${SKIN}"/>`;
+ const cr=o.cross?12:0, bl=(Math.sin(t*1.7)>.97)?.15:1;
+ const eye=(ex,k)=>m==='squint'?`<path d="M${ex-20} -12 l40 8" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`:`<ellipse cx="${ex}" cy="-8" rx="19" ry="${(m==='shock'?25:20)*bl}" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="${ex+k*cr*-1+(m==='shock'?0:0)}" cy="-6" r="8" fill="${INK}"/>`;
+ g+=eye(-36,1)+eye(36,-1);
+ if(o.redEye) g+=`<ellipse cx="36" cy="-8" rx="19" ry="20" fill="#ff6b6b" opacity=".6"/>`;
+ g+=`<path d="M-62 -40 l${m==='sad'?'-8 -14':'8 -4'} M62 -40 l${m==='sad'?'8 -14':'-8 -4'}" stroke="${INK}" stroke-width="7" stroke-linecap="round" transform="translate(0 0)"/>`;
+ const w=Math.sin(t*14)*3;
+ g+=m==='sad'?`<path d="M-30 ${52+w} q30 -30 60 0" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/>`
+  :m==='shock'?`<ellipse cx="0" cy="48" rx="16" ry="22" fill="${INK}"/>`
+  :m==='squint'?`<path d="M-26 52 q26 -16 52 4" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/>`
+  :`<path d="M-30 40 q30 30 60 0" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+ g+=`<circle cx="-62" cy="22" r="11" fill="#ff8fa3" opacity=".6"/><circle cx="62" cy="22" r="11" fill="#ff8fa3" opacity=".6"/>`;
+ g+=`<path d="M-80 -50 q60 -55 160 0" stroke="#fff" stroke-width="10" fill="none" opacity=".5" stroke-linecap="round"/>`;
+ if(o.mid) g+=ball(0,-6,o.mid,t,2);
+ if(o.tl) g+=ball(-36,-8,o.tl,t,0);
+ if(o.tr) g+=ball(36,-8,o.tr,t,1.6);
+ return g+'</g>';}
+function stars(t){let s='';for(let i=0;i<5;i++){const x=(i*251+80)%1000+30,y=420+(i*131)%800,k=1+.3*Math.sin(t*4+i);s+=`<path d="M${x} ${y-16*k} l5 11 l11 5 l-11 5 l-5 11 l-5 -11 l-11 -5 l11 -5z" fill="#fff" opacity=".7"/>`;}return s;}
+function draw(t){const i=seg(t), lt=t-L[i][0], du=L[i][1]-L[i][0];let B='',F='';
+ const bob=Math.sin(t*2.2)*14, rot=Math.sin(t*1.5)*6;
+ if(i===0){ B=bgStation(t);
+   const k=1+.05*ease(lt/du);const tear=ease((lt-.3)/1.6)*52;
+   F+=astro(540,1000+bob*.5,3.0*k,rot*.4,t,{mood:'sad',tl:0,tr:tear,body:false});
+   F+=tag(220,560,'ZERO-G ZONE',YEL,INK,40,-6,back((lt-.4)/.3));
+   F+=headline('WHAT IF YOU','CRIED IN SPACE?');}
+ else if(i===1){ B=bgRoom(t);
+   const fall=((lt*.7)%1), tx=-36;
+   F+=astro(540,1000,1.6,0,t,{mood:'sad'});
+   F+=`<circle cx="${540-36*1.6}" cy="${1000+ (-8+ 40 + fall*430)*1.0}" r="20" fill="${WAT}" stroke="${INK}" stroke-width="6"/>`;
+   const pu=ease(lt/du);F+=`<ellipse cx="${504}" cy="1650" rx="${30+pu*150}" ry="${10+pu*30}" fill="${WAT}" stroke="${INK}" stroke-width="6"/>`;
+   F+=arrow(160,980,160,1250,INK,18)+tag(160,900,'GRAVITY',YEL,INK,40,-4,back((lt-.7)/.3));
+   if(lt>2.4)F+=tag(860,1620,'TIDY',GRN(),INK,50,5,back((lt-2.4)/.3));
+   F+=headline('ON EARTH','TEARS FALL DOWN');}
+ else if(i===2){ B=bgStation(t);
+   const g=ease((lt-.5)/1.3), pz=1+.5*ease((lt-2.6)/.5);
+   F+=`<g transform="translate(540 1000) scale(${pz}) translate(-540 -1000)">`+astro(540,1000+bob,1.6,rot,t,{mood:'shock',cross:1,tr:6+g*58,tl:6+g*40})+`</g>`;
+   F+=tag(220,640,'STUCK!',YEL,INK,56,-6,back((lt-1.4)/.3))+stars(t);
+   F+=headline('IN ORBIT','TEARS STICK');}
+ else if(i===3){ B=bgStation(t);
+   const sq=ease((lt-1.9)/.5), blink=Math.floor(t*2)%2===0;
+   F+=astro(480,980+bob,1.5,rot*.5,t,{mood:'happy',tr:sq*50,armUp:1});
+   F+=`<g transform="translate(130 720) rotate(-18)"><path d="M-60 -80 h120 l20 60 v130 q0 30 -30 30 h-100 q-30 0 -30 -30 v-130z" fill="#e6f4ff" stroke="${INK}" stroke-width="8"/><rect x="-26" y="-110" width="52" height="40" rx="8" fill="${RED}" stroke="${INK}" stroke-width="7"/></g>`+icon('droplet',130,790,110,0);
+   if(lt>1.5&&lt<2.4)F+=`<path d="M170 700 Q300 640 ${510} 920" stroke="${WAT}" stroke-width="16" fill="none" stroke-linecap="round" stroke-dasharray="26 18" stroke-dashoffset="${-t*160}"/>`;
+   F+=`<g transform="translate(860 560)"><rect x="-120" y="-50" width="240" height="100" rx="18" fill="${INK}" opacity=".85"/><circle cx="-70" cy="0" r="${blink?18:8}" fill="${RED}"/><text x="-30" y="16" font-size="46" fill="#fff">REC</text></g>`;
+   F+=tag(860,1260,'REAL TEST',YEL,INK,44,4,back((lt-.9)/.3));
+   F+=headline('DRINKING WATER','NOT REAL TEARS');}
+ else if(i===4){ B=bgStation(t);
+   const g=ease(lt/3.0), m=ease((lt-3.0)/1.2);
+   F+=astro(540,1000+bob*.4,3.0,rot*.3,t,{mood:'shock',cross:1,tl:30+g*70*(1-m),tr:30+g*30*(1-m),mid:m*120});
+   F+=tag(240,560,'TWO EYES, ONE BLOB',YEL,INK,36,-4,back((lt-2.6)/.3));
+   F+=headline('THE BALL','KEEPS GROWING');}
+ else if(i===5){ B=bgStation(t);
+   const dab=Math.sin(t*9);
+   F+=astro(480,1000+bob,1.5,rot*.4,t,{mood:'sad',tr:30*(1-ease((lt-2.2)/.5))});
+   F+=`<g transform="translate(${700-Math.max(0,dab)*100} ${930+Math.sin(t*3)*8}) rotate(${-20+dab*8})"><rect x="-90" y="-70" width="180" height="140" rx="16" fill="#fff" stroke="${INK}" stroke-width="8"/><path d="M-90 -20 h180 M-90 20 h180" stroke="${BLU}" stroke-width="12"/></g>`;
+   for(let k=0;k<5;k++){const q=((t*.5+k/5)%1);F+=`<circle cx="${430+k*60+Math.sin(q*6+k)*60+q*180}" cy="${820-q*300+(k%2)*80}" r="${14+(k%3)*5}" fill="${WAT}" stroke="${INK}" stroke-width="4"/>`;}
+   F+=tag(260,620,'HANKY = TOWEL',YEL,INK,40,-5,back((lt-.8)/.3));
+   F+=headline('ONLY CURE:','A TOWEL');}
+ else if(i===6){ B=bgSpace(t,1);
+   F+=`<rect x="130" y="1050" width="460" height="170" rx="30" fill="#e6ebf2" stroke="${INK}" stroke-width="9"/><rect x="560" y="1100" width="120" height="70" rx="14" fill="#9fb0c8" stroke="${INK}" stroke-width="8"/><rect x="190" y="880" width="20" height="170" fill="${INK}"/><rect x="40" y="860" width="320" height="80" rx="8" fill="${BLU}" stroke="${INK}" stroke-width="7"/>`;
+   F+=astro(780+Math.sin(t*1.2)*30,860+bob,.8,rot*1.5,t,{mood:'shock'});
+   F+=`<g transform="translate(540 650) rotate(${Math.sin(t*9)*6})"><text font-size="200" class="a" text-anchor="middle" fill="${RED}" stroke="${INK}" stroke-width="10" paint-order="stroke">?!</text></g>`;
+   F+=headline('BUT WAIT...','OUTSIDE IS WORSE');}
+ else if(i===7){ B=bgSpace(t,0);
+   const sh=Math.sin(t*20)*(lt>3.6?5:0);
+   F+=astro(540+sh,1000,3.0,rot*.3,t,{mood:'squint',redEye:1,tr:lt>1.2?22:0,body:false});
+   const bn=lt>3.4?Math.max(0,Math.sin((lt-3.4)*9)):0;
+   F+=`<g transform="translate(${760-bn*80} ${1200-bn*60}) rotate(-20)"><rect x="-70" y="-50" width="140" height="100" rx="40" fill="#f4f4fb" stroke="${INK}" stroke-width="9"/></g>`;
+   if(bn>.3)F+=`<text x="860" y="1000" font-size="110" class="a" fill="${YEL}" stroke="${INK}" stroke-width="8" paint-order="stroke" transform="rotate(10 860 1000)">BONK</text>`;
+   F+=tag(300,570,'NO HANDS ALLOWED',RED,'#fff',40,-5,back((lt-2.4)/.3));
+   F+=headline('SPACEWALK 2011','EYE STINGING');}
+ else if(i===8){ B=bgSpace(t,0);
+   const rub=Math.sin(t*10)*30*(lt>.8?1:0);
+   F+=astro(540+rub*.3,900,2.2,-8+rub*.1,t,{mood:lt>3.3?'happy':'squint',redEye:lt<3.3,body:false});
+   F+=`<g transform="translate(${660+rub} 1190) rotate(4)"><rect x="-190" y="-50" width="380" height="120" rx="40" fill="#ffd23f" stroke="${INK}" stroke-width="9"/>`+[-120,-40,40,120].map(x=>`<circle cx="${x}" cy="10" r="12" fill="#e8b21f"/>`).join('')+`</g>`;
+   F+=icon('ear',180,1200,170,Math.sin(t*3)*6)+tag(180,1340,'MADE FOR EARS',YEL,INK,34,-4,back((lt-2.4)/.3));
+   F+=headline('THE FIX:','A FOAM PAD');}
+ else if(i===9){ B=bgSpace(t,1);
+   F+=`<rect x="140" y="1040" width="440" height="160" rx="30" fill="#e6ebf2" stroke="${INK}" stroke-width="9"/><rect x="560" y="1090" width="130" height="64" rx="14" fill="#9fb0c8" stroke="${INK}" stroke-width="8"/><rect x="180" y="880" width="20" height="160" fill="${INK}"/><rect x="40" y="860" width="300" height="76" rx="8" fill="${BLU}" stroke="${INK}" stroke-width="7"/>`;
+   F+=`<circle cx="270" cy="1110" r="46" fill="#8fd0ff" stroke="${INK}" stroke-width="8"/>`+astro(270,1112,.28,0,t,{mood:'happy',body:false});
+   F+=ball(800,760+bob*.6,230,t,0)+icon('loudly-crying-face',800,760+bob*.6,210,Math.sin(t*3)*6)+stars(t);
+   const k=back((lt-.4)/.3);if(k>0)F+=`<g transform="translate(540 1250) rotate(-5) scale(${k})"><rect x="-250" y="-70" width="500" height="120" rx="22" fill="${YEL}" stroke="${INK}" stroke-width="8"/><text y="22" font-size="64" text-anchor="middle" fill="${INK}" class="a">YES, YOU CAN</text></g>`;
+   F+=headline('TEARS NEVER','FALL OFF');}
+ else { B=bgStation(t);
+   const fade=cl(lt/.4);
+   F+=astro(540,1000+bob*.4,2.4,rot*.3,t,{mood:'happy',tl:56,tr:56,body:false});
+   F+=icon('pensive-face',880,600,130,Math.sin(t*3)*8);
+   if(lt>2.4){const k=back((lt-2.4)/.3);F+=`<g transform="translate(540 1720) scale(${k})"><rect x="-300" y="-55" width="600" height="96" rx="48" fill="${RED}" stroke="${INK}" stroke-width="7"/><text x="0" y="12" font-size="44" text-anchor="middle" fill="#fff">+ FOLLOW FOR MORE</text></g>`;}
+   F+=headline('FEELINGS','STAY STUCK');}
+ $('back').innerHTML=B; $('front').innerHTML=F+caption(t)+chrome(t);}
+function GRN(){return '#9be15d'}
+window.draw=draw;draw(0);
+</script></body></html>

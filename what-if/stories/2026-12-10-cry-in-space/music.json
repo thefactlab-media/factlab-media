@@ -1,0 +1,15 @@
+{
+ "mood": "wonder",
+ "key": 62,
+ "bpm": 93,
+ "kit": {
+  "pad": 49,
+  "ost": 0,
+  "motif": 10,
+  "perc": 47,
+  "swell": 61,
+  "hit": null
+ },
+ "hit_t": 41.19,
+ "calm_t": 44.57
+}

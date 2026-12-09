@@ -5,3 +5,4 @@
 | 2026-12-08 | What If You Farted on the Space Station? | gross | Puck | ship collapse (Kenney) | posted now (first video) |
 | 2026-12-09 | What If Your Pet Could Text You? | animals | Kokoro am_puck (no GEMINI_API_KEY) | none (Kenney host blocked) | scheduled 2026-12-09 18:30 Toronto |
 | 2026-12-10 | What If Nobody Could Smell Anything? | gross | Gemini Zubenelgenubi (sped 1.15x) | none | scheduled 2026-12-10 18:30 Toronto |
+| 2026-12-10 | What If You Cried in Space? | space | Gemini Leda (sped 1.1x) | none | scheduled 2026-12-10 18:30 Toronto |

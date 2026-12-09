@@ -1,0 +1,6 @@
+Wait, What If? - What If You Cried in Space? (2026-12-10)
+Drawn in scene.html, no stock footage, no 3D shot.
+Pictures: Microsoft Fluent Emoji flat (MIT): droplet, loudly-crying-face, eye, ear, roll-of-paper, satellite, pensive-face, rocket (via what-if/tools/free_assets.py)
+Sounds, CC0: sfxmint: cartoon-boing-01, cartoon-pop-01, cartoon-splat-01, cartoon-squeak-04, crowd-ooh-01, crowd-groan-01, dun-dun-dun-01, crowd-laughter-22, tada-04; fastmotion: whoosh-fast-medium, notification-failure-deflate, shimmer-long-soft
+Voice: Gemini Leda (sped up 1.1x). Music: tools/music/compose.py.
+Sources: CSA Hadfield video; Space.com tears in space and 2011 spacewalk articles.

@@ -1,0 +1,169 @@
+{
+ "file_name": "What If You Cried in Space",
+ "voice": "am_puck",
+ "speed": 1.1,
+ "gap": 0.28,
+ "start": 0.15,
+ "gemini_voice": "Leda",
+ "gemini_style": "A playful, sarcastic friend telling a silly space story, quick and dry, with a tiny pause before each punchline, never shouting.",
+ "music": {
+  "mood": "wonder",
+  "hit_line": 9,
+  "calm_from": 10,
+  "seed": 1211
+ },
+ "music_gain": 0.34,
+ "lines": [
+  {
+   "say": "What if you cried in space? Your tears would refuse to leave.",
+   "cap": "What if you [cried in space?]",
+   "sfx": [
+    [
+     "sfx/whoosh.wav",
+     0.09,
+     0.4
+    ],
+    [
+     "sfx/pop.wav",
+     2.73,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "On Earth, tears run down your face because gravity pulls them. Boring, but tidy.",
+   "cap": "On Earth, [gravity] pulls tears",
+   "sfx": [
+    [
+     "sfx/pop.wav",
+     2.91,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "In orbit that pull is basically gone, so a tear just sticks to your eye as a wobbly ball of water.",
+   "cap": "Tears stick as a [ball]",
+   "sfx": [
+    [
+     "sfx/boing.wav",
+     3.09,
+     0.45
+    ]
+   ]
+  },
+  {
+   "say": "Astronaut Chris Hadfield filmed it on the station. He can't cry on command, so he used drinking water.",
+   "cap": "He used [drinking water]",
+   "sfx": [
+    [
+     "sfx/whoosh.wav",
+     0.0,
+     0.4
+    ],
+    [
+     "sfx/splat.wav",
+     4.0,
+     0.45
+    ]
+   ]
+  },
+  {
+   "say": "Keep crying and the ball keeps growing, until it slides over your nose and into the other eye.",
+   "cap": "The ball [keeps growing]",
+   "sfx": [
+    [
+     "sfx/squeak.wav",
+     2.91,
+     0.45
+    ],
+    [
+     "sfx/ooh.wav",
+     4.18,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Your only cure is a towel. Dab it off, because it will not fall.",
+   "cap": "Your cure: [a towel]",
+   "sfx": [
+    [
+     "sfx/pop.wav",
+     2.18,
+     0.4
+    ],
+    [
+     "sfx/pop.wav",
+     2.91,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "But wait. It gets worse outside the station.",
+   "cap": "But wait... [outside?]",
+   "sfx": [
+    [
+     "sfx/dun.wav",
+     1.09,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "In 2011, spacewalker Drew Feustel got something stinging in his eye, and you can't reach your face in a helmet.",
+   "cap": "Can't reach [your face]",
+   "sfx": [
+    [
+     "sfx/groan.wav",
+     2.73,
+     0.35
+    ],
+    [
+     "sfx/squeak.wav",
+     4.91,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "His fix: rub his eye on a foam pad inside the helmet. NASA built it for ears.",
+   "cap": "A foam pad [made for ears]",
+   "sfx": [
+    [
+     "sfx/squeak.wav",
+     1.45,
+     0.4
+    ],
+    [
+     "sfx/shimmer.wav",
+     3.27,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "So yes, you can cry in space. The tears just never fall off.",
+   "cap": "[Yes], you can cry in space",
+   "sfx": [
+    [
+     "sfx/tada.wav",
+     0.27,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "Space: where even your feelings stay stuck to you.",
+   "cap": "Feelings [stay stuck]",
+   "sfx": [
+    [
+     "sfx/laugh.wav",
+     2.18,
+     0.4
+    ]
+   ]
+  }
+ ]
+}
