@@ -8,4 +8,4 @@ Keep one line per story so new stories never repeat a setting or twist.
 | 2026-12-07 | My Motion Light Turned On 11 Times Last Night | backyard at night, frost lawn and treeline | footprint trails all start at my back door and lead out to the woods; something still inside locks me out | scheduled (moved from Dec 8; files keep the 2026-12-08 name) |
 | 2026-12-08 | There Is No Basement in This Building | office elevator | elevator goes to a basement that does not exist; the figure from the hallway is sitting at my desk | scheduled (moved from Dec 7; files keep the 2026-12-07 name) |
 | 2026-12-09 | The Church on Route Nine (Part 1) | old church on a snowy back road | series part 1 (plan in stories/series-2026-12-09-church-route-nine); ends on the steps coming down the bell tower | scheduled |
-| 2026-12-10 | The Church on Route Nine (Part 2) | old church on a snowy back road | series part 2: he never left the car | planned |
+| 2026-12-10 | The Church on Route Nine (Part 2) | old church on a snowy back road | series part 2: he never left the car | scheduled (video made in another chat, uploaded by hand) |
