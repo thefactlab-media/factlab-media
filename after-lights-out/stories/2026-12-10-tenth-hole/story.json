@@ -1,0 +1,169 @@
+{
+ "file_name": "I Drilled Nine Holes in the Ice. Then There Were Ten.",
+ "voice": "af_nicole",
+ "speed": 1.0,
+ "gap": 0.4,
+ "seed": 53,
+ "hit_line": 10,
+ "gemini_voice": "Achernar",
+ "gemini_style": "Read it as a lonely man alone on a frozen lake at night, quiet and tired, slow pace, going almost silent before the line about the round hole, then flat and soft on the last line.",
+ "cover": {
+  "lines": [
+   "9 HOLES",
+   "THEN 10"
+  ],
+  "red_line": 1,
+  "line": 9,
+  "offset": 2.0
+ },
+ "lines": [
+  {
+   "say": "I drilled nine holes in the ice before dark. By midnight there were ten.",
+   "cap": "I drilled [nine holes] in the ice before dark. By midnight there were [ten].",
+   "sfx": [
+    [
+     "riser",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "I fish alone, a mile out on a frozen lake, in a tiny shack.",
+   "cap": "I fish [alone], a mile out on a [frozen lake], in a tiny shack.",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "The tenth hole was outside my door. I never drilled it.",
+   "cap": "The [tenth hole] was outside my door. I [never drilled it].",
+   "sfx": [
+    [
+     "thud",
+     1.6
+    ]
+   ]
+  },
+  {
+   "say": "The edge was smooth. The ice chips lay on top, like they were pushed up from below.",
+   "cap": "The edge was smooth. The ice chips lay on top, like they were pushed up from [below].",
+   "sfx": [
+    [
+     "creak",
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "Then came knocking. Three slow taps, under my boots.",
+   "cap": "Then came [knocking]. Three slow taps, under my boots.",
+   "sfx": [
+    [
+     "thud",
+     1.4
+    ],
+    [
+     "thud",
+     2.4
+    ],
+    [
+     "thud",
+     3.4
+    ]
+   ]
+  },
+  {
+   "say": "I tapped back, once, to prove I was being foolish.",
+   "cap": "I tapped back, [once], to prove I was being foolish.",
+   "sfx": [
+    [
+     "thud",
+     1.6
+    ]
+   ]
+  },
+  {
+   "say": "Something tapped back. Once.",
+   "cap": "Something [tapped back]. Once.",
+   "sfx": [
+    [
+     "heart",
+     0.0
+    ],
+    [
+     "thud",
+     1.1
+    ]
+   ]
+  },
+  {
+   "say": "All night I heard a slow grinding, moving across the ice, closer.",
+   "cap": "All night I heard a slow [grinding], moving across the ice, [closer].",
+   "sfx": [
+    [
+     "riser",
+     0.4
+    ],
+    [
+     "creak",
+     2.0
+    ]
+   ]
+  },
+  {
+   "say": "At dawn, I counted again. Thirteen holes. All of them drilled from below.",
+   "cap": "At dawn, I counted again. [Thirteen holes]. All of them drilled from [below].",
+   "sfx": [
+    [
+     "heart",
+     0.0
+    ],
+    [
+     "thud",
+     3.6
+    ]
+   ]
+  },
+  {
+   "say": "They ran in a line from the middle of the lake, straight to my shack.",
+   "cap": "They ran in a line from the middle of the lake, straight to my [shack].",
+   "sfx": [
+    [
+     "riser",
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "Then I looked down. Under my chair, in my own floor, was a round hole. Still wet. And my line went tight.",
+   "cap": "Then I looked down. Under my chair, in my own floor, was a [round hole]. Still [wet]. And my line went [tight].",
+   "sfx": [
+    [
+     "thud",
+     1.5
+    ],
+    [
+     "hit",
+     6.0
+    ]
+   ]
+  },
+  {
+   "say": "If you ever hear knocking under the ice... do not knock back.",
+   "cap": "If you ever hear [knocking] under the ice... do not [knock back].",
+   "sfx": [
+    [
+     "heart",
+     0.0
+    ],
+    [
+     "thud",
+     3.2
+    ]
+   ]
+  }
+ ]
+}
