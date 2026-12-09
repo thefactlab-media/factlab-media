@@ -1,0 +1,179 @@
+{
+ "file_name": "What If Your Pet Could Text You",
+ "voice": "am_puck",
+ "speed": 1.1,
+ "gap": 0.28,
+ "start": 0.15,
+ "gemini_voice": "Sadachbia",
+ "gemini_style": "Read this like a lively, sarcastic friend telling a silly but true story about pets: playful, quick and warm, with real comic timing, a tiny pause before each punchline (like before 'Nothing.' and 'OUTSIDE.'), never shouting. Read only the text, nothing else.",
+ "music": {
+  "mood": "curious",
+  "hit_line": 9,
+  "calm_from": 10,
+  "seed": 1209
+ },
+ "music_gain": 0.34,
+ "lines": [
+  {
+   "say": "What if your pet could text you? Bad news: your dog would never stop.",
+   "cap": "What if your [pet could text?]",
+   "sfx": [
+    [
+     "sfx/msg.wav",
+     0.9,
+     0.4
+    ],
+    [
+     "sfx/msg2.wav",
+     1.7,
+     0.4
+    ],
+    [
+     "sfx/alert.wav",
+     2.5,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Right now, your dog only talks with one move: staring at you while you eat.",
+   "cap": "Right now it just [stares]",
+   "sfx": [
+    [
+     "sfx/squeak.wav",
+     2.4,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "But one border collie named Chaser learned the names of one thousand and twenty-two toys.",
+   "cap": "Chaser knew [1,022 toys]",
+   "sfx": [
+    [
+     "sfx/whoosh.wav",
+     1.2,
+     0.35
+    ],
+    [
+     "sfx/ooh.wav",
+     4.2,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "Every single one. By name.",
+   "cap": "Every one, [by name]",
+   "sfx": [
+    [
+     "sfx/boing.wav",
+     0.9,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Some gifted dogs learn a new toy's name after hearing it just four times. Regular dogs in the same test? Nothing.",
+   "cap": "A new name in [4 tries]",
+   "sfx": [
+    [
+     "sfx/pop.wav",
+     2.8,
+     0.4
+    ],
+    [
+     "sfx/groan.wav",
+     6.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "And in a 2024 study, button-pressing dogs reacted right to 'outside' and 'play'. Even when a stranger pressed them.",
+   "cap": "They get [OUTSIDE] and [PLAY]",
+   "sfx": [
+    [
+     "sfx/click.wav",
+     3.0,
+     0.5
+    ],
+    [
+     "sfx/click.wav",
+     3.9,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "So your dog's first text? Outside. Outside. OUTSIDE.",
+   "cap": "First text: [OUTSIDE]",
+   "sfx": [
+    [
+     "sfx/msg.wav",
+     1.1,
+     0.4
+    ],
+    [
+     "sfx/msg.wav",
+     1.7,
+     0.4
+    ],
+    [
+     "sfx/alert.wav",
+     2.3,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "But wait. What about the cat?",
+   "cap": "But wait... [the cat?]",
+   "sfx": [
+    [
+     "sfx/dun.wav",
+     0.5,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "Cats really do recognize their own names. Their ears and heads move when they hear them.",
+   "cap": "Cats [know their name]",
+   "sfx": [
+    [
+     "sfx/pop.wav",
+     2.2,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "They just rarely do anything more than that. So your cat reads everything, and leaves you on seen.",
+   "cap": "...and leaves you [on SEEN]",
+   "sfx": [
+    [
+     "sfx/laugh.wav",
+     4.1,
+     0.25
+    ]
+   ]
+  },
+  {
+   "say": "Meanwhile, your dog just sent another one. Take a guess.",
+   "cap": "Take a [guess]",
+   "sfx": [
+    [
+     "sfx/msg.wav",
+     1.0,
+     0.45
+    ],
+    [
+     "sfx/tada.wav",
+     2.6,
+     0.3
+    ]
+   ]
+  }
+ ]
+}

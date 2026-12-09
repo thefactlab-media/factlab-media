@@ -1,0 +1,22 @@
+Wait, What If? - What If Your Pet Could Text You? (2026-12-09)
+
+Characters, rooms and phones: drawn in scene.html (no stock footage, no 3D shot this time).
+
+Pictures (props), Microsoft Fluent Emoji flat, MIT licence (no credit needed), via what-if/tools/free_assets.py:
+  fluent-emoji-flat: bone, tennis, teddy-bear, soccer-ball, flying-disc, yarn, hamburger, light-bulb,
+  graduation-cap, crescent-moon, door, duck, mouse-face, basketball
+
+Sound effects, all CC0 (no credit needed), via what-if/tools/free_assets.py:
+  fastmotion: notification-message-in-clear, notification-message-in-soft, notification-alert-clear,
+              whoosh-fast-medium, click-button-firm
+  sfxmint: cartoon-pop-01, cartoon-boing-01, dun-dun-dun-01, tada-04, crowd-ooh-01, crowd-laughter-22,
+           cartoon-squeak-04, crowd-groan-01
+
+Voice: Kokoro (am_puck), built in. Music: tools/music/compose.py (original, generated).
+No CC BY / CC BY-SA material used, so no Credits line is needed in the description.
+
+Science sources:
+  https://www.sciencedaily.com/releases/2011/01/110106144252.htm
+  https://www.eurekalert.org/news-releases/512185
+  https://today.ucsd.edu/story/dogs-understand-words-from-soundboard-buttons-study-reveals
+  https://www.u-tokyo.ac.jp/focus/en/press/z0508_00040.html

@@ -14,7 +14,7 @@ The queue is pre-mixed: about every other video is [gross], the more serious sci
 - [x] 2026-12-08 [gross] What if you farted on the space station? Hook: "It's worse than you think." Payoff: no gravity, so the cloud hangs around you; in a spacesuit it circles your head.
 
 ## Queue
-- [ ] [animals] What if your pet could text you? Hook: "Your dog can text now. 47 messages. All of them say WALK?" Science: dogs can learn many words; some 'gifted' dogs learn the names of 100+ toys. Joke: Cat: "Seen 3:04 a.m." No reply.
+- [x] 2026-12-09 [animals] What if your pet could text you? Hook: "Your dog can text now. 47 messages. All of them say WALK?" Science: dogs can learn many words; some 'gifted' dogs learn the names of 100+ toys. Joke: Cat: "Seen 3:04 a.m." No reply.
 - [ ] [gross] What if there was no more smell? Hook: "Smell is gone. Your gym bag is finally innocent." Science: how much of flavour really comes from smell; why gas companies add a smell to natural gas. Joke: the guy who farted in the elevator is never caught.
 - [ ] [space] What if you cried in space? Hook: "Your tears would refuse to leave." Science: they ball up and stick to your eye (astronauts have filmed it).
 - [ ] [gross] What if farts were visible? Hook: "Farts are visible now. There is nowhere to hide." Science: how many times a day an average person passes gas; what a fart is made of. Joke: the dog finally gets justice.
