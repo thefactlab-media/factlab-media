@@ -51,6 +51,22 @@ libraries in section 4.
   f) PUNCHLINE (last line): a short joke callback to the hook. Then the silent "+ FOLLOW FOR MORE" badge (drawn, never said).
 - Never ask for likes or follows out loud.
 
+## 3b. Director mode (every video, before any drawing)
+Work like a comedy director, not a slideshow maker. Before writing scene.html, write `director.md` in the story folder
+(it is committed with the story) with one block per line:
+- SHOT: what the viewer sees, framing (wide / medium / close-up / extreme close-up on a face or object) and the camera
+  move (push in, pull out, whip pan, shake, zoom punch on the joke, slow drift).
+- ACTION: what the character and props do, beat by beat, timed to the words (e.g. "eyes go wide on 'hangs', cloud drifts
+  into frame on 'there'"). Characters act: reactions, double-takes, sweat drops, eyes darting, a beat of silence.
+- GAG: the visual joke in this shot (a NOPE stamp, a label tag, a tiny sign, a background detail, an exaggeration).
+- SOUND: the sound effect and the exact word it lands on, plus any music change (drop out for a beat before a punchline,
+  hit on the reveal).
+- CUT: how it leaves the shot (hard cut, whoosh, smash cut on the punchline, match cut).
+Rules: vary framing every line (never two identical shots in a row); the hook frame is a close-up with motion at t=0;
+the payoff gets the biggest shot of the video; the punchline gets a beat of silence or a music drop right before it;
+comic timing beats > speed. Then build scene.html from director.md, and when you view the preview contact sheet, review it
+as the director: does each still read as a joke with the sound off? If not, fix the shot before the full build.
+
 ## 4. Visuals: cartoon, 2D first, 3D only where it helps
 - Write a NEW scene.html for this topic (see `stories/sample-fart-in-space/scene.html` for the structure and helpers:
   module, astro, cloud, tag, arrow, headline, caption, chrome). Draw new characters and settings for THIS topic (a kitchen,
@@ -118,7 +134,7 @@ python3 tools/studio/story/preview.py what-if/stories/<dir> <times>   # stills t
 
 ## 6. Push
 - Folder: `what-if/stories/YYYY-MM-DD-slug/` (D's date) with story.json, scene.html, music.json, shots/*.json (or .py), and
-  captions.txt (title, description, pinned-comment question, hashtags) and credits.txt. Not vo/, vo_ext/, sfx/, frames, wav or the story's MP4
+  captions.txt (title, description, pinned-comment question, hashtags), director.md and credits.txt. Not vo/, vo_ext/, sfx/, frames, wav or the story's MP4
   (the .gitignore skips them).
 - The final video goes to `what-if/videos/YYYY-MM-DD-slug.mp4`. In topics.md tick the topic "- [x] YYYY-MM-DD".
 - Commit as user "thefactlab-media" <thescalelab.media@gmail.com> and push to main (`git -c push.negotiate=true push origin main`;
