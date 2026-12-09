@@ -1,0 +1,2 @@
+# Shot list
+0 HOOK close-up gym bag stinking, halo pops, guy relaxes. 1 three stinky things go POOF. 2 giant tongue, 5 taste tags pop. 3 nose with dashed air path from mouth. 4 strawberry crossed out, guy goes blank. 5 bar chart, red bar 3x. 6 fridge, milk, guy gags. 7 dark kitchen, gas stove, ?!. 8 mercaptan poured, cloud turns green, egg. 9 gas alarm beeps, silent stink crossed out. 10 gym bag with halo, ALLEGEDLY, follow badge.

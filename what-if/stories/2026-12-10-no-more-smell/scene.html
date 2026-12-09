@@ -1,0 +1,138 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('file:///usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf');}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#141040}
+.l{position:absolute;left:0;top:0;width:1080px;height:1920px}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}
+</style></head><body>
+<svg id="back" class="l" viewBox="0 0 1080 1920"></svg>
+<svg id="front" class="l" viewBox="0 0 1080 1920"></svg>
+<script>
+const ICONS={"nose": ["0 0 32 32", "<g fill=\"none\"><path fill=\"#ffc83d\" d=\"M19.13 7.997S18.75 4.75 16 4.75s-3.13 3.247-3.13 3.247L11.5 15c-.5 2-1.5 2-1.5 2c-2.5.5-4.5 1.79-4.5 4s2 4 3.5 4c0 0 2.25-.25 3 .6c.75.84 2.163 1.65 4 1.65s3.25-.808 4-1.65c.75-.85 3-.6 3-.6c1.5 0 3.5-1.79 3.5-4s-2-3.5-4.5-4c0 0-1 0-1.5-2z\"/><path fill=\"#d37034\" d=\"M12 25.5q0 .049-.003.097C11.245 24.751 9 25 9 25c-.406 0-.849-.131-1.278-.366c.363-.671 1.135-1.134 2.028-1.134c1.243 0 2.25.895 2.25 2m10.25-2c.893 0 1.665.463 2.029 1.134c-.43.235-.873.366-1.279.366c0 0-2.245-.25-2.997.597L20 25.5c0-1.105 1.007-2 2.25-2\"/></g>"], "tongue": ["0 0 32 32", "<g fill=\"none\"><path fill=\"#89029c\" d=\"M30 7c0 7.73-6.27 14-14 14S2 14.73 2 7z\"/><path fill=\"#f92f60\" d=\"M19.313 12.063h-6.5c-1.079 0-4.797.593-4.797 2.906v7.969C8.016 25.344 10.063 30 16 30c5.938 0 8-4.656 8-7.062v-7.97c0-2.155-3.156-2.905-4.687-2.905\"/></g>"], "strawberry": ["0 0 32 32", "<g fill=\"none\"><path fill=\"#008463\" d=\"M15.98 2a1 1 0 0 1 1 1v4.41a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1\"/><path fill=\"#f8312f\" d=\"m18.18 29.01l5.27-5.97c5.67-6.43 1.11-16.55-7.47-16.55S2.84 16.61 8.51 23.04l5.27 5.97a2.94 2.94 0 0 0 4.4 0\"/><path fill=\"#1c1c1c\" d=\"M9.62 13.24c-.51 0-.93.42-.93.93v.93c0 .51.42.93.93.93s.93-.42.93-.93v-.93c0-.52-.42-.93-.93-.93m2.25 5.83c0-.51.42-.93.93-.93c.52 0 .93.42.93.93V20c0 .51-.42.93-.93.93s-.93-.42-.93-.93zm6.37 0c0-.51.42-.93.93-.93c.52 0 .93.42.93.93V20c0 .51-.42.93-.93.93s-.93-.42-.93-.93zm-3.18-4.9c0-.51.42-.93.93-.93s.93.41.93.93v.93c0 .51-.42.93-.93.93s-.93-.42-.93-.93zm.93 8.52c-.51 0-.93.42-.93.93v.93c0 .51.42.93.93.93s.93-.42.93-.93v-.93c0-.51-.42-.93-.93-.93m5.45-8.52c0-.51.42-.93.93-.93s.93.41.93.93v.93c0 .51-.42.93-.93.93s-.93-.42-.93-.93z\"/><path fill=\"#00d26a\" d=\"M6.14 11.44h5.54a5.43 5.43 0 0 0 4.296-2.103a5.43 5.43 0 0 0 4.293 2.103h5.54c0-3-2.43-5.44-5.44-5.44h-8.79c-3 0-5.44 2.44-5.44 5.44\"/></g>"], "socks": ["0 0 32 32", "<g fill=\"none\"><path fill=\"#46a4fb\" fill-rule=\"evenodd\" d=\"M26.505 7.82a2 2 0 0 0-2-2h-4.69a2 2 0 0 0-1.924 1.448l4.192.355l4.344-.355a2 2 0 0 1 .078.551v.526L22.082 8l-4.269.346v.927l4.269.383l4.421-.383v1.078l-4.421-.288l-4.269.288v6.596c0 1.011-.337 2.017-1.025 2.757l-2.61 2.899c-.264.295-.58.705-.765 1.062c.167 1.401 4.968 6.59 6.086 5.43l5.623-5.743a5 5 0 0 0 1.382-3.45zm0 11.788l-4.678.39c-1.406 0 1.517 3.683 2.764 3.911l.532-.558a5 5 0 0 0 1.382-3.45z\" clip-rule=\"evenodd\"/><path fill=\"#3f5fff\" d=\"M26.504 9.272h-8.652v1.078h8.652zm-.077-2.005q.076.264.077.551v.526h-8.652v-.526q0-.287.076-.551zm.077 12.232h-4.945c-.154 0-.282.228-.282.381c.13 1.775 1.489 3.635 3.285 4.026c1.016-1 1.942-2.353 1.942-4.006zm-13.157 4.078c-.817 1.577-.984 3.54.396 4.924c1.952 1.96 4.898 1.435 5.85.498c.1-1.849-1.304-4.117-3.023-4.872c-1.175-.462-2.09-.802-3.223-.55\"/><path fill=\"#f9c23c\" fill-rule=\"evenodd\" d=\"M19.192 4.163a2 2 0 0 0-2-2h-4.69a2 2 0 0 0-1.923 1.449l4.191.355l4.345-.355a2 2 0 0 1 .077.551v.526l-4.422-.346l-4.268.346v.927L14.77 6l4.422-.383v1.078l-4.422-.289l-4.268.289v6.596c0 1.01-.337 2.017-1.025 2.757l-2.61 2.898c-.265.296-.58.706-.765 1.063c.199 1.676 4.804 5.187 5.785 5.304c-.139-.051.248.143.248.156v.043c.221-.146.503-.267.685-.456l4.99-5.36a5 5 0 0 0 1.382-3.45zm0 11.789l-4.678.389c-1.405 0 1.517 3.683 2.764 3.912l.533-.558a5 5 0 0 0 1.381-3.45z\" clip-rule=\"evenodd\"/><path fill=\"#3f5fff\" d=\"M19.191 5.616H10.5v1.078h8.691zm-.077-2.006q.076.264.077.552v.526H10.5v-.526q.001-.287.077-.552zm.117 12.342h-4.985a.276.276 0 0 0-.281.272a4.1 4.1 0 0 0 3.353 4.03l.532-.559a5 5 0 0 0 1.381-3.45zM6.07 20.088c-.817 1.577-.86 3.62.52 5.003c1.952 1.96 5.32 1.25 6.405-.172c.099-1.848-1.659-3.856-3.378-4.611c-1.175-.463-2.414-.473-3.547-.22\"/></g>"], "milk": ["0 0 32 32", "<g fill=\"none\"><path fill=\"#aeddff\" d=\"m4.01 3.066l3.78 26.127a.95.95 0 0 0 .937.807h14.546a.934.934 0 0 0 .937-.807l3.78-26.127A.942.942 0 0 0 27.054 2H4.947a.942.942 0 0 0-.938 1.066\"/><path fill=\"#f3eef8\" d=\"m6.51 9.295l2.461 17.167c.04.309.31.538.62.538h12.806c.31 0 .58-.229.62-.538l2.47-17.167c.1-.688-.43-1.295-1.13-1.295H7.64c-.69 0-1.22.617-1.13 1.295\"/><path fill=\"#fff\" d=\"M24.856 5.215a1 1 0 1 0-1.98-.284L19.713 27h2.02z\"/></g>"], "egg": ["0 0 32 32", "<path fill=\"#f3ad61\" d=\"M16.331 2c-2.57 0-4.98 1.28-6.42 3.4l-.13.19A21.92 21.92 0 0 0 6.101 20l.08.8c.5 5.21 4.88 9.18 10.11 9.18c5.25 0 9.63-3.99 10.11-9.22l.09-.93a21.9 21.9 0 0 0-3.78-14.48A7.77 7.77 0 0 0 16.331 2\"/>"], "fire": ["0 0 32 32", "<g fill=\"none\"><path fill=\"#ff6723\" d=\"M26 19.34c0 6.1-5.05 11.005-11.15 10.641c-6.269-.374-10.56-6.403-9.752-12.705c.489-3.833 2.286-7.12 4.242-9.67c.34-.445.689 3.136 1.038 2.742c.35-.405 3.594-6.019 4.722-7.991a.694.694 0 0 1 1.028-.213C18.394 3.854 26 10.277 26 19.34\"/><path fill=\"#ffb02e\" d=\"M23 21.851c0 4.042-3.519 7.291-7.799 7.144c-4.62-.156-7.788-4.384-7.11-8.739C9.07 14.012 15.48 10 15.48 10S23 14.707 23 21.851\"/></g>"]};
+const D=__DATA__, L=D.lines, TOTAL=L[L.length-1][1]+1.6;
+const INK='#1d1a2e', YEL='#ffd23f', GAS='#9be15d', GASD='#4f8a2b', RED='#ff4d4d', BLU='#4aa3ff', SKIN='#f2c79b';
+const $=id=>document.getElementById(id), cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=x=>{x=cl(x);return x*x*(3-2*x)}, back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.15) return i; return 0;}
+function icon(n,x,y,sz,rot=0,a=1){const I=ICONS[n];if(!I||a<=0) return '';
+ return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${a})"><svg x="${-sz/2}" y="${-sz/2}" width="${sz}" height="${sz}" viewBox="${I[0]}">${I[1]}</svg></g>`;}
+function tag(x,y,txt,col=YEL,tc=INK,sz=46,rot=-3,a=1){if(a<=0) return '';const w=txt.length*sz*.62+50;
+ return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${a})"><rect x="${-w/2}" y="${-sz*.95}" width="${w}" height="${sz*1.5}" rx="18" fill="${col}" stroke="${INK}" stroke-width="6"/><text x="0" y="${sz*.12}" font-size="${sz}" text-anchor="middle" fill="${tc}">${txt}</text></g>`;}
+function arrow(x1,y1,x2,y2,col=INK,w=14){const a=Math.atan2(y2-y1,x2-x1),h=w*2.6;
+ return `<path d="M${x1} ${y1} L${x2-Math.cos(a)*h*.6} ${y2-Math.sin(a)*h*.6}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.5)} ${y2-h*Math.sin(a-.5)} L${x2-h*Math.cos(a+.5)} ${y2-h*Math.sin(a+.5)}Z" fill="${col}"/>`;}
+function headline(a,b,k=1){return `<g opacity="${k}"><text x="540" y="230" font-size="70" text-anchor="middle" fill="#fff" stroke="${INK}" stroke-width="10" paint-order="stroke" class="a">${a}</text><text x="540" y="318" font-size="78" text-anchor="middle" fill="${YEL}" stroke="${INK}" stroke-width="10" paint-order="stroke" class="a">${b}</text></g>`;}
+function caption(t){const c=D.caps.find(c=>t>=c[0]&&t<c[1]);if(!c) return '';const k=back((t-c[0])/.16),sz=Math.min(104,900/(c[2].length*.6));
+ return `<g transform="translate(540 1500) scale(${k})"><text x="0" y="0" font-size="${sz}" text-anchor="middle" fill="${c[3]?YEL:'#fff'}" stroke="${INK}" stroke-width="18" paint-order="stroke">${c[2]}</text></g>`;}
+function chrome(t){const p=cl(t/TOTAL);return `<rect x="0" y="0" width="1080" height="14" fill="${INK}" opacity=".5"/><rect x="0" y="0" width="${1080*p}" height="14" fill="${YEL}"/>`
+ +`<g transform="translate(540 92)"><rect x="-150" y="-34" width="300" height="56" rx="28" fill="${INK}" opacity=".85"/><text x="0" y="6" font-size="30" text-anchor="middle" fill="${YEL}">WAIT, WHAT IF?</text></g>`;}
+// --- backgrounds ---
+function bgGym(t){return `<rect width="1080" height="1920" fill="#ffb86b"/><rect y="1180" width="1080" height="740" fill="#c98a57"/><rect y="1170" width="1080" height="24" fill="${INK}"/>`
+ +[0,1,2,3,4].map(i=>`<rect x="${i*230-20}" y="380" width="14" height="800" fill="#e8964a"/>`).join('')
+ +`<rect x="720" y="520" width="260" height="170" rx="16" fill="#fff6e6" stroke="${INK}" stroke-width="8"/><text x="850" y="625" font-size="56" text-anchor="middle" fill="${INK}">GYM</text>`;}
+function bgKitchen(t,dark=0){let s=`<rect width="1080" height="1920" fill="${dark?'#2b2350':'#ffe9a8'}"/><rect y="1200" width="1080" height="720" fill="${dark?'#3a2c60':'#b9d9f0'}"/><rect y="1190" width="1080" height="20" fill="${INK}"/>`;
+ for(let i=0;i<6;i++)s+=`<rect x="${i*190}" y="1210" width="6" height="710" fill="${dark?'#4a3a78':'#9cc4e2'}"/>`;return s;}
+function bgPlain(c){return `<rect width="1080" height="1920" fill="${c}"/>`;}
+// --- a guy with a big nose ---
+function guy(x,y,s=1,mood='happy',rot=0,t=0){const sw=7;let g=`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">`;
+ g+=`<path d="M-45 60 l-8 120 M45 60 l8 120" stroke="${INK}" stroke-width="38" stroke-linecap="round"/><path d="M-45 60 l-8 120 M45 60 l8 120" stroke="#3b5ba5" stroke-width="24" stroke-linecap="round"/>`;
+ const arm=mood==='shock'?-70:25;
+ g+=`<path d="M-80 -10 l-45 ${arm} M80 -10 l45 ${arm}" stroke="${INK}" stroke-width="38" stroke-linecap="round"/><path d="M-80 -10 l-45 ${arm} M80 -10 l45 ${arm}" stroke="#ff7b54" stroke-width="24" stroke-linecap="round"/>`;
+ g+=`<rect x="-85" y="-60" width="170" height="150" rx="55" fill="#ff7b54" stroke="${INK}" stroke-width="${sw}"/>`;
+ g+=`<circle cx="0" cy="-130" r="80" fill="${SKIN}" stroke="${INK}" stroke-width="${sw}"/><path d="M-80 -140 q8 -70 80 -70 q72 0 80 70 q-34 -36 -80 -34 q-46 -2 -80 34z" fill="#6b3f26" stroke="${INK}" stroke-width="5"/>`;
+ const eye=ex=>mood==='shock'?`<circle cx="${ex}" cy="-140" r="17" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="${ex}" cy="-138" r="7" fill="${INK}"/>`
+  :mood==='gross'?`<path d="M${ex-14} -148 l28 10 M${ex-14} -132 l28 -10" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`
+  :mood==='blank'?`<circle cx="${ex}" cy="-140" r="12" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="${ex}" cy="-140" r="4" fill="${INK}"/>`
+  :`<ellipse cx="${ex}" cy="-140" rx="9" ry="13" fill="${INK}"/>`;
+ g+=eye(-30)+eye(30);
+ g+=`<ellipse cx="0" cy="-112" rx="26" ry="32" fill="#e9a982" stroke="${INK}" stroke-width="6"/><ellipse cx="-8" cy="-120" rx="8" ry="10" fill="#fff" opacity=".5"/>`;
+ g+=mood==='shock'?`<ellipse cx="0" cy="-70" rx="15" ry="19" fill="${INK}"/>`:mood==='gross'?`<path d="M-26 -72 q13 -14 26 0 q13 14 26 0" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>`
+  :mood==='blank'?`<path d="M-24 -70 h48" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>`
+  :`<path d="M-28 -76 q28 28 56 0" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+ g+=`<circle cx="-54" cy="-100" r="10" fill="#ff8fa3" opacity=".6"/><circle cx="54" cy="-100" r="10" fill="#ff8fa3" opacity=".6"/>`;
+ return g+'</g>';}
+function stink(x,y,s,t,a=1){if(a<=0) return '';let g=`<g opacity="${a}">`;
+ for(let i=-1;i<=1;i++){const ph=((t*.9+i*.3)%1+1)%1;g+=`<path d="M${x+i*60*s} ${y-ph*40*s} q${-22*s} ${-34*s} 0 ${-68*s} q${22*s} ${-34*s} 0 ${-68*s}" stroke="${GASD}" stroke-width="${9*s}" fill="none" stroke-linecap="round" opacity="${1-ph*.5}"/>`;}
+ return g+'</g>';}
+function gcloud(x,y,r,t,a=1,col=GAS){if(a<=0||r<=0) return '';const pts=[[0,0,1],[-.75,.15,.7],[.75,.1,.72],[-.35,-.55,.66],[.4,-.5,.62],[-.2,.55,.6],[.35,.5,.58]];
+ const c=(i,dx,dy,k,ex)=>`<circle cx="${x+dx*r+6*Math.sin(t*3+i)}" cy="${y+dy*r+6*Math.cos(t*2.6+i)}" r="${k*r*.62*(1+.05*Math.sin(t*4+i))-ex}"`;
+ return `<g opacity="${a}">`+pts.map(([dx,dy,k],i)=>c(i,dx,dy,k,0)+` fill="${col}" stroke="${GASD}" stroke-width="6"/>`).join('')+pts.map(([dx,dy,k],i)=>c(i,dx,dy,k,5)+` fill="${col}"/>`).join('')+'</g>';}
+function bag(x,y,s,t,rot=0){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M-70 -80 q70 -90 140 0" stroke="${INK}" stroke-width="16" fill="none"/><rect x="-170" y="-80" width="340" height="200" rx="70" fill="#4aa3ff" stroke="${INK}" stroke-width="9"/><rect x="-90" y="-10" width="180" height="70" rx="16" fill="#ffd23f" stroke="${INK}" stroke-width="6"/><path d="M-170 20 h340" stroke="${INK}" stroke-width="6"/><text x="0" y="42" font-size="44" text-anchor="middle" fill="${INK}">GYM</text></g>`;}
+function halo(x,y,w,t){return `<ellipse cx="${x}" cy="${y+Math.sin(t*3)*6}" rx="${w}" ry="${w*.28}" fill="none" stroke="${YEL}" stroke-width="16"/><ellipse cx="${x}" cy="${y+Math.sin(t*3)*6}" rx="${w}" ry="${w*.28}" fill="none" stroke="${INK}" stroke-width="4" opacity=".6"/>`;}
+function stove(x,y,t,flame=1,s=1){let g=`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-230" y="0" width="460" height="260" rx="30" fill="#e6ebf2" stroke="${INK}" stroke-width="9"/><rect x="-180" y="60" width="360" height="160" rx="18" fill="#9fb0c8" stroke="${INK}" stroke-width="6"/><rect x="-270" y="-20" width="540" height="40" rx="16" fill="#55606f" stroke="${INK}" stroke-width="8"/>`;
+ [-150,-50,50,150].forEach((k,i)=>g+=`<circle cx="${k}" cy="130" r="20" fill="${INK}"/>`);
+ if(flame){const k=1+.14*Math.sin(t*16);g+=`<g transform="translate(0 -20) scale(${k} ${1/k})"><path d="M0 0 C-60 0 -65 -60 -30 -100 C-25 -75 -8 -75 -8 -95 C-8 -150 25 -165 18 -200 C70 -150 70 -70 55 -30 C48 -8 30 0 0 0Z" fill="#4aa3ff" stroke="${INK}" stroke-width="7"/><path d="M0 -8 C-24 -8 -24 -45 -6 -65 C0 -48 14 -52 12 -75 C34 -52 30 -8 0 -8Z" fill="#bfe3ff"/></g>`;}
+ return g+'</g>';}
+let _s='';
+function draw(t){const i=seg(t), lt=t-L[i][0], du=L[i][1]-L[i][0];let B='',F='';
+ const bob=Math.sin(t*2.2)*12, rot=Math.sin(t*1.4)*5;
+ if(i===0){ B=bgGym(t); const gone=ease((lt-1.5)/.4);
+   F+=bag(380,1010+bob*.3,1.5,t,-3+rot*.5)+stink(380,880,1.8,t,1-gone);
+   F+=(gone>0?`<g opacity="${gone}">${halo(380,740,150,t)}</g>`:'');
+   F+=guy(800,1010+bob,1.25,gone>0.5?'happy':'gross',0,t);
+   if(gone>0) F+=tag(380,1330,'INNOCENT!',YEL,INK,50,-4,back((lt-1.5)/.35));
+   F+=headline('WHAT IF NOBODY','COULD SMELL?');}
+ else if(i===1){ B=bgPlain('#cdeaff');
+   const items=[[260,'BIN',0],[540,'SOCKS',1],[820,'BROTHER',2]]; 
+   F+=`<rect x="190" y="1010" width="140" height="190" rx="14" fill="#7d8aa0" stroke="${INK}" stroke-width="8"/><rect x="175" y="985" width="170" height="36" rx="12" fill="#55606f" stroke="${INK}" stroke-width="7"/>`;
+   F+=icon('socks',540,1080,200,Math.sin(t*3)*8)+`<g transform="translate(820 1040)"><ellipse cx="0" cy="130" rx="90" ry="22" fill="#00000022"/>${guy(0,0,.55,'happy',0,t).replace('<g ','<g ')}</g>`;
+   items.forEach(([x,n,k],j)=>{const g=ease((lt-.8-j*.5)/.3);F+=stink(x,930,1.2,t,1-g)+tag(x,1290,n,'#fff',INK,38,j%2?3:-3,1);if(g>0&&g<1)F+=`<text x="${x}" y="${900-g*60}" font-size="90" class="a" fill="#fff" stroke="${INK}" stroke-width="8" paint-order="stroke" opacity="${1-g}">POOF</text>`;if(g>=1)F+=tag(x,820,'0 STINK',GAS,INK,34,0,back((lt-1.2-j*.5)/.3));});
+   F+=headline('THE GOOD NEWS:','ZERO STINK');}
+ else if(i===2){ B=bgPlain('#ffd9e8');
+   const sc=1+.06*Math.sin(t*5);F+=icon('tongue',540,1000,520*sc,Math.sin(t*2)*6);
+   [['SWEET',250,600,-6],['SOUR',830,640,5],['SALTY',200,880,4],['BITTER',880,900,-4],['SAVORY',540,540,2]].forEach(([n,x,y,r],j)=>{const k=back((lt-1.7-j*.55)/.3);F+=tag(x,y,n,j%2?YEL:'#fff',INK,50,r,k);});
+   F+=headline('YOUR TONGUE KNOWS','JUST A FEW TASTES');}
+ else if(i===3){ B=bgPlain('#d6f5e3');
+   const p=ease(lt/du);F+=icon('nose',540,980,430,Math.sin(t*6)*6,1);
+   F+=`<g opacity=".95"><path d="M540 1260 C250 1300 150 900 380 780" stroke="${BLU}" stroke-width="22" fill="none" stroke-dasharray="40 26" stroke-dashoffset="${-t*90}" stroke-linecap="round"/></g>`+arrow(360,800,430,770,BLU,16);
+   F+=icon('tongue',540,1330,170,0)+tag(840,1130,'FLAVOR = NOSE',YEL,INK,44,4,back((lt-1.2)/.3));
+   for(let k=0;k<5;k++){const q=((t*.7+k/5)%1);F+=`<circle cx="${540+Math.sin(q*9+k)*70}" cy="${1300-q*220}" r="${14*(1-q)+4}" fill="${GAS}" stroke="${GASD}" stroke-width="4" opacity="${1-q}"/>`;}
+   F+=headline('THE REST OF FLAVOR','IS YOUR NOSE');}
+ else if(i===4){ B=bgPlain('#ffe0e0');
+   const x=ease(lt/.5);F+=icon('strawberry',540,980,430,Math.sin(t*3)*7,1);
+   F+=guy(190+(1-x)*-200,1330,.55,lt<1.9?'happy':'blank',0,t);
+   F+=tag(820,760,'SWEET',YEL,INK,50,5,back((lt-.9)/.3))+tag(240,740,'SOUR','#fff',INK,50,-5,back((lt-1.3)/.3));
+   const k=back((lt-2.4)/.3);if(k>0)F+=`<g transform="translate(540 1230) rotate(-6) scale(${k})"><rect x="-300" y="-60" width="600" height="110" rx="20" fill="#fff" stroke="${INK}" stroke-width="7"/><text x="0" y="22" font-size="64" text-anchor="middle" fill="${RED}">STRAWBERRY?</text><path d="M-290 -20 L290 -10" stroke="${RED}" stroke-width="12"/></g>`;
+   F+=headline('A STRAWBERRY','WITHOUT SMELL');}
+ else if(i===5){ B=bgPlain('#fff3c4');
+   const g1=ease((lt-.9)/.5), g2=ease((lt-1.9)/.8);
+   F+=`<line x1="150" y1="1330" x2="930" y2="1330" stroke="${INK}" stroke-width="10"/>`;
+   F+=`<rect x="220" y="${1330-90*g1}" width="220" height="${90*g1}" fill="${BLU}" stroke="${INK}" stroke-width="8"/><rect x="620" y="${1330-270*g2}" width="220" height="${270*g2}" fill="${RED}" stroke="${INK}" stroke-width="8"/>`;
+   F+=tag(330,1400,'CAN SMELL','#fff',INK,36,0,1)+tag(730,1400,'CAN’T SMELL','#fff',INK,36,0,1);
+   const k=back((lt-2.6)/.35);if(k>0)F+=`<g transform="translate(900 1150) scale(${k}) rotate(-6)"><text x="0" y="0" font-size="170" class="a" text-anchor="middle" fill="#fff" stroke="${INK}" stroke-width="12" paint-order="stroke">3X+</text></g>`;
+   F+=guy(330,1010-90*g1+bob*.3,.45,'happy',0,t).replace('translate(','translate(')+guy(730,1000-270*g2,.45,'shock',0,t);
+   F+=tag(540,520,'HAZARDOUS EVENTS',YEL,INK,44,0,1);
+   F+=headline('THE SCARY PART:','SMELL IS AN ALARM');}
+ else if(i===6){ B=bgKitchen(t);
+   F+=`<rect x="130" y="620" width="330" height="610" rx="30" fill="#e6ebf2" stroke="${INK}" stroke-width="9"/><rect x="150" y="640" width="290" height="250" rx="16" fill="#cfd9e6" stroke="${INK}" stroke-width="5"/><rect x="415" y="780" width="14" height="120" rx="7" fill="${INK}"/>`;
+   F+=icon('milk',300,1020,230,Math.sin(t*5)*5);
+   F+=tag(300,1180,'EXPIRED',RED,'#fff',40,-5,back((lt-.8)/.3));
+   const sip=lt>1.6;F+=guy(700,1020+bob,1.2,sip?'gross':'happy',sip?Math.sin(t*14)*3:0,t)+(sip?`<text x="860" y="800" font-size="120" class="a" fill="${GAS}" stroke="${INK}" stroke-width="8" paint-order="stroke">BLEH</text>`:'');
+   F+=headline('YOUR FRIDGE','CAN’T WARN YOU');}
+ else if(i===7){ B=bgKitchen(t,1)+`<rect width="1080" height="1920" fill="#000" opacity=".25"/>`;
+   F+=stove(540,1000,t,1,1.2);F+=`<g transform="translate(540 780) rotate(${Math.sin(t*9)*6})"><text font-size="190" class="a" text-anchor="middle" fill="${RED}" stroke="${INK}" stroke-width="10" paint-order="stroke">?!</text></g>`;
+   F+=headline('BUT WAIT...','THE GAS STOVE?');}
+ else if(i===8){ B=bgPlain('#d9d4f5');
+   F+=`<rect x="80" y="1020" width="520" height="70" fill="#9fb0c8" stroke="${INK}" stroke-width="8"/>`;
+   const mk=ease((lt-1.4)/.6);
+   F+=gcloud(840,1010,130,t,1,mk>0?GAS:'#ffffff55')+tag(840,1230,mk>0?'NOW IT STINKS':'NO SMELL AT ALL',mk>0?GAS:'#fff',INK,36,0,1);
+   F+=`<g transform="translate(450 ${760+Math.sin(t*4)*8}) rotate(${-25+Math.sin(t*3)*10})"><path d="M-70 -60 h140 l30 150 q10 70 -100 70 q-110 0 -100 -70z" fill="#c9f1ff" stroke="${INK}" stroke-width="8"/><rect x="-35" y="-100" width="70" height="44" fill="#fff" stroke="${INK}" stroke-width="7"/></g>`;
+   F+=tag(450,960,'MERCAPTAN',YEL,INK,40,-3,back((lt-.9)/.3));
+   if(mk>0)F+=icon('egg',640,700,170,Math.sin(t*5)*10,mk);
+   F+=headline('GAS HAS NO SMELL','SO THEY ADD ONE');}
+ else if(i===9){ B=bgKitchen(t,0);
+   const ph=Math.sin(t*10)>0;
+   F+=`<g transform="translate(300 1000)"><rect x="-120" y="-150" width="240" height="300" rx="34" fill="#fff" stroke="${INK}" stroke-width="9"/><circle cx="0" cy="-50" r="70" fill="#d9e2ee" stroke="${INK}" stroke-width="7"/><circle cx="0" cy="-50" r="${ph?22:14}" fill="${ph?RED:'#7a2a2a'}" stroke="${INK}" stroke-width="5"/><text x="0" y="100" font-size="38" text-anchor="middle" fill="${INK}">GAS ALARM</text></g>`;
+   if(ph) F+=`<text x="520" y="880" font-size="110" class="a" fill="${RED}" stroke="${INK}" stroke-width="8" paint-order="stroke" transform="rotate(8 520 880)">BEEP!</text>`;
+   F+=gcloud(790,1010,120,t,1,'#ffffff77')+`<g transform="translate(790 1010)"><circle r="150" fill="none" stroke="${RED}" stroke-width="18"/><path d="M-106 -106 L106 106" stroke="${RED}" stroke-width="18"/></g>`;
+   F+=tag(790,1230,'THE STINK: SILENT',YEL,INK,34,0,back((lt-.6)/.3));
+   F+=headline('THE LOUDEST STINK','GOES SILENT');}
+ else { B=bgGym(t);
+   F+=bag(380,1010+bob*.3,1.5,t,-3+rot*.5)+halo(380,740,150,t);
+   F+=guy(800,1010+bob,1.25,'happy',0,t);
+   F+=tag(380,1330,'ALLEGEDLY',YEL,INK,50,-4,back((lt-.5)/.35));
+   if(lt>2.4){const k=back((lt-2.4)/.3);F+=`<g transform="translate(540 1720) scale(${k})"><rect x="-300" y="-55" width="600" height="96" rx="48" fill="${RED}" stroke="${INK}" stroke-width="7"/><text x="0" y="12" font-size="44" text-anchor="middle" fill="#fff">+ FOLLOW FOR MORE</text></g>`;}
+   F+=headline('YOUR GYM BAG','IS INNOCENT');}
+ $('back').innerHTML=B; $('front').innerHTML=F+caption(t)+chrome(t);}
+window.draw=draw;draw(0);
+</script></body></html>

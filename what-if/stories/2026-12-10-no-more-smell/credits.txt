@@ -1,0 +1,6 @@
+Wait, What If? - What If Nobody Could Smell Anything? (2026-12-10)
+Drawn in scene.html, no stock footage, no 3D shot.
+Pictures: Microsoft Fluent Emoji flat (MIT): nose, tongue, strawberry, socks, glass-of-milk, egg, fire (via what-if/tools/free_assets.py)
+Sounds, CC0: sfxmint: cartoon-pop-01, cartoon-boing-01, dun-dun-dun-01, tada-04, crowd-groan-01, crowd-laughter-22, cartoon-splat-01, cartoon-squeak-04, crowd-ooh-01; fastmotion: notification-failure-deflate, notification-error-clear, time-alarm, whoosh-fast-medium, reverse-whoosh-medium-soft
+Voice: Gemini Zubenelgenubi (sped up 1.15x). Music: tools/music/compose.py.
+Sources: AAFP smell/taste disorders; PubMed 15023839; TPR mercaptan article.

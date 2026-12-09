@@ -1,0 +1,194 @@
+{
+ "file_name": "What If Nobody Could Smell",
+ "voice": "am_puck",
+ "speed": 1.1,
+ "gap": 0.28,
+ "start": 0.15,
+ "gemini_voice": "Zubenelgenubi",
+ "gemini_style": "Read aloud like a sarcastic, deadpan friend telling a silly gross-out science story, quick and dry, with a tiny pause before each punchline, never shouting.",
+ "music": {
+  "mood": "curious",
+  "hit_line": 8,
+  "calm_from": 10,
+  "seed": 1210
+ },
+ "music_gain": 0.34,
+ "lines": [
+  {
+   "say": "What if nobody could smell anything? Your gym bag would finally be innocent.",
+   "cap": "What if [nobody could smell?]",
+   "sfx": [
+    [
+     "sfx/sniff.wav",
+     0.2,
+     0.35
+    ],
+    [
+     "sfx/tada.wav",
+     4.2,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "Good news first: the bathroom, the bin and your brother's socks all smell like nothing.",
+   "cap": "[Zero stink] anywhere",
+   "sfx": [
+    [
+     "sfx/pop.wav",
+     2.6,
+     0.4
+    ],
+    [
+     "sfx/pop.wav",
+     3.7,
+     0.4
+    ],
+    [
+     "sfx/pop.wav",
+     4.6,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "Bad news: your tongue only detects a few basics. Sweet, sour, salty, bitter and savory.",
+   "cap": "Tongue knows [5 tastes]",
+   "sfx": [
+    [
+     "sfx/whoosh.wav",
+     0.3,
+     0.3
+    ],
+    [
+     "sfx/pop.wav",
+     3.9,
+     0.35
+    ],
+    [
+     "sfx/pop.wav",
+     4.7,
+     0.35
+    ],
+    [
+     "sfx/pop.wav",
+     5.2,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Everything else you call flavor is your nose, tasting from the back of your mouth.",
+   "cap": "The rest is [your nose]",
+   "sfx": [
+    [
+     "sfx/sniff.wav",
+     1.8,
+     0.35
+    ],
+    [
+     "sfx/boing.wav",
+     4.2,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "So a strawberry? Sweet, a bit sour, and zero strawberry.",
+   "cap": "Zero [strawberry]",
+   "sfx": [
+    [
+     "sfx/deflate.wav",
+     3.2,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "And people who can't smell are at least three times more likely to have a hazardous event, like eating spoiled food.",
+   "cap": "[3x] the hazards",
+   "sfx": [
+    [
+     "sfx/ooh.wav",
+     3.6,
+     0.3
+    ],
+    [
+     "sfx/err.wav",
+     5.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Your fridge can't warn you anymore. Only your stomach will.",
+   "cap": "Fridge can't [warn you]",
+   "sfx": [
+    [
+     "sfx/splat.wav",
+     3.0,
+     0.4
+    ],
+    [
+     "sfx/groan.wav",
+     3.4,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "But wait. What about gas stoves?",
+   "cap": "But wait... [gas stoves?]",
+   "sfx": [
+    [
+     "sfx/dun.wav",
+     0.4,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "Natural gas has no smell at all. Companies add a chemical called mercaptan, so a leak stinks like rotten eggs.",
+   "cap": "Gas is [added stink]",
+   "sfx": [
+    [
+     "sfx/pop.wav",
+     3.6,
+     0.4
+    ],
+    [
+     "sfx/splat.wav",
+     6.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "In a smell-less world, the loudest stink we invented goes silent. You'd need a gas detector.",
+   "cap": "Buy a [detector]",
+   "sfx": [
+    [
+     "sfx/alarm.wav",
+     3.6,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "So yes, your gym bag is innocent. Only because nobody can prove it.",
+   "cap": "Gym bag: [innocent]",
+   "sfx": [
+    [
+     "sfx/laugh.wav",
+     4.0,
+     0.3
+    ],
+    [
+     "sfx/tada.wav",
+     1.9,
+     0.3
+    ]
+   ]
+  }
+ ]
+}
