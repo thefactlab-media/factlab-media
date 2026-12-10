@@ -1,0 +1,5 @@
+Wait, What If? - What If Farts Were Visible? (2026-12-11)
+Drawn in scene.html, no stock footage, no 3D shot.
+Pictures: Microsoft Fluent Emoji flat (MIT): dog, rainbow, fire, magnifying-glass-tilted-left, fireworks, nose (via what-if/tools/free_assets.py)
+Sounds, CC0: sfxmint: cartoon-pop-01, cartoon-boing-01, dun-dun-dun-01, tada-04, crowd-groan-01, crowd-laughter-22, cartoon-splat-01, crowd-ooh-01, cartoon-squeak-04; fastmotion: whoosh-fast-medium; fart, fart_small, whoosh, ding from tools cartoon_sfx.py (made from scratch)
+Voice: Gemini Sadachbia. Music: tools/music/compose.py.

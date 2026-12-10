@@ -1,0 +1,193 @@
+{
+ "file_name": "What If Farts Were Visible",
+ "voice": "am_puck",
+ "speed": 1.1,
+ "gap": 0.28,
+ "start": 0.15,
+ "gemini_voice": "Sadachbia",
+ "gemini_style": "Read aloud like a sarcastic, playful friend telling a silly gross-out science story, lively and quick, with a tiny pause before each punchline, never shouting.",
+ "music": {
+  "mood": "curious",
+  "hit_line": 8,
+  "calm_from": 9,
+  "seed": 1211
+ },
+ "music_gain": 0.34,
+ "lines": [
+  {
+   "say": "What if farts were visible? Your dog would finally have proof.",
+   "cap": "What if [farts were visible?]",
+   "sfx": [
+    [
+     "sfx/fart_small.wav",
+     1.6,
+     0.5
+    ],
+    [
+     "sfx/ooh.wav",
+     3.2,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "The average person passes gas about eight to fourteen times a day. That's a daily fireworks show.",
+   "cap": "[8 to 14] times a day",
+   "sfx": [
+    [
+     "sfx/pop.wav",
+     2.2,
+     0.4
+    ],
+    [
+     "sfx/pop.wav",
+     3.0,
+     0.4
+    ],
+    [
+     "sfx/tada.wav",
+     5.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "Elevator? Meeting? First date? Everybody sees everything.",
+   "cap": "Everybody [sees it]",
+   "sfx": [
+    [
+     "sfx/fart.wav",
+     0.4,
+     0.45
+    ],
+    [
+     "sfx/squeak.wav",
+     2.2,
+     0.35
+    ],
+    [
+     "sfx/groan.wav",
+     3.4,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "But most of a fart is nitrogen, carbon dioxide and hydrogen. All odorless.",
+   "cap": "Mostly [odorless gases]",
+   "sfx": [
+    [
+     "sfx/whoosh2.wav",
+     0.2,
+     0.3
+    ],
+    [
+     "sfx/pop.wav",
+     3.0,
+     0.35
+    ],
+    [
+     "sfx/pop.wav",
+     3.8,
+     0.35
+    ],
+    [
+     "sfx/pop.wav",
+     4.6,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "About one in three people also make methane. Yes, the same gas as your stove.",
+   "cap": "[1 in 3] make methane",
+   "sfx": [
+    [
+     "sfx/pop.wav",
+     1.8,
+     0.35
+    ],
+    [
+     "sfx/boing.wav",
+     4.2,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "Which means it can burn. Please, never test that.",
+   "cap": "Never [test that]",
+   "sfx": [
+    [
+     "sfx/ooh.wav",
+     1.6,
+     0.3
+    ],
+    [
+     "sfx/squeak.wav",
+     3.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "But wait. The stink comes from a tiny sulfur part, mostly hydrogen sulfide.",
+   "cap": "But wait... [the stink?]",
+   "sfx": [
+    [
+     "sfx/dun.wav",
+     0.3,
+     0.4
+    ],
+    [
+     "sfx/whoosh2.wav",
+     2.4,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "So the smallest part of the cloud does all the damage.",
+   "cap": "Tiny part, [huge crime]",
+   "sfx": [
+    [
+     "sfx/splat.wav",
+     3.2,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Visible or not, your nose still files the report.",
+   "cap": "Your nose [files the report]",
+   "sfx": [
+    [
+     "sfx/ding.wav",
+     1.0,
+     0.3
+    ],
+    [
+     "sfx/groan.wav",
+     3.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "So fine. The dog is innocent, and you're the rainbow.",
+   "cap": "Dog: [innocent]",
+   "sfx": [
+    [
+     "sfx/tada.wav",
+     2.2,
+     0.3
+    ],
+    [
+     "sfx/laugh.wav",
+     3.6,
+     0.3
+    ]
+   ]
+  }
+ ]
+}
