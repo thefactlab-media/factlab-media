@@ -1,0 +1,167 @@
+{
+ "file_name": "The Motel Said One Guest. There Were Eight Cars.",
+ "voice": "af_nicole",
+ "speed": 1.0,
+ "gap": 0.4,
+ "seed": 61,
+ "hit_line": 9,
+ "gemini_voice": "Schedar",
+ "gemini_style": "Read it as a tired traveler too calm for how strange it is, flat and even, slow pace, dropping nearly to a whisper on the counting, and soft and plain on the last line.",
+ "cover": {
+  "lines": [
+   "8 CARS",
+   "1 GUEST"
+  ],
+  "red_line": 1,
+  "line": 9,
+  "offset": 2.0
+ },
+ "lines": [
+  {
+   "say": "The clerk swore I was the only guest. There were eight cars in the lot.",
+   "cap": "The clerk swore I was the only guest. There were [eight cars] in the lot.",
+   "sfx": [
+    [
+     "riser",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "I pulled off the highway at midnight, too tired to drive on.",
+   "cap": "I pulled off the highway at midnight, too tired to drive on.",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "The sign buzzed. Only one word was lit. Vacancy.",
+   "cap": "The sign buzzed. Only one word was lit. [Vacancy].",
+   "sfx": [
+    [
+     "creak",
+     2.0
+    ]
+   ]
+  },
+  {
+   "say": "He gave me room nine, the last door at the end of the row.",
+   "cap": "He gave me room nine, the last door at the end of the row.",
+   "sfx": [
+    [
+     "step",
+     2.2
+    ]
+   ]
+  },
+  {
+   "say": "Every car was parked facing my door. All dark. All silent.",
+   "cap": "Every car was parked [facing my door]. All dark. All silent.",
+   "sfx": [
+    [
+     "thud",
+     1.8
+    ]
+   ]
+  },
+  {
+   "say": "I shut the curtain, then peeked through the gap and counted. Seven.",
+   "cap": "I shut the curtain, then peeked through the gap and counted. [Seven].",
+   "sfx": [
+    [
+     "heart",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "Then six. No engines, no headlights. Just fewer cars each time I looked.",
+   "cap": "Then [six]. No engines, no headlights. Just [fewer cars] each time I looked.",
+   "sfx": [
+    [
+     "riser",
+     0.3
+    ],
+    [
+     "creak",
+     3.0
+    ]
+   ]
+  },
+  {
+   "say": "I crept to the window to read the plate on the nearest one.",
+   "cap": "I crept to the window to read the plate on the nearest one.",
+   "sfx": [
+    [
+     "step",
+     1.2
+    ]
+   ]
+  },
+  {
+   "say": "It was my plate. The next car, the same. The same dent in the bumper.",
+   "cap": "It was [my plate]. The next car, the same. The same dent in the bumper.",
+   "sfx": [
+    [
+     "thud",
+     2.0
+    ],
+    [
+     "thud",
+     4.0
+    ]
+   ]
+  },
+  {
+   "say": "Then the last car's dome light came on, and the driver turned to look at my door.",
+   "cap": "Then the last car's [dome light] came on, and the driver turned to look at my door.",
+   "sfx": [
+    [
+     "hit",
+     3.0
+    ]
+   ]
+  },
+  {
+   "say": "He wore my jacket. He held up my keys, and smiled like he had waited years.",
+   "cap": "He wore [my jacket]. He held up my keys, and smiled like he had waited years.",
+   "sfx": [
+    [
+     "heart",
+     0.0
+    ],
+    [
+     "thud",
+     3.6
+    ]
+   ]
+  },
+  {
+   "say": "By morning the sign said no vacancy. And there were nine cars.",
+   "cap": "By morning the sign said [no vacancy]. And there were nine cars.",
+   "sfx": [
+    [
+     "riser",
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "If you ever find your own car in a motel lot, keep driving.",
+   "cap": "If you ever find your own car in a motel lot, [keep driving].",
+   "sfx": [
+    [
+     "heart",
+     0.0
+    ],
+    [
+     "thud",
+     3.2
+    ]
+   ]
+  }
+ ]
+}
