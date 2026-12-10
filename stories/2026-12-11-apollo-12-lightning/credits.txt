@@ -1,0 +1,9 @@
+Forgelore, Apollo 12 lightning strike (2026-12-11)
+3D shot (line 9, Blender): Poly Haven CC0 HDRI approaching_storm (https://polyhaven.com/a/approaching_storm), no credit required. Rocket, plume and lightning modelled for this video (shots/strike.py).
+Real photos (NASA, public domain), shown 2.6 s and 2.6 s:
+  KSC-69PC-0663 crew arriving at the pad on launch day (https://images.nasa.gov/details/KSC-69PC-0663), line 3
+  S69-58884 Apollo 12 liftoff (https://images.nasa.gov/details/S69-58884), line 10
+No OpenStreetMap data used.
+Music: composed for this video with tools/music/compose.py (GeneralUser GS SoundFont, free for commercial use).
+Sound effects: made with Earshot (https://github.com/Leonxlnx/earshot).
+Facts: NASA Apollo 12 records (science.nasa.gov/resource/lightning-strikes-twice), Universe Today and Popular Science accounts of the launch.
