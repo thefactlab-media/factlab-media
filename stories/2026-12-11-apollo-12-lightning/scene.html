@@ -1,0 +1,180 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('file:///usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf');}
+@font-face{font-family:Mono;src:url('file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf');}
+*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#0F1B27;position:relative}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none;object-fit:cover}
+svg{position:absolute;left:0;top:0}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}.m{font-family:Mono,monospace;font-weight:700}
+</style></head><body>
+<img id="bg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B141D"/><stop offset=".55" stop-color="#1E3347"/><stop offset="1" stop-color="#2B465E"/></linearGradient>
+ <radialGradient id="vign" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+ <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F1B27" stop-opacity="0"/><stop offset="1" stop-color="#0F1B27" stop-opacity=".95"/></linearGradient>
+ <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .12 0"/></filter>
+</defs>
+<g id="base"><rect width="1080" height="1920" fill="url(#sky)"/><g id="rain" opacity=".5"></g><rect width="1080" height="1920" filter="url(#grain)" opacity=".5"/><rect width="1080" height="1920" fill="url(#vign)"/></g>
+<g id="world"></g><g id="top"></g>
+<g id="cap"><text id="capt" x="540" y="1275" text-anchor="middle" font-size="80" fill="#F4EBD3" stroke="#0A121A" stroke-width="16" paint-order="stroke" letter-spacing="1"></text></g>
+<g id="ui"></g>
+</svg>
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eob=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// look: stormy launch-morning slate sky with rain, cream mission-control punch-card tags, amber caution lamps
+const GR='#0A121A',CR='#F4EBD3',OR='#FF6A1A',AMB='#FFB020',RD='#E5533D',GRN='#7BC47F',CARD='#EFE4C8',STEEL='#9FB3C4',WHT='#E8ECEF';
+const L=D.lines, TOTAL=L[L.length-1][1]+1.6;
+const T_=(x,y,txt,sz,col=CR,anc='middle',cls='',extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" ${extra}>${txt}</text>`;
+const TS=(x,y,txt,sz,col=CR,anc='middle',cls='',sw=12,extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" stroke="${GR}" stroke-width="${sw}" paint-order="stroke" stroke-linejoin="round" ${extra}>${txt}</text>`;
+function fit(txt,sz,maxw,ratio){return Math.min(sz,maxw/(txt.length*ratio));}
+const BOX={y:'#F2C14E',g:'#7BC47F',r:'#E5533D'};
+function headline(k1,k2,a=1,kind='y',y=228){ if(a<=0) return '';
+ const s1=fit(k1,54,940,.64), s2=fit(k2,70,880,.66), w=Math.min(960,k2.length*s2*.66+70), dy=(1-eo(a))*30;
+ return `<g opacity="${eo(a)}" transform="translate(0 ${dy})">`+TS(540,y,k1,s1,CR,'middle','',12,'letter-spacing="3"')
+  +`<rect x="${540-w/2}" y="${y+22}" width="${w}" height="${s2+34}" rx="18" fill="${BOX[kind]}" stroke="${GR}" stroke-width="6"/>`+T_(540,y+22+s2+4,k2,s2,GR,'middle','','letter-spacing="1"')+'</g>';}
+function tag(cx,cy,txt,a=1,sz=30,col=CARD,tcol=GR,rot=0){ if(a<=0) return '';
+ const w=Math.min(1000,txt.length*sz*.68+50),h=sz*1.75;
+ return `<g opacity="${eo(a)}" transform="translate(${cx} ${cy}) rotate(${rot}) scale(${.85+.15*eob(a)}) translate(${-cx} ${-cy})">
+ <rect x="${cx-w/2+5}" y="${cy-h/2+6}" width="${w}" height="${h}" rx="6" fill="#000" opacity=".4"/>
+ <rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="6" fill="${col}" stroke="${GR}" stroke-width="4"/>`+T_(cx,cy+sz*.35,txt,sz,tcol,'middle','m')+'</g>';}
+function mark(){ return `<g transform="translate(905 1852)"><rect x="-130" y="-30" width="260" height="60" rx="6" fill="${CARD}" stroke="${GR}" stroke-width="4" transform="rotate(-2)"/>`
+ +`<path d="M-108 8 h22 v-24 h8" fill="none" stroke="${GR}" stroke-width="5" stroke-linejoin="round"/>`+T_(14,9,'FORGELORE',26,GR,'middle','m','letter-spacing="4"')+'</g>';}
+function progress(t){const p=cl(t/TOTAL);return `<rect x="0" y="0" width="1080" height="10" fill="#000" fill-opacity=".45"/><rect x="0" y="0" width="${1080*p}" height="10" fill="${OR}"/>`;}
+const pad=n=>String(n).padStart(4,'0');
+let curBg=null;
+function setBg(src,zoom=1,pos='50% 50%'){const im=$('bg');if(!src){im.style.display='none';return null;}im.style.display='block';im.style.objectPosition=pos;im.style.transform=`scale(${zoom})`;if(src===curBg) return null;curBg=src;im.src=src;return im.decode().catch(()=>{});}
+function flash(lt,d=.12){return lt<d?`<rect width="1080" height="1920" fill="#fff" opacity="${1-lt/d}"/>`:'';}
+function rnd(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+function rain(t,sp=1){let s='';for(let k=0;k<80;k++){const x=rnd(k)*1200-60,y=((rnd(k+99)*2200+t*1500*sp*(.7+rnd(k+7)*.6))%2200)-140,len=40+rnd(k+5)*60;s+=`<line x1="${x}" y1="${y}" x2="${x-len*.22}" y2="${y+len}" stroke="#A9C2D6" stroke-width="${1.5+rnd(k+3)*2}"/>`;}return s;}
+// Saturn V side view, base centre (cx,by), s = px per metre. flame length fl (m)
+function saturn(cx,by,s,fl=0,t=0){let g='';const R=(x,y,w,h,f,st=1)=>`<rect x="${cx+x*s}" y="${by-(y+h)*s}" width="${w*s}" height="${h*s}" fill="${f}" ${st?`stroke="${GR}" stroke-width="${Math.max(2,s*.25)}"`:''}/>`;
+ if(fl>0){const fw=7.5*s,fh=fl*s*(.9+.1*Math.sin(t*40));g+=`<path d="M${cx-fw} ${by} Q${cx} ${by+fh*1.15} ${cx+fw} ${by} Z" fill="${OR}" opacity=".85"/><path d="M${cx-fw*.55} ${by} Q${cx} ${by+fh*.8} ${cx+fw*.55} ${by} Z" fill="#FFE29A"/>`;}
+ const hw=5.05;
+ g+=R(-hw-3.5,0,3.5,11,'#2A3440')+R(hw,0,3.5,11,'#2A3440');
+ g+=R(-hw,0,hw*2,42,WHT);for(const z of [8,20,32]) g+=R(-hw,z,hw*2,2.4,'#1A222B',0);
+ g+=R(-hw,42,hw*2,6,'#1A222B')+R(-hw,48,hw*2,25,WHT);
+ g+=`<path d="M${cx-hw*s} ${by-73*s} L${cx-3.3*s} ${by-78*s} L${cx+3.3*s} ${by-78*s} L${cx+hw*s} ${by-73*s}Z" fill="${WHT}" stroke="${GR}" stroke-width="${Math.max(2,s*.25)}"/>`;
+ g+=R(-3.3,78,6.6,18,WHT)+R(-3.3,96,6.6,1.5,'#1A222B')+`<path d="M${cx-3.3*s} ${by-97.5*s} L${cx-1.9*s} ${by-102.5*s} L${cx+1.9*s} ${by-102.5*s} L${cx+3.3*s} ${by-97.5*s}Z" fill="#8795A3" stroke="${GR}" stroke-width="${Math.max(2,s*.25)}"/>`
+ +`<path d="M${cx-1.9*s} ${by-102.5*s} L${cx} ${by-106*s} L${cx+1.9*s} ${by-102.5*s}Z" fill="#8795A3" stroke="${GR}" stroke-width="${Math.max(2,s*.25)}"/>`
+ +`<line x1="${cx}" y1="${by-106*s}" x2="${cx}" y2="${by-119*s}" stroke="${WHT}" stroke-width="${Math.max(2,s*.5)}"/>`;
+ return g;}
+function lamps(n,x0,y0,cols,cw,ch,lab,on,t){let g='';for(let k=0;k<cols*Math.ceil(lab.length/cols);k++){const c=k%cols,r=Math.floor(k/cols),x=x0+c*cw,y=y0+r*ch,lit=on[k]!==undefined&&t>=on[k];
+ g+=`<rect x="${x}" y="${y}" width="${cw-14}" height="${ch-14}" rx="8" fill="${lit?AMB:'#2A3138'}" stroke="${GR}" stroke-width="5"/>`+(lab[k]?T_(x+(cw-14)/2,y+(ch-14)/2+8,lab[k],21,lit?GR:'#6C7885','middle','m'):'');}return g;}
+function trace(x0,y0,w,h,noise,t,col){let d='';for(let k=0;k<=70;k++){const x=x0+w*k/70,y=y0+h/2+Math.sin(k*.35+t*3)*h*.18+(rnd(k+Math.floor(t*14)*3)-.5)*h*noise;d+=(k?'L':'M')+x+' '+y;}return `<path d="${d}" fill="none" stroke="${col}" stroke-width="6" stroke-linejoin="round"/>`;}
+function sw(cx,cy,pos){const a=lerp(-28,28,pos);return `<rect x="${cx-190}" y="${cy-150}" width="380" height="330" rx="18" fill="#2A3138" stroke="${GR}" stroke-width="6"/>`+T_(cx,cy-95,'S-C-E',46,CR,'middle','m')+T_(cx-110,cy+150,'NORM',30,pos<.5?AMB:'#7C8896','middle','m')+T_(cx+110,cy+150,'AUX',30,pos>.5?GRN:'#7C8896','middle','m')
+ +`<circle cx="${cx}" cy="${cy+30}" r="40" fill="#161C22" stroke="${GR}" stroke-width="5"/><g transform="rotate(${a} ${cx} ${cy+30})"><rect x="${cx-12}" y="${cy-70}" width="24" height="100" rx="12" fill="#C9D3DC" stroke="${GR}" stroke-width="5"/></g>`;}
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.2) return i; return 0;}
+function draw(t){
+ const i=seg(t), lt=Math.max(0,t-L[i][0]), dur=L[i][1]-L[i][0], p=cl(lt/dur);
+ let w='', top='', bg=null, tint=0, photo=false;
+ if(i===0){ // HOOK: rocket rising through rain, T+ counter climbing
+  const k=cl((t)/ (dur+.2)), met=Math.round(k*36), by=lerp(1180,1060,k);
+  w+=`<g transform="translate(${Math.sin(t*50)*k*3} ${Math.sin(t*61)*k*3})">`+saturn(540,by,5.2,60,t)+`</g>`+`<rect y="1250" width="1080" height="400" fill="url(#haze)"/>`;
+  const red=k>.75; w+=`<g transform="translate(150 560)"><rect x="-110" y="-52" width="250" height="150" rx="10" fill="#0A121A" stroke="${red?RD:STEEL}" stroke-width="5"/>`+T_(15,-8,'T+',32,STEEL,'middle','m')+T_(15,60,String(met).padStart(2,'0')+' S',64,red?RD:AMB,'middle','m')+'</g>';
+  w+=`<g transform="translate(930 560)"><rect x="-140" y="-52" width="260" height="150" rx="10" fill="#0A121A" stroke="${red?RD:STEEL}" stroke-width="5"/>`+T_(-10,-8,'ALT',32,STEEL,'middle','m')+T_(-10,60,Math.round(k*6000).toLocaleString('en-US')+' FT',46,red?RD:AMB,'middle','m')+'</g>';
+  if(red&&Math.floor(t*6)%2===0) w+=T_(540,1480,'STANDBY',60,RD,'middle','m','letter-spacing="8"');
+  top+=TS(540,215,'LIFTOFF WAS PERFECT',fit('LIFTOFF WAS PERFECT',70,980,.66),CR,'middle','',12,'letter-spacing="2"')+TS(540,360,'UNTIL 36 SECONDS',fit('UNTIL 36 SECONDS',132,980,.62),OR,'middle','a',16,'letter-spacing="3"');
+ }
+ if(i===1){ // mission arc Cape to Moon
+  const a=eo(lt/1.6);
+  w+=`<circle cx="330" cy="1180" r="170" fill="#2F6E9E" stroke="${GR}" stroke-width="6"/><path d="M240 1120 q60 -40 110 10 q30 40 -20 70 q-70 20 -100 -30z M390 1230 q50 -20 70 20 q-40 30 -70 -20z" fill="#5E9B62"/>`
+   +`<circle cx="810" cy="560" r="82" fill="#C9CFD6" stroke="${GR}" stroke-width="6"/><circle cx="785" cy="540" r="16" fill="#AEB5BD"/><circle cx="830" cy="590" r="11" fill="#AEB5BD"/>`
+   +`<path d="M390 1020 C 470 800, 600 650, 730 590" fill="none" stroke="${OR}" stroke-width="7" stroke-dasharray="3 22" stroke-linecap="round" pathLength="1" style="stroke-dashoffset:0"/>`;
+  const px=lerp(390,730,a), py=lerp(1020,590,a); w+=`<circle cx="${px}" cy="${py}" r="14" fill="${OR}" stroke="${GR}" stroke-width="4"/>`;
+  const pin=eob((lt-.2)/.4); w+=`<g transform="translate(390 1020) scale(${pin})"><path d="M0 0 l-24 -56 a30 30 0 1 1 48 0z" fill="${RD}" stroke="${GR}" stroke-width="5"/><circle cx="0" cy="-62" r="10" fill="${CR}"/></g>`;
+  w+=tag(330,1420,'CAPE KENNEDY, FLORIDA',cl((lt-.4)/.3),30);w+=tag(540,1500,'LAUNCH: 14 NOV 1969, 11:22 A.M. EST',cl((lt-1.4)/.3),26,'#FFE1A8');
+  top+=headline('THE MISSION','APOLLO 12 TO THE MOON',eo(lt/.35),'y');
+ }
+ if(i===2){ // rocket vs 30-storey building
+  const by=1180,s=lerp(5.2,5.9,p),bh=36*10.2*0, rb=363*.3048; 
+  w+=saturn(330,by,s,0,t);
+  // building as tall as the rocket (approx. 30 stories)
+  const H=119*s, bx=640, bw=300; w+=`<rect x="${bx}" y="${by-H}" width="${bw}" height="${H}" fill="#3C5167" stroke="${GR}" stroke-width="6"/>`;
+  for(let r=0;r<30;r++){for(let c=0;c<5;c++){w+=`<rect x="${bx+22+c*54}" y="${by-H+16+r*(H-30)/30}" width="30" height="${(H-30)/30-8}" fill="${rnd(r*7+c)>.55?AMB:'#16212C'}" opacity=".9"/>`;}}
+  const dh=cl((lt-.3)/.6); w+=`<g opacity="${dh}"><line x1="520" y1="${by}" x2="520" y2="${by-H}" stroke="${OR}" stroke-width="5"/><path d="M505 ${by-H+14} l15 -18 l15 18M505 ${by-14} l15 18 l15 -18" fill="none" stroke="${OR}" stroke-width="5"/></g>`;
+  w+=`<rect y="${by}" width="1080" height="${1920-by}" fill="#0E1822"/><line x1="0" y1="${by}" x2="1080" y2="${by}" stroke="${STEEL}" stroke-width="4"/>`;
+  w+=tag(330,by+70,'SATURN V: 363 FT',cl((lt-.4)/.3),30)+tag(790,by+70,'ABOUT 30 STORIES',cl((lt-1.4)/.3),30,'#FFE1A8');
+  top+=headline('THE ROCKET','363 FT, STANDING ON ITS TAIL',eo(lt/.35),'y');
+ }
+ if(i===3){ // real photo: crew at the wet pad
+  bg=setBg('assets/crew.jpg',1+.06*p,'66% 50%'); photo=true;
+  w+=`<rect y="1480" width="1080" height="440" fill="url(#haze)" opacity=".5"/>`+tag(250,1560,'NASA PHOTO, LAUNCH DAY 1969',cl((lt-.2)/.3),24,CARD,GR);
+  top+=headline('LAUNCH MORNING','RAIN ON THE PAD',eo(lt/.35),'y');
+ }
+ if(i===4){ // caution and warning panel
+  const labs=['FUEL CELL','AC BUS','MAIN BUS A','MAIN BUS B','','','','','','','','','','','','','',''];
+  const on=[.5,.8,1.1,1.4,1.7,1.9,2.1,2.3,2.5,2.7,2.9,3.0,3.1,3.2,3.3,3.4,3.5,3.6];
+  w+=`<rect x="60" y="500" width="960" height="680" rx="18" fill="#161C22" stroke="${GR}" stroke-width="8"/>`+lamps(18,86,526,3,296,106,labs,on,lt)+T_(540,1215,'CAUTION AND WARNING PANEL',28,STEEL,'middle','m');
+  const flick=lt>.5&&Math.floor(t*10)%2===0; if(flick) w+=`<rect x="60" y="500" width="960" height="680" rx="18" fill="${AMB}" opacity=".08"/>`;
+  w+=tag(540,1330,'ABOUT 6,000 FT UP',cl((lt-.2)/.3),30,CARD,GR); tint=.08*Math.min(1,lt/2);
+  top+=headline('THEN IT BEGAN','WARNING LIGHTS, ONE BY ONE',eo(lt/.35),'r');
+ }
+ if(i===5){ // radio quote
+  const bars=[...Array(28)].map((_,k)=>{const h=20+60*Math.abs(Math.sin(k*1.7+t*9))*(rnd(k+Math.floor(t*8))*.8+.3);return `<rect x="${130+k*29}" y="${620-h/2}" width="16" height="${h}" rx="6" fill="${AMB}"/>`}).join('');
+  w+=`<rect x="70" y="440" width="940" height="760" rx="14" fill="${CARD}" stroke="${GR}" stroke-width="8"/>`+bars
+   +T_(540,790,'"WE HAD EVERYTHING',64,GR,'middle','m')+T_(540,880,'IN THE WORLD',64,GR,'middle','m')+T_(540,970,'DROP OUT."',64,RD,'middle','m')
+   +tag(540,1110,'COMMANDER PETE CONRAD, ON THE RADIO',cl((lt-.4)/.3),24,'#FFE1A8');
+  top+=headline('ON THE RADIO','THREE ASTRONAUTS, BLIND',eo(lt/.35),'r');
+ }
+ if(i===6){ // re-hook: the S-C-E switch
+  const sh=Math.sin(t*14)*3*Math.max(0,1-lt/1.5);
+  w+=`<g transform="translate(${sh} 0)">`+sw(540,830,0)+`</g>`;
+  const q=eob((lt-.5)/.4); w+=`<g transform="translate(840 620) scale(${q}) rotate(${Math.sin(t*6)*6})"><circle r="74" fill="${OR}" stroke="${GR}" stroke-width="7"/>`+T_(0,32,'?',104,GR,'middle','a')+'</g>';
+  tint=.16; top+=headline('THE ONLY CLUE','A SWITCH CALLED S-C-E',eo(lt/.35),'r');
+ }
+ if(i===7){ // Houston console, garbled data
+  w+=`<rect x="90" y="470" width="900" height="420" rx="14" fill="#0A121A" stroke="${STEEL}" stroke-width="7"/>`+trace(120,480,840,400,1.2,t,RD)+T_(540,930,'TELEMETRY AS HOUSTON SAW IT',26,STEEL,'middle','m');
+  const c=eob((lt-.5)/.4); w+=`<g transform="translate(540 1110) scale(${c})"><rect x="-340" y="-85" width="680" height="170" rx="10" fill="${CARD}" stroke="${GR}" stroke-width="6"/>`+T_(0,-20,'JOHN AARON, AGE 24',44,GR,'middle','m')+T_(0,38,'FLIGHT CONTROLLER, HOUSTON',28,GR,'middle','m')+'</g>';
+  w+=tag(540,1260,'SEEN ONCE BEFORE: IN A SIMULATION',cl((lt-2.2)/.3),26,'#FFE1A8');
+  top+=headline('MISSION CONTROL','ONE YOUNG CONTROLLER',eo(lt/.35),'y');
+ }
+ if(i===8){ // the fix
+  const f=cl((lt-3.3)/.25), good=lt>3.4;
+  w+=sw(540,700,f)+`<rect x="90" y="1000" width="900" height="260" rx="14" fill="#0A121A" stroke="${good?GRN:STEEL}" stroke-width="7"/>`+trace(120,1010,840,240,good?0.02:1.0,t,good?GRN:RD);
+  if(good) w+=`<g transform="translate(900 1080)">`+`<circle r="44" fill="${GRN}" stroke="${GR}" stroke-width="5"/><path d="M-20 0 l14 16 l28 -34" stroke="${GR}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`+flash(lt-3.4,.15);
+  w+=tag(540,1360,good?'DATA BACK: ALAN BEAN FLIPPED IT':'TRY S-C-E TO AUXILIARY',1,26,good?'#CBE8C4':CARD,GR);
+  top+=headline('THE FIX','S-C-E TO AUXILIARY',eo(lt/.35),'g');
+ }
+ if(i===9){ // REVEAL: Blender strike
+  const fr=Math.min(176,Math.floor(lt*24)+1); bg=setBg(`shots/strike/f${pad(fr)}.png`); photo=true;
+  w+=`<rect y="1250" width="1080" height="670" fill="url(#haze)"/>`+`<g opacity=".55">${rain(t,1.4)}</g>`;
+  const s1=Math.abs(fr-14)<3||Math.abs(fr-17)<2, s2=Math.abs(fr-70)<3||Math.abs(fr-73)<2; if(s1||s2) w+=`<rect width="1080" height="1920" fill="#fff" opacity=".35"/>`;
+  top+=headline('THE CAUSE','LIGHTNING, TWICE',eo((lt-.1)/.3),'r');
+  w+=tag(300,1000,'STRIKE 1: T+36.5 S',cl((lt-.6)/.25),26,CARD,GR)+tag(780,1090,'STRIKE 2: T+52 S',cl((lt-2.9)/.25),26,CARD,GR)+tag(540,1170,'THE FLAME GAVE IT A PATH',cl((lt-3.9)/.3),26,'#FFE1A8',GR);
+ }
+ if(i===10){ // result + rule change
+  if(lt<2.6){ bg=setBg('assets/liftoff.jpg',1+.05*lt/2.6,'50% 40%'); photo=true; w+=tag(300,1560,'NASA PHOTO: APOLLO 12 LIFTOFF',cl((lt-.2)/.3),24,CARD,GR); top+=headline('THE RESULT','APOLLO 12 REACHED THE MOON',eo(lt/.35),'g'); }
+  else { const q=lt-2.6;
+   w+=`<rect x="110" y="520" width="860" height="700" rx="14" fill="${CARD}" stroke="${GR}" stroke-width="8"/>`+T_(540,610,'LAUNCH RULES, REVISED',38,GR,'middle','m')
+    +`<g transform="translate(540 850)"><ellipse cx="-40" cy="10" rx="150" ry="70" fill="#7C8896" stroke="${GR}" stroke-width="6"/><ellipse cx="80" cy="-20" rx="110" ry="60" fill="#9FB0BF" stroke="${GR}" stroke-width="6"/><path d="M20 70 l-34 60 h40 l-24 70 l80 -90 h-44 l30 -40z" fill="${AMB}" stroke="${GR}" stroke-width="5"/></g>`;
+   const x=eob((q-.3)/.3); w+=`<g transform="translate(540 850) scale(${x})"><circle r="210" fill="none" stroke="${RD}" stroke-width="22"/><line x1="-150" y1="-150" x2="150" y2="150" stroke="${RD}" stroke-width="22"/></g>`;
+   w+=T_(540,1150,'NO LAUNCH THROUGH STORM CLOUDS',32,RD,'middle','m');
+   top+=headline('THE FIX ON THE GROUND','NASA REWROTE THE RULES',eo(q/.3),'y'); }
+ }
+ if(i===11){ // end line + silent follow badge
+  w+=saturn(540,1330,4.4,0,t)+`<rect y="1330" width="1080" height="600" fill="#0E1822"/>`+`<line x1="0" y1="1330" x2="1080" y2="1330" stroke="${STEEL}" stroke-width="4"/>`;
+  top+=TS(540,260,'SMALL DETAIL.',104,CR,'middle','a',14,'letter-spacing="3"')+TS(540,405,'BIG FAILURE.',fit('BIG FAILURE.',128,980,.7),OR,'middle','a',16,'letter-spacing="3"');
+  const fb=eob(cl((lt-.5)/.35));
+  if(lt>.5) w+=`<g transform="translate(540 1560) scale(${fb})"><rect x="-290" y="-48" width="580" height="96" rx="48" fill="${OR}" stroke="${GR}" stroke-width="5"/><circle cx="-232" cy="0" r="30" fill="${CR}"/><path d="M-232 -16 V16 M-248 0 H-216" stroke="${OR}" stroke-width="7" stroke-linecap="round"/>`+T_(30,14,'FOLLOW FORGELORE',34,CR,'middle','m')+'</g>';
+ }
+ if(tint>0) w+=`<rect width="1080" height="1920" fill="${RD}" opacity="${tint}"/>`;
+ if(!photo) setBg(null);
+ $('base').style.display=photo?'none':'block';
+ if(!photo) $('rain').innerHTML=rain(t);
+ $('world').innerHTML=w; $('top').innerHTML=top;
+ $('ui').innerHTML=progress(t)+mark();
+ let c=D.caps.find(c=>t>=c[0]&&t<c[1]); if(!c&&t<D.caps[0][0]) c=D.caps[0];
+ const ce=$('capt');
+ if(c&&i!==11){ce.textContent=c[2];const k=t<D.caps[0][0]?1:eob((t-c[0])/.12);ce.setAttribute('transform',`translate(540 1275) scale(${.85+.15*k}) translate(-540 -1275)`);ce.setAttribute('fill',c[3]?OR:CR);
+  ce.removeAttribute('textLength');if(ce.getComputedTextLength()>960){ce.setAttribute('textLength',960);ce.setAttribute('lengthAdjust','spacingAndGlyphs');}}
+ else ce.textContent='';
+ return bg;
+}
+window.draw=draw;draw(0);
+</script></body></html>

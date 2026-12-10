@@ -1,0 +1,120 @@
+{
+ "file_name": "apollo-12-lightning",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.28,
+ "start": 0.15,
+ "gemini_voice": "Alnilam",
+ "gemini_style": "Speak as a firm, steady documentary narrator, building tension through the middle, slowing down and leaning on the single word for the reveal, and then easing into a calm, relieved tone for the ending.",
+ "music": {
+  "mood": "tense",
+  "hit_line": 9,
+  "calm_from": 10,
+  "seed": 1980,
+  "hit_offset": 0.5
+ },
+ "lines": [
+  {
+   "say": "Thirty-six seconds after liftoff, this rocket lost almost everything.",
+   "cap": "[36 seconds] after liftoff this rocket lost [almost everything]",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "November fourteenth, 1969. Apollo 12 is headed for the Moon.",
+   "cap": "[Nov 14, 1969] [Apollo 12] headed for the Moon",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     0.0,
+     0.7
+    ],
+    [
+     "sfx/whoosh.wav",
+     0.1,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "The Saturn V stood three hundred sixty-three feet tall. A thirty-story building on its tail.",
+   "cap": "Saturn V [363 ft] tall a [30-story building] on its tail"
+  },
+  {
+   "say": "It rained that morning. The launch went ahead.",
+   "cap": "It [rained] that morning the launch went [ahead]"
+  },
+  {
+   "say": "At six thousand feet, the warning lights began. Nearly every one.",
+   "cap": "At [6,000 ft] the warning lights began [nearly every one]",
+   "sfx": [
+    [
+     "sfx/warn.wav",
+     0.3,
+     0.5
+    ],
+    [
+     "sfx/warn.wav",
+     1.6,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "Pete Conrad radioed, we had everything in the world drop out.",
+   "cap": "Pete Conrad: [everything in the world] drop out"
+  },
+  {
+   "say": "Flying blind. So what was a switch called S-C-E?",
+   "cap": "Flying [blind] so what was a switch called [S-C-E]?"
+  },
+  {
+   "say": "In Houston, twenty-four-year-old John Aaron had seen this data once, in a simulation.",
+   "cap": "Houston [John Aaron, 24] had seen this data [once before]"
+  },
+  {
+   "say": "The call went up, try S-C-E to auxiliary. Alan Bean flipped the switch, and the data came back.",
+   "cap": "Try [S-C-E to auxiliary] Bean flipped it the data [came back]",
+   "sfx": [
+    [
+     "sfx/flip.wav",
+     3.4,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "Lightning. At thirty-six seconds, and again at fifty-two. The rocket's own flame gave it a path.",
+   "cap": "[Lightning] at 36 seconds and again at [52] the rocket's flame gave it a path",
+   "sfx": [
+    [
+     "sfx/strike.wav",
+     0.45,
+     0.8
+    ],
+    [
+     "sfx/boom.wav",
+     0.5,
+     0.6
+    ],
+    [
+     "sfx/strike.wav",
+     2.85,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Apollo 12 still reached the Moon. NASA rewrote its launch rules to keep rockets out of storm clouds.",
+   "cap": "Apollo 12 still reached the [Moon] NASA rewrote its [launch rules] for storm clouds"
+  },
+  {
+   "say": "Small detail. Big failure.",
+   "cap": "Small detail [Big failure]"
+  }
+ ]
+}
