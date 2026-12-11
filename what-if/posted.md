@@ -7,3 +7,4 @@
 | 2026-12-10 | What If Nobody Could Smell Anything? | gross | Gemini Zubenelgenubi (sped 1.15x) | none | scheduled 2026-12-10 18:30 Toronto |
 | 2026-12-10 | What If You Cried in Space? | space | Gemini Leda (natural speed) | none | scheduled 2026-12-10 18:30 Toronto |
 | 2026-12-11 | What If Farts Were Visible? | gross | Gemini Sadachbia | none | scheduled 2026-12-11 18:30 Toronto |
+| 2026-12-12 | What If Your Belly Button Was a Real Button? | body | Gemini Fenrir | none (Blender not installed) | scheduled 2026-12-12 18:30 Toronto |

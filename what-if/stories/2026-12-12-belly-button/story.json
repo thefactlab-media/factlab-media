@@ -1,0 +1,188 @@
+{
+ "file_name": "What If Your Belly Button Was a Real Button",
+ "voice": "am_puck",
+ "speed": 1.1,
+ "gap": 0.28,
+ "start": 0.15,
+ "gemini_voice": "Fenrir",
+ "gemini_style": "Read aloud like a sarcastic, playful friend telling a silly body-science story, lively and quick, getting more amazed with each fact, with a tiny pause before the last punchline, never shouting.",
+ "music": {
+  "mood": "curious",
+  "hit_line": 8,
+  "calm_from": 9,
+  "seed": 1212
+ },
+ "music_gain": 0.34,
+ "lines": [
+  {
+   "say": "What if your belly button was a real button? Nobody could stop pressing it.",
+   "cap": "What if [your belly button was a real button?]",
+   "sfx": [
+    [
+     "sfx/squeak.wav",
+     2.6,
+     0.4
+    ],
+    [
+     "sfx/ooh.wav",
+     4.2,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "Sadly, it's a scar. It's where your umbilical cord plugged in.",
+   "cap": "It's a [scar]",
+   "sfx": [
+    [
+     "sfx/pop.wav",
+     3.4,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "And cutting that cord didn't hurt, because it has no nerves.",
+   "cap": "The cord has [no nerves]",
+   "sfx": [
+    [
+     "sfx/pop.wav",
+     0.9,
+     0.4
+    ],
+    [
+     "sfx/ding.wav",
+     2.4,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "Scientists swabbed sixty belly buttons and found over two thousand kinds of bacteria.",
+   "cap": "[60] belly buttons, [2,000+] kinds",
+   "sfx": [
+    [
+     "sfx/whoosh2.wav",
+     0.2,
+     0.3
+    ],
+    [
+     "sfx/pop.wav",
+     2.0,
+     0.4
+    ],
+    [
+     "sfx/pop.wav",
+     2.7,
+     0.4
+    ],
+    [
+     "sfx/pop.wav",
+     3.4,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "That's about sixty-seven kinds each. A tiny zoo, and you're the zookeeper.",
+   "cap": "About [67 kinds] each",
+   "sfx": [
+    [
+     "sfx/pop.wav",
+     1.0,
+     0.35
+    ],
+    [
+     "sfx/boing.wav",
+     3.2,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "But wait. A scientist studied lint from nearly five thousand belly buttons and won an Ig Nobel Prize.",
+   "cap": "But wait... [Ig Nobel Prize]",
+   "sfx": [
+    [
+     "sfx/dun.wav",
+     0.3,
+     0.4
+    ],
+    [
+     "sfx/tada.wav",
+     5.2,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "The lint is mostly clothing fibres and skin, hauled in by belly hair like a tiny conveyor belt.",
+   "cap": "Hauled in by [belly hair]",
+   "sfx": [
+    [
+     "sfx/whoosh2.wav",
+     0.3,
+     0.3
+    ],
+    [
+     "sfx/pop.wav",
+     4.6,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "And shaving around it stopped the fuzz for many people. Case closed.",
+   "cap": "Shaving [stops it]",
+   "sfx": [
+    [
+     "sfx/slide_up.wav",
+     0.3,
+     0.35
+    ],
+    [
+     "sfx/ding.wav",
+     2.8,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "So your belly button is a scar, a zoo and a lint factory.",
+   "cap": "Scar. Zoo. [Lint factory.]",
+   "sfx": [
+    [
+     "sfx/pop.wav",
+     1.0,
+     0.35
+    ],
+    [
+     "sfx/pop.wav",
+     1.9,
+     0.35
+    ],
+    [
+     "sfx/tada.wav",
+     3.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "And if you pressed it? A tiny elevator ding.",
+   "cap": "[Ding.]",
+   "sfx": [
+    [
+     "sfx/ding.wav",
+     1.75,
+     0.5
+    ],
+    [
+     "sfx/laugh.wav",
+     2.1,
+     0.3
+    ]
+   ]
+  }
+ ]
+}
