@@ -1,0 +1,3 @@
+Pictures: Microsoft Fluent Emoji Flat (MIT): baby, microbe, yarn, razor, scissors, elevator, pregnant woman, trophy.
+Sound effects: sfxmint (CC0): crowd-ooh-01, crowd-groan-01, dun-dun-dun-01, laugh-01, cartoon-splat-01, cartoon-pop-01, tada-04, cartoon-squeak-04, cartoon-boing-01. fastmotion (CC0): whoosh-fast-medium. ding and slide_up made by tools/cartoon_sfx.py.
+Voice: Gemini TTS (Fenrir). Music: composed by tools/music/compose.py.
