@@ -1,1 +1,12 @@
 __pycache__/
+# generated story build output (kept out of the repo on purpose)
+stories/*/frames/
+stories/*/shots/*/
+stories/*/vo/
+stories/*/vo_ext/
+stories/*/*.wav
+stories/*/preview_*.png
+stories/*/scene_built.html
+stories/*/timings.json
+stories/*/final.mp4
+stories/*/*.mp4
