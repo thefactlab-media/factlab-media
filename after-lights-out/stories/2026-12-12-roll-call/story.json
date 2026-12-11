@@ -1,0 +1,157 @@
+{
+ "file_name": "Pine Street Elementary Closed in 1998. Last Night Someone Took Attendance.",
+ "voice": "af_nicole",
+ "speed": 1.0,
+ "gap": 0.4,
+ "seed": 73,
+ "hit_line": 9,
+ "gemini_voice": "Vindemiatrix",
+ "gemini_style": "Read it as a quiet night watchman, gentle and calm like a lullaby gone wrong, slow even pace, pausing before each tick, almost a whisper on the chalk line, and soft and plain on the last line.",
+ "cover": {
+  "lines": [
+   "ROLL CALL",
+   "SCHOOL CLOSED"
+  ],
+  "red_line": 1,
+  "line": 9,
+  "offset": 2.0
+ },
+ "lines": [
+  {
+   "say": "Pine Street Elementary closed in 1998. Last night, someone took attendance.",
+   "cap": "Pine Street Elementary closed in 1998. Last night, someone [took attendance].",
+   "sfx": [
+    [
+     "riser",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "I'm the night watchman. I walk its dead halls.",
+   "cap": "I'm the night watchman. I walk its [dead halls].",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "On the third floor, one classroom had its light on.",
+   "cap": "On the third floor, one classroom had its [light on].",
+   "sfx": [
+    [
+     "creak",
+     2.4
+    ]
+   ]
+  },
+  {
+   "say": "Twenty-three small desks. Every one empty.",
+   "cap": "[Twenty-three] small desks. Every one empty.",
+   "sfx": [
+    [
+     "step",
+     1.6
+    ]
+   ]
+  },
+  {
+   "say": "On the board, a list of names. No teacher.",
+   "cap": "On the board, a list of names. [No teacher].",
+   "sfx": [
+    [
+     "thud",
+     3.0
+    ]
+   ]
+  },
+  {
+   "say": "Then the chalk lifted by itself and made a tick.",
+   "cap": "Then the chalk lifted by itself and made a [tick].",
+   "sfx": [
+    [
+     "heart",
+     0.0
+    ],
+    [
+     "step",
+     3.0
+    ]
+   ]
+  },
+  {
+   "say": "Tick. Tick. Tick. Every name marked present.",
+   "cap": "[Tick]. [Tick]. [Tick]. Every name marked present.",
+   "sfx": [
+    [
+     "riser",
+     0.3
+    ],
+    [
+     "thud",
+     1.4
+    ]
+   ]
+  },
+  {
+   "say": "One name was left without a mark.",
+   "cap": "One name was left [without a mark].",
+   "sfx": [
+    [
+     "creak",
+     1.5
+    ]
+   ]
+  },
+  {
+   "say": "I stepped closer. It was my name, in my third grade handwriting.",
+   "cap": "I stepped closer. It was [my name], in my third grade handwriting.",
+   "sfx": [
+    [
+     "step",
+     1.2
+    ],
+    [
+     "thud",
+     3.0
+    ]
+   ]
+  },
+  {
+   "say": "Every desk turned toward me. One small chair pulled itself out.",
+   "cap": "Every desk turned toward me. One small chair [pulled itself out].",
+   "sfx": [
+    [
+     "hit",
+     2.6
+    ]
+   ]
+  },
+  {
+   "say": "The chalk wrote, We kept your seat. The doors were already locked.",
+   "cap": "The chalk wrote, [We kept your seat]. The doors were already locked.",
+   "sfx": [
+    [
+     "heart",
+     0.0
+    ],
+    [
+     "slam",
+     3.0
+    ]
+   ]
+  },
+  {
+   "say": "By morning, the sheet said present. Ask your old school who is still marked.",
+   "cap": "By morning, the sheet said [present]. Ask your old school who is still marked.",
+   "sfx": [
+    [
+     "riser",
+     0.5
+    ]
+   ]
+  }
+ ]
+}
