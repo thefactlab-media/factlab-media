@@ -1,0 +1,4 @@
+Poly Haven (CC0): HDRI brown_photostudio_05 (https://polyhaven.com/a/brown_photostudio_05), texture concrete_floor_01 (https://polyhaven.com/a/concrete_floor_01).
+Facts: Techtronic Industries 2025 Annual Results press release, 3 March 2026 (ttigroup.com); TTI company history page (ttigroup.com/company/history).
+Ryobi is a registered trademark of Ryobi Limited, used by TTI under license (per TTI's own release). Milwaukee is owned by TTI.
+Music: composed by tools/music/compose.py with the GeneralUser GS SoundFont. No real footage, no map data used.
