@@ -1,0 +1,156 @@
+{
+ "file_name": "milwaukee-ryobi-one-owner",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.38,
+ "start": 0.15,
+ "gemini_voice": "Despina",
+ "gemini_style": "A smooth, confident storyteller with a steady pace, a knowing tone on the opening, a short pause before the company is named, and slower on the reveal line.",
+ "music": {
+  "mood": "curious",
+  "hit_line": 8,
+  "calm_from": 9,
+  "seed": 2055
+ },
+ "lines": [
+  {
+   "say": "Two rival tool brands. One secret owner.",
+   "cap": "Two rival tool brands. [One secret owner]",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "One is red. Milwaukee, the brand you see on job sites.",
+   "cap": "One is red. [Milwaukee] on job sites",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ],
+    [
+     "sfx/whoosh.wav",
+     0.05,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "One is green. Ryobi, the brand on the garage shelf at home.",
+   "cap": "One is green. [Ryobi] on the garage shelf",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Different colours. Different prices. Different shoppers.",
+   "cap": "Different colours. Different [prices]. Different [shoppers]",
+   "sfx": [
+    [
+     "sfx/clink.wav",
+     0.5,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Ryobi's power tools joined one company between 2000 and 2004.",
+   "cap": "Ryobi power tools joined one company [2000 to 2004]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.4,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Milwaukee joined that same company in 2005.",
+   "cap": "Milwaukee joined that same company in [2005]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Together they led a company that made fifteen point three billion dollars in sales in 2025.",
+   "cap": "2025 sales: [15.3 billion dollars]",
+   "sfx": [
+    [
+     "sfx/clink.wav",
+     2.6,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "So who is it? A company most shoppers have never heard of.",
+   "cap": "So [who is it]? Most shoppers [never heard of it]",
+   "sfx": [
+    [
+     "sfx/whoosh.wav",
+     0.0,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "It's Techtronic Industries, TTI, a Hong Kong company founded in 1985.",
+   "cap": "[Techtronic Industries], TTI, founded in [1985]",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "Same owner, but not the same tool. Milwaukee is built for pros. Ryobi is built for home projects.",
+   "cap": "Not the same tool. [Pros] vs [home projects]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     2.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "Even the batteries don't swap. Each brand runs its own system.",
+   "cap": "The [batteries don't swap]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     1.5,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "Which colour is in your garage?",
+   "cap": "Which [colour] is in your garage?",
+   "sfx": []
+  },
+  {
+   "say": "Small detail. Big difference.",
+   "cap": "Small detail [Big difference]",
+   "sfx": [
+    [
+     "sfx/twinkle.wav",
+     0.55,
+     0.4
+    ]
+   ]
+  }
+ ]
+}
