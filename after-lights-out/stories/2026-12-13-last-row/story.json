@@ -1,0 +1,153 @@
+{
+ "file_name": "Leave the Last Row Standing, Grandma Said",
+ "voice": "af_nicole",
+ "speed": 1.0,
+ "gap": 0.4,
+ "seed": 131,
+ "hit_line": 6,
+ "gemini_voice": "Gacrux",
+ "gemini_style": "Read it as a grown man remembering a childhood harvest, low and warm, slow steady pace with a hush on the whispering corn, tender and plain on the last two lines.",
+ "cover": {
+  "lines": [
+   "LAST ROW",
+   "STANDING"
+  ],
+  "red_line": 1,
+  "line": 6,
+  "offset": 2.0
+ },
+ "lines": [
+  {
+   "say": "Leave the last row standing, Grandma said. It isn't ours.",
+   "cap": "Leave the last row standing, Grandma said. It [isn't ours].",
+   "sfx": [
+    [
+     "riser",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "Every harvest, Grandpa cut the whole field but one row, and never said why.",
+   "cap": "Every harvest, Grandpa cut the whole field but [one row], and never said why.",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "Grandma said a girl got lost in that corn in 1951, and still walks home through it.",
+   "cap": "Grandma said a girl got [lost in that corn] in 1951, and still walks home through it.",
+   "sfx": [
+    [
+     "creak",
+     3.0
+    ]
+   ]
+  },
+  {
+   "say": "I was nine. I did not believe her.",
+   "cap": "I was nine. I did not [believe] her.",
+   "sfx": [
+    [
+     "step",
+     1.2
+    ]
+   ]
+  },
+  {
+   "say": "So that night I climbed out my window and stood at the edge of the last row.",
+   "cap": "So that night I climbed out my window and stood at the edge of the [last row].",
+   "sfx": [
+    [
+     "step",
+     2.5
+    ]
+   ]
+  },
+  {
+   "say": "The stalks whispered, but there was no wind.",
+   "cap": "The stalks whispered, but there was [no wind].",
+   "sfx": [
+    [
+     "riser",
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "Between the leaves, a pale dress. A small hand, parting the corn.",
+   "cap": "Between the leaves, a pale dress. A small [hand], parting the corn.",
+   "sfx": [
+    [
+     "heart",
+     0.0
+    ],
+    [
+     "hit",
+     3.2
+    ]
+   ]
+  },
+  {
+   "say": "She never came toward me. She walked toward the house, toward the porch light.",
+   "cap": "She never came toward me. She walked toward the [porch light].",
+   "sfx": [
+    [
+     "step",
+     1.0
+    ],
+    [
+     "thud",
+     3.5
+    ]
+   ]
+  },
+  {
+   "say": "Grandma stood on the porch, holding the lantern high, the way she did every harvest.",
+   "cap": "Grandma stood on the porch, holding the [lantern] high, the way she did every harvest.",
+   "sfx": [
+    [
+     "creak",
+     1.0
+    ]
+   ]
+  },
+  {
+   "say": "She whispered, She almost made it this year. That was my little sister.",
+   "cap": "She whispered, She [almost made it] this year. That was my [little sister].",
+   "sfx": [
+    [
+     "heart",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "Grandma is gone now. This autumn I left the last row standing, and hung the lantern.",
+   "cap": "Grandma is gone now. This autumn I left the last row standing, and hung the [lantern].",
+   "sfx": [
+    [
+     "riser",
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "The corn whispered. A small hand parted the stalks, right at the edge of the light.",
+   "cap": "The corn whispered. A small [hand] parted the stalks, right at the edge of the light.",
+   "sfx": [
+    [
+     "step",
+     1.2
+    ],
+    [
+     "thud",
+     3.2
+    ]
+   ]
+  }
+ ]
+}

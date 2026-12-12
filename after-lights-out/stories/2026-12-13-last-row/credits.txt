@@ -1,0 +1,1 @@
+All art drawn in code (canvas 2D). Built-in sound effects only. No Blender, no Poly Haven, no Earshot this run.
