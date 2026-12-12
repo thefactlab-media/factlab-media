@@ -157,10 +157,31 @@ python3 after-lights-out/tools/preview.py <story dir> <times...>                
   the split is clearly wrong. If the variable is not set or the script exits with code 2 (every model refused), delete vo_ext/ and
   keep the Kokoro voice; mention it in the report. Note the voice used in posted.md (e.g. "voice: Algenib").
   Never print, log or commit the key.
+- PROOF THE RISKIEST SHOT FIRST: in director.md, mark the ONE shot you are least sure will work (the 3D shot, a PixelFX
+  effect, the scare frame, the busiest scene). After the first STORY_TEST_FRAMES=1 pass, look at only that moment (the 3D
+  `--preview`, or `preview.py` at its time) and change how it is staged until it reads, before drawing the rest in detail.
+- WORKPRINT (the whole film, low-res, with sound, before the 20-25 minute render; about 1-2 minutes). After the last
+  STORY_TEST_FRAMES=1 pass (Gemini timings in place):
+  `python3 tools/studio/workprint.py after-lights-out/stories/<dir> --tail-ok 3 > wp.log 2>&1; tail -6 wp.log`.
+  It renders every scene at 6 fps, fails on any draw() error or picture/sound mismatch, warns on blank frames and lines where
+  nothing moves at all, and writes ONE review sheet, `workprint_check.png` (it replaces the 4-still preview sheet). View it
+  once, as the director, at the places films break: the first frame (close-up, moving, twist not given away), both sides of
+  every join (each cut reads, the white flash on the cut to line 1, no half-drawn scene, no caption clash), the two
+  fastest-motion frames, small text (signs, notes, labels), the last frame (fade to black). For each problem, name what a
+  viewer would miss or misread there, change the part that causes it, run the workprint again and keep what already works.
+  Fix every FAIL before the full render.
 - Full render takes 20-25 minutes. Run it in the background (nohup) and poll; it resumes and skips finished frames.
 - Then: `python3 after-lights-out/tools/finish.py <story dir> after-lights-out/videos <date>-<slug>` (adds the bulb-goes-out ending and the cover frame).
-- CHECK before anything is scheduled: look at ONE contact sheet of 4 frames (hook, middle, the 3D shot or scare, last line), (no overlapping or cut-off text, nothing spoils the twist in the hook, captions readable), run `earshot critique` on the final MP4 (fix clipping, dead air at the start, or effects loud enough to bury the voice),
-  loudness about -14 to -16 LUFS (`ffmpeg -i f.mp4 -af ebur128 -f null -`), duration under 90 s. Fix problems first. If you cannot get a good video, do NOT schedule; log it in posted.md.
+- FINAL CHECK on the delivered file (after finish.py), by measurement and by eye, before anything is scheduled:
+  `python3 tools/studio/film_check.py after-lights-out/videos/<date>-<slug>.mp4 --story after-lights-out/stories/<dir> --min 45 --max 90 --lufs -16 -14 --tail-ok 8`.
+  It checks the file decodes in full, its length, picture and sound lengths, sync against the story clock, loudness and true
+  peak, a black first frame, dead air, black or frozen stretches before the ending, and writes `film_check.png`: frames decoded
+  from the delivered file at the same places as the workprint sheet (this replaces the old 4-frame contact sheet). View it
+  once: no overlapping or cut-off text, nothing spoils the twist in the hook, captions readable, and what you fixed survived the
+  render. Also run `earshot critique` on the final MP4 (fix clipping, dead air at the start, or effects loud enough to bury the voice).
+  On FAIL: fix the cause, re-render (the render resumes) or re-finish ONCE and check again. If it still fails, do NOT schedule;
+  log it in posted.md with the failing line and say so in the final message. A WARN is a place to look; you decide, and name any
+  warning you left in the final message, with the "measured:" line (length, sync, loudness, true peak).
 
 ## 5. Push
 - Write `stories/<dir>/captions.txt` (YouTube title, description, pinned-comment question, 3-5 hashtags).
@@ -182,5 +203,6 @@ python3 after-lights-out/tools/preview.py <story dir> <times...>                
 - Send long command output to a log file and read only the end: `... > build.log 2>&1; tail -5 build.log`. Never print whole render
   logs, pip installs or file listings.
 - Poll background renders every 3-5 minutes with one short command (`tail -2 build.log; ls frames | wc -l`), not continuously.
-- Look at images sparingly: combine preview frames into ONE contact sheet (ffmpeg tile) and view that, at most 2-3 image views per run.
+- Look at images sparingly, at most 4 image views per run: the riskiest shot (the 3D preview or one still), workprint_check.png,
+  one re-look after a visual fix (only if needed), film_check.png of the final video.
 - Read only the files and sections you need (posted.md, variety.md, the last 2 story folders); do not re-read files you already read.

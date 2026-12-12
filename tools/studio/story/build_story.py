@@ -166,7 +166,25 @@ def main():
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(d / "frames" / "f%05d.png"), "-i", str(d / "audio.wav"),
                         "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", str(out)], check=True)
         shutil.rmtree(d / "frames")
+    film_check_hint(d, out, audio_only)
     print(f"done: {out} ({total:.1f}s)")
+
+
+def film_check_hint(d, out, audio_only):
+    """Draft-and-check loop (tools/studio/workprint.py, tools/studio/film_check.py). Never stops the build."""
+    try:
+        studio = HERE.parent
+        if os.environ.get("STORY_TEST_FRAMES"):
+            print(f"next: python3 {studio / 'workprint.py'} {d}   (low-res draft with sound, 1-2 min: catches draw errors, "
+                  "blank or frozen scenes and bad joins before the full render)")
+        elif not audio_only and not os.environ.get("STORY_NO_CHECK"):
+            r = subprocess.run([sys.executable, str(studio / "film_check.py"), str(out), "--story", str(d), "--no-loudness"],
+                               capture_output=True, text=True, timeout=300)
+            for ln in [x for x in r.stdout.splitlines() if x.startswith(("WARN", "FAIL", "FILM CHECK"))][-6:]: print(ln)
+            print(f"after levelling the audio, check the final file: python3 {studio / 'film_check.py'} <final.mp4> --story {d} "
+                  "--max <seconds> (on FAIL fix and re-render once; never schedule a file that fails)")
+    except Exception as e:  # the check must never break a build
+        print(f"film check skipped: {e}")
 
 
 if __name__ == "__main__":

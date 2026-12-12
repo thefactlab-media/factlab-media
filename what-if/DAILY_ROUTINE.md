@@ -135,11 +135,31 @@ python3 tools/studio/story/preview.py what-if/stories/<dir> <times>   # stills t
   prints a WARNING about trimming line 1, check that line's length makes sense), then STORY_TEST_FRAMES=1 again. The free tier
   allows about 10 requests a day per model, shared with Forgelore and After Lights Out: never use --per-line, never loop. Exit
   code 2 = keep Kokoro (delete vo_ext/) and say so. Never print, log or commit the GEMINI_API_KEY.
-- Check: render about 8 preview stills (hook, each scene type, the 3D shot, the last line), tile them into ONE contact sheet and
-  view it. Fix cut-off or overlapping text, captions hidden by drawings, and anything that gives the answer away in the hook.
-- Compose the music (`python3 tools/music/compose.py <story dir>`), then the full build in the background (nohup) and poll.
+- PROOF THE RISKIEST SHOT FIRST: in director.md, mark the ONE shot you are least sure will work (the 3D shot, a new drawing
+  trick, the busiest scene with the most text). Right after the first STORY_TEST_FRAMES=1 build, look at only that moment (the
+  3D `--preview`, or `preview.py` at its time) and change how it is staged until it reads, before drawing the rest in detail.
+- Compose the music (`python3 tools/music/compose.py <story dir>`), then run STORY_TEST_FRAMES=1 once more so audio.wav has it.
+- WORKPRINT (the whole film, low-res, with sound, before the full render; about 1-2 minutes):
+  `python3 tools/studio/workprint.py what-if/stories/<dir> > wp.log 2>&1; tail -6 wp.log`. It renders every scene at 6 fps,
+  fails on any draw() error or picture/sound mismatch, warns on blank frames and lines where nothing moves, and writes ONE
+  review sheet, `workprint_check.png` (it replaces the old stills contact sheet). View it once, as the director, at the places
+  films break: the first frame (hook close-up, moving, answer not given away), both sides of every join (each cut reads, no
+  half-drawn scene, no headline or caption clash), the two fastest-motion frames, small text (label tags), the last frame
+  (FOLLOW badge). For each problem, name what a viewer would miss or misread there, change the part that causes it, run the
+  workprint again and keep what already works. Fix every FAIL before the full render.
+- Full build in the background (nohup) and poll. The builder prints a quick check at the end; the final check below is the
+  one that counts.
 - Level the audio: `ffmpeg -i in.mp4 -af "loudnorm=I=-13.5:TP=-2:LRA=11,alimiter=limit=0.7:level=false" -ar 48000 -c:v copy out.mp4`,
-  aiming at -14 to -16 LUFS and a true peak at or below -1.5 dBTP (`-af ebur128=peak=true`). Duration under 55 s.
+  aiming at -14 to -16 LUFS and a true peak at or below -1.5 dBTP. Duration under 55 s. Write the levelled file straight to
+  `what-if/videos/YYYY-MM-DD-slug.mp4`.
+- FINAL CHECK on the delivered file, by measurement and by eye:
+  `python3 tools/studio/film_check.py what-if/videos/<file>.mp4 --story what-if/stories/<dir> --min 35 --max 55 --lufs -16 -14`.
+  It checks the file decodes in full, its length, picture and sound lengths, sync against the story clock, loudness and true
+  peak, a black first frame, dead air, black or frozen stretches, and writes `film_check.png`: frames decoded from the
+  delivered file at the same places as the workprint sheet. View it once and confirm what you fixed survived the render.
+  On FAIL: fix the cause, re-render (or re-level) ONCE and check again. If it still fails, do NOT schedule; log it in
+  posted.md with the failing line and say so in the report. A WARN is a place to look; you decide, and name any warning you
+  left in the report. Put the "measured:" line (length, sync, loudness, true peak) in the report.
 - If you can't get a good video, do NOT schedule; log it in posted.md and say why.
 
 ## 6. Push
@@ -170,5 +190,6 @@ python3 tools/studio/story/preview.py what-if/stories/<dir> <times>   # stills t
 - Send long command output to a log file and read only the end (`... > build.log 2>&1; tail -5 build.log`). Never print whole
   render logs, pip installs or file listings.
 - Poll background renders every 3-5 minutes with one short command.
-- At most 3 image views per run: the 3D preview (if any), ONE contact sheet of stills, ONE check of the final video.
+- At most 4 image views per run: the riskiest shot (the 3D preview or one still), workprint_check.png, one re-look after a
+  visual fix (only if needed), film_check.png of the final video.
 - Read only the files you need (variety.md, posted.md, topics.md, the newest 2 story folders); do not re-read files.
