@@ -19,6 +19,8 @@ libraries in section 4.
   ffmpeg must exist. The builder downloads its voice model on first run.
 - Read `posted.md` and the newest 2 folders in `stories/` (story.json + scene.html): reuse their drawing helpers, NOT their
   topic, setting or jokes.
+- Read `cast/CAST.md`: the channel has a recurring cast (Q the host, Gus the test subject, Dr. Fizz the scientist,
+  Blip the hamster) drawn by `cast/cast.js`. Every video uses them; never redraw them.
 
 ## 1. Pick the day and the topic
 - One video a day. Call Buffer `get_account` for the current time, then `list_posts` for the channel (status scheduled or sent).
@@ -55,7 +57,7 @@ libraries in section 4.
 **MANDATORY ORDER (never skip): write `director.md` FIRST, with a full block for EVERY line (SHOT, ACTION, GAG, SOUND, CUT), and only then create scene.html. Do not write scene.html or run any build until director.md exists. Write it in the story folder before drawing, never afterwards as a summary. Before building, check it against the rules below: hook is a close-up, framing varies every line, payoff has the biggest shot, a beat of silence or music drop right before the punchline. Then build scene.html line by line from the blocks.**
 Work like a comedy director, not a slideshow maker. Before writing scene.html, write `director.md` in the story folder
 (it is committed with the story) with one block per line:
-- SHOT: what the viewer sees, framing (wide / medium / close-up / extreme close-up on a face or object) and the camera
+- SHOT: which cast member(s) are in it (Q, Gus, Dr. Fizz, Blip; see cast/CAST.md casting rules), what the viewer sees, framing (wide / medium / close-up / extreme close-up on a face or object) and the camera
   move (push in, pull out, whip pan, shake, zoom punch on the joke, slow drift).
 - ACTION: what the character and props do, beat by beat, timed to the words (e.g. "eyes go wide on 'hangs', cloud drifts
   into frame on 'there'"). Characters act: reactions, double-takes, sweat drops, eyes darting, a beat of silence.
@@ -70,8 +72,11 @@ as the director: does each still read as a joke with the sound off? If not, fix 
 
 ## 4. Visuals: cartoon, 2D first, 3D only where it helps
 - Write a NEW scene.html for this topic (see `stories/sample-fart-in-space/scene.html` for the structure and helpers:
-  module, astro, cloud, tag, arrow, headline, caption, chrome). Draw new characters and settings for THIS topic (a kitchen,
-  a beach, the Moon, inside a stomach...), with the same channel look: bright flat colours, thick dark #1d1a2e outlines,
+  module, astro, cloud, tag, arrow, headline, caption, chrome). Put `<script src="../../cast/cast.js"></script>` before
+  the scene script and use the recurring cast for the characters: Q opens the hook and lands the punchline, Gus is the
+  one the what-if happens to, Dr. Fizz is on the fact lines, Blip reacts in a corner (optional). Pass `t`, change moods
+  and poses every line, use `hat`/`tint` for topic costumes. Draw new settings, props and any animal or object for THIS
+  topic (a kitchen, a beach, the Moon, inside a stomach...), with the same channel look: bright flat colours, thick dark #1d1a2e outlines,
   big two-line headline at the top (white line + yellow #ffd23f line, Anton), the caption chunk near y=1500 (Poppins Bold,
   key words yellow), the yellow progress bar and the "WAIT, WHAT IF?" pill at the top. Every line gets its own scene and a
   small label tag. Something on screen moves in every frame (bobbing, wobbling, spinning, popping in).
@@ -86,7 +91,7 @@ as the director: does each still read as a joke with the sound off? If not, fix 
   * `python3 what-if/tools/free_assets.py find-icon <words>` then `icon <set>:<name> <story>/img/<name>.svg` and draw the SVG in
     scene.html (as an Image, scaled, bobbing/popping like the rest). Sets: openmoji (outlined, closest to the channel look,
     CC BY-SA 4.0: credit it), fluent-emoji-flat (MIT), noto (Apache 2.0), twemoji (CC BY 4.0: credit it).
-  * People: Open Peeps hand-drawn characters (npm @dicebear/open-peeps, MIT; originals CC0) when a scene needs a crowd or a
+  * Extra people (only when a scene needs a crowd beyond the cast): Open Peeps hand-drawn characters (npm @dicebear/open-peeps, MIT; originals CC0) when a scene needs a crowd or a
     second person.
   * Openverse (api.openverse.org/v1/images/?q=...&license=cc0,by&category=illustration, with a User-Agent header) and
     Wikimedia Commons for a specific illustration or diagram no icon set has. CC0 or CC BY only (never NC, ND or unclear),
