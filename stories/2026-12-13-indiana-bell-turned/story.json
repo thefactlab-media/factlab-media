@@ -1,0 +1,95 @@
+{
+ "file_name": "indiana-bell-turned",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.28,
+ "start": 0.15,
+ "gemini_voice": "Gacrux",
+ "gemini_style": "Speak as a calm, curious documentary narrator with a steady natural pace, building quiet tension through the middle, slowing down on the question before the answer, and then easing into a warm, satisfied tone for the ending.",
+ "music": {
+  "mood": "tense",
+  "hit_line": 8,
+  "calm_from": 9,
+  "seed": 1930,
+  "hit_offset": 0.4
+ },
+ "lines": [
+  {
+   "say": "Eleven thousand tons turned a quarter circle. Nobody inside stopped working.",
+   "cap": "[11,000 tons] turned a quarter circle nobody inside [stopped working]",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "Indianapolis, October nineteen thirty. A telephone company has run out of room.",
+   "cap": "[Indianapolis] [Oct 1930] a phone company ran out of [room]",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     0.0,
+     0.7
+    ],
+    [
+     "sfx/whoosh.wav",
+     0.1,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "Tearing it down would cut the phones. So they turned it instead, and kept it open.",
+   "cap": "Tear it down and the [phones go dead] so they [turned it] and kept it open"
+  },
+  {
+   "say": "It weighed eleven thousand tons. Nearly two thousand elephants.",
+   "cap": "[11,000 tons] nearly [2,000 elephants]"
+  },
+  {
+   "say": "Crews lifted it onto rollers. Jacks pushed it round, about fifteen inches an hour.",
+   "cap": "Jacks and rollers [15 inches] an hour"
+  },
+  {
+   "say": "Inside, about six hundred people kept working. A walkway moved with it, so they could still walk in.",
+   "cap": "About [600 people] kept working a walkway [moved with it]"
+  },
+  {
+   "say": "Over five hundred long-distance lines were in use. One cut wire, and those calls die.",
+   "cap": "[500+] long-distance lines in use one cut wire and calls [die]"
+  },
+  {
+   "say": "But every cable still ran into the street. How do you turn a building without snapping them?",
+   "cap": "But every cable still ran into the street so how do you turn it [without snapping them]?"
+  },
+  {
+   "say": "Engineers spliced in armored cables with plenty of slack. Gas, power and water lines got extra length too.",
+   "cap": "[Armored cables] with plenty of [slack] gas power and water got [extra length]",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     0.4,
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "Think of a coiled phone cord. It stretches as you walk, and the call stays up.",
+   "cap": "Like a [coiled phone cord] it stretches and the call [stays up]"
+  },
+  {
+   "say": "A month later it stopped, within one sixty-fourth of an inch of the plan. About four sheets of paper.",
+   "cap": "A month later it stopped within [1/64 inch] of the plan about [4 sheets of paper]"
+  },
+  {
+   "say": "The phones never went down. A new headquarters rose on the site by nineteen thirty-two.",
+   "cap": "The phones [never went down] a new headquarters rose on the old site by [1932]"
+  },
+  {
+   "say": "Small detail. Big change.",
+   "cap": "Small detail [Big change]"
+  }
+ ]
+}

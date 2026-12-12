@@ -1,0 +1,5 @@
+Map data: (c) OpenStreetMap contributors (ODbL), downloaded from api.openstreetmap.org; shown as a painted ground plus extruded buildings; the orange block marks the site and is a stylised model, not the 1907 building.
+Photo (line 4, about 2.7 s): "Indiana Bell Telephone building, 1930", William H. Bass Photo Company, Ray Hinz Collection, Indiana Album. Public domain. https://commons.wikimedia.org/wiki/File:Indiana_Bell_Telephone_building,_1930.jpg
+Fonts: Poppins Bold and Anton (SIL Open Font License) from github.com/google/fonts.
+Music: composed with tools/music/compose.py, GeneralUser GS SoundFont. Voice: Google Gemini TTS (Gacrux).
+Facts: Indiana Historical Society, "Instead of Moving Mountains, They Moved a Building"; Wikipedia, AT&T Building (Indianapolis).
