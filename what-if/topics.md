@@ -21,7 +21,7 @@ change it freely. The queue is pre-mixed so neighbours have different tags.
 - [x] 2026-12-12 [body] What if your belly button was an actual button? (subject: belly button) Hook: "Your belly button is a real button now. Nobody knows what it does." Science: it's the scar of your umbilical cord and home to a zoo of bacteria species.
 
 ## Queue
-- [ ] [ocean] What if octopuses ruled the world? Hook: "Three hearts. Blue blood. Zero patience." Science: octopuses have three hearts, copper-based blue blood, and most of their neurons are in their arms. Joke: every job interview is eight handshakes.
+- [x] 2026-12-13 [ocean] What if octopuses ruled the world? Hook: "Three hearts. Blue blood. Zero patience." Science: octopuses have three hearts, copper-based blue blood, and most of their neurons are in their arms. Joke: every job interview is eight handshakes.
 - [ ] [history] What if you lived one day in ancient Rome? Hook: "Your laundry was washed in something you won't like." Science: Roman fullers cleaned clothes with stale urine (ammonia); shared public latrines; the sponge-on-a-stick story (check it). Joke: the toga comes back "fresh".
 - [ ] [food] What if you microwaved a grape? Hook: "Scientists made plasma this way." Science: two grape halves focus the microwaves into a tiny plasma spark (do not try it at home).
 - [ ] [animals] What if cats could talk? Hook: "Cats can talk now. And they have NOTES." Science: adult cats meow mostly to humans, not to each other. Joke: they never loved you, they loved the can opener.

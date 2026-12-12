@@ -1,0 +1,3 @@
+Pictures: Microsoft Fluent Emoji Flat (MIT): anatomical heart, brain, handshake, crown, droplet.
+Sound effects: sfxmint (CC0): cartoon-pop-01, cartoon-boing-01, cartoon-squeak-04, crowd-ooh-01, dun-dun-dun-01, tada-04, laugh-01, cartoon-slide-whistle-01, crowd-groan-01. fastmotion (CC0): whoosh-fast-medium, pop-medium-bubble.
+Voice: Gemini TTS (Autonoe). Music: composed by tools/music/compose.py.

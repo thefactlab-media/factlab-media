@@ -1,0 +1,20 @@
+{
+ "file_name": "What If Octopuses Ruled the World",
+ "voice": "am_puck", "speed": 1.1, "gap": 0.28, "start": 0.15,
+ "gemini_voice": "Autonoe",
+ "gemini_style": "Read aloud like a sarcastic, playful friend telling a silly ocean-science story, bright and quick, getting more amazed with each fact, with a tiny pause before the last punchline, never shouting.",
+ "music": {"mood": "curious", "hit_line": 8, "calm_from": 9, "seed": 1213},
+ "music_gain": 0.34,
+ "lines": [
+  {"say": "What if octopuses ruled the world? Three hearts, blue blood, and zero patience.", "cap": "What if [octopuses] ruled the world?", "sfx": [["sfx/squeak.wav",0.9,0.4],["sfx/ooh.wav",4.2,0.3]]},
+  {"say": "First, the boss is built weird. An octopus has three hearts.", "cap": "Three [hearts]", "sfx": [["sfx/pop.wav",2.6,0.4],["sfx/pop.wav",3.1,0.4],["sfx/pop.wav",3.6,0.4]]},
+  {"say": "Two push blood to the gills, and one sends it to the rest of the body.", "cap": "Two for the [gills], one for the [body]", "sfx": [["sfx/whoosh2.wav",0.2,0.3],["sfx/pop.wav",2.4,0.35]]},
+  {"say": "And that blood is blue, because it carries oxygen with copper instead of iron.", "cap": "Blue blood: [copper]", "sfx": [["sfx/bubble.wav",0.3,0.4],["sfx/pop.wav",3.2,0.35]]},
+  {"say": "Even weirder, its heart pauses when it swims, and nobody is totally sure why.", "cap": "Heart [pauses] when it swims", "sfx": [["sfx/slide.wav",0.2,0.3],["sfx/groan.wav",4.0,0.3]]},
+  {"say": "But wait. The real brain trust isn't in the head.", "cap": "But wait... [not in the head]", "sfx": [["sfx/dun.wav",0.2,0.4]]},
+  {"say": "The nerve cords in its arms hold more neurons than the brain up top.", "cap": "[Arms] beat the [head]", "sfx": [["sfx/pop.wav",1.0,0.35],["sfx/pop.wav",1.6,0.35],["sfx/pop.wav",2.2,0.35]]},
+  {"say": "So the head says go, and the arms basically wing it.", "cap": "The arms [wing it]", "sfx": [["sfx/boing.wav",1.2,0.4],["sfx/whoosh2.wav",2.4,0.3]]},
+  {"say": "So a ruler with three hearts, blue blood, and eight arms doing their own thing.", "cap": "[Three hearts], [eight arms]", "sfx": [["sfx/tada.wav",0.2,0.3],["sfx/pop.wav",2.0,0.3]]},
+  {"say": "The upside? Every job interview is eight handshakes.", "cap": "[Eight] handshakes", "sfx": [["sfx/laugh.wav",3.0,0.35]]}
+ ]
+}
