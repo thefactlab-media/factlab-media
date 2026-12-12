@@ -9,7 +9,9 @@ the post in Buffer before it goes out. Everything lives in this folder: `after-l
 - Work in a clone of this repo (clone with git, shallow is fine). Do everything inside `after-lights-out/`.
 - `pip install --break-system-packages kokoro-onnx soundfile playwright pillow numpy` (the builder also downloads the
   voice model by itself on first run). Chrome must be at /usr/bin/google-chrome; ffmpeg must exist.
-- Read `posted.md` and the last 3 folders in `stories/` (story.json + scene.html) so you reuse the code helpers but NOT the setting or twist.
+- Read ALL of `posted.md` and ALL of `variety.md` (both are short tables) so the new story repeats no setting, twist or story shape
+  from any earlier story, not just the last few. Then read the last 2 folders in `stories/` (scene.html for the code helpers;
+  story.json only for its format). Do NOT copy their wording, rhythm or structure: they are examples of the file format, not of the story.
 
 ## 1. Pick the day
 - Call Buffer `get_account` for the current time, then `list_posts` for channel id `6b15ede75ead0a865d3aa5a5`
@@ -28,9 +30,13 @@ the post in Buffer before it goes out. Everything lives in this folder: `after-l
 - Series rules (see 2b below).
 
 ## 2. Write the story (original fiction only)
-- 55-75 seconds spoken, 10-13 lines, first person, plain spoken sentences. Never retell creepypasta, news or someone's story.
-- Line 0 is the hook: a specific number or oddity, NOT the twist. The cause/reveal comes in the last third.
-- One ordinary place + one small thing that is wrong, escalating, a twist, and a short closing line that talks to the viewer.
+- FIRST pick today's story shape from `variety.md` (engine, narrator, scare, ending, hook, title shape, closing) following its rules,
+  and add the row to its table. The story must fit those picks. This is what keeps the stories from feeling the same.
+- 50-80 seconds spoken, 8-14 lines (vary it), plain spoken sentences, in the narrator voice `variety.md` picked (first person,
+  second person, a child, a couple...). Never retell creepypasta, news or someone's story.
+- Line 0 is the hook, of the hook type you picked, NOT the twist. The cause/reveal comes in the last third.
+- One ordinary place, something wrong, escalation, a turn, and the closing type you picked. Follow the writing rules in `variety.md`
+  (no counting ladders unless the engine is counting; not every story is an unseen "something" that targets a lone narrator).
 - Vary the setting every day and go well beyond indoor hallways. Rotate through outdoor and abandoned places as much as indoor ones:
   backyard at night, the treeline behind a yard, a garden shed, a pool after dark, an abandoned hospital, an abandoned school,
   an empty mall, a closed factory, a back road at 2 AM, a dead-end road, a bridge in fog, a gas station off the highway,
@@ -52,6 +58,7 @@ the post in Buffer before it goes out. Everything lives in this folder: `after-l
 - PART 2: line 0 is a 2-3 second recap hook of the Part 1 cliffhanger ("Last time, something knocked back."), then it picks up
   right there, escalates, and gives the full reveal and the twist, with the closing line that talks to the viewer. Normal ending.
   No further cliffhanger.
+- Pick the story shape from `variety.md` once for the whole series (one row) before writing plan.md.
 - Same narrator, same setting and the same visual look in both parts (reuse the plan's look and helpers; draw new scenes per part).
 - A small "PART N/2" tag stays in the top-left corner of every frame of each part.
 - Titles: "<Series Title> (Part N)", e.g. "The Church on Route 9 (Part 1)". Descriptions start with one teaser sentence; Part 2 adds
@@ -164,16 +171,16 @@ python3 after-lights-out/tools/preview.py <story dir> <times...>                
 - `create_post` with channelId `6b15ede75ead0a865d3aa5a5`, schedulingType `automatic`, mode `customScheduled`, `dueAt` = D at 18:30:00
   with the correct Toronto UTC offset (-05:00 in winter, -04:00 in daylight time; take it from get_account's currentTime), the mp4 URL as the video asset,
   `text` = the description, metadata.youtube = { type: "short", title, categoryId: "24", madeForKids: false, privacy: "public", isAiGenerated: false }.
-- Title: curiosity, no spoiler, under 100 characters. Description: 1-2 sentences about the story, "An original short horror story." (never mention the voice or AI in the description),
+- Title: curiosity, no spoiler, under 100 characters, in the title shape picked in `variety.md`. Description: 1-2 sentences about the story, "An original short horror story." (never mention the voice or AI in the description),
   the line "Short horror stories. Best heard in the dark.", then 3-5 hashtags (#horrorstories #scarystories #creepy #horrorshorts plus one specific).
 - Buffer cannot set a pinned comment or a custom Shorts thumbnail; put the pinned-comment question in captions.txt.
 
 ## 7. Log
-- Add a row to `posted.md` (date, title, setting, twist or "series part N", scheduled) and push it. Finish with a short message: title, date/time, video URL, and anything that went wrong.
+- Add a row to `posted.md` (date, title, setting, twist or "series part N", scheduled), make sure today's row is in `variety.md`, and push both. Finish with a short message: title, date/time, video URL, and anything that went wrong.
 
 ## Keep runs light (saves usage)
 - Send long command output to a log file and read only the end: `... > build.log 2>&1; tail -5 build.log`. Never print whole render
   logs, pip installs or file listings.
 - Poll background renders every 3-5 minutes with one short command (`tail -2 build.log; ls frames | wc -l`), not continuously.
 - Look at images sparingly: combine preview frames into ONE contact sheet (ffmpeg tile) and view that, at most 2-3 image views per run.
-- Read only the files and sections you need (posted.md, the last 2 story.json files); do not re-read files you already read.
+- Read only the files and sections you need (posted.md, variety.md, the last 2 story folders); do not re-read files you already read.
