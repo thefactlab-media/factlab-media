@@ -7,12 +7,12 @@ first. The Buffer channel is "Wait, What If?", channel id `6b183d535ead0a865d5c9
 other Buffer channel. Everything lives in this folder: `what-if/`. Keep the channel anonymous: never mention the
 owner's name, job or workplace.
 
-The format: a silly (often gross) question with a real answer, about ANY part of life: the body, food, animals,
+The format: a silly question with a real answer, about ANY part of life: the body, food, animals,
 bugs, the ocean, weather, plants, home, tech, cities and money, travel, sports, history, and only now and then space
 (`variety.md` caps it). The hook makes people need the answer; every video
 carries AT LEAST 3 real science facts, each checked, one per beat; the jokes come from the situation, the drawings
-and the sound effects, never from made-up facts. The owner prefers silly and gross-out topics to serious ones, and
-wants a wide variety of topics: follow the category rotation in `variety.md` (no category from the last 4 videos,
+and the sound effects, never from made-up facts. The owner prefers silly topics to serious ones, wants NO fart, burp or smell topics,
+jokes or sound effects, and wants a wide variety of topics: follow the category rotation in `variety.md` (no category from the last 4 videos,
 space at most 1 in 7, no repeat subject). NO STOCK FOOTAGE, ever (no video clips of any
 kind): everything moving is drawn in scene.html or rendered in Blender; free pictures and sounds come from the free
 libraries in section 4.
@@ -32,8 +32,8 @@ libraries in section 4.
   more than one post ahead for this channel.
 - Open `topics.md` and pick the topic with the rules in `variety.md`: go down "## Queue" and take the FIRST "- [ ]" line
   whose category tag is not in the last 4 rows of `posted.md`, that keeps space to at most 1 in 7 (counting anything set
-  in space, whatever its tag), keeps farts/burps/poop/smells as the main subject to at most 2 of the last 5 (never two
-  in a row), and whose subject and question don't repeat earlier videos. Prefer the least-used category among the first
+  in space, whatever its tag), is not about farts, burps or smells (those are dropped; skip any such line),
+  and whose subject and question don't repeat earlier videos. Prefer the least-used category among the first
   10 that pass. If research shows its answer is false or can't be confirmed, tick it "- [x] YYYY-MM-DD skipped (unconfirmed)"
   and pick again. If fewer than 15 unchecked topics are left, add 15 new ones as `variety.md` says (at least 10 different
   categories, at most 1 space, each with a hook and a real science starting point), and say so in the report.
@@ -75,7 +75,7 @@ comic timing beats > speed. Then build scene.html from director.md, and when you
 as the director: does each still read as a joke with the sound off? If not, fix the shot before the full build.
 
 ## 4. Visuals: cartoon, 2D first, 3D only where it helps
-- Write a NEW scene.html for this topic (see `stories/sample-fart-in-space/scene.html` for the structure and helpers:
+- Write a NEW scene.html for this topic (see `stories/sample-fart-in-space/scene.html` for the structure and helpers only, not its topic:
   module, astro, cloud, tag, arrow, headline, caption, chrome). Put `<script src="../../cast/cast.js"></script>` before
   the scene script and use the recurring cast for the characters: Q opens the hook and lands the punchline, Gus is the
   one the what-if happens to, Dr. Fizz is on the fact lines, Blip reacts in a corner (optional). Pass `t`, change moods
@@ -109,15 +109,15 @@ as the director: does each still read as a joke with the sound off? If not, fix 
      `sfx <pack>:<id> <story>/sfx/<name>.wav`. sfxmint has cartoon boing/bonk/pop/slide whistle/splat/squeak/tiptoe, clown
      horn, crowd laughter/ooh/groan/boo/applause, hiccup, laugh, pre-sneeze, dun-dun-dun, tada, game-show win and more;
      fastmotion has 320 whooshes, pops, impacts, boing, bonk and womp.
-  2. Openverse audio for anything missing (fart, burp, sad trombone, record scratch, animal sounds):
+  2. Openverse audio for anything missing (sad trombone, record scratch, animal sounds):
      api.openverse.org/v1/audio/?q=<words>&license=cc0,by (User-Agent header). It is rate-limited: at most 3 searches per run.
      CC0 or CC BY only; download the file from its "url"; credit CC BY authors. If the download host is blocked, move on.
   3. Earshot: `earshot make "<description>" -o <story>/sfx/<name>.wav` (install as in after-lights-out/DAILY_ROUTINE.md 3c),
      checked with `earshot match`.
-  4. `python3 what-if/tools/cartoon_sfx.py <story dir>` (fart, fart_small, fart_long, pop, boing, slide_down, slide_up, ding,
+  4. `python3 what-if/tools/cartoon_sfx.py <story dir>` (pop, boing, slide_down, slide_up, ding,
      squeak, whoosh, tada, drumroll, made from scratch) as the fallback.
 - CREDITS: write credits.txt in the story folder listing every picture and sound used (pack or source, id or link, licence), and
-  put a "Credits:" line in the YouTube description for anything CC BY or CC BY-SA (e.g. "Emoji: OpenMoji (CC BY-SA 4.0); burp
+  put a "Credits:" line in the YouTube description for anything CC BY or CC BY-SA (e.g. "Emoji: OpenMoji (CC BY-SA 4.0); boing
   sound: <author> via Freesound (CC BY 4.0)").
 - Music: add {"mood": "curious", "hit_line": <the payoff line>, "calm_from": <the punchline line>, "seed": <new number>} as story.json
   "music" (use "wonder" for big space or Earth topics), and "music_gain" 0.3-0.4 so the voice stays on top.
@@ -156,7 +156,7 @@ python3 tools/studio/story/preview.py what-if/stories/<dir> <times>   # stills t
   18:30:00 with the correct Toronto UTC offset (-05:00 in winter, -04:00 in daylight time; from get_account's currentTime), the mp4 URL
   as the video asset, metadata.youtube = { type: "short", title, categoryId: "28", madeForKids: false, privacy: "public",
   isAiGenerated: true }. Do not use firstComment (paid plan only). If Buffer refuses, don't retry another way; report it.
-- Title: the question itself, curious and fun, under 70 characters, e.g. "What If You Farted on the Space Station?". No "#shorts".
+- Title: the question itself, curious and fun, under 70 characters, e.g. "What If Octopuses Ruled the World?". No "#shorts".
 - Description (plain, no emojis, no em dashes): 2-3 sentences that tease the answer and use the search words, one question for the
   comments, "Sources:" with 2-3 links, a "Credits:" line when any CC BY / CC BY-SA picture or sound was used, then 3-5 hashtags (#whatif #science plus 1-3 specific, e.g. #space #astronaut).
 
