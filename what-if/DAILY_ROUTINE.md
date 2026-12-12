@@ -7,17 +7,20 @@ first. The Buffer channel is "Wait, What If?", channel id `6b183d535ead0a865d5c9
 other Buffer channel. Everything lives in this folder: `what-if/`. Keep the channel anonymous: never mention the
 owner's name, job or workplace.
 
-The format: a silly (often gross) question with a real answer. The hook makes people need the answer; every video
+The format: a silly (often gross) question with a real answer, about ANY part of life: the body, food, animals,
+bugs, the ocean, weather, plants, home, tech, cities and money, travel, sports, history, and only now and then space
+(`variety.md` caps it). The hook makes people need the answer; every video
 carries AT LEAST 3 real science facts, each checked, one per beat; the jokes come from the situation, the drawings
 and the sound effects, never from made-up facts. The owner prefers silly and gross-out topics to serious ones, and
-wants the categories mixed: never the same category two days in a row. NO STOCK FOOTAGE, ever (no video clips of any
+wants a wide variety of topics: follow the category rotation in `variety.md` (no category from the last 4 videos,
+space at most 1 in 7, no repeat subject). NO STOCK FOOTAGE, ever (no video clips of any
 kind): everything moving is drawn in scene.html or rendered in Blender; free pictures and sounds come from the free
 libraries in section 4.
 
 ## 0. Setup
 - Work in a clone of this repo (shallow is fine). `pip install --break-system-packages kokoro-onnx soundfile playwright pillow numpy`.
   ffmpeg must exist. The builder downloads its voice model on first run.
-- Read `posted.md` and the newest 2 folders in `stories/` (story.json + scene.html): reuse their drawing helpers, NOT their
+- Read `variety.md` (the topic rotation rules), `posted.md` and the newest 2 folders in `stories/` (story.json + scene.html): reuse their drawing helpers, NOT their
   topic, setting or jokes.
 - Read `cast/CAST.md`: the channel has a recurring cast (Q the host, Gus the test subject, Dr. Fizz the scientist,
   Blip the hamster) drawn by `cast/cast.js`. Every video uses them; never redraw them.
@@ -27,12 +30,13 @@ libraries in section 4.
   Find the earliest day D, starting tomorrow (America/Toronto), with no post at 18:30 Toronto time. If the next 3 days already have
   posts, stop and say so. The Buffer organization allows only 10 scheduled posts in total across all channels: never schedule
   more than one post ahead for this channel.
-- Open `topics.md` and take the FIRST line in "## Queue" starting with "- [ ]". Each line starts with its category tag
-  ([gross], [body], [animals], [space], [earth], [food], [daily], [vanish]). If that tag is the same as the category of the
-  last row in `posted.md`, take the next unchecked line with a different tag instead (never two of a kind in a row).
-  If research shows its answer is false or can't be confirmed, tick it "- [x] YYYY-MM-DD skipped (unconfirmed)" and take the next.
-  If fewer than 8 unchecked topics are left, add 10 new ones in the same style at the end of the queue (mostly [gross] and
-  silly ones, mixed categories, each with a hook and a real science fact), and say so in the report.
+- Open `topics.md` and pick the topic with the rules in `variety.md`: go down "## Queue" and take the FIRST "- [ ]" line
+  whose category tag is not in the last 4 rows of `posted.md`, that keeps space to at most 1 in 7 (counting anything set
+  in space, whatever its tag), keeps farts/burps/poop/smells as the main subject to at most 2 of the last 5 (never two
+  in a row), and whose subject and question don't repeat earlier videos. Prefer the least-used category among the first
+  10 that pass. If research shows its answer is false or can't be confirmed, tick it "- [x] YYYY-MM-DD skipped (unconfirmed)"
+  and pick again. If fewer than 15 unchecked topics are left, add 15 new ones as `variety.md` says (at least 10 different
+  categories, at most 1 space, each with a hook and a real science starting point), and say so in the report.
 
 ## 2. Research (short, but every fact checked)
 - 3-5 focused searches. Collect AT LEAST 3 confirmed science facts for the video (the line's "Science:" note is a starting
@@ -157,8 +161,8 @@ python3 tools/studio/story/preview.py what-if/stories/<dir> <times>   # stills t
   comments, "Sources:" with 2-3 links, a "Credits:" line when any CC BY / CC BY-SA picture or sound was used, then 3-5 hashtags (#whatif #science plus 1-3 specific, e.g. #space #astronaut).
 
 ## 8. Log and report
-- Add a row to `posted.md` (date, title, category tag, voice, 3D shot or none, scheduled) and push it.
-- Report in a short message: the title, the day and time it's scheduled, the voice, the 3D shot (if any), any tool that failed,
+- Add a row to `posted.md` (date, title, category tag, one-word subject, voice, 3D shot or none, scheduled) and push it.
+- Report in a short message: the title, the day and time it's scheduled, the category, the voice, the 3D shot (if any), any tool that failed,
   and how many unchecked topics are left. Send the MP4 with SendUserFile, and a PushNotification with a one-line summary.
   End with: "It is scheduled, not public yet. You can watch it and edit or delete it in Buffer before 6:30 PM."
 
@@ -167,4 +171,4 @@ python3 tools/studio/story/preview.py what-if/stories/<dir> <times>   # stills t
   render logs, pip installs or file listings.
 - Poll background renders every 3-5 minutes with one short command.
 - At most 3 image views per run: the 3D preview (if any), ONE contact sheet of stills, ONE check of the final video.
-- Read only the files you need (posted.md, topics.md, the newest 2 story folders); do not re-read files.
+- Read only the files you need (variety.md, posted.md, topics.md, the newest 2 story folders); do not re-read files.
