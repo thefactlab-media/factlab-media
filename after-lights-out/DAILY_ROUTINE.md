@@ -163,13 +163,16 @@ python3 after-lights-out/tools/preview.py <story dir> <times...>                
 - WORKPRINT (the whole film, low-res, with sound, before the 20-25 minute render; about 1-2 minutes). After the last
   STORY_TEST_FRAMES=1 pass (Gemini timings in place):
   `python3 tools/studio/workprint.py after-lights-out/stories/<dir> --tail-ok 3 > wp.log 2>&1; tail -6 wp.log`.
-  It renders every scene at 6 fps, fails on any draw() error or picture/sound mismatch, warns on blank frames and lines where
+  It renders every scene at 6 fps, fails on any draw() error, picture/sound mismatch or text drawn on top of other text
+  (for example a red message over the chalkboard names, as on 2026-12-12), warns on blank frames and lines where
   nothing moves at all, and writes ONE review sheet, `workprint_check.png` (it replaces the 4-still preview sheet). View it
   once, as the director, at the places films break: the first frame (close-up, moving, twist not given away), both sides of
   every join (each cut reads, the white flash on the cut to line 1, no half-drawn scene, no caption clash), the two
   fastest-motion frames, small text (signs, notes, labels), the last frame (fade to black). For each problem, name what a
   viewer would miss or misread there, change the part that causes it, run the workprint again and keep what already works.
-  Fix every FAIL before the full render.
+  Fix every FAIL before the full render. When you write scene.html, never draw a message, counter or reveal word over a
+  prop that already holds text (a list, a sign, a note, a screen): put it in clear space above or below the prop, or fade
+  the prop's text out first.
 - Full render takes 20-25 minutes. Run it in the background (nohup) and poll; it resumes and skips finished frames.
 - Then: `python3 after-lights-out/tools/finish.py <story dir> after-lights-out/videos <date>-<slug>` (adds the bulb-goes-out ending and the cover frame).
 - FINAL CHECK on the delivered file (after finish.py), by measurement and by eye, before anything is scheduled:
