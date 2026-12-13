@@ -1,0 +1,139 @@
+{
+ "file_name": "Never Turn On Pump Four",
+ "voice": "af_nicole",
+ "speed": 1.0,
+ "gap": 0.4,
+ "seed": 141,
+ "hit_line": 6,
+ "gemini_voice": "Schedar",
+ "gemini_style": "Read it as a tired night clerk, even and almost too calm at first, slow steady pace, going quiet and low on the pump line and the glass, plain and soft on the last sentence.",
+ "cover": {
+  "lines": [
+   "PUMP",
+   "FOUR"
+  ],
+  "red_line": 1,
+  "line": 6,
+  "offset": 2.0
+ },
+ "lines": [
+  {
+   "say": "Rule one: if a car pulls in with its headlights off, leave the pump off.",
+   "cap": "Rule one: if a car pulls in with its [headlights off], leave the pump off.",
+   "sfx": [
+    [
+     "riser",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "The night manager taped seven rules inside the register drawer, then handed me the keys and would not meet my eyes.",
+   "cap": "The night manager taped [seven rules] inside the register drawer, then handed me the keys and would not meet my eyes.",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "For three weeks I followed every one, at a gas station on Route Forty, with Dee asleep in the stockroom and the nearest town twenty minutes away.",
+   "cap": "For three weeks I followed every one, at a gas station on [Route Forty], with Dee asleep in the stockroom and the nearest town twenty minutes away.",
+   "sfx": [
+    [
+     "creak",
+     3.5
+    ]
+   ]
+  },
+  {
+   "say": "At three in the morning, a gray sedan rolled in with its headlights off, and stopped at pump four.",
+   "cap": "At three in the morning, a gray sedan rolled in with its [headlights off], and stopped at [pump four].",
+   "sfx": [
+    [
+     "step",
+     2.0
+    ]
+   ]
+  },
+  {
+   "say": "A man sat behind the wheel, pale under my sign, and he did not look at the pump. He looked at me.",
+   "cap": "A man sat behind the wheel, pale under my sign, and he did not look at the pump. He looked at [me].",
+   "sfx": [
+    [
+     "heart",
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "Then he got out and held up a red gas can. Empty. He knocked it against the glass, slowly.",
+   "cap": "Then he got out and held up a red [gas can]. Empty. He knocked it against the glass, slowly.",
+   "sfx": [
+    [
+     "thud",
+     3.0
+    ]
+   ]
+  },
+  {
+   "say": "He looked so tired. So I broke rule one, and switched on pump four.",
+   "cap": "He looked so tired. So I [broke rule one], and switched on pump four.",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ],
+    [
+     "hit",
+     3.3
+    ]
+   ]
+  },
+  {
+   "say": "The whole lot lit up. The man dropped the can, shook his head, and mouthed one word. Don't.",
+   "cap": "The whole lot lit up. The man dropped the can, shook his head, and mouthed one word. [Don't.]",
+   "sfx": [
+    [
+     "thud",
+     1.8
+    ]
+   ]
+  },
+  {
+   "say": "In the glass behind the register, the light found what had been standing at my shoulder all night.",
+   "cap": "In the glass behind the register, the light found what had been [standing at my shoulder] all night.",
+   "sfx": [
+    [
+     "heart",
+     0.0
+    ],
+    [
+     "creak",
+     3.0
+    ]
+   ]
+  },
+  {
+   "say": "Rule one was never about him. It was about the light.",
+   "cap": "Rule one was never about him. It was about the [light].",
+   "sfx": [
+    [
+     "step",
+     1.0
+    ]
+   ]
+  },
+  {
+   "say": "He was never the one to fear. He was the only one trying to help me.",
+   "cap": "He was never the one to fear. He was the only one [trying to help me].",
+   "sfx": [
+    [
+     "toll",
+     0.2
+    ]
+   ]
+  }
+ ]
+}
