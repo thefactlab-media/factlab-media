@@ -1,0 +1,103 @@
+{
+ "file_name": "gimli-glider-fuel",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.28,
+ "start": 0.15,
+ "gemini_voice": "Alnilam",
+ "gemini_style": "Speak as a firm, steady documentary narrator, calm but alert, building tension through the middle, slowing down for the reveal about pounds and kilograms, then easing into a relieved, steady tone for the ending.",
+ "music": {
+  "mood": "tense",
+  "hit_line": 6,
+  "calm_from": 9,
+  "seed": 1997,
+  "hit_offset": 3.9
+ },
+ "lines": [
+  {
+   "say": "This jet took off with less than half the fuel it needed. Nobody on board knew.",
+   "cap": "This jet took off with [less than half] the fuel it needed [nobody knew]",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "July 1983. Air Canada Flight 143, Montreal to Edmonton.",
+   "cap": "[July 1983] [Air Canada Flight 143] Montreal to Edmonton",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     0.0,
+     0.7
+    ],
+    [
+     "sfx/whoosh.wav",
+     0.1,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "A nearly new Boeing 767. Sixty-nine people on board. Its fuel gauges were out, so the fuel was counted by hand.",
+   "cap": "A nearly new [Boeing 767] [69 people] on board fuel counted [by hand]"
+  },
+  {
+   "say": "The crew ran the sums twice. Both times, they agreed.",
+   "cap": "The crew ran the sums [twice] both times they [agreed]"
+  },
+  {
+   "say": "Over Ontario, at forty-one thousand feet, a fuel alarm sounded. Then both engines quit.",
+   "cap": "Over Ontario at [41,000 ft] a fuel alarm sounded then [both engines] quit",
+   "sfx": [
+    [
+     "sfx/warn.wav",
+     1.6,
+     0.5
+    ],
+    [
+     "sfx/warn.wav",
+     3.2,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "So why did the computer say they had plenty?",
+   "cap": "So why did the computer say they had [plenty]?"
+  },
+  {
+   "say": "The crew needed twenty-two thousand kilograms of fuel. The truck loaded twenty-two thousand pounds. A pound is less than half a kilo.",
+   "cap": "Needed [22,300 kilograms] loaded [22,300 pounds] a pound is [under half] a kilo",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     0.5,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "No engines. But the captain flew gliders, and his co-pilot knew an old air base nearby.",
+   "cap": "No engines but the captain flew [gliders] his co-pilot knew an [old air base]"
+  },
+  {
+   "say": "Gimli, Manitoba. The old air base had become a racetrack, and a race day was underway.",
+   "cap": "[Gimli, Manitoba] the air base was now a [racetrack] a race day underway"
+  },
+  {
+   "say": "After seventeen minutes without power, they landed. The jet skidded to a stop. Nobody died.",
+   "cap": "[17 minutes] without power they landed the jet skidded to a stop [nobody died]"
+  },
+  {
+   "say": "The jet flew for another twenty-five years. The inquiry blamed the airline's own systems, not just two pilots.",
+   "cap": "The jet flew [25 more years] the inquiry blamed [the airline's systems]"
+  },
+  {
+   "say": "Small detail. Big failure.",
+   "cap": "Small detail [Big failure]"
+  }
+ ]
+}

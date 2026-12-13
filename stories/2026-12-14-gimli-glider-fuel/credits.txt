@@ -1,0 +1,5 @@
+Map data: (c) OpenStreetMap contributors (ODbL), downloaded from api.openstreetmap.org; shown as a painted ground plus extruded buildings; the orange strip marks runway 15/33 and is a stylised model.
+Photo (line 9, about 3 s): "Air Canada Flight 143 after emergency landing", FAA (lessons learned), public domain. https://commons.wikimedia.org/wiki/File:Air_Canada_Flight_143_after_emergency_landing_2.jpg
+Fonts: Poppins Bold and Anton (SIL Open Font License) from github.com/google/fonts.
+Music: composed with tools/music/compose.py, GeneralUser GS SoundFont. Voice: Google Gemini TTS (Alnilam).
+Facts: Wikipedia, Gimli Glider; CBC Archives, "When a metric mix-up led to the Gimli Glider emergency"; Transportation Safety Board / Board of Inquiry report (Lockwood, 1985) as summarised by FAA Lessons Learned.

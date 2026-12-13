@@ -1,0 +1,1 @@
+1983 airline computer printout: green-bar fanfold paper with tractor-feed holes, black dot-matrix ink, blue ballpoint, red stamps. Voice: Gemini Alnilam (firm aviation narrator). Line 8 is the one 3D shot: an OpenStreetMap map swoop of the Gimli airfield (shots/gimli_map3d.py). Line 9 ends on a public-domain FAA photo of the jet after landing.
