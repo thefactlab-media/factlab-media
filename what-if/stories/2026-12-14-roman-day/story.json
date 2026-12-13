@@ -1,0 +1,20 @@
+{
+ "file_name": "What If You Lived One Day in Ancient Rome",
+ "voice": "am_puck", "speed": 1.1, "gap": 0.28, "start": 0.15,
+ "gemini_voice": "Zubenelgenubi",
+ "gemini_style": "Read aloud like a sarcastic, deadpan friend telling a funny history story, dry and quick, with a tiny pause before the last punchline, never shouting.",
+ "music": {"mood": "curious", "hit_line": 8, "calm_from": 9, "seed": 1214},
+ "music_gain": 0.34,
+ "lines": [
+  {"say": "What if you lived one day in ancient Rome? Your laundry gets washed in something you will not like.", "cap": "One day in [ancient Rome]", "sfx": [["sfx/squeak.wav",1.0,0.4],["sfx/ooh.wav",4.6,0.3]]},
+  {"say": "Morning: you drop your toga off at the fuller, because Rome has no washing machines.", "cap": "Toga to the [fuller]", "sfx": [["sfx/pop.wav",3.0,0.4]]},
+  {"say": "The fuller soaks it in stale urine, which turns into ammonia and cuts through greasy wool.", "cap": "Urine becomes [ammonia]", "sfx": [["sfx/splash.wav",1.0,0.4],["sfx/pop.wav",4.2,0.35]]},
+  {"say": "Urine was such good business that Emperor Vespasian is famous for taxing it.", "cap": "Vespasian [taxed] it", "sfx": [["sfx/coins.wav",3.0,0.4]]},
+  {"say": "Afternoon: nature calls, so you visit the public toilets. A long row of seats, side by side, no walls.", "cap": "Seats, side by side, [no walls]", "sfx": [["sfx/pop.wav",4.0,0.35],["sfx/pop.wav",4.5,0.35],["sfx/squeak.wav",5.2,0.35]]},
+  {"say": "But wait. Under the seats, running water flushes everything into the city sewer.", "cap": "But wait... [running water]", "sfx": [["sfx/dun.wav",0.2,0.4],["sfx/bubble.wav",3.0,0.35]]},
+  {"say": "And these toilets were often built right next to the public baths, sharing the same water.", "cap": "Next to the [baths]", "sfx": [["sfx/slide.wav",0.2,0.3],["sfx/bubble.wav",3.6,0.35]]},
+  {"say": "Rome had sewers and running water two thousand years ago. Impressive.", "cap": "[Sewers] 2,000 years ago", "sfx": [["sfx/tada.wav",3.2,0.3]]},
+  {"say": "So in ancient Rome, you pay tax on pee, sit shoulder to shoulder with strangers, and wash up in the baths.", "cap": "[Tax], [strangers], [baths]", "sfx": [["sfx/pop.wav",2.0,0.35],["sfx/pop.wav",3.4,0.35],["sfx/pop.wav",5.2,0.35]]},
+  {"say": "Your toga comes back sparkling clean, and you never ask how.", "cap": "Never [ask how]", "sfx": [["sfx/laugh.wav",3.0,0.35]]}
+ ]
+}

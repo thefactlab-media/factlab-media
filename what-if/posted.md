@@ -12,3 +12,4 @@ one-word main subject used by the no-repeat rules.
 | 2026-12-11 | What If Farts Were Visible? | body (was gross) | fart | Gemini Sadachbia | none | scheduled 2026-12-11 18:30 Toronto |
 | 2026-12-12 | What If Your Belly Button Was a Real Button? | body | belly button | Gemini Fenrir | none (Blender not installed) | scheduled 2026-12-12 18:30 Toronto |
 | 2026-12-13 | What If Octopuses Ruled the World? | ocean | octopus | Gemini Autonoe | none (Blender not installed) | scheduled 2026-12-13 18:30 Toronto |
+| 2026-12-14 | What If You Lived One Day in Ancient Rome? | history | Rome | Gemini Zubenelgenubi (1.1x) | none (Blender not installed) | scheduled 2026-12-14 18:30 Toronto |
