@@ -1,0 +1,1 @@
+Gas station night, 11 lines: close-up nozzle with moving light, wide lot, taped rules, arriving car, driver face, man with red can, pump switched on (riskiest shot: line 6 flash), lit lot with the man mouthing Don't, shadow in the glass behind the register (never shown in full), pump glare, final lit lot and fade.
