@@ -23,6 +23,7 @@ text{font-family:Pop,sans-serif;font-weight:700}
 </svg>
 <script>
 const D=__DATA__;
+const _pre=new Image();_pre.src='assets/faa.jpg';
 const PIN=/*PIN*/{"120":[0.4665,0.4263],"1":[0.4913,0.2557],"2":[0.4913,0.2556],"3":[0.4913,0.2555],"4":[0.4914,0.2552],"5":[0.4914,0.2549],"6":[0.4914,0.2545],"7":[0.4915,0.254],"8":[0.4916,0.2533],"9":[0.4916,0.2527],"10":[0.4917,0.2519],"11":[0.4918,0.251],"12":[0.4919,0.25],"13":[0.492,0.249],"14":[0.4921,0.2479],"15":[0.4922,0.2467],"16":[0.4924,0.2454],"17":[0.4925,0.244],"18":[0.4926,0.2425],"19":[0.4928,0.2409],"20":[0.4929,0.2393],"21":[0.4931,0.2376],"22":[0.4933,0.2357],"23":[0.4934,0.2338],"24":[0.4936,0.2318],"25":[0.4938,0.2298],"26":[0.4939,0.2276],"27":[0.4941,0.2253],"28":[0.4943,0.223],"29":[0.4945,0.2206],"30":[0.4947,0.218],"31":[0.4949,0.2154],"32":[0.4951,0.2127],"33":[0.4953,0.2099],"34":[0.4955,0.207],"35":[0.4957,0.204],"36":[0.4959,0.2009],"37":[0.4961,0.1977],"38":[0.4963,0.1944],"39":[0.4965,0.191],"40":[0.4967,0.1875],"41":[0.4969,0.1838],"42":[0.4971,0.1801],"43":[0.4972,0.1763],"44":[0.4974,0.1723],"45":[0.4976,0.1682],"46":[0.4978,0.164],"47":[0.498,0.1597],"48":[0.4982,0.1553],"49":[0.4983,0.1507],"50":[0.4985,0.146],"51":[0.4986,0.1412],"52":[0.4988,0.1362],"53":[0.4989,0.1311],"54":[0.4991,0.1258],"55":[0.4992,0.1204],"56":[0.4993,0.1148],"57":[0.4995,0.1091],"58":[0.4996,0.1032],"59":[0.4997,0.0971],"60":[0.4998,0.0909],"61":[0.4998,0.0917],"62":[0.4999,0.1055],"63":[0.5,0.1298],"64":[0.5,0.1621],"65":[0.5001,0.1995],"66":[0.5001,0.2395],"67":[0.5001,0.2802],"68":[0.5001,0.3195],"69":[0.5001,0.356],"70":[0.5001,0.3884],"71":[0.5001,0.4155],"72":[0.5001,0.4363],"73":[0.5001,0.4495],"74":[0.5001,0.4538],"75":[0.5001,0.4523],"76":[0.5,0.4498],"77":[0.5,0.4466],"78":[0.5,0.4433],"79":[0.5,0.4405],"80":[0.5,0.4388],"81":[0.4999,0.4387],"82":[0.4998,0.4398],"83":[0.4995,0.4415],"84":[0.4992,0.4434],"85":[0.4988,0.4446],"86":[0.4982,0.4447],"87":[0.4976,0.4439],"88":[0.4969,0.443],"89":[0.4961,0.4422],"90":[0.4952,0.4414],"91":[0.4942,0.4405],"92":[0.4932,0.4397],"93":[0.4921,0.4389],"94":[0.4909,0.438],"95":[0.4897,0.4372],"96":[0.4885,0.4364],"97":[0.4872,0.4356],"98":[0.4859,0.4349],"99":[0.4845,0.4341],"100":[0.4832,0.4334],"101":[0.4819,0.4327],"102":[0.4805,0.4321],"103":[0.4792,0.4314],"104":[0.4779,0.4308],"105":[0.4767,0.4303],"106":[0.4755,0.4297],"107":[0.4744,0.4293],"108":[0.4733,0.4288],"109":[0.4723,0.4284],"110":[0.4713,0.428],"111":[0.4704,0.4277],"112":[0.4697,0.4274],"113":[0.469,0.4271],"114":[0.4683,0.4269],"115":[0.4678,0.4267],"116":[0.4674,0.4265],"117":[0.467,0.4264],"118":[0.4667,0.4263],"119":[0.4666,0.4263]}/*END*/;
 const $=id=>document.getElementById(id);
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
@@ -92,7 +93,7 @@ function draw(t){
  if(i===0){ // HOOK: jet climbing, needed bar full, on-board bar short and unlabelled, altitude climbing (no cause)
   const k=cl(t/(dur+.2)), alt=Math.round(lerp(31200,41000,k)/100)*100;
   for(let c=0;c<6;c++){const x=((c*230-t*320)%1400+1400)%1400-160;w+=`<line x1="${x}" y1="${560+c*58}" x2="${x+200}" y2="${560+c*58}" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".75"/>`;}
-  w+=jet(540,820+Math.sin(t*3)*6,1.35,{rot:-6});
+  w+=jet(540,780+Math.sin(t*3)*6,1.3,{rot:-6});
   w+=bar(110,1010,860,60,1,'#8FD19E','FUEL NEEDED','22,300 KG',0);
   w+=bar(110,1120,860,60,.45,'#F08A7C','FUEL ON BOARD','',1);
   w+=`<g transform="translate(190 520)"><rect x="-140" y="-48" width="280" height="96" rx="8" fill="${INK}"/>`+T_(0,-12,'ALTITUDE',24,'#9FD4A8','middle','m')+T_(0,34,alt.toLocaleString('en-US')+' FT',38,'#E6F6D8','middle','m')+'</g>';
@@ -193,7 +194,7 @@ function draw(t){
   } else {
    const q=lt-s0; photo=true; film=['assets/faa.jpg',1+.07*(q/PF),[90,420,900,737]];
    w+=`<path fill-rule="evenodd" d="M0 0H1080V1920H0Z M90 420H990V1157H90Z" fill="${PAPER}" opacity="0"/><rect x="72" y="402" width="936" height="773" fill="none" stroke="${INK}" stroke-width="12"/><rect x="72" y="402" width="936" height="773" fill="none" stroke="#fff" stroke-width="4" transform="translate(0 0)"/>`
-    +tag(330,1215,'ARCHIVE PHOTO: FAA',cl((q-.2)/.3),26,CARD,INK,-2);
+    +tag(300,1120,'ARCHIVE PHOTO: FAA',cl((q-.2)/.3),26,CARD,INK,-2);
    top+=headline('AFTER LANDING','NOBODY DIED',eo(q/.35),'g');
   }
  }
@@ -214,10 +215,10 @@ function draw(t){
   if(lt>.5) w+=`<g transform="translate(540 1560) scale(${fb})"><rect x="-290" y="-48" width="580" height="96" rx="48" fill="${OR}" stroke="${INK}" stroke-width="5"/><circle cx="-232" cy="0" r="30" fill="${PAPER}"/><path d="M-232 -16 V16 M-248 0 H-216" stroke="${OR}" stroke-width="7" stroke-linecap="round"/>`+T_(30,14,'FORGELORE',40,PAPER,'middle','m','letter-spacing="4"')+'</g>';
  }
  if(tint>0) w+=`<rect width="1080" height="1920" fill="${RD}" opacity="${tint}"/>`;
- setFilm(film?film[0]:null,film?film[1]:1,film?film[2]:[0,0,0,0]);
+ const fp=setFilm(film?film[0]:null,film?film[1]:1,film?film[2]:[0,0,0,0]);
  if(!bg) setBg(null);
  const full=!!bg;
- $('base').style.display=(full)?'none':'block';
+ $('base').style.display=(full||photo)?'none':'block';
  document.body.style.background=mapmode?'linear-gradient(180deg,#CFE3F0 0%,#E8EFE6 45%,#F3E6C4 100%)':PAPER;
  $('world').innerHTML=w; $('top').innerHTML=top;
  $('world').setAttribute('transform',shake?`translate(${Math.sin(t*90)*shake} ${Math.cos(t*77)*shake})`:'');
@@ -227,7 +228,7 @@ function draw(t){
  if(c&&i!==11){ce.textContent=c[2];const k=t<D.caps[0][0]?1:eob((t-c[0])/.12);ce.setAttribute('transform',`translate(540 1275) scale(${.85+.15*k}) translate(-540 -1275)`);ce.setAttribute('fill',c[3]?OR:INK);
   ce.removeAttribute('textLength');if(ce.getComputedTextLength()>960){ce.setAttribute('textLength',960);ce.setAttribute('lengthAdjust','spacingAndGlyphs');}}
  else ce.textContent='';
- return bg;
+ return (bg&&fp)?Promise.all([bg,fp]):(bg||fp||null);
 }
 window.draw=draw;draw(0);
 </script></body></html>
