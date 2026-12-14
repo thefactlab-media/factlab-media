@@ -149,7 +149,8 @@ python3 tools/studio/story/preview.py what-if/stories/<dir> <times>   # stills t
   `python3 tools/gemini_tts.py <story dir>` (ONE request), read its split printout (each line's time should fit its text; if it
   prints a WARNING about trimming line 1, check that line's length makes sense), then STORY_TEST_FRAMES=1 again. The free tier
   allows about 10 requests a day per model, shared with Forgelore and After Lights Out: never use --per-line, never loop. Exit
-  code 2 = keep Kokoro (delete vo_ext/) and say so. Never print, log or commit the GEMINI_API_KEY.
+  code 2 = keep Kokoro (delete vo_ext/) and say so. Keep the Gemini voice at its natural speed: never speed it up with atempo (the owner found 1.12x too fast, 2026-12-14);
+  to make the video shorter, cut words from the script instead. Never print, log or commit the GEMINI_API_KEY.
 - PROOF THE RISKIEST SHOT FIRST: in director.md, mark the ONE shot you are least sure will work (the 3D shot, a new drawing
   trick, the busiest scene with the most text). Right after the first STORY_TEST_FRAMES=1 build, look at only that moment (the
   3D `--preview`, or `preview.py` at its time) and change how it is staged until it reads, before drawing the rest in detail.
