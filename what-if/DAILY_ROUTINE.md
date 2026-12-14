@@ -30,6 +30,10 @@ libraries in section 4.
   Find the earliest day D, starting tomorrow (America/Toronto), with no post at 18:30 Toronto time. If the next 3 days already have
   posts, stop and say so. The Buffer organization allows only 10 scheduled posts in total across all channels: never schedule
   more than one post ahead for this channel.
+- SPACING (2026-12-14): "What If Your Pet Could Text You?" went out 13 seconds after another video and got 2 views; YouTube
+  pushes one of two Shorts that land together. Buffer also sends at its own time (anywhere from 12 minutes early to hours
+  late), so look at the real `sentAt` / `dueAt` of every sent and scheduled post on this channel: D's 18:30 must be at
+  least 20 hours after the last one and 20 hours before the next. Never schedule two posts on the same day.
 - Open `topics.md` and pick the topic with the rules in `variety.md`: go down "## Queue" and take the FIRST "- [ ]" line
   whose category tag is not in the last 4 rows of `posted.md`, that keeps space to at most 1 in 7 (counting anything set
   in space, whatever its tag), is not about farts, burps or smells (those are dropped; skip any such line),
@@ -37,6 +41,20 @@ libraries in section 4.
   10 that pass. If research shows its answer is false or can't be confirmed, tick it "- [x] YYYY-MM-DD skipped (unconfirmed)"
   and pick again. If fewer than 15 unchecked topics are left, add 15 new ones as `variety.md` says (at least 10 different
   categories, at most 1 space, each with a hook and a real science starting point), and say so in the report.
+
+## 1b. Learn from the last videos (YouTube numbers, through Windsor)
+- Windsor connector `youtube`: call `get_connectors` and use only the account whose channel is "Wait, What If?" (the same
+  login also holds the owner's other channels: never read or write those). If that channel is not connected, skip this
+  step and say so in the report.
+- One `get_data` call, `date_preset` "last_14d", fields video, video_title, views, engaged_views, average_view_duration,
+  average_view_percentage, likes, comments, subscribers_gained. For every video at least 48 hours old that has no row yet
+  in `stats.md`, add one: date, title, length, views, engaged views, average view %, likes, comments, subs gained.
+- For the newest of those videos only, one more call: fields elapsed_video_time_ratio, audience_watch_ratio with the
+  filter video eq <id>. Find the 2-second stretch with the steepest drop, work out which script line was playing (from
+  that story's timings.json) and write it in the row's "biggest drop" column ("0:05, line 1: the number line").
+- Before writing today's script, read the last 10 rows of `stats.md`: copy what the two best videos by average view %
+  did in their first 5 seconds, and avoid what was playing at the biggest drops. Name the one lesson you used in the report.
+  Windsor cannot give Shorts "stayed to watch"; the owner reads that one in YouTube Studio.
 
 ## 2. Research (short, but every fact checked)
 - 3-5 focused searches. Collect AT LEAST 3 confirmed science facts for the video (the line's "Science:" note is a starting
@@ -62,9 +80,11 @@ frame. Most videos stall at 1-1.4K views. So: shorter, no setup, an open questio
      the last, said as a joke but true. Put a number in a line only when it is surprising on its own.
   d) RE-HOOK at about 50-60%: "But wait..." with the twist that makes them stay.
   e) PAYOFF (1 line): the answer the hook promised, then the funniest true detail.
-  f) PUNCHLINE (last line, inside the last 3 s): a short joke callback that answers the hook and, where it can, runs
-     straight back into line 0 so the Short loops. The silent "+ FOLLOW FOR MORE" badge (drawn, never said) shows
-     for at most 1 s; no dead air at the end.
+  f) PUNCHLINE (last line, inside the last 3 s): a short joke callback that answers the hook and runs straight back into
+     line 0 so the Short loops. On every other video (alternate with the last row of posted.md), make the punchline a
+     short either/or question about the topic that people can answer in one word ("Grape or blueberry: which sparks
+     bigger?"), still said as a joke; it gives viewers a reason to comment. No "+ FOLLOW FOR MORE" badge any more:
+     YouTube's own Subscribe button sits in that spot. End within 1 s of the last word; no dead air.
 - Never ask for likes or follows out loud.
 - Self-check before director.md: read line 0 alone. Would a stranger stay to hear the answer? Read lines 0-2 aloud with
   a timer: line 1 must begin by 3 s and the first fact must land by about 8 s. Total read time 30-40 s.
@@ -85,6 +105,10 @@ Rules: vary framing every line (never two identical shots in a row); the hook fr
 the FIRST FRAME already shows the what-if happening (the strange consequence on Gus, not Q standing in front of a plain
 background), and the topic is clear from the picture alone, without reading any text; the headline on it is 3-5 big
 words; in the first 12 s the shot changes (cut, zoom punch or new prop) every 2-3 s;
+every fact or diagram line moves the whole frame (slow push-in, drift or a zoom punch on the key word) or cuts to a
+second angle halfway, so no framing is held still for more than 3 s; SEAMLESS LOOP: the last shot ends on the same set,
+framing and character positions as the first frame (Gus back at the same spot, the same prop in view), so the jump from
+the last frame to frame 0 looks like one continuous shot;
 the payoff gets the biggest shot of the video; the punchline gets a beat of silence or a music drop right before it;
 comic timing beats > speed. Then build scene.html from director.md, and when you view the preview contact sheet, review it
 as the director: does each still read as a joke with the sound off? If not, fix the shot before the full build.
@@ -96,9 +120,13 @@ as the director: does each still read as a joke with the sound off? If not, fix 
   one the what-if happens to, Dr. Fizz is on the fact lines, Blip reacts in a corner (optional). Pass `t`, change moods
   and poses every line, use `hat`/`tint` for topic costumes. Draw new settings, props and any animal or object for THIS
   topic (a kitchen, a beach, the Moon, inside a stomach...), with the same channel look: bright flat colours, thick dark #1d1a2e outlines,
-  big two-line headline at the top (white line + yellow #ffd23f line, Anton), the caption chunk near y=1500 (Poppins Bold,
-  key words yellow), the yellow progress bar and the "WAIT, WHAT IF?" pill at the top. Every line gets its own scene and a
-  small label tag. Something on screen moves in every frame (bobbing, wobbling, spinning, popping in).
+  big two-line headline at the top on the HOOK ONLY (white line + yellow #ffd23f line, Anton), the caption chunk centred
+  at y=1270 (Poppins Bold, key words yellow; in the `caption()` helper use `translate(540 1270)`), the yellow progress bar
+  and the "WAIT, WHAT IF?" pill at the top. Every line gets its own scene and one small label tag.
+- SHORTS SAFE ZONE: the YouTube Shorts player covers the bottom of the frame with the title, channel name and Subscribe
+  button, and the right edge with the like, comment and share buttons. Keep every caption, tag, stamp and face out of
+  y > 1480 and out of x > 940 between y = 900 and y = 1700; legs, floors and background can go there. Check it on the
+  workprint sheet. Something on screen moves in every frame (bobbing, wobbling, spinning, popping in).
 - At most ONE 3D shot per video, and only where 3D shows the moment better than a drawing (something exploding, collapsing,
   flying, falling, a character walking in). Use the templates in `tools/blender_shots/` (read its README.md): `"look": "cartoon"`,
   Kenney models (`kenney:mini-characters/...` for characters, space-kit, food-kit, nature-kit, city-kit, car-kit...), often
@@ -142,7 +170,10 @@ as the director: does each still read as a joke with the sound off? If not, fix 
 python3 tools/studio/story/build_story.py what-if/stories/<dir>       # with STORY_TEST_FRAMES=1 first
 python3 tools/studio/story/preview.py what-if/stories/<dir> <times>   # stills to check
 ```
-- story.json: "voice": "am_puck", "speed": 1.1, "gap": 0.28, "start": 0.15 (Kokoro is the timing reference and the fallback).
+- story.json: "voice": "am_puck", "speed": 1.1, "gap": 0.28, "start": 0.6 (Kokoro is the timing reference and the fallback).
+  COLD OPEN: the first 0.6 s has no voice: it opens on the strangest moment of the video already in motion (the spark,
+  the splash, the fall) with one sound effect at t=0.05, then the hook question starts. The 3 s hook limit counts from
+  the first word.
 - Run `python3 tools/gemini_tts.py --voices` and pick from the "what if (funny)" list the voice that suits THIS topic; vary it
   between videos. Put it in story.json as "gemini_voice", plus "gemini_style" (follow tools/GEMINI_VOICE.md: describe tone, pace and pauses, no brackets, no quotes, no "read only the text"; no [tags] or (cues) in the lines, pauses come from punctuation; check with --show-prompt): one sentence on how to read it (playful, quick,
   comic timing, a tiny pause before each punchline, never shouting). ORDER: STORY_TEST_FRAMES=1 build, then
@@ -161,7 +192,7 @@ python3 tools/studio/story/preview.py what-if/stories/<dir> <times>   # stills t
   review sheet, `workprint_check.png` (it replaces the old stills contact sheet). View it once, as the director, at the places
   films break: the first frame (hook close-up, moving, answer not given away), both sides of every join (each cut reads, no
   half-drawn scene, no headline or caption clash), the two fastest-motion frames, small text (label tags), the last frame
-  (FOLLOW badge). For each problem, name what a viewer would miss or misread there, change the part that causes it, run the
+  (it should match the first frame for the loop), and nothing important in the safe-zone strips. For each problem, name what a viewer would miss or misread there, change the part that causes it, run the
   workprint again and keep what already works. Fix every FAIL before the full render.
 - Full build in the background (nohup) and poll. The builder prints a quick check at the end; the final check below is the
   one that counts.
