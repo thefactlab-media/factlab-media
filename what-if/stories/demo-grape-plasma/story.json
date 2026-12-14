@@ -2,7 +2,7 @@
  "file_name": "What If You Microwaved Two Grapes",
  "voice": "am_puck",
  "speed": 1.1,
- "gap": 0.28,
+ "gap": 0.35,
  "start": 0.15,
  "gemini_voice": "Fenrir",
  "gemini_style": "Read aloud like an excitable, sarcastic friend telling a science story that keeps getting wilder, quick and punchy with no slow parts, a tiny pause after But wait, and a short deadpan pause before the last line, never shouting.",
@@ -116,7 +116,7 @@
     ],
     [
      "sfx/burst.wav",
-     3.0,
+     3.4,
      0.45
     ]
    ]
