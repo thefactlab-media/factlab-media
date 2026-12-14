@@ -1,6 +1,6 @@
 # Wait, What If?: routine
 
-Goal: every day, make ONE new funny-but-true "what if" Short (40-50 s, vertical 1080x1920), push it to this repo,
+Goal: every day, make ONE new funny-but-true "what if" Short (30-40 s, vertical 1080x1920), push it to this repo,
 and schedule it in Buffer for the next free day at 6:30 PM America/Toronto. Never publish
 immediately (no shareNow, no publishPostNow); always schedule, so the owner can watch, edit or delete it in Buffer
 first. The Buffer channel is "Wait, What If?", channel id `6b183d535ead0a865d5c9f48` (organization `6b149bb01b96fdd2e6db47ae`); never post, draft or change anything on any
@@ -45,17 +45,29 @@ libraries in section 4.
 - Never show a made-up number on screen. If you don't have a confirmed number, say it without one ("way too small to notice").
 - Keep it light: no real tragedies, no real people mocked, no dangerous dares (add "don't try this" where a viewer might).
 
-## 3. Script: 40-50 seconds, 10-12 lines
-- Each line is 1-2 short sentences, said like a funny friend, not a teacher.
+## 3. Script: 30-40 seconds, 8-9 lines
+WHY (YouTube Studio data, 2026-12-14): "What If Farts Were Visible?" (44 s) kept viewers to 0:04, then lost about a third
+of them by 0:10, during line 1 (a plain stat: "the average person passes gas 8 to 14 times a day"), and only about 15%
+reached the end (average view 0:24, 54%). The hook line had already finished its own joke ("your dog would finally have
+proof"), so nothing was left to wait for. "What If You Lived One Day in Ancient Rome?" was swiped away by 47% on the first
+frame. Most videos stall at 1-1.4K views. So: shorter, no setup, an open question that is only answered at the end.
+- Each line is 1-2 short sentences (at most about 15 words), said like a funny friend, not a teacher. No line may be pure
+  background: every line shows something happening to Gus.
 - Structure:
-  a) HOOK (line 0): the question plus a tease that stops before the answer ("It's worse than you think.", "One man actually did it.").
-  b) SETUP (1-2 lines): how it works normally, on Earth or in real life.
-  c) ESCALATION (3-4 lines): what actually happens, one real science fact per line (at least 3 in the video), each a bit
-     more surprising or gross, said as a joke but true.
-  d) RE-HOOK at about 60%: "But wait..." with the twist that makes them stay.
-  e) PAYOFF (1-2 lines): the answer, then the funniest true detail.
-  f) PUNCHLINE (last line): a short joke callback to the hook. Then the silent "+ FOLLOW FOR MORE" badge (drawn, never said).
+  a) HOOK (line 0, at most 10 words, under 3 s): the question plus a tease that stops before the answer ("It's worse than
+     you think.", "One man actually did it."). The hook must leave a question OPEN; never put a finished joke in line 0.
+  b) NO SETUP LINE. Line 1 starts at about 0:03 with the most surprising visual consequence, already happening to Gus.
+     Fold "how it works normally" into half a sentence of a later line only if the joke needs it.
+  c) ESCALATION (3-4 lines): one real science fact per line (at least 3 in the video), each a bit more surprising than
+     the last, said as a joke but true. Put a number in a line only when it is surprising on its own.
+  d) RE-HOOK at about 50-60%: "But wait..." with the twist that makes them stay.
+  e) PAYOFF (1 line): the answer the hook promised, then the funniest true detail.
+  f) PUNCHLINE (last line, inside the last 3 s): a short joke callback that answers the hook and, where it can, runs
+     straight back into line 0 so the Short loops. The silent "+ FOLLOW FOR MORE" badge (drawn, never said) shows
+     for at most 1 s; no dead air at the end.
 - Never ask for likes or follows out loud.
+- Self-check before director.md: read line 0 alone. Would a stranger stay to hear the answer? Read lines 0-2 aloud with
+  a timer: line 1 must begin by 3 s and the first fact must land by about 8 s. Total read time 30-40 s.
 
 ## 3b. Director mode (every video, before any drawing)
 **MANDATORY ORDER (never skip): write `director.md` FIRST, with a full block for EVERY line (SHOT, ACTION, GAG, SOUND, CUT), and only then create scene.html. Do not write scene.html or run any build until director.md exists. Write it in the story folder before drawing, never afterwards as a summary. Before building, check it against the rules below: hook is a close-up, framing varies every line, payoff has the biggest shot, a beat of silence or music drop right before the punchline. Then build scene.html line by line from the blocks.**
@@ -70,6 +82,9 @@ Work like a comedy director, not a slideshow maker. Before writing scene.html, w
   hit on the reveal).
 - CUT: how it leaves the shot (hard cut, whoosh, smash cut on the punchline, match cut).
 Rules: vary framing every line (never two identical shots in a row); the hook frame is a close-up with motion at t=0;
+the FIRST FRAME already shows the what-if happening (the strange consequence on Gus, not Q standing in front of a plain
+background), and the topic is clear from the picture alone, without reading any text; the headline on it is 3-5 big
+words; in the first 12 s the shot changes (cut, zoom punch or new prop) every 2-3 s;
 the payoff gets the biggest shot of the video; the punchline gets a beat of silence or a music drop right before it;
 comic timing beats > speed. Then build scene.html from director.md, and when you view the preview contact sheet, review it
 as the director: does each still read as a joke with the sound off? If not, fix the shot before the full build.
@@ -150,10 +165,10 @@ python3 tools/studio/story/preview.py what-if/stories/<dir> <times>   # stills t
 - Full build in the background (nohup) and poll. The builder prints a quick check at the end; the final check below is the
   one that counts.
 - Level the audio: `ffmpeg -i in.mp4 -af "loudnorm=I=-13.5:TP=-2:LRA=11,alimiter=limit=0.7:level=false" -ar 48000 -c:v copy out.mp4`,
-  aiming at -14 to -16 LUFS and a true peak at or below -1.5 dBTP. Duration under 55 s. Write the levelled file straight to
+  aiming at -14 to -16 LUFS and a true peak at or below -1.5 dBTP. Duration 30-42 s. Write the levelled file straight to
   `what-if/videos/YYYY-MM-DD-slug.mp4`.
 - FINAL CHECK on the delivered file, by measurement and by eye:
-  `python3 tools/studio/film_check.py what-if/videos/<file>.mp4 --story what-if/stories/<dir> --min 35 --max 55 --lufs -16 -14`.
+  `python3 tools/studio/film_check.py what-if/videos/<file>.mp4 --story what-if/stories/<dir> --min 28 --max 42 --lufs -16 -14`.
   It checks the file decodes in full, its length, picture and sound lengths, sync against the story clock, loudness and true
   peak, a black first frame, dead air, black or frozen stretches, and writes `film_check.png`: frames decoded from the
   delivered file at the same places as the workprint sheet. View it once and confirm what you fixed survived the render.
