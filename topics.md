@@ -43,7 +43,7 @@ Every fact is checked against reliable sources before a video is made; a topic t
 
 - [x] 2026-12-10 Tape measure hook - why the metal hook at the end is loose on purpose
 - [x] 2026-12-12 Milwaukee and Ryobi - two rival-looking tool brands with the same parent company
-- [ ] DeWalt, Craftsman, Black+Decker and Stanley - four tool brands under one roof
+- [x] 2026-12-15 DeWalt, Craftsman, Black+Decker and Stanley - four tool brands under one roof
 - [ ] Toyota GR86 and Subaru BRZ - a Toyota built in a Subaru factory
 - [ ] The tiny hole in airplane windows - what it's for
 - [ ] The hole in a pen cap - why it's there

@@ -1,0 +1,188 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('file:///usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf');}
+@font-face{font-family:Mono;src:url('file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf');}
+*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#BE9A62;position:relative}
+svg{position:absolute;left:0;top:0}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}.m{font-family:Mono,monospace;font-weight:700}
+</style></head><body>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ <pattern id="kraft" width="220" height="220" patternUnits="userSpaceOnUse"><rect width="220" height="220" fill="#C4A06A"/>
+  <path d="M0 40 H220 M0 120 H220 M0 190 H220" stroke="#B48F58" stroke-width="2" opacity=".5"/><path d="M60 0 V220 M170 0 V220" stroke="#B9955F" stroke-width="1.5" opacity=".4"/>
+  <circle cx="30" cy="70" r="3" fill="#A9854F" opacity=".5"/><circle cx="150" cy="160" r="4" fill="#A9854F" opacity=".45"/><circle cx="190" cy="30" r="2.5" fill="#A9854F" opacity=".5"/></pattern>
+ <radialGradient id="vign" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#2B1A08" stop-opacity="0"/><stop offset="1" stop-color="#2B1A08" stop-opacity=".5"/></radialGradient>
+ <pattern id="slat" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 20 H40" stroke="#000" stroke-width="3" opacity=".18"/></pattern>
+</defs>
+<g id="base"><rect width="1080" height="1920" fill="url(#kraft)"/><rect x="0" y="1560" width="1080" height="360" fill="#3B2A16" opacity=".12"/><rect width="1080" height="1920" fill="url(#vign)"/></g>
+<g id="world"></g><g id="top"></g>
+<g id="cap"><text id="capt" x="540" y="1275" text-anchor="middle" font-size="80" fill="#FFFFFF" stroke="#2A1B0B" stroke-width="16" paint-order="stroke" letter-spacing="1"></text></g>
+<g id="ui"></g>
+</svg>
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eob=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// look: brown kraft cardboard, wooden shipping crates with plain name stencils, cream shipping labels, red stamps
+const GR='#2A1B0B',CR='#FFFFFF',OR='#FF6A1A',CARD='#F6EFDC',WOOD='#9A6B38',WOODD='#6E4A24',STAMP='#B3261E',GRN='#3E8E4F';
+const DW='#F5C400',CF='#C8262D',BD='#D9541A',ST='#34527F',SEARS='#5A5F66';
+const L=D.lines, TOTAL=L[L.length-1][1]+1.6;
+const T_=(x,y,txt,sz,col=CR,anc='middle',cls='',extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" ${extra}>${txt}</text>`;
+const TS=(x,y,txt,sz,col=CR,anc='middle',cls='',sw=12,extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" stroke="${GR}" stroke-width="${sw}" paint-order="stroke" stroke-linejoin="round" ${extra}>${txt}</text>`;
+const fit=(txt,sz,maxw,ratio)=>Math.min(sz,maxw/(txt.length*ratio));
+const BOX={y:'#F2C14E',g:'#7BC47F',r:'#E5533D'};
+function headline(k1,k2,a=1,kind='y',y=228){ if(a<=0) return '';
+ const s1=fit(k1,54,940,.64), s2=fit(k2,70,880,.66), w=Math.min(960,k2.length*s2*.66+70), dy=(1-eo(a))*30;
+ return `<g opacity="${eo(a)}" transform="translate(0 ${dy})">`+TS(540,y,k1,s1,CR,'middle','',12,'letter-spacing="3"')
+  +`<rect x="${540-w/2}" y="${y+22}" width="${w}" height="${s2+34}" rx="18" fill="${BOX[kind]}" stroke="${GR}" stroke-width="6"/>`+T_(540,y+22+s2+4,k2,s2,GR,'middle','','letter-spacing="1"')+'</g>';}
+function tag(cx,cy,txt,a=1,sz=30,col=CARD,tcol=GR,rot=0){ if(a<=0) return '';
+ const w=Math.min(1000,txt.length*sz*.68+50),h=sz*1.75;
+ return `<g opacity="${eo(a)}" transform="translate(${cx} ${cy}) rotate(${rot}) scale(${.85+.15*eob(a)}) translate(${-cx} ${-cy})">
+ <rect x="${cx-w/2+5}" y="${cy-h/2+6}" width="${w}" height="${h}" rx="8" fill="#000" opacity=".3"/>
+ <rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="8" fill="${col}" stroke="${GR}" stroke-width="4"/>`+T_(cx,cy+sz*.35,txt,sz,tcol,'middle','m')+'</g>';}
+function mark(){ return `<g transform="translate(905 1852)"><rect x="-130" y="-30" width="260" height="60" rx="8" fill="${CARD}" stroke="${GR}" stroke-width="4" transform="rotate(-2)"/>`
+ +`<path d="M-108 8 h22 v-24 h8" fill="none" stroke="${GR}" stroke-width="5" stroke-linejoin="round"/>`+T_(14,9,'FORGELORE',26,GR,'middle','m','letter-spacing="4"')+'</g>';}
+function progress(t){const p=cl(t/TOTAL);return `<rect x="0" y="0" width="1080" height="10" fill="#000" fill-opacity=".4"/><rect x="0" y="0" width="${1080*p}" height="10" fill="${OR}"/>`;}
+const arrow=(x1,y1,x2,y2,col=GR,w=9)=>{const a=Math.atan2(y2-y1,x2-x1),h=26;return `<line x1="${x1}" y1="${y1}" x2="${x2-Math.cos(a)*h*.6}" y2="${y2-Math.sin(a)*h*.6}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2} ${y2} L${x2-Math.cos(a-.45)*h} ${y2-Math.sin(a-.45)*h} L${x2-Math.cos(a+.45)*h} ${y2-Math.sin(a+.45)*h} Z" fill="${col}"/>`;};
+const check=(x,y,s=1,col=GRN)=>`<path d="M${x-20*s} ${y} l${17*s} ${19*s} l${34*s} ${-40*s}" stroke="${col}" stroke-width="${9*s}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const neq=(x,y,s=1,col=STAMP)=>`<text x="${x}" y="${y+22*s}" font-size="${72*s}" text-anchor="middle" fill="${col}" class="m">&#8800;</text>`;
+// wooden crate, centre (x,y), width w, height h, stencilled plain name on a colour plate
+function crate(x,y,w,h,col,name,tcol=GR,sz=null,rot=0,sc=1){
+ const s=sz||fit(name,46,w-40,.68);
+ return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})"><rect x="${-w/2+8}" y="${-h/2+10}" width="${w}" height="${h}" rx="6" fill="#000" opacity=".28"/>`
+ +`<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="6" fill="${WOOD}" stroke="${GR}" stroke-width="6"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="6" fill="url(#slat)"/>`
+ +`<path d="M${-w/2} ${-h/2} L${w/2} ${h/2} M${w/2} ${-h/2} L${-w/2} ${h/2}" stroke="${WOODD}" stroke-width="12" opacity=".55"/>`
+ +`<rect x="${-w/2+16}" y="${-h/2+h*.28}" width="${w-32}" height="${h*.44}" rx="8" fill="${col}" stroke="${GR}" stroke-width="5"/>`
+ +T_(0,s*.36+h*0,name,s,tcol,'middle','m')+'</g>';}
+function tape(x,y,w,rot=0){return `<rect x="${x-w/2}" y="${y-20}" width="${w}" height="40" fill="#F0E6C8" opacity=".8" stroke="${GR}" stroke-width="2" transform="rotate(${rot} ${x} ${y})"/>`;}
+function stamp(cx,cy,txt,a=1,sz=64,rot=-8,col=STAMP){ if(a<=0) return ''; const w=txt.length*sz*.7+50;
+ return `<g opacity="${eo(a)}" transform="translate(${cx} ${cy}) rotate(${rot}) scale(${1.6-.6*eob(a)})"><rect x="${-w/2}" y="${-sz*.85}" width="${w}" height="${sz*1.5}" fill="none" stroke="${col}" stroke-width="8" rx="8"/>`+T_(0,sz*.3,txt,sz,col,'middle','m')+'</g>';}
+function flash(lt,d=.12){return lt<d?`<rect width="1080" height="1920" fill="#fff" opacity="${1-lt/d}"/>`:'';}
+function store(cx,cy,sc){ // plain department store front, no sign text from real brands
+ return `<g transform="translate(${cx} ${cy}) scale(${sc})"><rect x="-190" y="-120" width="380" height="240" fill="${CARD}" stroke="${GR}" stroke-width="7"/><path d="M-210 -120 H210 L180 -190 H-180 Z" fill="${SEARS}" stroke="${GR}" stroke-width="7"/>`
+ +[-150,-90,-30,30,90,150].map((x,k)=>`<rect x="${x-24}" y="-190" width="48" height="70" fill="${k%2?'#fff':'#B9BDC4'}" stroke="${GR}" stroke-width="3" transform="skewX(0)"/>`).join('')
+ +`<rect x="-120" y="-60" width="90" height="100" fill="#8FB7D9" stroke="${GR}" stroke-width="5"/><rect x="30" y="-60" width="90" height="100" fill="#8FB7D9" stroke="${GR}" stroke-width="5"/><rect x="-28" y="-10" width="56" height="130" fill="${WOODD}" stroke="${GR}" stroke-width="5"/></g>`;}
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.2) return i; return 0;}
+const NAMES=[['DEWALT',DW,GR],['CRAFTSMAN',CF,CR],['BLACK+DECKER',BD,CR],['STANLEY',ST,CR]];
+function draw(t){
+ const i=seg(t), lt=Math.max(0,t-L[i][0]), dur=L[i][1]-L[i][0];
+ let w='', top='', tint=0;
+ if(i===0){ // HOOK: four crates strain under one band, owner label blinking
+  const sh=Math.sin(t*28)*5, sh2=Math.cos(t*31)*5;
+  w+=crate(300+sh,620,430,300,DW,'DEWALT',GR)+crate(780+sh2,620,430,300,CF,'CRAFTSMAN',CR)+crate(300+sh2,930,430,300,BD,'BLACK+DECKER',CR,36)+crate(780+sh,930,430,300,ST,'STANLEY',CR);
+  w+=`<rect x="40" y="766" width="1000" height="26" fill="#5B6573" stroke="${GR}" stroke-width="5" transform="rotate(-1.5 540 779)"/><rect x="500" y="726" width="80" height="106" rx="10" fill="#C9CED6" stroke="${GR}" stroke-width="6"/>`; // steel band around all four
+  const bl=Math.round(.5+.5*Math.sin(t*12));
+  w+=`<g transform="translate(540 1140) rotate(-2)"><rect x="-330" y="-64" width="660" height="128" fill="${CARD}" stroke="${GR}" stroke-width="6"/><rect x="-330" y="-64" width="660" height="30" fill="${STAMP}"/>`+T_(0,-40,'SHIPPED BY',22,CR,'middle','m','letter-spacing="5"')+T_(0,36,bl?'? ? ? ? ? ? ?':'- - - - - - -',50,GR,'middle','m')+'</g>';
+  top+=TS(540,214,'FOUR RIVAL TOOL BRANDS',fit('FOUR RIVAL TOOL BRANDS',66,960,.6),CR,'middle','',14,'letter-spacing="2"')
+     +TS(540,370,'ONE ROOF',fit('ONE ROOF',170,960,.66),OR,'middle','a',16,'letter-spacing="3"');
+ }
+ if(i===1){ // DeWalt
+  const a=eo(lt/.35), k=eob(lt/.4);
+  w+=flash(lt)+crate(540,830,620,420,DW,'DEWALT',GR,86,0,.88+.12*k);
+  // hard hat
+  w+=`<g transform="translate(540 540) scale(${eob((lt-.5)/.4)})"><path d="M-110 40 Q-110 -90 0 -90 Q110 -90 110 40 Z" fill="${DW}" stroke="${GR}" stroke-width="7"/><rect x="-140" y="36" width="280" height="30" rx="12" fill="${DW}" stroke="${GR}" stroke-width="7"/><rect x="-20" y="-90" width="40" height="70" fill="#E0AF00" stroke="${GR}" stroke-width="4"/></g>`;
+  w+=tag(270,1160,'JOB SITES',cl((lt-.9)/.3),34,CARD,GR,-3)+tag(810,1160,'PRO CREWS',cl((lt-1.5)/.3),34,CARD,GR,3);
+  top+=headline('THE YELLOW ONE','DEWALT',a,'y');
+ }
+ if(i===2){ // Craftsman
+  const a=eo(lt/.35), k=eob(lt/.4);
+  w+=crate(540,860,620,420,CF,'CRAFTSMAN',CR,70,0,.88+.12*k);
+  // red toolbox
+  w+=`<g transform="translate(540 540) scale(${eob((lt-.5)/.4)})"><path d="M-70 -40 V-80 H70 V-40" fill="none" stroke="${GR}" stroke-width="10"/><rect x="-150" y="-40" width="300" height="130" rx="14" fill="${CF}" stroke="${GR}" stroke-width="7"/><rect x="-150" y="-40" width="300" height="38" rx="14" fill="#E5535A" stroke="${GR}" stroke-width="6"/><rect x="-20" y="-10" width="40" height="40" rx="6" fill="#C9CED6" stroke="${GR}" stroke-width="5"/></g>`;
+  w+=tag(290,1180,'GARAGE',cl((lt-.9)/.3),34,CARD,GR,-3)+tag(800,1180,'TOOLBOXES',cl((lt-1.5)/.3),34,CARD,GR,3);
+  top+=headline('THE FAMILIAR ONE','CRAFTSMAN',a,'r');
+ }
+ if(i===3){ // Black+Decker
+  const a=eo(lt/.35), k=eob(lt/.4);
+  w+=crate(540,860,620,420,BD,'BLACK+DECKER',CR,52,0,.88+.12*k);
+  // little house
+  w+=`<g transform="translate(540 540) scale(${eob((lt-.5)/.4)})"><path d="M-130 20 L0 -90 L130 20 Z" fill="${CF}" stroke="${GR}" stroke-width="7" stroke-linejoin="round"/><rect x="-100" y="20" width="200" height="100" fill="${CARD}" stroke="${GR}" stroke-width="7"/><rect x="-24" y="50" width="48" height="70" fill="${WOODD}" stroke="${GR}" stroke-width="5"/></g>`;
+  w+=tag(290,1180,'HOME SHELF',cl((lt-.9)/.3),34,CARD,GR,-3)+tag(800,1180,'DIY',cl((lt-1.5)/.3),34,CARD,GR,3);
+  top+=headline('THE HOME ONE','BLACK+DECKER',a,'y');
+ }
+ if(i===4){ // Stanley
+  const a=eo(lt/.35), k=eob(lt/.4), pull=eo((lt-.6)/.9);
+  w+=crate(540,900,620,420,ST,'STANLEY',CR,90,0,.88+.12*k);
+  // tape measure (plain) with the tape pulled out
+  w+=`<g transform="translate(540 560) scale(${eob((lt-.4)/.4)})"><rect x="${-60}" y="-10" width="${120+pull*200}" height="26" fill="#F5E58A" stroke="${GR}" stroke-width="5" transform="translate(40 0)"/><rect x="${40+60+pull*200}" y="-26" width="16" height="58" fill="#B9BDC4" stroke="${GR}" stroke-width="5"/><rect x="-150" y="-70" width="180" height="150" rx="36" fill="${DW}" stroke="${GR}" stroke-width="7"/><circle cx="-60" cy="5" r="34" fill="${CARD}" stroke="${GR}" stroke-width="5"/></g>`;
+  w+=tag(290,1210,'TAPE MEASURES',cl((lt-.9)/.3),30,CARD,GR,-3)+tag(800,1210,'HAMMERS',cl((lt-1.5)/.3),30,CARD,GR,3);
+  top+=headline('THE OLD ONE','STANLEY',a,'g');
+ }
+ if(i===5){ // four names, four looks, four shoppers
+  [[300,560],[780,560],[300,860],[780,860]].forEach((p,k)=>{ w+=crate(p[0],p[1],400,250,NAMES[k][1],NAMES[k][0],NAMES[k][2],k===2?32:42); });
+  const rows=[['NAMES',.4],['LOOKS',1.1],['SHOPPERS',1.8]];
+  rows.forEach((r,k)=>{const a=cl((lt-r[1])/.3); if(a>0) w+=`<g opacity="${eo(a)}" transform="translate(540 0)"><g transform="translate(${k===0?-280:(k===1?0:280)} 1110)"><rect x="-130" y="-48" width="260" height="96" rx="14" fill="${CARD}" stroke="${GR}" stroke-width="5"/>`+T_(0,12,r[0],30,GR,'middle','m')+`</g></g>`+(a>0?`<g opacity="${eo(a)}">${neq(540+(k-1)*280,1010,.7)}</g>`:'');});
+  top+=headline('FOUR OF EVERYTHING','DIFFERENT CROWDS',eo(lt/.35),'y');
+ }
+ if(i===6){ // 1960: DeWalt joins Black+Decker
+  const X0=140,X1=940,Y=1010; w+=`<line x1="${X0}" y1="${Y}" x2="${X1}" y2="${Y}" stroke="${GR}" stroke-width="8" stroke-linecap="round"/>`;
+  [1950,1960,1970].forEach((y,k)=>{const x=lerp(X0+120,X1-120,k/2); w+=`<line x1="${x}" y1="${Y-16}" x2="${x}" y2="${Y+16}" stroke="${GR}" stroke-width="5"/>`+T_(x,Y+60,y,28,GR,'middle','m');});
+  const m=eo((lt-.6)/.9), x1=lerp(210,480,m);
+  w+=crate(x1,720,330,210,DW,'DEWALT',GR,40)+crate(760,720,330,210,BD,'BLACK+DECKER',CR,30);
+  w+=arrow(380,860,640,860,GR,9);
+  w+=stamp(540,1180,'1960',cl((lt-1.0)/.4),110,-6);
+  top+=headline('A BIG STEP','DEWALT JOINED B+D',eo(lt/.35),'y');
+ }
+ if(i===7){ // 2010 merger
+  const m=eo((lt-.5)/1.0), xa=lerp(250,335,m), xb=lerp(830,745,m);
+  w+=crate(xa,760,380,240,BD,'BLACK+DECKER',CR,34)+crate(xb,760,380,240,ST,'STANLEY',CR,44);
+  w+=arrow(540,1010,540,880,STAMP,10)+tag(540,1070,'MERGED INTO ONE COMPANY',cl((lt-1.0)/.3),30,CARD,GR);
+  w+=stamp(540,1260,'2010',cl((lt-1.2)/.4),120,-6);
+  top+=headline('THEN IN 2010','TWO GIANTS MERGED',eo(lt/.35),'y');
+ }
+ if(i===8){ // re-hook
+  tint=.13; const q=eob((lt-.2)/.4);
+  NAMES.forEach((n,k)=>{const x=170+k*247; w+=crate(x,1050,220,150,n[1],k===2?'B+D':n[0],n[2],k===1?24:30);});
+  w+=`<rect x="${170+247-124}" y="${1050-86}" width="248" height="172" fill="none" stroke="${STAMP}" stroke-width="9" stroke-dasharray="16 10"/>`;
+  w+=store(540,640,.95)+`<g transform="translate(860 420) scale(${q}) rotate(${Math.sin(t*6)*5})"><circle r="85" fill="${OR}" stroke="${GR}" stroke-width="8"/>`+T_(0,40,'?',120,GR,'middle','a')+'</g>';
+  w+=tag(540,900,'ONE CAME FROM A STORE',cl((lt-.9)/.3),30,CARD,GR);
+  top+=headline('BUT WAIT','ONE CAME FROM A STORE',eo(lt/.35),'r');
+ }
+ if(i===9){ // 2017 Craftsman from Sears
+  const m=eo((lt-.7)/1.0);
+  w+=store(250,740,.95)+tag(250,915,'SEARS',cl((lt-.2)/.3),34,SEARS,CR,-3);
+  w+=crate(lerp(250,800,m),1090,300,200,CF,'CRAFTSMAN',CR,36)+arrow(250,950,780,1050,GR,8);
+  w+=crate(810,640,380,250,CARD,'STANLEY B&amp;D',GR,36);
+  w+=stamp(540,1480,'2017',cl((lt-1.2)/.4),110,-6);
+  top+=headline('IN 2017','CRAFTSMAN BOUGHT',eo(lt/.35),'y');
+ }
+ if(i===10){ // REVEAL
+  const k=eob((lt-.15)/.4);
+  w+=flash(lt,.18);
+  NAMES.forEach((n,j)=>{const x=170+j*247; const a=cl((lt-.8-j*.12)/.3); w+=`<path d="M${x} 1050 C ${x} 930 540 960 540 850" stroke="${GR}" stroke-width="7" fill="none" stroke-dasharray="12 9" opacity="${a}"/>`+(a>0?crate(x,1130,220,150,n[1],j===2?'B+D':n[0],n[2],j===1?24:30):'');});
+  w+=`<g transform="translate(540 700) scale(${k})"><rect x="-460" y="-150" width="920" height="300" rx="10" fill="${CARD}" stroke="${GR}" stroke-width="8" transform="rotate(-1.5)"/><rect x="-460" y="-150" width="920" height="44" fill="${STAMP}" transform="rotate(-1.5)"/>`
+   +T_(0,-122,'SHIPPED BY',24,CR,'middle','m','letter-spacing="6"')+T_(0,-10,'STANLEY',fit('STANLEY',120,860,.58),GR,'middle','a','letter-spacing="3"')+T_(0,100,'BLACK &amp; DECKER',fit('BLACK & DECKER',100,860,.6),OR,'middle','a','letter-spacing="3"')+'</g>';
+  w+=tag(540,1330,'ONE OWNER, FOUR BRANDS',cl((lt-1.5)/.4),30,'#F2C14E',GR);
+  top+=headline('THE ANSWER','STANLEY BLACK & DECKER',eo((lt-.05)/.35),'g');
+ }
+ if(i===11){ // sales + own look
+  const kk=eob((lt-.3)/.5), n=(15.1*eo((lt-.4)/1.6)).toFixed(1);
+  w+=`<g transform="translate(540 640) scale(${.9+.1*kk})"><rect x="-410" y="-140" width="820" height="280" rx="14" fill="${CARD}" stroke="${GR}" stroke-width="7"/>`+T_(0,-66,'2025 SALES',34,GR,'middle','m','letter-spacing="4"')+T_(0,72,'$'+n+' BILLION',fit('$15.1 BILLION',112,760,.62),STAMP,'middle','a')+'</g>';
+  NAMES.forEach((n2,j)=>{const a=cl((lt-2.0-j*.3)/.3); if(a>0) w+=`<g opacity="${eo(a)}">`+crate(170+j*247,1000,220,150,n2[1],j===2?'B+D':n2[0],n2[2],j===1?24:30)+'</g>';});
+  w+=tag(540,1130,'EACH KEEPS ITS OWN LOOK',cl((lt-3.4)/.3),30,CARD,GR);
+  top+=headline('ONE COMPANY','A HUGE BUSINESS',eo(lt/.35),'y');
+ }
+ if(i===12){ // pick a side
+  [[290,720,0],[790,720,1],[290,1010,2],[790,1010,3]].forEach((p,k)=>{ const a=eob((lt-.1-k*.1)/.3); w+=crate(p[0],p[1],440,240,NAMES[k][1],NAMES[k][0],NAMES[k][2],k===2?34:44,0,a); });
+  top+=headline('YOUR TOOLBOX','WHICH ONE?',eo(lt/.3),'y');
+ }
+ if(i===13){ // end line + follow badge
+  NAMES.forEach((n,j)=>{w+=crate(170+j*247,1100,220,150,n[1],j===2?'B+D':n[0],n[2],j===1?24:30);});
+  top+=TS(540,260,'SMALL DETAIL.',104,CR,'middle','a',14,'letter-spacing="3"')+TS(540,405,'BIG DIFFERENCE.',fit('BIG DIFFERENCE.',128,980,.7),OR,'middle','a',16,'letter-spacing="3"');
+  const fb=eob(cl((lt-.5)/.35));
+  if(lt>.5) w+=`<g transform="translate(540 1520) scale(${fb})"><rect x="-290" y="-48" width="580" height="96" rx="48" fill="${OR}" stroke="${GR}" stroke-width="5"/><circle cx="-232" cy="0" r="30" fill="${CR}"/><path d="M-232 -16 V16 M-248 0 H-216" stroke="${OR}" stroke-width="7"/>`+T_(28,13,'FOLLOW FORGELORE',34,CR,'middle','')+'</g>';
+ }
+ if(tint>0) w+=`<rect width="1080" height="1920" fill="${STAMP}" opacity="${tint}"/>`;
+ $('world').innerHTML=w; $('top').innerHTML=top;
+ $('ui').innerHTML=progress(t)+mark();
+ let c=D.caps.find(c=>t>=c[0]&&t<c[1]); if(!c&&t<D.caps[0][0]) c=D.caps[0];
+ const ce=$('capt');
+ if(c&&i!==13){ce.textContent=c[2];const k=t<D.caps[0][0]?1:eob((t-c[0])/.12);ce.setAttribute('transform',`translate(540 1275) scale(${.85+.15*k}) translate(-540 -1275)`);ce.setAttribute('fill',c[3]?OR:CR);
+  ce.removeAttribute('textLength');if(ce.getComputedTextLength()>960){ce.setAttribute('textLength',960);ce.setAttribute('lengthAdjust','spacingAndGlyphs');}}
+ else ce.textContent='';
+}
+window.draw=draw;draw(0);
+</script></body></html>
