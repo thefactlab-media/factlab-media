@@ -1,0 +1,147 @@
+{
+ "file_name": "Who Keeps Calling the Cabin",
+ "voice": "af_nicole",
+ "speed": 1.0,
+ "gap": 0.4,
+ "seed": 152,
+ "hit_line": 6,
+ "gemini_voice": "Enceladus",
+ "gemini_style": "A tired mother whispering so a sleeping child will not wake, close to the mic, slow steady pace with a clear full stop of silence between every line, very quiet and soft on the porch light lines, plain and trembling on the last sentence.",
+ "cover": {
+  "lines": [
+   "CABIN",
+   "PHONE"
+  ],
+  "red_line": 1,
+  "line": 6,
+  "offset": 2.0
+ },
+ "lines": [
+  {
+   "say": "The answering machine in our rented cabin clicked on at midnight, and a small voice began to whisper.",
+   "cap": "The [answering machine] in our rented cabin clicked on at midnight, and a small voice began to [whisper].",
+   "sfx": [
+    [
+     "riser",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "No cell signal in the pines. Only a beige landline, and a note from the owner: emergencies only.",
+   "cap": "No cell signal in the pines. Only a beige [landline], and a note from the owner: [emergencies only].",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "My daughter Wren and I had come for one quiet week, the nearest neighbor a mile of dark pines away.",
+   "cap": "My daughter [Wren] and I had come for one quiet week, the nearest neighbor a mile of [dark pines] away.",
+   "sfx": [
+    [
+     "creak",
+     3.0
+    ]
+   ]
+  },
+  {
+   "say": "The message was nine seconds long. A child, whispering. Keep the porch light off. She can see it from the water.",
+   "cap": "The message was nine seconds long. A child, whispering. [Keep the porch light off.] She can see it from the water.",
+   "sfx": [
+    [
+     "heart",
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "I told myself it was an old tape, so I switched the porch light off, and pulled the plug from the wall.",
+   "cap": "I told myself it was an old tape, so I switched the porch light off, and [pulled the plug] from the wall.",
+   "sfx": [
+    [
+     "step",
+     2.5
+    ]
+   ]
+  },
+  {
+   "say": "The red light came on by itself. It clicked, and the whisper played again, closer. She is on the steps. Do not let Wren answer.",
+   "cap": "The red light came on [by itself]. It clicked, and the whisper played again, closer. She is on the steps. Do not let [Wren] answer.",
+   "sfx": [
+    [
+     "creak",
+     0.5
+    ],
+    [
+     "thud",
+     5.0
+    ]
+   ]
+  },
+  {
+   "say": "Then someone knocked on the cabin door. Three soft knocks, exactly the way Wren knocks.",
+   "cap": "Then someone [knocked] on the cabin door. Three soft knocks, exactly the way [Wren] knocks.",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ],
+    [
+     "hit",
+     3.4
+    ]
+   ]
+  },
+  {
+   "say": "Her bed was empty. The back door stood open to the pines, and I had not heard it move.",
+   "cap": "Her bed was [empty]. The back door stood open to the pines, and I had [not heard it move].",
+   "sfx": [
+    [
+     "thud",
+     1.0
+    ]
+   ]
+  },
+  {
+   "say": "The phone rang. I grabbed it, and my daughter's voice, small and calm, said, Mom, do not turn on the porch light.",
+   "cap": "The phone rang. I grabbed it, and my daughter's voice, small and calm, said, Mom, [do not turn on the porch light.]",
+   "sfx": [
+    [
+     "heart",
+     0.0
+    ],
+    [
+     "thud",
+     4.5
+    ]
+   ]
+  },
+  {
+   "say": "Three more knocks. I stood between the door and the phone, with my hand already on the light switch.",
+   "cap": "Three more [knocks]. I stood between the door and the phone, with my hand already on the [light switch].",
+   "sfx": [
+    [
+     "thud",
+     0.3
+    ],
+    [
+     "heart",
+     3.0
+    ]
+   ]
+  },
+  {
+   "say": "On the line, Wren whispered, only one of us is outside, Mom. Please guess right.",
+   "cap": "On the line, Wren whispered, [only one of us is outside], Mom. Please [guess right.]",
+   "sfx": [
+    [
+     "toll",
+     0.2
+    ]
+   ]
+  }
+ ]
+}

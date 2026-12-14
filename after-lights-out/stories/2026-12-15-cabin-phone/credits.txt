@@ -1,0 +1,1 @@
+voice Enceladus; no 3D shot, no Earshot, built-in effects (kept light)

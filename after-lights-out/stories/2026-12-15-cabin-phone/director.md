@@ -1,0 +1,1 @@
+Forest cabin at night, 11 lines. Close-up answering machine blinking, wide cabin in pines, kid's bed, tape counter, plug pulled, light on by itself, door knocking (riskiest shot: line 6 knock flash), empty bed with open back door, ringing phone, door and light switch, final receiver and fade. Creature never shown.

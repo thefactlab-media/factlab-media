@@ -101,3 +101,4 @@ CLOSING LINE (the last spoken line)
 | 2026-12-12 | counting anomaly | adult alone at night | doppelganger | trapped | number | number statement | if you ever |
 | 2026-12-13 | folk tale / local legend | a child remembering (as an adult) | sadness and loss | bittersweet | dialogue line | quote from the story | final image, no advice |
 | 2026-12-14 | rules list | someone at work (night clerk, coworker asleep in back) | something seen and then gone | the narrator was wrong about who the danger was | a rule | a rule or warning | one short quiet sentence |
+| 2026-12-15 | found message | parent with a child in the house | a voice or sound that should not be there | open ending | a sound described plainly | a question | a last line of dialogue |
