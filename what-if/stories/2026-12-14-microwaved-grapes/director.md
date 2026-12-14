@@ -1,4 +1,4 @@
-# Director: What If You Microwaved Two Grapes? (DEMO of the new rules, not scheduled)
+# Director: What If You Microwaved Two Grapes? (first video on the new rules)
 Look: Gus's kitchen at night, teal tiles, a big chunky microwave, purple grapes, hot pink and yellow plasma glow.
 New rules used: no setup line, hook under 10 words with an open question, first frame already shows the sparks,
 headline only on the hook, one small tag per line, a new shot every 2-3 s in the first 12 s, punchline loops into the hook.
