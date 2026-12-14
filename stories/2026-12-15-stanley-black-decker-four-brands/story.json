@@ -1,0 +1,26 @@
+{
+ "file_name": "stanley-black-decker-four-brands",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.38,
+ "start": 0.15,
+ "gemini_voice": "Achird",
+ "gemini_style": "A friendly, curious storyteller with a steady pace, a knowing tone on the opening, a short pause before the owner is named, and slower on the reveal line.",
+ "music": {"mood": "curious", "hit_line": 10, "calm_from": 11, "seed": 2062},
+ "lines": [
+  {"say": "Four rival tool brands. All under one roof.", "cap": "Four rival tool brands. [All under one roof]", "sfx": [["riser", 0.0]]},
+  {"say": "DeWalt. The yellow brand you see on job sites.", "cap": "[DeWalt]. The yellow brand on job sites", "sfx": [["boom", 0.0], ["sfx/whoosh.wav", 0.05, 0.4]]},
+  {"say": "Craftsman. The name on a lot of garage toolboxes.", "cap": "[Craftsman]. On a lot of garage toolboxes", "sfx": [["sfx/clack.wav", 0.3, 0.35]]},
+  {"say": "Black and Decker. The brand on the home shelf.", "cap": "[Black+Decker]. The brand on the home shelf", "sfx": [["sfx/clack.wav", 0.3, 0.35]]},
+  {"say": "And Stanley. The name on tape measures and hammers.", "cap": "And [Stanley]. Tape measures and hammers", "sfx": [["sfx/clack.wav", 0.3, 0.35]]},
+  {"say": "Four names. Four looks. Four sets of shoppers.", "cap": "Four [names]. Four [looks]. Four [shoppers]", "sfx": [["sfx/clink.wav", 0.5, 0.35]]},
+  {"say": "DeWalt joined Black and Decker in 1960.", "cap": "DeWalt joined Black+Decker in [1960]", "sfx": [["sfx/clack.wav", 0.4, 0.35]]},
+  {"say": "Then in 2010, Black and Decker merged with Stanley.", "cap": "[2010]: Black+Decker merged with Stanley", "sfx": [["sfx/clack.wav", 0.4, 0.35]]},
+  {"say": "But one of the four came from a department store.", "cap": "One of the four came from a [department store]", "sfx": [["sfx/whoosh.wav", 0.0, 0.35]]},
+  {"say": "In 2017, they bought Craftsman from Sears.", "cap": "[2017]: bought Craftsman from [Sears]", "sfx": [["sfx/clink.wav", 0.5, 0.35]]},
+  {"say": "So who owns all four? Stanley Black and Decker.", "cap": "Who owns all four? [Stanley Black & Decker]", "sfx": [["boom", 0.0]]},
+  {"say": "It made about fifteen point one billion dollars in sales in 2025, and each brand still keeps its own look.", "cap": "2025 sales: [15.1 billion dollars]", "sfx": [["sfx/clink.wav", 1.2, 0.35]]},
+  {"say": "Which one is in your toolbox?", "cap": "Which one is in your [toolbox]?", "sfx": []},
+  {"say": "Small detail. Big difference.", "cap": "Small detail [Big difference]", "sfx": [["sfx/twinkle.wav", 0.55, 0.4]]}
+ ]
+}

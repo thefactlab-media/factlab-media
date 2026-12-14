@@ -1,0 +1,3 @@
+Facts: Stanley Black & Decker DEWALT brand history page (stanleyblackanddecker.com/brands/tools/dewalt; Black & Decker acquired DEWALT in 1960); Stanley Black & Decker SEC filings (merger completed 12 March 2010; Craftsman purchase from Sears Holdings closed March 2017; FY2025 net sales about $15.1 billion, Form 10-K); Stanley Black & Decker 4Q and Full Year 2025 results press release.
+All brand names are plain text; DEWALT, CRAFTSMAN, BLACK+DECKER and STANLEY are trademarks of their owners. No logos used.
+Music: composed by tools/music/compose.py with the GeneralUser GS SoundFont. No Poly Haven assets, real footage or map data used.
