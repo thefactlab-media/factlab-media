@@ -1,0 +1,3 @@
+Pictures: Microsoft Fluent Emoji Flat (MIT): grapes, high-voltage, cloud-with-lightning (plus unused atom-symbol, sparkles, collision, sun-with-face, droplet). Everything else drawn in scene.html; cast from cast/cast.js.
+Sounds (CC0): sfxmint fire-electric-zap-36, fire-electric-hum-39, cartoon-pop-01, cartoon-boing-01, crowd-ooh-01, dun-dun-dun-01, laugh-01, sparkler-01; fastmotion whoosh-fast-hard, appear-burst, reverse-whoosh-medium-strong.
+Voice: Gemini TTS, Fenrir. Music: tools/music/compose.py.

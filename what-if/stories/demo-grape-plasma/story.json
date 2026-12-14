@@ -1,0 +1,152 @@
+{
+ "file_name": "What If You Microwaved Two Grapes",
+ "voice": "am_puck",
+ "speed": 1.1,
+ "gap": 0.28,
+ "start": 0.15,
+ "gemini_voice": "Fenrir",
+ "gemini_style": "Read aloud like an excitable, sarcastic friend telling a science story that keeps getting wilder, quick and punchy with no slow parts, a tiny pause after But wait, and a short deadpan pause before the last line, never shouting.",
+ "music": {
+  "mood": "curious",
+  "hit_line": 7,
+  "calm_from": 8,
+  "seed": 1215
+ },
+ "music_gain": 0.32,
+ "lines": [
+  {
+   "say": "What if you microwaved two grapes? It gets weird. Fast.",
+   "cap": "Two grapes. [One microwave.]",
+   "sfx": [
+    [
+     "sfx/zap.wav",
+     0.1,
+     0.35
+    ],
+    [
+     "sfx/ooh.wav",
+     2.3,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "They spit out a glowing ball of plasma. Same stuff as lightning.",
+   "cap": "A ball of [plasma]",
+   "sfx": [
+    [
+     "sfx/burst.wav",
+     0.5,
+     0.45
+    ],
+    [
+     "sfx/zap.wav",
+     2.6,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "For years, everyone blamed the grape skin.",
+   "cap": "Blame the [skin?]",
+   "sfx": [
+    [
+     "sfx/boing.wav",
+     1.4,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Then physicists tried whole grapes, even water beads. Still sparks.",
+   "cap": "Water beads: [still sparks]",
+   "sfx": [
+    [
+     "sfx/pop.wav",
+     1.8,
+     0.4
+    ],
+    [
+     "sfx/zap.wav",
+     3.2,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Water bends microwaves so hard, a grape is the perfect size to trap them.",
+   "cap": "The perfect [microwave trap]",
+   "sfx": [
+    [
+     "sfx/whoosh.wav",
+     0.2,
+     0.4
+    ],
+    [
+     "sfx/hum.wav",
+     2.4,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "But wait. The real trick needs two of them, touching.",
+   "cap": "But wait... [two, touching]",
+   "sfx": [
+    [
+     "sfx/dun.wav",
+     0.1,
+     0.35
+    ],
+    [
+     "sfx/pop.wav",
+     2.6,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "The energy squeezes into the spot where they touch, and rips electrons off atoms.",
+   "cap": "[One tiny] hot spot",
+   "sfx": [
+    [
+     "sfx/suck.wav",
+     0.5,
+     0.4
+    ],
+    [
+     "sfx/burst.wav",
+     3.0,
+     0.45
+    ]
+   ]
+  },
+  {
+   "say": "So, a grape is a tiny lightning factory. Please don't try this at home.",
+   "cap": "Tiny [lightning factory]",
+   "sfx": [
+    [
+     "sfx/zap.wav",
+     0.3,
+     0.4
+    ],
+    [
+     "sfx/sparkler.wav",
+     1.2,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "And Gus? He just wanted a warm snack.",
+   "cap": "He wanted [a snack]",
+   "sfx": [
+    [
+     "sfx/laugh.wav",
+     2.0,
+     0.3
+    ]
+   ]
+  }
+ ]
+}

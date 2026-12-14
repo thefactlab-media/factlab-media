@@ -1,0 +1,120 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('file:///usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf');}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#141040}
+.l{position:absolute;left:0;top:0;width:1080px;height:1920px}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}
+</style></head><body>
+<svg id="back" class="l" viewBox="0 0 1080 1920"></svg>
+<svg id="front" class="l" viewBox="0 0 1080 1920"></svg>
+<script src="../../cast/cast.js"></script>
+<script>
+const ICONS=__ICONS__;
+const D=__DATA__, L=D.lines, TOTAL=L[L.length-1][1]+1.6;
+const INK='#1d1a2e', YEL='#ffd23f', RED='#ff4d4d', BLU='#4aa3ff', PINK='#ff5ec4', PUR='#7b3fa0';
+const $=id=>document.getElementById(id), cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=x=>{x=cl(x);return x*x*(3-2*x)}, back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const rnd=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s);};
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.15) return i; return 0;}
+function icon(n,x,y,sz,rot=0,a=1){const I=ICONS[n];if(!I||a<=0) return '';
+ return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${a})"><svg x="${-sz/2}" y="${-sz/2}" width="${sz}" height="${sz}" viewBox="${I[0]}">${I[1]}</svg></g>`;}
+function tag(x,y,txt,col=YEL,tc=INK,sz=46,rot=-3,a=1){if(a<=0) return '';const w=txt.length*sz*.62+50;
+ return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${a})"><rect x="${-w/2}" y="${-sz*.95}" width="${w}" height="${sz*1.5}" rx="18" fill="${col}" stroke="${INK}" stroke-width="6"/><text x="0" y="${sz*.12}" font-size="${sz}" text-anchor="middle" fill="${tc}">${txt}</text></g>`;}
+function headline(a,b,k=1){return `<g opacity="${k}"><text x="540" y="230" font-size="84" text-anchor="middle" fill="#fff" stroke="${INK}" stroke-width="12" paint-order="stroke" class="a">${a}</text><text x="540" y="330" font-size="92" text-anchor="middle" fill="${YEL}" stroke="${INK}" stroke-width="12" paint-order="stroke" class="a">${b}</text></g>`;}
+function caption(t){const c=D.caps.find(c=>t>=c[0]&&t<c[1]);if(!c) return '';const k=back((t-c[0])/.16),sz=Math.min(104,900/(c[2].length*.6));
+ return `<g transform="translate(540 1500) scale(${k})"><text x="0" y="0" font-size="${sz}" text-anchor="middle" fill="${c[3]?YEL:'#fff'}" stroke="${INK}" stroke-width="18" paint-order="stroke">${c[2]}</text></g>`;}
+function chrome(t){const p=cl(t/TOTAL);return `<rect x="0" y="0" width="1080" height="14" fill="${INK}" opacity=".5"/><rect x="0" y="0" width="${1080*p}" height="14" fill="${YEL}"/>`
+ +`<g transform="translate(540 92)"><rect x="-150" y="-34" width="300" height="56" rx="28" fill="${INK}" opacity=".85"/><text x="0" y="6" font-size="30" text-anchor="middle" fill="${YEL}">WAIT, WHAT IF?</text></g>`;}
+function stamp(x,y,txt,k,rot=-8,col=RED,sz=84){if(k<=0) return '';const w=Math.max(420,txt.length*sz*.52+80);return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})"><rect x="${-w/2}" y="-70" width="${w}" height="130" rx="22" fill="#fff" fill-opacity=".94" stroke="${col}" stroke-width="12"/><text x="0" y="22" font-size="${sz}" class="a" text-anchor="middle" fill="${col}">${txt}</text></g>`;}
+function badge(t){const s=TOTAL-1.0;if(t<s) return '';const k=back((t-s)/.25);return `<g transform="translate(540 1720) scale(${k})"><rect x="-300" y="-55" width="600" height="96" rx="48" fill="${RED}" stroke="${INK}" stroke-width="7"/><text x="0" y="12" font-size="44" text-anchor="middle" fill="#fff">+ FOLLOW FOR MORE</text></g>`;}
+// --- topic drawings ---
+function defs(){return `<defs><radialGradient id="pg"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#ffe46b"/><stop offset=".6" stop-color="${PINK}" stop-opacity=".85"/><stop offset="1" stop-color="${PINK}" stop-opacity="0"/></radialGradient>
+ <radialGradient id="gr" cx=".35" cy=".3"><stop offset="0" stop-color="#c58be8"/><stop offset=".55" stop-color="#8a3fbf"/><stop offset="1" stop-color="#5a2382"/></radialGradient>
+ <radialGradient id="wb" cx=".35" cy=".3"><stop offset="0" stop-color="#e8fbff"/><stop offset=".6" stop-color="#7fd3ff"/><stop offset="1" stop-color="#3a9be0"/></radialGradient></defs>`;}
+function kitchen(t,dark=0){let g=`<rect width="1080" height="1920" fill="#2f8f8a"/>`;
+ for(let y=0;y<1920;y+=120)for(let x=(y/120%2)*60-60;x<1080;x+=120)g+=`<rect x="${x}" y="${y}" width="116" height="116" rx="8" fill="#38a39d"/>`;
+ g+=`<rect y="1380" width="1080" height="540" fill="#e9c48c" stroke="${INK}" stroke-width="8"/><rect y="1380" width="1080" height="40" fill="#c99a5e"/>`;
+ if(dark) g+=`<rect width="1080" height="1920" fill="#0b0920" opacity="${dark}"/>`; return g;}
+function glow(x,y,r,k=1){if(k<=0) return '';return `<circle cx="${x}" cy="${y}" r="${r*k}" fill="url(#pg)"/>`;}
+function spark(x1,y1,x2,y2,t,seed=1,w=7,col='#fff'){let p=`M${x1} ${y1}`;const n=7;for(let j=1;j<n;j++){const u=j/n,jit=(rnd(seed+j+Math.floor(t*14))-.5)*60;p+=` L${x1+(x2-x1)*u+jit} ${y1+(y2-y1)*u+jit*.6}`;}p+=` L${x2} ${y2}`;
+ return `<path d="${p}" fill="none" stroke="${PINK}" stroke-width="${w*2.2}" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><path d="${p}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;}
+function grape(x,y,r,fill='url(#gr)',rot=0){return `<g transform="translate(${x} ${y}) rotate(${rot})"><circle r="${r}" fill="${fill}" stroke="${INK}" stroke-width="${Math.max(5,r*.07)}"/><ellipse cx="${-r*.35}" cy="${-r*.4}" rx="${r*.22}" ry="${r*.13}" fill="#fff" opacity=".7" transform="rotate(-30 ${-r*.35} ${-r*.4})"/></g>`;}
+function plasma(x,y,r,t,k=1){if(k<=0) return '';let g=glow(x,y,r*1.9,k*(1+.08*Math.sin(t*31)));
+ for(let j=0;j<6;j++){const a=t*3+j*1.05,rr=r*(.55+.25*Math.sin(t*9+j));g+=`<ellipse cx="${x+Math.cos(a)*r*.25}" cy="${y+Math.sin(a)*r*.2}" rx="${rr*k}" ry="${rr*.8*k}" fill="${j%2?'#ff8be0':'#ffe46b'}" opacity=".55"/>`;}
+ return g+`<circle cx="${x}" cy="${y}" r="${r*.35*k}" fill="#fff"/>`;}
+function micro(cx,cy,s,t,inner){const w=760*s,h=480*s,x=cx-w/2,y=cy-h/2,ww=w*.66,wh=h*.72,wx=x+w*.06,wy=y+h*.14;
+ let g=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${30*s}" fill="#eef0f5" stroke="${INK}" stroke-width="${10*s}"/>`;
+ g+=`<rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" rx="${18*s}" fill="#151230" stroke="${INK}" stroke-width="${8*s}"/>`;
+ g+=`<svg x="${wx}" y="${wy}" width="${ww}" height="${wh}" viewBox="0 0 ${ww} ${wh}" overflow="hidden">${inner(ww,wh)}</svg>`;
+ g+=`<rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" rx="${18*s}" fill="none" stroke="${INK}" stroke-width="${8*s}"/>`;
+ const px=x+w*.78;g+=`<rect x="${px}" y="${wy}" width="${w*.17}" height="${h*.18}" rx="${8*s}" fill="#151230"/><text x="${px+w*.085}" y="${wy+h*.13}" font-size="${44*s}" text-anchor="middle" fill="#6cff8a">0:${String(30-Math.floor(t)%30).padStart(2,'0')}</text>`;
+ for(let j=0;j<3;j++)for(let k=0;k<3;k++)g+=`<rect x="${px+k*w*.06}" y="${wy+h*.25+j*h*.12}" width="${w*.045}" height="${h*.08}" rx="${5*s}" fill="#c9ccd8" stroke="${INK}" stroke-width="${4*s}"/>`;
+ return g;}
+function plateGrapes(ww,wh,t,k,r=60){const a=t*1.4,cx=ww/2,cy=wh*.72;let g=`<rect width="${ww}" height="${wh}" fill="#2a2450"/>`+glow(cx,cy-r,wh*.9,k*.9);
+ g+=`<ellipse cx="${cx}" cy="${cy+r*.7}" rx="${ww*.38}" ry="${r*.55}" fill="#d7e6f5" stroke="${INK}" stroke-width="6"/>`;
+ const d=r*1.02*Math.cos(a)*0+r;const x1=cx-d*Math.cos(a)*.9,x2=cx+d*Math.cos(a)*.9;
+ g+=grape(x1,cy,r)+grape(x2,cy,r);if(k>0){g+=spark(Math.min(x1,x2)+r*.7,cy-r*.2,Math.max(x1,x2)-r*.7,cy-r*.2,t,3,6);g+=plasma(cx,cy-r*1.1,r*.9,t,k);}
+ return g;}
+function electron(x,y,a=1){return a<=0?'':`<g transform="translate(${x} ${y}) scale(${a})"><circle r="26" fill="${BLU}" stroke="${INK}" stroke-width="6"/><rect x="-12" y="-4" width="24" height="8" fill="#fff"/></g>`;}
+function draw(t){const i=seg(t),lt=t-L[i][0],du=L[i][1]-L[i][0];let B=defs(),F='';const bob=Math.sin(t*2.2)*10;
+ if(i===0){B+=kitchen(t,.55);const z=1+.04*lt+(lt>2.3?.12*back((lt-2.3)/.25):0);
+  F+=`<g transform="translate(540 900) scale(${z}) translate(-540 -900)">`+micro(470,900,1.2,t,(ww,wh)=>plateGrapes(ww,wh,t,.45+.55*ease((lt-1.2)/.6)+.1*Math.sin(t*23)))
+   +CAST.gus(890,1540,{s:1.15,mood:'shock',arms:'up',t,look:-1,flip:true})+`</g>`;
+  F+=CAST.q(150,1690,{s:.75,mood:'smug',arms:'point',t,talk:true});
+  F+=headline('TWO GRAPES.','ONE MICROWAVE.');}
+ else if(i===1){B+=kitchen(t,.75);
+  const k=back((lt-.4)/.35);F+=`<rect x="90" y="420" width="900" height="900" rx="40" fill="#1b1740" stroke="${INK}" stroke-width="12"/>`;
+  F+=`<ellipse cx="540" cy="1200" rx="380" ry="60" fill="#d7e6f5" stroke="${INK}" stroke-width="8"/>`+grape(400,1130,95)+grape(680,1130,95);
+  F+=plasma(540,980-160*ease((lt-.4)/.8)+Math.sin(t*4)*14,170,t,k);F+=spark(495,1110,585,1110,t,9,8);
+  F+=tag(800,500,'PLASMA',PINK,'#fff',58,6,back((lt-.7)/.3));F+=icon('cloud-with-lightning',250,520+bob,260,0,back((lt-1.6)/.3));F+=icon('high-voltage',250,640,120,0,lt>1.8?back((lt-1.8)/.2):0);
+  F+=CAST.gus(220,1720,{s:1.0,mood:'shock',arms:'up',t,look:.8});}
+ else if(i===2){B+=kitchen(t,.2);const r=280;F+=grape(560,940,r);F+=`<path d="M${560-r+30} ${940} a${r-30} ${r-30} 0 0 1 ${2*(r-30)} 0" fill="#b9f0a8" stroke="${INK}" stroke-width="8" opacity=".0"/>`;
+  F+=`<circle cx="560" cy="940" r="${r-22}" fill="none" stroke="#c9f7b4" stroke-width="14" stroke-dasharray="40 26" stroke-dashoffset="${-t*60}"/>`;
+  const ax=860+Math.sin(t*6)*12;F+=`<path d="M${ax+60} 600 L${ax-40} 720" stroke="${INK}" stroke-width="16" stroke-linecap="round"/><path d="M${ax-70} 680 L${ax-48} 735 L${ax+5} 712" fill="none" stroke="${INK}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`;
+  F+=tag(860,550,'THE SKIN?',YEL,INK,52,4,back((lt-.6)/.3));
+  F+=`<text x="560" y="1010" font-size="${220*back((lt-1.4)/.3)}" text-anchor="middle" fill="#fff" stroke="${INK}" stroke-width="12" paint-order="stroke" class="a">?</text>`;
+  F+=CAST.fizz(200,1700,{s:1.0,mood:lt>1.6?'nervous':'happy',arms:'point',t,talk:true});}
+ else if(i===3){B+=kitchen(t,.35);F+=`<rect x="40" y="1060" width="1000" height="40" rx="10" fill="#b9bfd0" stroke="${INK}" stroke-width="8"/>`;
+  const xs=[200,540,880],on=[.3,1.3,2.6];
+  for(let j=0;j<3;j++){const x=xs[j],r=j===2?62:58,f=j===2?'url(#wb)':'url(#gr)';
+   if(j===0){F+=`<g><path d="M${x-r*2+4} 1030 a${r} ${r} 0 0 1 ${2*r} 0 z" fill="url(#gr)" stroke="${INK}" stroke-width="6"/><path d="M${x+4} 1030 a${r} ${r} 0 0 1 ${2*r} 0 z" fill="url(#gr)" stroke="${INK}" stroke-width="6"/></g>`;}
+   else F+=grape(x-r,1000,r,f)+grape(x+r,1000,r,f);
+   const k=lt>on[j]?.6+.4*Math.sin(t*25+j):0;if(k>0){F+=plasma(x,890,j===2?110:80,t,k);F+=spark(x-20,990,x+20,990,t,j*5,6);}
+   F+=tag(x,1180,['HALVES','WHOLE','WATER BEADS'][j],j===2?BLU:YEL,j===2?'#fff':INK,36,0,back((lt-on[j]+.3)/.3));}
+  F+=tag(540,600,'STILL SPARKS',PINK,'#fff',62,-4,back((lt-3.0)/.3));
+  F+=CAST.blip(900,1640,{s:1.1,mood:'shock',t,hop:true,flip:true})+CAST.fizz(200,1740,{s:.85,mood:'shock',arms:'up',t});}
+ else if(i===4){B+=`<rect width="1080" height="1920" fill="#1d2a5c"/>`;for(let j=0;j<14;j++)B+=`<line x1="0" y1="${j*140}" x2="1080" y2="${j*140}" stroke="#2c3b75" stroke-width="4"/><line x1="${j*140}" y1="0" x2="${j*140}" y2="1920" stroke="#2c3b75" stroke-width="4"/>`;
+  const cx=600,cy=900,r=300;F+=glow(cx,cy,r*1.4,cl((lt-1.6)/1.5)*.9);F+=grape(cx,cy,r,'url(#gr)');F+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" opacity=".12"/>`;
+  // wave coming in from the left (long), then short and bouncing inside
+  const inP=ease(lt/1.2);let p='';for(let x=0;x<=cx-r;x+=8){const y=cy+Math.sin((x/180-t*6))*60;p+=(p?' L':'M')+x+' '+y;}
+  F+=`<path d="${p}" fill="none" stroke="${YEL}" stroke-width="14" stroke-linecap="round" opacity="${inP}"/>`;
+  let q='',sp=1+2*cl((lt-1)/2.5);for(let j=0;j<=60;j++){const u=j/60,ang=u*Math.PI*2*3+t*sp*2,rr=r*.78*Math.abs(Math.sin(u*Math.PI*5+t*sp));q+=(q?' L':'M')+(cx+Math.cos(ang)*rr)+' '+(cy+Math.sin(ang)*rr);}
+  F+=`<path d="${q}" fill="none" stroke="${YEL}" stroke-width="10" stroke-linejoin="round" opacity="${cl((lt-.8)/.4)}"/>`;
+  F+=tag(cx,cy-r-70,'TRAPPED',YEL,INK,58,-3,back((lt-2.2)/.3));
+  F+=CAST.fizz(170,1720,{s:.95,mood:'happy',arms:'point',t,talk:true});}
+ else if(i===5){B+=kitchen(t,.1);const m=ease((lt-1.4)/1.0),x1=-120+(470-(-120))*m,x2=1200-(1200-610)*m;
+  F+=grape(x1,700,80)+grape(x2,700,80);if(m>=1)F+=glow(540,700,110,.6+.4*Math.sin(t*20));
+  F+=CAST.q(540,1700,{s:1.8,mood:lt<1.2?'wink':'smug',arms:'point',t,talk:true});F+=tag(540,470,'BUT WAIT...',RED,'#fff',64,-4,back((lt-.1)/.3));}
+ else if(i===6){B+=`<rect width="1080" height="1920" fill="#120f2c"/>`;const R=560;
+  F+=grape(540-R-10,900,R)+grape(540+R+10,900,R);
+  const sq=ease((lt-.4)/1.4),fl=lt>2.8?back((lt-2.8)/.3):0;
+  for(let j=0;j<12;j++){const a=j/12*Math.PI*2,d=420*(1-sq)+40;F+=`<line x1="${540+Math.cos(a)*(d+140)}" y1="${900+Math.sin(a)*(d+140)}" x2="${540+Math.cos(a)*d}" y2="${900+Math.sin(a)*d}" stroke="${YEL}" stroke-width="10" stroke-linecap="round" opacity="${1-fl*.7}"/>`;}
+  F+=glow(540,900,120+220*fl,.5+.5*sq);F+=`<circle cx="540" cy="900" r="${16+30*sq+20*fl}" fill="#fff"/>`;
+  for(let j=0;j<9;j++){const u=cl((lt-2.9-j*.06)/1.4),a=j/9*Math.PI*2+.3;if(u>0)F+=electron(540+Math.cos(a)*u*480,900+Math.sin(a)*u*480,1);}
+  F+=tag(540,520,'HOT SPOT',YEL,INK,64,-3,back((lt-.8)/.3));if(lt>2.9&&lt<3.05)F+=`<rect width="1080" height="1920" fill="#fff" opacity=".7"/>`;}
+ else if(i===7){B+=kitchen(t,.6);const sh=lt>.3?Math.sin(t*40)*6:0;
+  F+=`<g transform="translate(${sh} 0)">`+micro(540,860,1.36,t,(ww,wh)=>plateGrapes(ww,wh,t,1,62))+`<rect x="700" y="420" width="70" height="120" fill="#9aa0b4" stroke="${INK}" stroke-width="8"/></g>`;
+  for(let j=0;j<4;j++){const u=((t*.35+j*.25)%1);F+=`<circle cx="${735+Math.sin(t*2+j)*30}" cy="${400-u*260}" r="${30+u*40}" fill="#c9ccd8" opacity="${.8-u*.8}"/>`;}
+  for(let j=0;j<5;j++){const a=-Math.PI/2+(j-2)*.55,k=lt>.3+j*.12?1:0;if(k)F+=icon('high-voltage',540+Math.cos(a)*520,880+Math.sin(a)*470,150,a*30+Math.sin(t*20+j)*8);}
+  F+=icon('cloud-with-lightning',170,470+bob,230,0,back((lt-.5)/.3))+icon('cloud-with-lightning',910,470-bob,230,0,back((lt-.7)/.3));
+  F+=CAST.gus(540,1700,{s:1.05,mood:'dizzy',arms:'up',t});
+  F+=stamp(540,1230,"DON'T TRY THIS",back((lt-2.4)/.3),-6,RED,80);}
+ else {B+=kitchen(t,0);F+=micro(760,700,.7,t,(ww,wh)=>`<rect width="${ww}" height="${wh}" fill="#2a2450"/>`);
+  F+=`<rect x="80" y="1180" width="620" height="40" rx="10" fill="#9b6a3a" stroke="${INK}" stroke-width="8"/>`;
+  const look=lt>1.4?ease((lt-1.4)/.6):0;
+  F+=CAST.gus(360,1660,{s:1.1,mood:'blank',arms:'hold',t,look:look});const H=CAST.hand('gus',360,1660,{s:1.1});F+=grape(H[0]-30,H[1]-20,34)+grape(H[0]+32,H[1]-20,34);
+  F+=CAST.q(860,1660,{s:.95,mood:lt>2?'eyeroll':'smug',arms:'shrug',t});F+=badge(t);}
+ $('back').innerHTML=B;$('front').innerHTML=F+caption(t)+chrome(t);}
+window.draw=draw;draw(0);
+</script></body></html>
