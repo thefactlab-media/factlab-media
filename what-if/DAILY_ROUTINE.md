@@ -86,6 +86,8 @@ frame. Most videos stall at 1-1.4K views. So: shorter, no setup, an open questio
      bigger?"), still said as a joke; it gives viewers a reason to comment. No "+ FOLLOW FOR MORE" badge any more:
      YouTube's own Subscribe button sits in that spot. End within 1 s of the last word; no dead air.
 - Never ask for likes or follows out loud.
+- Line 1 must never repeat a word or fact the hook already said, and is never a list or a plain number: it is a turn
+  ("Sadly, it's a scar."). Line 0 is something physical happening to Gus that people can picture (stats.md lessons).
 - Self-check before director.md: read line 0 alone. Would a stranger stay to hear the answer? Read lines 0-2 aloud with
   a timer: line 1 must begin by 3 s and the first fact must land by about 8 s. Total read time 30-40 s.
 
