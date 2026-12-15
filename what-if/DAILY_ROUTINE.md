@@ -121,17 +121,21 @@ as the director: does each still read as a joke with the sound off? If not, fix 
   module, astro, cloud, tag, arrow, headline, caption, chrome). Put `<script src="../../cast/cast.js"></script>` and then
   `<script src="../../cast/kit.js"></script>` before the scene script, and take ALL on-screen text from the kit:
   `const caption=t=>KIT.caption(t,D.caps), chrome=t=>KIT.chrome(t,TOTAL), headline=KIT.headline, tag=KIT.tag, stamp=KIT.stamp;`
-  (kit.js keeps captions at y=1270 and under 780 px wide, and pulls tags and stamps out of the covered zones by itself;
+  (kit.js keeps captions at y=1060 and under 780 px wide, and pulls tags and stamps out of the covered zones by itself;
   use `KIT.fit(x,y,w,h)` for any other text you place; there is no badge). Use the recurring cast and use the recurring cast for the characters: Q opens the hook and lands the punchline, Gus is the
   one the what-if happens to, Dr. Fizz is on the fact lines, Blip reacts in a corner (optional). Pass `t`, change moods
   and poses every line, use `hat`/`tint` for topic costumes. Draw new settings, props and any animal or object for THIS
   topic (a kitchen, a beach, the Moon, inside a stomach...), with the same channel look: bright flat colours, thick dark #1d1a2e outlines,
   big two-line headline at the top on the HOOK ONLY (white line + yellow #ffd23f line, Anton), the caption chunk centred
-  at y=1270 (Poppins Bold, key words yellow; `KIT.caption` does this), the yellow progress bar
+  at y=1060 (Poppins Bold, key words yellow; `KIT.caption` does this), the yellow progress bar
   and the "WAIT, WHAT IF?" pill at the top. Every line gets its own scene and one small label tag.
 - SHORTS SAFE ZONE: the YouTube Shorts player covers the bottom of the frame with the title, channel name and Subscribe
   button, and the right edge with the like, comment and share buttons. Keep every caption, tag, stamp and face out of
-  y > 1480 and out of x > 940 between y = 900 and y = 1700; legs, floors and background can go there. The workprint and film_check sheets shade
+  y > 1480 and out of x > 940 between y = 900 and y = 1700; legs, floors and background can go there.
+  FACES vs CAPTION: the caption band is y 970-1120. No face of the cast in it: stage people standing on the floor with
+  their faces between y 1120 and 1480 (feet about 1640-1710, sizes in cast/CAST.md "Faces"), props and diagrams above the
+  band. Text over a prop or a body is fine; over a face it is not. A camera push (scale) moves faces too: zoom about a
+  point low in the frame (e.g. translate(540 1400)) and check the frame at the end of the push. The workprint and film_check sheets shade
   these zones red (`--safe-zone`): no word or face may sit in the red. Something on screen moves in every frame (bobbing, wobbling, spinning, popping in).
 - At most ONE 3D shot per video, and only where 3D shows the moment better than a drawing (something exploding, collapsing,
   flying, falling, a character walking in). Use the templates in `tools/blender_shots/` (read its README.md): `"look": "cartoon"`,

@@ -28,10 +28,11 @@
   }
 
   // The spoken words, one short phrase at a time. caps: [[start, end, text, highlight?], ...] (D.caps from the builder).
-  // Sits at y=1270, above YouTube's title strip, and never wider than about 780 px so it clears the button column.
+  // Sits at y=1060: below the props, above the cast's faces, well above YouTube's title strip; never wider than
+  // about 780 px so it clears the button column. Stage the cast so no face is in y 970-1120 (see CAST.md "Faces").
   function caption(t, caps, opt = {}) {
     const c = caps.find(c => t >= c[0] && t < c[1]); if (!c) return '';
-    const y = opt.y || 1270, k = back((t - c[0]) / .16), sz = Math.min(104, 740 / (c[2].length * .6));
+    const y = opt.y || 1060, k = back((t - c[0]) / .16), sz = Math.min(104, 740 / (c[2].length * .6));
     return `<g transform="translate(540 ${y}) scale(${k})"><text x="0" y="0" font-size="${sz}" text-anchor="middle" `
       + `fill="${c[3] ? YEL : WHITE}" stroke="${INK}" stroke-width="18" paint-order="stroke">${c[2]}</text></g>`;
   }

@@ -25,6 +25,16 @@ All on-screen TEXT (caption, hook headline, label tags, stamps, progress bar) co
 It keeps text out of the parts of the frame YouTube Shorts covers (below y=1480; right of x=940 between y=900 and 1700)
 and has no follow badge on purpose. `KIT.zones()` draws those zones for a quick look; never leave it in a posted film.
 
+## Faces (keep them out of the caption band, y 970-1120, and out of YouTube's zones)
+Where the face sits for a character drawn with feet at y = F and scale s (measured from cast.js; Blip roughly):
+| who | face from | face to | a placement that works |
+|---|---|---|---|
+| Gus | F - 400*s | F - 160*s | `CAST.gus(x,1650,{s:1.1})` puts the face at 1210-1475 |
+| Dr. Fizz | F - 510*s | F - 290*s | `CAST.fizz(x,1700,{s:1})` puts the face at 1190-1410 |
+| Q | F - 320*s | F - 260*s (eyes) | `CAST.q(x,1640,{s:.75})`; a big Q (s 1.8, F 1700) has its eyes at 1125-1230 |
+| Blip | F - 150*s | F - 40*s | `CAST.blip(x,1560,{s:1.1})` |
+Keep every face between y 1120 and 1480, and its right edge left of x 940 (Gus is about 280*s wide, Fizz 220*s).
+
 ## Options (all optional)
 `(x, y)` is the ground point between the feet (for Q, the bottom of its dot). Heights at `s:1`: Gus ~460,
 Dr. Fizz ~600, Q ~430, Blip ~150 px. Close-up = big `s` with the feet below the frame.
