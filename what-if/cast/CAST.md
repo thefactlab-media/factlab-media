@@ -17,7 +17,13 @@ In scene.html, before the scene's own `<script>`:
 <script src="../../cast/cast.js"></script>
 ```
 (build_story.py writes scene_built.html in the story folder, so this path works for the build and previews.)
-`cast.js` only adds `window.CAST`, so the scene keeps its own `INK`, `YEL`, `tag()` etc.
+`cast.js` only adds `window.CAST`, so the scene keeps its own `INK`, `YEL` etc.
+
+All on-screen TEXT (caption, hook headline, label tags, stamps, progress bar) comes from `kit.js`, loaded right after
+`cast.js`: `<script src="../../cast/kit.js"></script>`, then in the scene
+`const caption=t=>KIT.caption(t,D.caps), chrome=t=>KIT.chrome(t,TOTAL), headline=KIT.headline, tag=KIT.tag, stamp=KIT.stamp;`.
+It keeps text out of the parts of the frame YouTube Shorts covers (below y=1480; right of x=940 between y=900 and 1700)
+and has no follow badge on purpose. `KIT.zones()` draws those zones for a quick look; never leave it in a posted film.
 
 ## Options (all optional)
 `(x, y)` is the ground point between the feet (for Q, the bottom of its dot). Heights at `s:1`: Gus ~460,

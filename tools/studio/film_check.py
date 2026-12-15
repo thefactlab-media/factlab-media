@@ -102,15 +102,28 @@ def grab(f, t, w, h):
     return Image.frombytes("RGB", (w, h), out[:w * h * 3])
 
 
-def sheet(f, marks, path, cols=8, w=192, h=341):
-    """marks: list of (time, label). Writes one contact sheet, at most 32 tiles."""
+# YouTube Shorts covers these parts of a 1080x1920 frame with its own buttons and title: the bottom strip (title,
+# channel name, subscribe) and the right column (like, comment, share). Boxes are (x0, y0, x1, y1) in 1080x1920.
+SHORTS_UI = [(0, 1480, 1080, 1920), (940, 900, 1080, 1700)]
+
+
+def shade(tile, boxes, w, h):
+    """Draws the given 1080x1920 boxes on a w x h tile as translucent red, so text under the platform's buttons shows."""
+    over = Image.new("RGBA", tile.size, (0, 0, 0, 0)); d = ImageDraw.Draw(over); sx, sy = w / 1080, h / 1920
+    for x0, y0, x1, y1 in boxes: d.rectangle([x0 * sx, y0 * sy, x1 * sx - 1, y1 * sy - 1], fill=(255, 0, 0, 70))
+    return Image.alpha_composite(tile.convert("RGBA"), over).convert("RGB")
+
+
+def sheet(f, marks, path, cols=8, w=192, h=341, safe=False):
+    """marks: list of (time, label). Writes one contact sheet, at most 32 tiles. safe=True shades the Shorts UI zones."""
     marks = marks[:32]; rows = (len(marks) + cols - 1) // cols; lab = 22
     im = Image.new("RGB", (cols * w, rows * (h + lab)), (24, 24, 24)); dr = ImageDraw.Draw(im)
     try: font = ImageFont.load_default(size=15)
     except TypeError: font = ImageFont.load_default()
     for i, (t, label) in enumerate(marks):
         x, y = (i % cols) * w, (i // cols) * (h + lab)
-        im.paste(grab(f, t, w, h), (x, y + lab)); dr.text((x + 4, y + 3), label, fill=(255, 230, 90), font=font)
+        tile = grab(f, t, w, h)
+        im.paste(shade(tile, SHORTS_UI, w, h) if safe else tile, (x, y + lab)); dr.text((x + 4, y + 3), label, fill=(255, 230, 90), font=font)
         dr.rectangle([x, y + lab, x + w - 1, y + lab + h - 1], outline=(70, 70, 70))
     im.save(path)
 
@@ -123,6 +136,7 @@ def main():
     ap.add_argument("--tail-ok", type=float, default=2.0, help="seconds at the end where black is expected")
     ap.add_argument("--no-loudness", action="store_true", help="skip loudness (file not levelled yet)")
     ap.add_argument("--size", default="1080x1920"); ap.add_argument("--sheet")
+    ap.add_argument("--safe-zone", action="store_true", help="shade the YouTube Shorts button/title zones red on the sheet")
     a = ap.parse_args()
     f = Path(a.video).resolve(); story = Path(a.story).resolve() if a.story else None
     fails, warns, info = [], [], {}
@@ -215,7 +229,7 @@ def main():
         marks.append((max(0.0, dur - 1.5 / vfps), f"{dur:.2f} last"))
     if len(marks) > 32: marks = marks[:29] + [m for m in marks if "motion" in m[1] or "last" in m[1]][-3:]
     out = Path(a.sheet) if a.sheet else ((story / "film_check.png") if story else f.with_name(f.stem + "-check.png"))
-    if v: sheet(f, marks, out); info["sheet"] = str(out)
+    if v: sheet(f, marks, out, safe=a.safe_zone); info["sheet"] = str(out)
 
     info.update(fails=fails, warnings=warns)
     if story: (story / "film_check.json").write_text(json.dumps(info, indent=1))

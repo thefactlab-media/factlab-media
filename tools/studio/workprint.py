@@ -94,6 +94,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("story"); ap.add_argument("--fps", type=float, default=6); ap.add_argument("--scale", type=float, default=0.5)
     ap.add_argument("--tail-ok", type=float, default=2.0)
+    ap.add_argument("--safe-zone", action="store_true", help="shade the YouTube Shorts button/title zones on the check sheet")
     a = ap.parse_args(); d = Path(a.story).resolve()
     need = [x for x in ("scene_built.html", "timings.json", "audio.wav") if not (d / x).exists()]
     if need:
@@ -136,7 +137,7 @@ def main():
     if r.returncode: print(f"WORKPRINT: FAIL: ffmpeg could not join the frames: {r.stderr.strip()[:200]}"); sys.exit(1)
 
     c = subprocess.run([sys.executable, str(HERE / "film_check.py"), str(out), "--story", str(d), "--no-loudness",
-                        "--size", f"{w}x{h}", "--tail-ok", str(a.tail_ok), "--sheet", str(d / "workprint_check.png")],
+                        "--size", f"{w}x{h}", "--tail-ok", str(a.tail_ok), "--sheet", str(d / "workprint_check.png")] + (["--safe-zone"] if a.safe_zone else []),
                        capture_output=True, text=True)
     lines = [x for x in c.stdout.splitlines() if x.strip()]
     for x in lines[:-1]: print(x)

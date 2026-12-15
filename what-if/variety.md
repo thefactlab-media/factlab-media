@@ -39,7 +39,13 @@ The tone stays the same: silly, sarcastic, real science underneath. A light "ew"
    or more of the first 10 unchecked lines pass, prefer the one whose category has been used LEAST overall in
    `posted.md`. If none of the first 15 unchecked lines pass, write a new topic in the least-used category that passes
    (same style: hook, joke, a real science starting point), add it to the queue and use it.
-6. LOG: when you add the posted.md row, fill in the category tag and the one-word subject.
+6. PHYSICAL HOOK FIRST (from stats.md): the best video so far (Belly Button, 88% watched, opening replayed 1.5x) opened
+   on something visibly happening to Gus; the weakest opened on a number or a list. Among the lines that pass rules 1-4,
+   prefer one whose what-if can be SHOWN happening to Gus (or his food, pet, room) in the first frame, over one that is
+   mostly numbers, history or a place with nobody in it. When you write new queue lines, write the question so the first
+   shot is obvious ("What if Gus swallowed a magnet?", not "How strong are magnets?"). Re-read the "Lessons so far" in
+   stats.md each run: when the numbers say otherwise, the numbers win.
+7. LOG: when you add the posted.md row, fill in the category tag and the one-word subject.
 
 ## Refilling the queue
 When fewer than 15 unchecked topics are left, add 15 new ones at the END of the queue: at least 10 different
