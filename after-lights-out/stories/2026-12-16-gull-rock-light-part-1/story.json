@@ -1,0 +1,147 @@
+{
+ "file_name": "The Light on Gull Rock Part 1",
+ "series": "series-2026-12-16-gull-rock-light",
+ "part": 1,
+ "voice": "af_nicole",
+ "speed": 1.0,
+ "gap": 0.4,
+ "seed": 161,
+ "hit_line": 6,
+ "gemini_voice": "Algenib",
+ "gemini_style": "A weathered, steady voice telling a sea story in a low hush, slow pace with a full stop of silence between lines, quieter and slower on the footsteps and the door handle, never rushing the last sentence.",
+ "cover": {
+  "lines": [
+   "THE LIGHT ON",
+   "GULL ROCK"
+  ],
+  "red_line": 1,
+  "line": 4,
+  "offset": 2.0
+ },
+ "lines": [
+  {
+   "say": "Would you open a locked lamp room if you saw a light moving inside?",
+   "cap": "Would you open a locked [lamp room] if you saw a [light] moving inside?",
+   "sfx": [
+    [
+     "riser",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "My brother Eli and I took a winter job minding Gull Rock Lighthouse, two miles off the coast.",
+   "cap": "My brother [Eli] and I took a winter job minding Gull Rock [Lighthouse], two miles off the coast.",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "The old keeper gave us every key but one. That one, he said, stays on its hook.",
+   "cap": "The old keeper gave us every key but [one]. That one, he said, stays on its [hook].",
+   "sfx": [
+    [
+     "creak",
+     3.2
+    ]
+   ]
+  },
+  {
+   "say": "Then he left on the morning boat. The beam turned by itself over the black water.",
+   "cap": "Then he left on the morning [boat]. The [beam] turned by itself over the black water.",
+   "sfx": [
+    [
+     "heart",
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "On the third night the beam stopped. The fog horn went quiet.",
+   "cap": "On the third night the [beam] stopped. The fog horn went [quiet].",
+   "sfx": [
+    [
+     "riser",
+     2.0
+    ]
+   ]
+  },
+  {
+   "say": "Eli checked the hook. The key hung there, and when I touched it, it was warm.",
+   "cap": "Eli checked the [hook]. The key hung there, and when I touched it, it was [warm].",
+   "sfx": [
+    [
+     "creak",
+     1.0
+    ]
+   ]
+  },
+  {
+   "say": "Above us, in the sealed lamp room, someone walked a slow circle. Heavy boots on iron.",
+   "cap": "Above us, in the sealed [lamp room], someone walked a slow [circle]. Heavy [boots] on iron.",
+   "sfx": [
+    [
+     "step",
+     2.6
+    ],
+    [
+     "step",
+     3.7
+    ],
+    [
+     "hit",
+     4.7
+    ]
+   ]
+  },
+  {
+   "say": "We climbed the spiral stairs in the dark, with a radio that only hissed.",
+   "cap": "We climbed the spiral [stairs] in the dark, with a radio that only [hissed].",
+   "sfx": [
+    [
+     "step",
+     0.8
+    ],
+    [
+     "step",
+     1.6
+    ],
+    [
+     "step",
+     2.4
+    ],
+    [
+     "step",
+     3.2
+    ]
+   ]
+  },
+  {
+   "say": "At the top, the footsteps stopped. A shadow moved under the lamp room door.",
+   "cap": "At the top, the footsteps [stopped]. A [shadow] moved under the lamp room door.",
+   "sfx": [
+    [
+     "creak",
+     2.5
+    ]
+   ]
+  },
+  {
+   "say": "Then the handle began to turn. Slowly. From the inside.",
+   "cap": "Then the [handle] began to turn. [Slowly]. From the [inside].",
+   "sfx": [
+    [
+     "creak",
+     1.2
+    ],
+    [
+     "riser",
+     1.6
+    ]
+   ]
+  }
+ ]
+}
