@@ -14,3 +14,4 @@ one-word main subject used by the no-repeat rules.
 | 2026-12-13 | What If Octopuses Ruled the World? | ocean | octopus | Gemini Autonoe | none (Blender not installed) | scheduled 2026-12-13 18:30 Toronto |
 | 2026-12-14 | What If You Lived One Day in Ancient Rome? | history | Rome | Gemini Zubenelgenubi (1.1x) | none (Blender not installed) | scheduled 2026-12-14 18:30 Toronto |
 | 2026-12-14 | What If You Microwaved Two Grapes? | food | grapes | Gemini Fenrir (natural speed) | none | scheduled 2026-12-14 18:30 Toronto (first video on the new 30-40 s rules) |
+| 2026-12-16 | What If Plants Could Scream? | plants | plants screaming | Gemini Zubenelgenubi (natural speed) | none (Blender not installed) | scheduled 2026-12-16 18:30 Toronto |

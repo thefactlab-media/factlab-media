@@ -1,0 +1,111 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('file:///usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf');}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#141040}
+.l{position:absolute;left:0;top:0;width:1080px;height:1920px}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}
+</style></head><body>
+<svg id="back" class="l" viewBox="0 0 1080 1920"></svg>
+<svg id="front" class="l" viewBox="0 0 1080 1920"></svg>
+<script src="../../cast/cast.js"></script>
+<script src="../../cast/kit.js"></script>
+<script>
+const ICONS={"droplet": ["0 0 32 32", "<path fill=\"#26c9fc\" d=\"M18.27 3.388c-.991-1.85-3.663-1.85-4.643 0l-6.273 11.8c-3.842 6.58.95 14.81 8.614 14.81h.21c7.554 0 12.266-8.1 8.494-14.58z\"/>"], "seedling": ["0 0 32 32", "<g fill=\"none\"><path fill=\"#86d72f\" d=\"M22.39 6.45c-2.29 0-4.32 1.08-5.63 2.75v-.47h-.01A7.155 7.155 0 0 0 9.61 2H2c0 3.95 3.2 7.15 7.15 7.15h5.19v12.46h2.42v-8h6.09c3.95 0 7.15-3.2 7.15-7.15h-7.61z\"/><path fill=\"#6d4534\" d=\"M15.55 21a8.99 8.99 0 0 0-8.99 8.99h17.99c0-4.965-4.025-8.99-9-8.99\"/></g>"], "bat": ["0 0 32 32", "<g fill=\"none\"><path fill=\"#a56953\" d=\"M19.386 9.585L26.68 2.2l.046-.052c.091-.105.237-.274.393-.189c.232.127.165.372.069.533c-.868 1.456-.914 4.876 2.417 5.533c.143.033.276.276.055.497c-1.05 1.05-2.972 4.475.265 7.071c.114.063.246.232-.143.409l-.121.05c-.787.319-3.93 1.59-2.83 6.656l-6.32-6.32c.675-.607 1.398-2.602-1.104-5.723c-.491-.612-.022-1.081-.022-1.081M9.74 19.23l-7.383 7.294q-.02.021-.052.047c-.105.09-.274.237-.188.393c.126.232.371.165.533.069c1.455-.869 4.875-.915 5.533 2.416c.033.144.276.276.496.056c1.05-1.05 4.475-2.972 7.071.265c.063.114.232.245.41-.144l.05-.12c.318-.788 1.59-3.93 6.656-2.83l-6.32-6.32c-.608.675-2.603 1.397-5.723-1.104c-.613-.492-1.082-.022-1.082-.022\"/><path fill=\"#6d4534\" d=\"M22.549 18.073c-.083-.7-.404-1.42-1.076-2.092l-4-4c-.32-.32-.651-.187-.507.51l.309 2.805c-.42.347-1.363 1.187-1.779 1.78l-2.883-.233c-.719-.077-.862.243-.553.553l.585.577c.916.9 2.558 2.515 3.415 3.422c.413.414 1.187.896 2.121 1.023c.535.604 1.374 1.5 2.63 2.756c2.993 2.993 4.545 1.566 5.396.783l.084-.076c1.624-1.624.552-3.47-1.006-5.182c-.81-.89-1.889-1.895-2.736-2.626\"/><path fill=\"#ff8687\" d=\"M19.065 20.71c-.448-.447-.42-1.558-.127-1.85c.375-.376 1.569-.266 1.906.071c.215.216.243.53-.53 1.304c-.774.773-1.094.63-1.25.475\"/><path fill=\"#1c1c1c\" d=\"M19.5 18a.5.5 0 1 0 0-1a.5.5 0 0 0 0 1m-2 2a.5.5 0 1 0 0-1a.5.5 0 0 0 0 1\"/></g>"], "tomato": ["0 0 32 32", "<g fill=\"none\"><path fill=\"#008463\" d=\"M15.99 5a1 1 0 0 1 1 1v4.42a1 1 0 1 1-2 0V6a1 1 0 0 1 1-1\"/><path fill=\"#f8312f\" d=\"M19.97 9.99H12c-5.53 0-10 4.48-10 10c0 5.53 4.48 10 10 10h7.96c5.53 0 10-4.48 10-10c.01-5.52-4.47-10-9.99-10\"/><path fill=\"#00d26a\" d=\"M15.4 12.66H9.64c-3.13 0-5.66-2.53-5.66-5.66h5.76c3.13 0 5.66 2.53 5.66 5.66M27.97 7h-5.76c-3.13 0-5.66 2.53-5.66 5.66h5.76c3.13 0 5.66-2.53 5.66-5.66\"/><path fill=\"#00f397\" d=\"M5.75 15.07h5.77a5.65 5.65 0 0 0 4.468-2.187a5.65 5.65 0 0 0 4.472 2.187h5.76c0-3.12-2.54-5.66-5.66-5.66h-9.15c-3.13 0-5.66 2.53-5.66 5.66\"/></g>"], "scissors": ["0 0 32 32", "<g fill=\"none\"><path fill=\"#9b9b9b\" d=\"m6.44 29.66l12.637-12.637L19 15l-1-1l-2-.042L5.74 24.21a3.36 3.36 0 0 0 0 4.75z\"/><path fill=\"#d3d3d3\" d=\"m13 15l-.05 2.03l12.63 12.63l.64-.63c1.31-1.31 1.3-3.56-.02-4.88L15.98 13.93H14zm4.05 2.03a1.07 1.07 0 1 1-2.14 0a1.07 1.07 0 0 1 2.14 0\"/><path fill=\"#f8312f\" d=\"M15.02 9.53c0 .99-.24 1.95-.65 2.79l1.62 1.62l-3.03 3.1l-1.67-1.65c-.84.41-1.79.65-2.79.65c-3.6 0-6.5-2.92-6.5-6.52S4.9 3 8.5 3s6.52 2.92 6.52 6.53m-9.54-.01c0 1.67 1.36 3.03 3.03 3.03s3.03-1.35 3.03-3.03c0-1.67-1.36-3.03-3.03-3.03S5.48 7.85 5.48 9.52m15.23 5.87l-1.643 1.627l-3.068-3.068l1.631-1.639a6.36 6.36 0 0 1-.65-2.79C16.98 5.92 19.9 3 23.5 3S30 5.92 30 9.52s-2.9 6.52-6.5 6.52c-.99 0-1.95-.24-2.79-.65m-.25-5.87c0 1.68 1.36 3.03 3.03 3.03s3.03-1.36 3.03-3.03s-1.36-3.03-3.03-3.03s-3.03 1.36-3.03 3.03\"/></g>"], "butterfly": ["0 0 32 32", "<g fill=\"none\"><path fill=\"#533566\" d=\"M27.5 2c-.62 0-1.19.23-1.63.6L16 11L6.13 2.6C5.69 2.23 5.12 2 4.5 2A2.5 2.5 0 0 0 2 4.5v9.75C2 16.32 3.68 18 5.75 18H8c-3.31 0-6 2.69-6 6s2.69 6 6 6a6 6 0 0 0 5.67-4.04L16 20.39l2.33 5.57A6 6 0 0 0 24 30c3.31 0 6-2.69 6-6s-2.69-6-6-6h2.25c2.07 0 3.75-1.68 3.75-3.75V4.5A2.5 2.5 0 0 0 27.5 2\"/><path fill=\"#ff822d\" d=\"m10.21 13.96l-4.76-2.75c-.54-.32-1.22.08-1.22.71v2c0 1.7 1.38 3.08 3.08 3.08c.62 0 1.22-.25 1.66-.69l1.37-1.37a.62.62 0 0 0-.13-.98m11.81 0l4.76-2.75c.54-.32 1.22.08 1.22.71v2c0 1.7-1.38 3.08-3.08 3.08c-.62 0-1.22-.25-1.66-.69l-1.37-1.37a.62.62 0 0 1 .13-.98M17 16.85l2.77-1.6c.38-.21.86-.15 1.17.16l.8.8c.29.29.08.79-.33.79H17zm-4.54-1.6l2.77 1.6V17h-4.41c-.41 0-.62-.5-.33-.79l.8-.8c.31-.31.79-.37 1.17-.16\"/><path fill=\"#ff6723\" d=\"M4.23 5.98V8.2c0 .71.38 1.37.99 1.72l10.01 5.78V13L5.76 5.25c-.61-.5-1.53-.06-1.53.73m23.77 0V8.2c0 .71-.38 1.37-.99 1.72L17 15.7V13l9.47-7.75c.61-.5 1.53-.06 1.53.73M12.96 19.5H9.64c-.55 0-.82.66-.43 1.04l2.95 2.95c.31.31.83.2 1-.2l.9-2.15c.33-.77-.25-1.64-1.1-1.64m-6.94.46A4.5 4.5 0 0 0 3.5 24c0 2.47 1.95 4.46 4.41 4.5a4.47 4.47 0 0 0 4.12-2.51l.01-.02q.001-.007.005-.01q.004-.004.005-.01c.22-.47.12-1.04-.25-1.41L7.45 20.2c-.38-.38-.95-.48-1.43-.24m.62 7.05a1.64 1.64 0 1 1 0-3.28a1.64 1.64 0 0 1 0 3.28m12.44-7.51h3.32c.55 0 .82.66.43 1.04l-2.95 2.95c-.31.31-.83.2-1-.2l-.9-2.15c-.33-.77.25-1.64 1.1-1.64m6.94.46c1.49.73 2.52 2.27 2.52 4.04c0 2.47-1.95 4.46-4.41 4.5a4.47 4.47 0 0 1-4.12-2.51l-.01-.01q-.001-.007-.005-.01q-.005-.003-.005-.01c-.22-.47-.12-1.04.25-1.41l4.35-4.35c.38-.38.95-.48 1.43-.24m-.62 6.92a1.64 1.64 0 1 0 0-3.28a1.64 1.64 0 0 0 0 3.28\"/><path fill=\"#212121\" d=\"M13.305 2.193a.5.5 0 0 0-.79.614a11.87 11.87 0 0 1 2.495 7.303a.5.5 0 0 0 .99.1a.5.5 0 0 0 .99-.1c0-2.755.93-5.288 2.495-7.303a.5.5 0 0 0-.79-.614A12.86 12.86 0 0 0 16 9.596a12.86 12.86 0 0 0-2.695-7.403\"/><path fill=\"#321b41\" d=\"M16.917 10.778a2 2 0 1 0-1.84-.003a1.45 1.45 0 0 0-.587 1.165v10.61c0 .8.65 1.45 1.45 1.45h.11c.8 0 1.45-.65 1.45-1.45V11.94c0-.475-.23-.897-.583-1.162\"/></g>"]};
+const D=__DATA__, L=D.lines, TOTAL=L[L.length-1][1]+1.2;
+const caption=t=>KIT.caption(t,D.caps), chrome=t=>KIT.chrome(t,TOTAL), headline=KIT.headline, tag=KIT.tag, stamp=KIT.stamp;
+const INK='#1d1a2e', YEL='#ffd23f', RED='#ff4d4d', BLU='#4aa3ff', PINK='#ff5ec4', GRN='#3fbf4f', DGRN='#2a9a3d';
+const $=id=>document.getElementById(id), cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=x=>{x=cl(x);return x*x*(3-2*x)}, back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const rnd=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s);};
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.15) return i; return 0;}
+function icon(n,x,y,sz,rot=0,a=1){const I=ICONS[n];if(!I||a<=0) return '';
+ return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${a})"><svg x="${-sz/2}" y="${-sz/2}" width="${sz}" height="${sz}" viewBox="${I[0]}">${I[1]}</svg></g>`;}
+function lawn(t,tone=0){let g=`<rect width="1080" height="1920" fill="#8fd8ff"/><circle cx="880" cy="300" r="90" fill="#ffe46b" stroke="${INK}" stroke-width="8"/>`;
+ g+=`<g transform="translate(${(t*18)%1500-300} 380)"><ellipse rx="130" ry="46" fill="#fff" stroke="${INK}" stroke-width="7"/><ellipse cx="70" cy="-26" rx="80" ry="40" fill="#fff" stroke="${INK}" stroke-width="7"/></g>`;
+ g+=`<path d="M0 1120 Q300 1020 560 1110 T1080 1070 V1920 H0Z" fill="#6fd46b" stroke="${INK}" stroke-width="8"/>`;
+ for(let y=1300,j=0;y<1920;y+=110,j++)g+=`<rect y="${y}" width="1080" height="55" fill="#5fc85d" opacity=".7"/>`;
+ if(tone) g+=`<rect width="1080" height="1920" fill="#0b0920" opacity="${tone}"/>`;return g;}
+function tuft(x,y,s,t,mood,seed=1,rot=0){let g=`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">`;
+ const sw=Math.sin(t*(mood==='scream'?30:3)+seed)*(mood==='scream'?5:3);
+ for(let j=-3;j<=3;j++){const bx=j*34,h=230-Math.abs(j)*28+rnd(seed+j)*30;g+=`<path d="M${bx-22} 0 Q${bx+sw*2} ${-h*.5} ${bx+j*8+sw*3} ${-h} Q${bx+22+sw} ${-h*.5} ${bx+22} 0Z" fill="${j%2?GRN:DGRN}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`;}
+ g+=`<ellipse cx="0" cy="-95" rx="84" ry="78" fill="#7be07a" stroke="${INK}" stroke-width="7"/>`;
+ const ey=mood==='scream'?-118:-112;
+ g+=`<ellipse cx="-30" cy="${ey}" rx="17" ry="${mood==='scream'?24:19}" fill="#fff" stroke="${INK}" stroke-width="5"/><ellipse cx="30" cy="${ey}" rx="17" ry="${mood==='scream'?24:19}" fill="#fff" stroke="${INK}" stroke-width="5"/>`;
+ g+=`<circle cx="${-30+sw*.5}" cy="${ey+3}" r="7" fill="${INK}"/><circle cx="${30+sw*.5}" cy="${ey+3}" r="7" fill="${INK}"/>`;
+ if(mood==='scream'){const o=30+10*Math.abs(Math.sin(t*14+seed));g+=`<ellipse cx="0" cy="-58" rx="30" ry="${o}" fill="#7a1530" stroke="${INK}" stroke-width="6"/>`;}
+ else if(mood==='thirst'){g+=`<path d="M-34 -62 Q0 -40 34 -62" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M-6 -56 q8 56 20 0z" fill="#ff7a9a" stroke="${INK}" stroke-width="5" transform="translate(0 ${Math.sin(t*6)*4})"/>`;}
+ else {g+=`<path d="M-30 -66 Q0 -42 30 -66" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>`;}
+ return g+`</g>`;}
+function aaa(x,y,txt,k,rot=-6,sz=64){if(k<=0) return '';return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})"><text x="0" y="0" font-size="${sz}" class="a" text-anchor="middle" fill="#fff" stroke="${INK}" stroke-width="12" paint-order="stroke">${txt}</text></g>`;}
+function mower(x,y,t,go=1){const w=Math.sin(t*40)*go*2;return `<g transform="translate(${x} ${y+w})"><rect x="-90" y="-110" width="190" height="80" rx="20" fill="${RED}" stroke="${INK}" stroke-width="8"/><rect x="-40" y="-150" width="90" height="46" rx="12" fill="#ff8a8a" stroke="${INK}" stroke-width="7"/><circle cx="-55" cy="-20" r="36" fill="#444" stroke="${INK}" stroke-width="8"/><circle cx="62" cy="-20" r="36" fill="#444" stroke="${INK}" stroke-width="8"/><circle cx="-55" cy="-20" r="10" fill="#ccc"/><circle cx="62" cy="-20" r="10" fill="#ccc"/></g>`;}
+function rings(x,y,t,n=4,max=420,col='#fff',ph=0){let g='';for(let j=0;j<n;j++){const u=((t*.7+j/n+ph)%1);g+=`<circle cx="${x}" cy="${y}" r="${30+u*max}" fill="none" stroke="${col}" stroke-width="${10-u*7}" stroke-dasharray="26 18" opacity="${(1-u)*.9}" stroke-dashoffset="${-t*80}"/>`;}return g;}
+function pot(x,y,s=1){return `<path d="M${x-90*s} ${y-120*s} H${x+90*s} L${x+66*s} ${y} H${x-66*s}Z" fill="#e0733a" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/><rect x="${x-104*s}" y="${y-150*s}" width="${208*s}" height="${36*s}" rx="10" fill="#f08a50" stroke="${INK}" stroke-width="8"/>`;}
+function tplant(x,y,s,t,k=1,wilt=0){ // stem rooted at (x,y) pot top
+ let g=`<g transform="translate(${x} ${y}) scale(${s})">`;const bend=wilt*70;
+ g+=`<path d="M0 0 Q${bend*.3} -200 ${bend} -330" fill="none" stroke="${DGRN}" stroke-width="22" stroke-linecap="round"/><path d="M0 0 Q${bend*.3} -200 ${bend} -330" fill="none" stroke="${INK}" stroke-width="30" stroke-linecap="round" opacity=".0"/>`;
+ for(let j=0;j<5;j++){const ly=-60-j*58,side=j%2?1:-1,lx=side*(110+(j%3)*10)+bend*(j/5),dr=wilt*40;g+=`<path d="M${bend*(j/5)*.5} ${ly} Q${lx*.5} ${ly-50+dr} ${lx} ${ly+dr}Q${lx*.5} ${ly+30+dr} ${bend*(j/5)*.5} ${ly}Z" fill="${wilt?'#b8b24a':GRN}" stroke="${INK}" stroke-width="7"/>`;}
+ return g+`</g>`;}
+function clickmark(x,y,t,seed,sz=44){const a=((t*3+rnd(seed))%1);return aaa(x,y-a*40,'*pop*',cl(1-a*1.1)*1.0,(rnd(seed)-.5)*30,sz);}
+function draw(t){const i=seg(t),lt=t-L[i][0],du=L[i][1]-L[i][0];let B='',F='';const bob=Math.sin(t*2.2)*10;
+ if(i===0){B+=lawn(t);const z=1+.03*lt+(lt>2.4?.1*back((lt-2.4)/.25):0);
+  F+=`<g transform="translate(540 1400) scale(${z}) translate(-540 -1400)">`;
+  F+=tuft(740,1650,1.5,t,'scream',3)+tuft(170,1640,1.1,t,'scream',5,-4)+tuft(560,1660,.9,t,'scream',7,3);
+  F+=aaa(840,1230,'AAA!',back((lt-.1)/.25),-8,84)+aaa(190,1330,'EEK!',back((lt-.5)/.25),7,68)+aaa(580,1390,'AAAH!',back((lt-.9)/.25),-4,58);
+  F+=mower(560,1720,t)+CAST.gus(360,1700,{s:1.1,mood:lt<2.4?'shock':'nervous',arms:'hold',t,look:.8});
+  F+=`</g>`+CAST.q(880,1590,{s:.45,mood:'smug',arms:'point',t,talk:true});
+  F+=headline('PLANTS','SCREAM?',cl(1-(lt-2.7)/.5));}
+ else if(i===1){B+=lawn(t,.1);const rx=760,ry=1180;
+  F+=rings(rx,ry-200,t,5,520,'#fff')+pot(rx,1640)+tplant(rx,1500,1,t);
+  for(let j=0;j<3;j++)F+=icon('tomato',rx+(j-1)*60,1300-(j%2)*50,110,Math.sin(t*5+j)*10);
+  F+=CAST.gus(300,1680,{s:1.15,mood:lt<1.5?'blank':'shock',arms:'shrug',t,look:.9});
+  F+=aaa(300,1180,'...',back((lt-.4)/.3),-4,90);
+  F+=stamp(540,560,'TOO HIGH',back((lt-1.9)/.3),-6,RED,92);F+=tag(780,760,'REAL',BLU,'#fff',56,5,back((lt-.9)/.3));}
+ else if(i===2){B+=lawn(t,.15);const px=700;
+  F+=pot(px,1700,1.2)+tplant(px,1580,1.2,t);
+  for(let j=0;j<5;j++){const c=(t*2.2+j*.37)%1.8,u=cl(c/.8),py=1320-j*70+rnd(j)*20;if(c<.8)F+=icon('tomato',px+(j%2?-1:1)*(70+j*10)+(rnd(j)-.5)*40*u,py-Math.sin(u*Math.PI)*210,120,u*360*(j%2?-1:1));else F+=icon('tomato',px+(j%2?-1:1)*(70+j*10),py,120,0);}
+  for(let j=0;j<3;j++)F+=clickmark(px-170+j*150,820+j*40,t+j*.3,j+4,50);
+  // mic on a stick + screen
+  F+=`<path d="M250 1560 L450 1300" stroke="${INK}" stroke-width="14"/><circle cx="470" cy="1280" r="42" fill="#555" stroke="${INK}" stroke-width="8"/>`;
+  F+=`<rect x="70" y="520" width="440" height="230" rx="20" fill="#0f2a2a" stroke="${INK}" stroke-width="10"/>`;
+  let p='';for(let x=0;x<=400;x+=8){const sp=(Math.floor(t*6+x/40)%5===0)?60*rnd(x+Math.floor(t*6)):4;p+=(p?' L':'M')+(90+x)+' '+(635+(rnd(x*3+Math.floor(t*12))-.5)*sp);}
+  F+=`<path d="${p}" fill="none" stroke="#6cff8a" stroke-width="6"/>`;
+  F+=tag(300,470,'ULTRASONIC',YEL,INK,52,-3,back((lt-.9)/.3));
+  F+=CAST.fizz(240,1700,{s:1,mood:lt<2.5?'happy':'shock',arms:'point',t,talk:true});}
+ else if(i===3){B+=lawn(t,.15);const pk=lt>2.4,snip=ease((lt-2.3)/.3);
+  F+=pot(250,1700,.9)+tplant(250,1610,.9,t,1,.9);F+=icon('droplet',250,820,130,0,.4+.2*Math.sin(t*4));F+=`<path d="M190 770 L310 880 M310 770 L190 880" stroke="${RED}" stroke-width="18" stroke-linecap="round"/>`;
+  F+=pot(760,1700,.9)+tplant(760,1610,.9,t,1);F+=icon('scissors',770+Math.sin(t*14)*10*(pk?1:0),1180,170,pk?-30+Math.sin(t*14)*20:0,1);
+  for(let j=0;j<4;j++)F+=clickmark(200+j*40,780+j*30,t+j*.2,j+9,44);
+  F+=`<rect x="90" y="580" width="60" height="210" rx="14" fill="#fff" stroke="${INK}" stroke-width="7"/><rect x="96" y="${790-((lt<2.3?40+lt*20:140+snip*30))}" width="48" height="${(lt<2.3?40+lt*20:140+snip*30)}" rx="10" fill="${RED}"/>`;
+  F+=tag(250,520,'THIRSTY',YEL,INK,48,-3,back((lt-.2)/.3));F+=tag(780,520,'CUT STEM',PINK,'#fff',48,3,back((lt-1.9)/.3));
+  F+=CAST.gus(500,1700,{s:.95,mood:pk?'nervous':'blank',arms:'hold',t});}
+ else if(i===4){B+=`<rect width="1080" height="1920" fill="#1d2a5c"/>`;for(let j=0;j<40;j++)B+=`<circle cx="${rnd(j)*1080}" cy="${rnd(j+50)*1500}" r="${2+rnd(j+9)*5}" fill="#fff" opacity=".7"/>`;
+  const bx=lerp(1300,560,ease(lt/.6)),by=700+Math.sin(t*5)*20;
+  F+=rings(120,1100,t,4,520,'#7bf0ff')+icon('seedling',130,1180,200);
+  F+=icon('bat',bx,by,520,Math.sin(t*9)*8,1);F+=icon('butterfly',lerp(-200,300,ease(lt/.9)),by+420+Math.cos(t*6)*20,260,Math.sin(t*8)*12,1);
+  F+=tag(560,430,'BATS HEAR IT',YEL,INK,60,-3,back((lt-.9)/.3));
+  F+=CAST.gus(760,1700,{s:1.0,mood:'blank',arms:'shrug',t,look:-1});F+=CAST.blip(300,1560,{s:1.0,mood:'shock',t,hop:true});}
+ else if(i===5){B+=lawn(t,.3);
+  F+=`<text x="860" y="780" font-size="${360*back((lt-1.4)/.35)}" class="a" text-anchor="middle" fill="${YEL}" stroke="${INK}" stroke-width="14" paint-order="stroke">?</text>`;
+  F+=CAST.q(540,1700,{s:1.8,mood:lt<1.4?'wink':'eyeroll',arms:'point',t,talk:true});F+=tag(420,520,'ON PURPOSE?',RED,'#fff',64,-4,back((lt-.2)/.3));}
+ else if(i===6){B+=`<rect width="1080" height="1920" fill="#2a2450"/>`;
+  const x0=330,w=420;F+=`<rect x="${x0}" y="360" width="${w}" height="1000" rx="${w/2}" fill="#bff3ff" stroke="${INK}" stroke-width="12"/><rect x="${x0+40}" y="400" width="${w-80}" height="920" rx="${(w-80)/2}" fill="#6cc9ff" opacity=".6"/>`;
+  for(let j=0;j<5;j++){const c=((t*.5+j*.21)%1),by=1250-c*820,r=18+c*34,bx=x0+w/2+(rnd(j)-.5)*130;
+   if(c<.88)F+=`<circle cx="${bx}" cy="${by}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="6" opacity=".9"/>`;else F+=aaa(bx,by,'CLICK!',1,(rnd(j)-.5)*30,60);}
+  F+=icon('droplet',170,700,150,0)+icon('droplet',900,900,130,0);
+  F+=tag(540,300,'BUBBLES?',YEL,INK,60,-3,back((lt-.9)/.3));
+  F+=CAST.fizz(190,1720,{s:1,mood:'happy',arms:'point',t,talk:true});}
+ else if(i===7){B+=lawn(t,0);const z=1+.05*lt;
+  F+=`<g transform="translate(540 1500) scale(${z}) translate(-540 -1500)">`+tuft(540,1750,3.3,t,'thirst',2)+`</g>`;
+  for(let j=0;j<4;j++){const u=((t*.8+j*.27)%1);F+=icon('droplet',250+j*190,620+u*180,90,0,1-u);}
+  const wc=ease((lt-1.6)/.8);F+=`<g transform="translate(${1250-wc*470} ${760-wc*40}) rotate(${-25*wc})"><rect x="-70" y="-40" width="140" height="100" rx="14" fill="#9fd0ff" stroke="${INK}" stroke-width="8"/><path d="M-70 -10 L-150 -60" stroke="${INK}" stroke-width="14"/></g>`;
+  F+=stamp(540,720,'JUST THIRSTY',back((lt-3.1)/.3),-6,BLU,86);F+=CAST.gus(150,1700,{s:.8,mood:'happy',arms:'up',t});}
+ else {B+=lawn(t);F+=tuft(740,1650,1.5,t,'calm',3)+tuft(170,1640,1.1,t,'calm',5,-4)+tuft(560,1660,.9,t,'calm',7,3);
+  F+=mower(560,1720,t,0)+CAST.gus(360,1700,{s:1.1,mood:'nervous',arms:'hold',t,look:.8});
+  const H=CAST.hand('gus',360,1700,{s:1.1});const sw=Math.sin(t*3)*4;
+  F+=`<g transform="translate(${H[0]} ${H[1]-150+sw})"><rect x="-110" y="-60" width="220" height="90" rx="12" fill="#fff" stroke="${INK}" stroke-width="7"/><text x="0" y="10" font-size="52" text-anchor="middle" fill="${INK}">SORRY</text><path d="M0 30 V130" stroke="${INK}" stroke-width="10"/></g>`;
+  F+=CAST.q(880,1590,{s:.45,mood:lt>.8?'eyeroll':'smug',arms:'shrug',t});}
+ $('back').innerHTML=B;$('front').innerHTML=F+caption(t)+chrome(t);}
+function lerp(a,b,u){return a+(b-a)*u}
+window.draw=draw;draw(0);
+</script></body></html>

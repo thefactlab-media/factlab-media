@@ -1,0 +1,22 @@
+{
+ "file_name": "What If Plants Could Scream",
+ "voice": "am_puck",
+ "speed": 1.1,
+ "gap": 0.3,
+ "start": 0.6,
+ "gemini_voice": "Zubenelgenubi",
+ "gemini_style": "Read aloud like a dry, deadpan, sarcastic friend delivering surprising science at a natural conversational pace, with a tiny pause after But wait and a short deadpan pause before the last line, never shouting.",
+ "music": {"mood": "curious", "hit_line": 7, "calm_from": 8, "seed": 1216},
+ "music_gain": 0.32,
+ "lines": [
+  {"say": "What if plants could scream? Gus is about to find out.", "cap": "Plants could [scream?]", "sfx": [["sfx/squeak.wav", 0.1, 0.4], ["sfx/ooh.wav", 2.4, 0.3]]},
+  {"say": "Sadly, they already do. You just can't hear it.", "cap": "[Already] screaming", "sfx": [["sfx/boing.wav", 0.1, 0.35], ["sfx/pop.wav", 2.2, 0.35]]},
+  {"say": "Scientists recorded tomato plants popping like tiny popcorn. Way too high for human ears.", "cap": "Tomato [popcorn]", "sfx": [["sfx/pop.wav", 1.6, 0.4], ["sfx/squeak.wav", 2.4, 0.3]]},
+  {"say": "Thirsty plants pop the most. So do plants with a cut stem.", "cap": "Thirsty = [loudest]", "sfx": [["sfx/pop.wav", 0.4, 0.4], ["sfx/squeak.wav", 2.6, 0.35]]},
+  {"say": "A bat or a moth can probably hear every squeal.", "cap": "Bats [hear it]", "sfx": [["sfx/whoosh.wav", 0.0, 0.4], ["sfx/ratsq.wav", 0.7, 0.35]]},
+  {"say": "But wait. Nobody knows if it's on purpose.", "cap": "But wait... [on purpose?]", "sfx": [["sfx/dun.wav", 0.1, 0.35]]},
+  {"say": "Scientists think it may just be bubbles popping inside their water pipes.", "cap": "Bubbles [popping]", "sfx": [["sfx/pop.wav", 1.5, 0.4], ["sfx/pop.wav", 2.4, 0.35]]},
+  {"say": "So no, the grass isn't screaming at you. It's just very, very thirsty.", "cap": "Just [thirsty]", "sfx": [["sfx/stretch.wav", 2.8, 0.35]]},
+  {"say": "Gus apologized to the lawn anyway.", "cap": "Gus says [sorry]", "sfx": [["sfx/laugh.wav", 1.6, 0.3]]}
+ ]
+}
