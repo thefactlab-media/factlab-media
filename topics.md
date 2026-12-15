@@ -15,7 +15,7 @@ Every fact is checked against reliable sources before a video is made; a topic t
 - [x] 2026-12-11 Apollo 12 lightning strike (1969) - "try SCE to AUX"
 - [x] 2026-12-13 Indiana Bell building (1930) - rotated 90 degrees while people kept working inside
 - [x] 2026-12-14 Gimli Glider (1983) - pounds vs kilograms, a 767 glides onto a drag strip
-- [ ] Citicorp Center (1978) - a student's question and secret night-time welding
+- [x] 2026-12-16 Citicorp Center (1978) - a student's question and secret night-time welding
 - [ ] Raising Chicago (1850s-60s) - jacking up whole buildings to fit sewers underneath
 - [ ] Lake Peigneur (1980) - a drill pierced a salt mine and a lake drained into it
 - [ ] de Havilland Comet (1954) - why airplane windows are round

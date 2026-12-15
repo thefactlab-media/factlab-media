@@ -1,0 +1,6 @@
+Map data: (c) OpenStreetMap contributors (ODbL), downloaded from api.openstreetmap.org; shown as a painted ground plus extruded buildings; the orange tower is a stylised model.
+Photo (line 2, about 2.8 s): "Citigroup Center 2015" by Choinowski, CC BY-SA 4.0, via Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Citigroup_Center_2015.jpg
+Fonts: Poppins Bold and Anton (SIL Open Font License) from github.com/google/fonts.
+Music: composed with tools/music/compose.py, GeneralUser GS SoundFont. Voice: Google Gemini TTS (Rasalgethi), sped up 1.12x.
+Facts: Wikipedia, "Citicorp Center engineering crisis"; NIST, "Blown Away: Revisiting a Famous Engineering Case"; PBS NOVA / Building Big, Citicorp Center; Joseph Morgenstern, "The Fifty-Nine-Story Crisis", The New Yorker, 1995.
+Note: NIST's later reassessment found the corner-wind loads were less severe than LeMessurier's 1978 estimate; the video states his calculations.

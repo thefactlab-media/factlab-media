@@ -1,0 +1,101 @@
+{
+ "file_name": "citicorp-center-bolts",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.28,
+ "start": 0.15,
+ "gemini_voice": "Rasalgethi",
+ "gemini_style": "Speak as a calm, steady documentary narrator, curious and a little uneasy, building tension through the build-up, slowing down and lowering the voice for the reveal about the bolts, then easing into a relieved, matter-of-fact tone for the ending.",
+ "music": {
+  "mood": "tense",
+  "hit_line": 7,
+  "calm_from": 9,
+  "seed": 1994
+ },
+ "lines": [
+  {
+   "say": "Fifty-nine floors, standing on four legs. Then one phone call from a student.",
+   "cap": "[59 floors] on four legs then one [phone call]",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "New York City, 1977. Citicorp Center, in Midtown Manhattan.",
+   "cap": "[New York City, 1977] [Citicorp Center] Midtown Manhattan",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     0.0,
+     0.7
+    ],
+    [
+     "sfx/whoosh.wav",
+     0.1,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "It rises about nine hundred feet, on four legs placed mid-side, because a church owned one corner.",
+   "cap": "It rises about [900 feet] on [four legs] placed mid-side"
+  },
+  {
+   "say": "Wind loads run down steel braces shaped like upside-down V's. Engineer William LeMessurier specified welded joints.",
+   "cap": "Wind loads run down [steel braces] the engineer specified [welded joints]"
+  },
+  {
+   "say": "Then the steel company suggested bolts instead. They were cheaper, and his office agreed.",
+   "cap": "Then the steel company suggested [bolts] cheaper and his office [agreed]"
+  },
+  {
+   "say": "The tower opened. Months later, a student called with a question about winds hitting the corners.",
+   "cap": "The tower opened months later a [student] asked about [corner winds]"
+  },
+  {
+   "say": "So what does a corner wind do to a bolt?",
+   "cap": "So what does a [corner wind] do to a [bolt]",
+   "sfx": [
+    [
+     "sfx/warn.wav",
+     0.0,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "LeMessurier ran the numbers. In a corner wind, the load on the bolted joints jumped by a hundred and sixty percent.",
+   "cap": "The load on the bolted joints jumped [160%]",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     0.0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "say": "Welded joints could take it. Bolted ones might not. A seventy mile an hour wind could topple it. With the roof damper off, that came about once every sixteen years.",
+   "cap": "Welded joints could take it [bolted ones might not] a [70 mph] wind once every [16 years]"
+  },
+  {
+   "say": "He told the owners. That August, crews began welding steel plates over the joints, at night, while people worked upstairs.",
+   "cap": "That August crews began [welding steel plates] at night while people worked [upstairs]"
+  },
+  {
+   "say": "Halfway through, Hurricane Ella headed for New York. Generators and evacuation plans were ready. The storm turned out to sea.",
+   "cap": "Hurricane [Ella] headed for New York the storm turned [out to sea]"
+  },
+  {
+   "say": "The repairs finished in October 1978. The public did not hear about it until 1995.",
+   "cap": "Repairs finished [October 1978] the public heard in [1995]"
+  },
+  {
+   "say": "Small detail. Big failure.",
+   "cap": "Small detail. Big failure."
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('fonts/Anton-Regular.ttf');}
+@font-face{font-family:Mono;src:url('file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf');}
+*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#F8F0B0;position:relative}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none;object-fit:cover}
+#film{position:absolute;display:none;overflow:hidden}#filmimg{width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+svg{position:absolute;left:0;top:0}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}.m{font-family:Mono,monospace;font-weight:700}
+</style></head><body>
+<img id="bg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<div id="film"><img id="filmimg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .08 0"/></filter>
+ <radialGradient id="vign" cx=".5" cy=".5" r=".8"><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#4A3A10" stop-opacity=".28"/></radialGradient>
+</defs>
+<g id="base"><rect width="1080" height="1920" fill="#F8F0B0"/><g id="bars"></g><g id="frame"></g><rect width="1080" height="1920" filter="url(#grain)"/><rect width="1080" height="1920" fill="url(#vign)"/></g>
+<g id="world"></g><g id="top"></g>
+<g id="cap"><text id="capt" x="540" y="1275" text-anchor="middle" font-size="80" fill="#1F2A44" stroke="#FBF6CF" stroke-width="16" paint-order="stroke" letter-spacing="1"></text></g>
+<g id="ui"></g>
+</svg>
+<script>
+const D=__DATA__;
+const _pre=new Image();_pre.src='assets/citi.jpg';
+const PIN=/*PIN*/{"1": [0.4832, -0.1495], "2": [0.4832, -0.1497], "3": [0.4832, -0.1504], "4": [0.4832, -0.1515], "5": [0.4833, -0.1531], "6": [0.4834, -0.1551], "7": [0.4834, -0.1575], "8": [0.4835, -0.1604], "9": [0.4836, -0.1637], "10": [0.4837, -0.1674], "11": [0.4839, -0.1716], "12": [0.484, -0.1762], "13": [0.4841, -0.1813], "14": [0.4843, -0.1868], "15": [0.4845, -0.1929], "16": [0.4846, -0.1994], "17": [0.4848, -0.2064], "18": [0.485, -0.2139], "19": [0.4853, -0.2219], "20": [0.4855, -0.2305], "21": [0.4857, -0.2397], "22": [0.486, -0.2494], "23": [0.4862, -0.2598], "24": [0.4865, -0.2708], "25": [0.4868, -0.2824], "26": [0.4871, -0.2948], "27": [0.4874, -0.3079], "28": [0.4877, -0.3217], "29": [0.488, -0.3364], "30": [0.4883, -0.3519], "31": [0.4887, -0.3683], "32": [0.489, -0.3856], "33": [0.4894, -0.404], "34": [0.4898, -0.4234], "35": [0.4901, -0.4439], "36": [0.4905, -0.4655], "37": [0.4909, -0.4885], "38": [0.4913, -0.5128], "39": [0.4918, -0.5384], "40": [0.4922, -0.5656], "41": [0.4926, -0.5944], "42": [0.4931, -0.625], "43": [0.4935, -0.6573], "44": [0.494, -0.6916], "45": [0.4945, -0.728], "46": [0.4949, -0.7666], "47": [0.4954, -0.8075], "48": [0.4959, -0.851], "49": [0.4964, -0.8972], "50": [0.4968, -0.9462], "51": [0.4973, -0.9983], "52": [0.4978, -1.0537], "53": [0.4983, -1.1125], "54": [0.4987, -1.1749], "55": [0.4992, -1.2412], "56": [0.4996, -1.3115], "57": [0.5, -1.386], "58": [0.5004, -1.4648], "59": [0.5008, -1.5482], "60": [0.5012, -1.6361], "61": [0.5015, -1.6543], "62": [0.5016, -1.5428], "63": [0.5017, -1.3416], "64": [0.5017, -1.0973], "65": [0.5016, -0.8466], "66": [0.5014, -0.6119], "67": [0.5013, -0.4042], "68": [0.5011, -0.2268], "69": [0.501, -0.0797], "70": [0.5009, 0.0389], "71": [0.5007, 0.1306], "72": [0.5006, 0.1965], "73": [0.5005, 0.2361], "74": [0.5004, 0.2472], "75": [0.5003, 0.2401], "76": [0.5002, 0.229], "77": [0.5001, 0.2156], "78": [0.5001, 0.2019], "79": [0.5, 0.19], "80": [0.5, 0.1825], "81": [0.5, 0.181], "82": [0.4998, 0.1844], "83": [0.4997, 0.1904], "84": [0.4994, 0.1969], "85": [0.4991, 0.2015], "86": [0.4987, 0.2019], "87": [0.4983, 0.1995], "88": [0.4978, 0.1975], "89": [0.4973, 0.1956], "90": [0.4967, 0.1941], "91": [0.4961, 0.1929], "92": [0.4954, 0.1919], "93": [0.4948, 0.1913], "94": [0.4941, 0.1908], "95": [0.4934, 0.1907], "96": [0.4927, 0.1908], "97": [0.4919, 0.1911], "98": [0.4912, 0.1916], "99": [0.4905, 0.1924], "100": [0.4898, 0.1932], "101": [0.4891, 0.1943], "102": [0.4884, 0.1954], "103": [0.4877, 0.1967], "104": [0.4871, 0.198], "105": [0.4865, 0.1993], "106": [0.4859, 0.2007], "107": [0.4853, 0.2021], "108": [0.4848, 0.2035], "109": [0.4843, 0.2049], "110": [0.4838, 0.2062], "111": [0.4834, 0.2074], "112": [0.483, 0.2086], "113": [0.4827, 0.2096], "114": [0.4824, 0.2106], "115": [0.4821, 0.2114], "116": [0.4819, 0.2121], "117": [0.4817, 0.2126], "118": [0.4815, 0.213], "119": [0.4815, 0.2133], "120": [0.4814, 0.2134]}/*END*/;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eob=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// look: 1970s engineer's yellow legal pad, navy felt-tip, red margin
+const INK='#1F2A44',PAPER='#FBF6CF',BAR='#9DB7D5',OR='#FF6A1A',RD='#C8322B',BLU='#2457A6',GRN='#3E9B5A',YEL='#F2C14E',GRY='#7C8798',CARD='#FFFDF0',SKY='#CFE3F0';
+const L=D.lines, TOTAL=L[L.length-1][1]+1.6;
+const T_=(x,y,txt,sz,col=INK,anc='middle',cls='',extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" ${extra}>${txt}</text>`;
+const TS=(x,y,txt,sz,col=INK,anc='middle',cls='',sw=12,extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" stroke="${PAPER}" stroke-width="${sw}" paint-order="stroke" stroke-linejoin="round" ${extra}>${txt}</text>`;
+function fit(txt,sz,maxw,ratio){return Math.min(sz,maxw/(txt.length*ratio));}
+const BOX={y:YEL,g:'#8FD19E',r:'#F08A7C'};
+function headline(k1,k2,a=1,kind='y',y=228){ if(a<=0) return '';
+ const s1=fit(k1,54,940,.64), s2=fit(k2,70,880,.66), w=Math.min(960,k2.length*s2*.66+70), dy=(1-eo(a))*30;
+ return `<g opacity="${eo(a)}" transform="translate(0 ${dy})">`+TS(540,y,k1,s1,INK,'middle','',12,'letter-spacing="3"')
+  +`<rect x="${540-w/2}" y="${y+22}" width="${w}" height="${s2+34}" rx="10" fill="${BOX[kind]}" stroke="${INK}" stroke-width="6"/>`+T_(540,y+22+s2+4,k2,s2,INK,'middle','','letter-spacing="1"')+'</g>';}
+function tag(cx,cy,txt,a=1,sz=30,col=CARD,tcol=INK,rot=0){ if(a<=0) return '';
+ const w=Math.min(1000,txt.length*sz*.68+50),h=sz*1.75;
+ return `<g opacity="${eo(a)}" transform="translate(${cx} ${cy}) rotate(${rot}) scale(${.85+.15*eob(a)}) translate(${-cx} ${-cy})">
+ <rect x="${cx-w/2+5}" y="${cy-h/2+6}" width="${w}" height="${h}" rx="4" fill="#000" opacity=".25"/>
+ <rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="4" fill="${col}" stroke="${INK}" stroke-width="4"/>`+T_(cx,cy+sz*.35,txt,sz,tcol,'middle','m')+'</g>';}
+function mark(){ return `<g transform="translate(905 1852)"><rect x="-130" y="-30" width="260" height="60" rx="4" fill="${INK}" transform="rotate(-2)"/>`
+ +`<rect x="-122" y="-22" width="244" height="44" rx="2" fill="none" stroke="${PAPER}" stroke-width="2" stroke-dasharray="6 4" transform="rotate(-2)"/>`+T_(0,9,'FORGELORE',26,PAPER,'middle','m','letter-spacing="4" transform="rotate(-2)"')+'</g>';}
+function progress(t){const p=cl(t/TOTAL);return `<rect x="0" y="0" width="1080" height="10" fill="#000" fill-opacity=".18"/><rect x="0" y="0" width="${1080*p}" height="10" fill="${OR}"/>`;}
+const pad=n=>String(n).padStart(4,'0');
+let curBg=null,curFilm=null;
+function setBg(src,zoom=1,pos='50% 50%'){const im=$('bg');if(!src){im.style.display='none';return null;}im.style.display='block';im.style.objectPosition=pos;im.style.transform=`scale(${zoom})`;if(src===curBg) return null;curBg=src;im.src=src;return im.decode().catch(()=>{});}
+function setFilm(src,zoom,box){const f=$('film'),im=$('filmimg');if(!src){f.style.display='none';return null;}f.style.display='block';
+ const [x,y,w,h]=box;f.style.left=x+'px';f.style.top=y+'px';f.style.width=w+'px';f.style.height=h+'px';im.style.transform=`scale(${zoom})`;if(src===curFilm) return null;curFilm=src;im.src=src;return im.decode().catch(()=>{});}
+function flash(lt,d=.12){return lt<d?`<rect width="1080" height="1920" fill="#fff" opacity="${1-lt/d}"/>`:'';}
+function rnd(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+// ---- legal pad: blue rules, double red margin
+(function(){let b='';for(let y=150;y<1920;y+=64)b+=`<rect x="0" y="${y}" width="1080" height="3" fill="${BAR}"/>`;$('bars').innerHTML=b;
+ $('frame').innerHTML=`<rect x="96" y="0" width="4" height="1920" fill="#D9534F" opacity=".75"/><rect x="108" y="0" width="4" height="1920" fill="#D9534F" opacity=".75"/><rect x="0" y="0" width="1080" height="110" fill="#EDE28C" opacity=".6"/><line x1="0" y1="110" x2="1080" y2="110" stroke="#B9AC55" stroke-width="3"/>`;})();
+// ---- drawing helpers
+// tower elevation: x centre, y of ground, width, height. o.sway shifts the top; o.chev draws braces; o.col fills
+function tower(cx,gy,w,h,o={}){const sw=o.sway||0,leg=h*.1,top=gy-h,x0=cx-w/2;let g='';
+ g+=`<g stroke="${INK}" stroke-width="6" stroke-linejoin="round">`;
+ for(const lx of [x0+2,cx-12,x0+w-26]) g+=`<rect x="${lx}" y="${gy-leg}" width="24" height="${leg}" fill="${o.legcol||'#C9CDD6'}"/>`;
+ g+=`<path d="M${x0} ${gy-leg} L${x0+sw} ${top} L${x0+w+sw} ${top} L${x0+w} ${gy-leg}Z" fill="${o.col||'#E8EBF2'}"/>`;
+ g+=`<path d="M${x0+sw} ${top} L${x0+w+sw} ${top} L${x0+w+sw} ${top+h*.05} L${x0+sw} ${top+h*.14}Z" fill="${o.roof||'#C9CDD6'}"/>`;
+ g+='</g>';
+ if(o.chev){const n=8,th=(h*.9-leg)/n;g+=`<g stroke="${o.chevcol||BLU}" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="${o.chevA==null?1:o.chevA}">`;
+  for(let k=0;k<n;k++){const y1=gy-leg-k*th,y0=y1-th,f=(gy-leg-y1)/(h-leg),xs=sw*(1-(y1-top)/(h-leg));g+=`<path d="M${x0+8+xs*.0} ${y1-4} L${cx+xs*(f*.0+0)} ${y0+4} L${x0+w-8} ${y1-4}" />`;}
+  g+='</g>';}
+ return g;}
+function phone(cx,cy,s=1,ring=0){let g=`<g transform="translate(${cx} ${cy}) scale(${s})">`;
+ if(ring>0){for(let k=1;k<=3;k++)g+=`<path d="M${60+k*34} ${-30-k*10} q${14+k*3} ${30+k*10} 0 ${60+k*20}" fill="none" stroke="${OR}" stroke-width="9" stroke-linecap="round" opacity="${Math.max(0,.9-k*.22)*ring}"/><path d="M${-60-k*34} ${-30-k*10} q${-14-k*3} ${30+k*10} 0 ${60+k*20}" fill="none" stroke="${OR}" stroke-width="9" stroke-linecap="round" opacity="${Math.max(0,.9-k*.22)*ring}"/>`;}
+ g+=`<g stroke="${INK}" stroke-width="7" stroke-linejoin="round"><rect x="-90" y="10" width="180" height="70" rx="18" fill="#3A4A6B"/><path d="M-100 -30 Q-110 -60 -60 -62 L60 -62 Q110 -60 100 -30 L70 -26 Q60 -40 40 -40 H-40 Q-60 -40 -70 -26Z" fill="${RD}"/><circle cx="0" cy="45" r="22" fill="${PAPER}"/></g></g>`;return g;}
+function bolt(cx,cy,s=1,col='#9AA3B2',rot=0){return `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${s})" stroke="${INK}" stroke-width="6" stroke-linejoin="round"><polygon points="-34,-60 34,-60 58,0 34,60 -34,60 -58,0" fill="${col}"/><circle cx="0" cy="0" r="22" fill="#C9CDD6"/><path d="M-12 -4 H12" /></g>`;}
+function plan(cx,cy,s=1,o={}){ // plan view of the footprint: square with 4 mid-side legs and the church notch
+ let g=`<g transform="translate(${cx} ${cy}) rotate(${o.rot||0}) scale(${s})" stroke="${INK}" stroke-width="6" stroke-linejoin="round"><rect x="-130" y="-130" width="260" height="260" fill="#E8EBF2"/>`;
+ if(o.church) g+=`<rect x="-300" y="-300" width="190" height="190" fill="#EBC9A0" stroke-dasharray="14 8"/><rect x="-130" y="-130" width="0" height="0"/>`;
+ for(const [x,y] of [[0,-130],[130,0],[0,130],[-130,0]]) g+=`<rect x="${x-22}" y="${y-22}" width="44" height="44" fill="${OR}"/>`;
+ return g+'</g>';}
+function arrow(x1,y1,x2,y2,col=RD,w=12){const a=Math.atan2(y2-y1,x2-x1),h=34;return `<g stroke="${col}" stroke-width="${w}" stroke-linecap="round" fill="${col}"><line x1="${x1}" y1="${y1}" x2="${x2-Math.cos(a)*h*.6}" y2="${y2-Math.sin(a)*h*.6}"/><polygon stroke="none" points="${x2},${y2} ${x2-Math.cos(a-.45)*h},${y2-Math.sin(a-.45)*h} ${x2-Math.cos(a+.45)*h},${y2-Math.sin(a+.45)*h}"/></g>`;}
+function bar(x,y,w,h,frac,col,lab,sub,qm){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${CARD}" stroke="${INK}" stroke-width="5"/><rect x="${x+5}" y="${y+5}" width="${Math.max(0,(w-10)*frac)}" height="${h-10}" rx="3" fill="${col}"/>`
+ +T_(x,y-14,lab,30,INK,'start','m')+(sub?T_(x+w,y-14,sub,30,INK,'end','m'):'')+(qm?T_(x+w*.92,y+h*.68,'?',h*.7,OR,'middle','a'):'');}
+function stamp(cx,cy,txt,col,sc,rot=-8,sz=64){if(sc<=0)return '';const w=txt.length*sz*.62+50;return `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${sc})"><rect x="${-w/2}" y="${-sz*.8}" width="${w}" height="${sz*1.6}" rx="8" fill="none" stroke="${col}" stroke-width="9"/>`+T_(0,sz*.3,txt,sz,col,'middle','m','letter-spacing="4"')+'</g>';}
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.2) return i; return 0;}
+function draw(t){
+ const i=seg(t), lt=Math.max(0,t-L[i][0]), dur=L[i][1]-L[i][0], p=cl(lt/dur);
+ let w='', top='', bg=null, film=null, tint=0, photo=false, mapmode=false, shake=0;
+ if(i===0){ // HOOK: tower swaying more, wind readout climbing, phone ringing
+  const k=cl(t/(dur+.2)), mph=Math.round(lerp(0,70,k)), sway=Math.sin(t*9)*lerp(2,16,k*k);
+  for(let c=0;c<6;c++){const x=((c*260-t*520)%1500+1500)%1500-220;w+=`<line x1="${x}" y1="${600+c*70}" x2="${x+190}" y2="${600+c*70}" stroke="${GRY}" stroke-width="8" stroke-linecap="round" opacity=".7"/>`;}
+  w+=tower(540,1150,340,620,{sway,chev:1});
+  w+=`<g transform="translate(200 520)"><rect x="-140" y="-48" width="280" height="96" rx="8" fill="${INK}"/>`+T_(0,-12,'WIND',24,'#F2C14E','middle','m')+T_(0,34,mph+' MPH',40,'#FFF6C8','middle','m')+'</g>';
+  w+=phone(850,960,.8,.6+.4*Math.sin(t*14));
+  top+=TS(540,215,'59 FLOORS. FOUR LEGS.',fit('59 FLOORS. FOUR LEGS.',70,980,.66),INK,'middle','',12,'letter-spacing="1"')+TS(540,360,'ONE PHONE CALL',fit('ONE PHONE CALL',140,980,.5),OR,'middle','a',16,'letter-spacing="3"');
+ }
+ if(i===1){ // 3D OpenStreetMap swoop
+  mapmode=true;
+  const sp=Math.max(1,120/(0.78*dur*24)); const f=cl(Math.floor(lt*24*sp)+1,1,120); bg=setBg(`shots/mapshot/f${pad(f)}.png`);
+  const pp=PIN[String(f)];
+  if(pp&&f>=78){const px=pp[0]*1080,py=pp[1]*1920,a=cl((f-78)/10);
+   w+=`<g opacity="${a}"><line x1="${px}" y1="${py-14}" x2="${px}" y2="${py-80}" stroke="${INK}" stroke-width="3"/></g>`+tag(px,py-112,'CITICORP CENTER',a,30);}
+  top+=headline('NEW YORK CITY, 1977','CITICORP CENTER',eo(lt/.4),'y');
+  w+=TS(70,1336,'© OpenStreetMap contributors',26,INK,'start','',7);
+  w+=flash(lt); shake=lt<.4?(1-lt/.4)*14:0;
+ }
+ if(i===2){ // what it was: plan with the church notch, then the real photo
+  const PF=Math.min(2.8,dur*.35), s0=dur-PF;
+  if(lt<s0){
+   const a=eob((lt-.2)/.4), b=eob((lt-1.6)/.4);
+   w+=`<g opacity="${cl(a)}">`+plan(540,860,1.15,{church:1})+'</g>';
+   w+=tag(250,470,'CHURCH ON THE CORNER',cl((lt-1.2)/.3),26,'#F6D8B0')+tag(790,1110,'4 STILTS, MID-SIDE',cl(b),28,CARD);
+   top+=headline('WHAT IT WAS','ABOUT 900 FT TALL',eo(lt/.4),'y');
+  } else {
+   const q=lt-s0; photo=true; film=['assets/citi.jpg',1+.06*(q/PF),[130,330,820,860]];
+   w+=`<rect x="112" y="312" width="856" height="896" fill="none" stroke="${INK}" stroke-width="12"/>`+tag(330,1150,'PHOTO: CHOINOWSKI, CC BY-SA',cl((q-.2)/.3),22,CARD,INK,-2);
+   top+=headline('CITICORP CENTER','59 STORIES, 4 STILTS',eo(q/.35),'y');
+  }
+ }
+ if(i===3){ // braces + welded joints
+  w+=tower(400,1180,420,780,{chev:1});
+  const a=eob((lt-.8)/.4);
+  w+=tag(800,640,'INVERTED-V BRACES',cl((lt-.4)/.3),26,CARD)+`<g opacity="${cl(a)}" transform="translate(400 700) scale(${a})"><circle r="46" fill="none" stroke="${OR}" stroke-width="8"/></g>`;
+  w+=tag(810,900,'LEMESSURIER: WELDED',cl((lt-2)/.3),28,'#CDEBD3');
+  top+=headline('THE DESIGN','BRACES, WELDED JOINTS',eo(lt/.4),'y');
+ }
+ if(i===4){ // swap to bolts
+  const sw=eob((lt-1.5)/.4);
+  w+=`<g transform="translate(300 760)"><rect x="-200" y="-190" width="400" height="380" rx="10" fill="${CARD}" stroke="${INK}" stroke-width="6" transform="rotate(-2)"/>`+T_(0,-120,'WELDED',48,INK,'middle','m')+`<path d="M-120 20 q30 -50 60 0 t60 0 t60 0 t60 0" fill="none" stroke="${OR}" stroke-width="14" stroke-linecap="round" />`+`<line x1="-170" y1="-170" x2="170" y2="150" stroke="${RD}" stroke-width="14" stroke-linecap="round" opacity="${cl(sw)}"/></g>`;
+  w+=`<g transform="translate(790 ${760+(1-eo((lt-1.1)/.4))*40})" opacity="${cl((lt-1.1)/.3)}"><rect x="-200" y="-190" width="400" height="380" rx="10" fill="${CARD}" stroke="${INK}" stroke-width="6" transform="rotate(2)"/>`+T_(0,-120,'BOLTED',48,INK,'middle','m')+bolt(-80,30,.9)+bolt(80,30,.9,'#9AA3B2',15)+'</g>';
+  w+=`<g transform="translate(540 1010)">`+tag(0,0,'SUGGESTED BY THE STEEL COMPANY',cl((lt-.4)/.3),26,CARD)+tag(0,80,'CHEAPER',cl((lt-2.3)/.3),32,'#CDEBD3')+'</g>';
+  top+=headline('THE CHANGE','BOLTS INSTEAD OF WELDS',eo(lt/.4),'y');
+ }
+ if(i===5){ // a year later, phone call, corner winds
+  const k=eo(cl(lt/2));
+  w+=phone(300,720,1,Math.sin(lt*14)>0?1:.3);
+  w+=`<g transform="translate(700 560) scale(${eob((lt-.7)/.4)})"><rect x="-210" y="-100" width="420" height="200" rx="16" fill="${CARD}" stroke="${INK}" stroke-width="6"/>`+T_(0,-30,'WHAT ABOUT',34,INK,'middle','m')+T_(0,20,'WINDS FROM',34,INK,'middle','m')+T_(0,66,'THE CORNER?',42,OR,'middle','m')+'</g>';
+  w+=plan(540,1010,.9,{});
+  w+=arrow(110,1010,350,1010,GRY,10)+arrow(1000,740,740,900,RD,14);
+  w+=tag(230,920,'FROM THE SIDE',cl((lt-1.4)/.3),24,CARD)+tag(830,1150,'FROM THE CORNER',cl((lt-2.4)/.3),24,'#F6B8AC');
+  top+=headline('JUNE 1978','A STUDENT CALLS',eo(lt/.4),'y');
+ }
+ if(i===6){ // re-hook: lone bolt under a diagonal push
+  tint=.10*Math.sin(Math.min(1,lt/.5)*Math.PI/2);
+  const s=Math.sin(lt*22)*(3+lt*3);
+  w+=bolt(540+s,840,2.2,'#9AA3B2',s)+arrow(980,420,700,700,RD,18)+arrow(980,520,700,780,RD,18);
+  w+=`<g transform="translate(540 1130) scale(${eob((lt-.5)/.4)})">`+T_(0,0,'?',260,OR,'middle','a')+'</g>';
+  top+=headline('BUT HERE\'S THE QUESTION','CORNER WIND VS ONE BOLT',eo(lt/.35),'r');
+ }
+ if(i===7){ // reveal: bars 100% vs 260%
+  const k=eo(cl((lt-.6)/1.6)); const f=cl(lt/.3);
+  w+=bar(130,640,820,70,.38,'#9DB7D5','LOAD ON BOLTED JOINTS: SIDE WIND','',0);
+  w+=bar(130,860,820,70,.38+.62*k,'#F08A7C','CORNER WIND','',0);
+  w+=stamp(660,1100,'+160%',RD,eob((lt-1.9)/.4),-6,120);
+  w+=bolt(250,1130,.8,'#9AA3B2');
+  w+=flash(lt); shake=lt<.5?(1-lt/.5)*16:0;
+  top+=headline('THE REVEAL','160% MORE LOAD ON THE BOLTS',eo(lt/.35),'r');
+ }
+ if(i===8){ // welded can take it, bolted may not; 70 mph; 1 in 16
+  const a=eob((lt-.3)/.4), b=eob((lt-2.0)/.4), c=eob((lt-4.3)/.4);
+  w+=`<g transform="translate(300 700) scale(${a})"><rect x="-200" y="-120" width="400" height="240" rx="10" fill="${CARD}" stroke="${INK}" stroke-width="6"/>`+T_(0,-40,'WELDED',46,INK,'middle','m')+T_(0,50,'HOLDS',64,GRN,'middle','m')+'</g>';
+  w+=`<g transform="translate(790 700) scale(${b})"><rect x="-200" y="-120" width="400" height="240" rx="10" fill="${CARD}" stroke="${INK}" stroke-width="6"/>`+T_(0,-40,'BOLTED',46,INK,'middle','m')+T_(0,50,'MAYBE NOT',50,RD,'middle','m')+'</g>';
+  w+=tag(300,990,'70 MPH CORNER WIND',cl((lt-3.2)/.3),28,'#F6B8AC');
+  w+=`<g transform="translate(540 1130) scale(${c})"><rect x="-340" y="-70" width="680" height="140" rx="10" fill="${INK}"/>`+T_(0,-8,'DAMPER OFF:',30,'#F2C14E','middle','m')+T_(0,44,'1 STORM IN 16 YEARS',44,'#FFF6C8','middle','m')+'</g>';
+  top+=headline('THE RISK','A STORM EVERY 16 YEARS',eo(lt/.35),'r');
+ }
+ if(i===9){ // night repair: plates over joints, offices still lit
+  const g=eo(cl(lt/3));
+  w+=`<rect x="0" y="0" width="1080" height="1920" fill="#1B2440" opacity=".55"/>`;
+  w+=tower(540,1180,420,780,{chev:1,col:'#3A4A6B',roof:'#2E3A57',chevcol:'#8FB4E8'});
+  for(let r=0;r<9;r++)for(let c=0;c<4;c++)if(rnd(r*7+c)>.35) w+=`<rect x="${400+c*62}" y="${520+r*50}" width="34" height="22" fill="#FFD66B" opacity=".85"/>`;
+  for(let k=0;k<5;k++){const y=1040-k*100,a=cl(g*5-k);w+=`<rect x="${470}" y="${y}" width="140" height="22" rx="3" fill="${OR}" stroke="${INK}" stroke-width="4" opacity="${a}"/>`;}
+  for(let s=0;s<10;s++){const ph=(lt*3+s*.31)%1;w+=`<circle cx="${540+Math.sin(s*5)*70}" cy="${1000-ph*140}" r="5" fill="#FFE08A" opacity="${1-ph}"/>`;}
+  w+=tag(830,1100,'WORK AT NIGHT',cl((lt-.6)/.3),28,'#FFE1A8')+tag(250,700,'STEEL PLATES',cl((lt-1.4)/.3),26,CARD);
+  top+=headline('THE FIX','PLATES OVER THE JOINTS',eo(lt/.4),'g');
+ }
+ if(i===10){ // Hurricane Ella veers out to sea
+  const k=eo(cl(lt/(dur-.6)));
+  let sp='';for(let r=0;r<5;r++){const a0=lt*3+r*1.2;let d='';for(let q=0;q<=40;q++){const th=a0+q*.28,rr=30+q*6+r*14;d+=(q?'L':'M')+(Math.cos(th)*rr).toFixed(1)+' '+(Math.sin(th)*rr).toFixed(1);} sp+=`<path d="${d}" fill="none" stroke="${BLU}" stroke-width="10" stroke-linecap="round" opacity=".5"/>`;}
+  const hx=lerp(240,700,k)+0, hy=lerp(1020,720,Math.min(1,k*1.2));
+  w+=`<path d="M200 1100 Q420 920 560 820 T900 620" fill="none" stroke="${GRY}" stroke-width="6" stroke-dasharray="4 16" stroke-linecap="round"/>`;
+  w+=`<g transform="translate(${hx} ${hy}) scale(.9)">${sp}<circle r="26" fill="${PAPER}" stroke="${INK}" stroke-width="5"/></g>`;
+  w+=`<rect x="760" y="1060" width="150" height="180" fill="#8E9AAE" stroke="${INK}" stroke-width="6"/>`+T_(835,1160,'NEW YORK',24,INK,'middle','m')+T_(300,500,'ATLANTIC',34,GRY,'middle','m');
+  w+=tag(300,1010,'GENERATORS READY',cl((lt-1)/.3),26,CARD)+tag(300,1090,'EVACUATION PLANS',cl((lt-1.8)/.3),26,CARD);
+  top+=headline('HURRICANE ELLA','IT TURNED OUT TO SEA',eo(lt/.4),'g');
+ }
+ if(i===11){ // 1978 fixed, 1995 public
+  const k=eo(cl(lt/Math.max(1,dur-1.2)));
+  w+=`<line x1="170" y1="780" x2="910" y2="780" stroke="${INK}" stroke-width="8"/>`+T_(170,850,'1978',40,INK,'middle','m')+T_(910,850,'1995',40,INK,'middle','m')
+   +`<line x1="170" y1="780" x2="${lerp(170,910,k)}" y2="780" stroke="${GRN}" stroke-width="18"/><circle cx="${lerp(170,910,k)}" cy="780" r="22" fill="${OR}" stroke="${INK}" stroke-width="5"/>`;
+  w+=tag(260,700,'REPAIR DONE',cl((lt-.2)/.3),28,'#CDEBD3')+tag(830,700,'MADE PUBLIC',cl((lt-1.9)/.3),28,CARD);
+  w+=tower(540,1120,200,330,{chev:1});
+  top+=headline('THE AFTERMATH','SECRET FOR 17 YEARS',eo(lt/.4),'g');
+ }
+ if(i===12){
+  w+=tower(540,1180,300,560,{chev:1});
+  top+=TS(540,260,'SMALL DETAIL.',104,INK,'middle','a',14,'letter-spacing="3"')+TS(540,405,'BIG FAILURE.',fit('BIG FAILURE.',128,980,.7),OR,'middle','a',16,'letter-spacing="3"');
+  const fb=eob(cl((lt-.5)/.35));
+  if(lt>.5) w+=`<g transform="translate(540 1560) scale(${fb})"><rect x="-290" y="-48" width="580" height="96" rx="48" fill="${OR}" stroke="${INK}" stroke-width="5"/><circle cx="-232" cy="0" r="30" fill="${PAPER}"/><path d="M-232 -16 V16 M-248 0 H-216" stroke="${OR}" stroke-width="7" stroke-linecap="round"/>`+T_(30,14,'FORGELORE',40,PAPER,'middle','m','letter-spacing="4"')+'</g>';
+ }
+ if(tint>0) w+=`<rect width="1080" height="1920" fill="${RD}" opacity="${tint}"/>`;
+ const fp=setFilm(film?film[0]:null,film?film[1]:1,film?film[2]:[0,0,0,0]);
+ if(!bg) setBg(null);
+ const full=!!bg;
+ $('base').style.display=(full||photo)?'none':'block';
+ document.body.style.background=mapmode?'linear-gradient(180deg,#CFE3F0 0%,#E8EFE6 45%,#F3E6C4 100%)':'#F8F0B0';
+ $('world').innerHTML=w; $('top').innerHTML=top;
+ $('world').setAttribute('transform',shake?`translate(${Math.sin(t*90)*shake} ${Math.cos(t*77)*shake})`:'');
+ $('ui').innerHTML=progress(t)+mark();
+ let c=D.caps.find(c=>t>=c[0]&&t<c[1]); if(!c&&t<D.caps[0][0]) c=D.caps[0];
+ const ce=$('capt');
+ if(c&&i!==12){ce.textContent=c[2];const k=t<D.caps[0][0]?1:eob((t-c[0])/.12);ce.setAttribute('transform',`translate(540 1275) scale(${.85+.15*k}) translate(-540 -1275)`);ce.setAttribute('fill',c[3]?OR:INK);
+  ce.removeAttribute('textLength');if(ce.getComputedTextLength()>960){ce.setAttribute('textLength',960);ce.setAttribute('lengthAdjust','spacingAndGlyphs');}}
+ else ce.textContent='';
+ return (bg&&fp)?Promise.all([bg,fp]):(bg||fp||null);
+}
+window.draw=draw;draw(0);
+</script></body></html>
