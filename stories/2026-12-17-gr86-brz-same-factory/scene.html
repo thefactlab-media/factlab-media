@@ -1,0 +1,191 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('file:///usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf');}
+@font-face{font-family:Mono;src:url('file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf');}
+*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#161C24;position:relative}
+svg{position:absolute;left:0;top:0}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}.m{font-family:Mono,monospace;font-weight:700}
+</style></head><body>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ <pattern id="tile" width="120" height="120" patternUnits="userSpaceOnUse"><rect width="120" height="120" fill="#1B232D"/><path d="M0 0 H120 M0 0 V120" stroke="#2A3643" stroke-width="3"/><circle cx="60" cy="60" r="2" fill="#2A3643"/></pattern>
+ <pattern id="haz" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="60" height="60" fill="#F2C14E"/><rect width="30" height="60" fill="#14181E"/></pattern>
+ <radialGradient id="vign" cx=".5" cy=".42" r=".8"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+ <linearGradient id="spot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6D6" stop-opacity=".30"/><stop offset="1" stop-color="#FFF6D6" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="base"><rect width="1080" height="1920" fill="url(#tile)"/><rect width="1080" height="1920" fill="url(#vign)"/></g>
+<g id="world"></g><g id="top"></g>
+<g id="cap"><text id="capt" x="540" y="1275" text-anchor="middle" font-size="80" fill="#FFFFFF" stroke="#0B1015" stroke-width="16" paint-order="stroke" letter-spacing="1"></text></g>
+<g id="ui"></g>
+</svg>
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eob=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// look: factory andon board. dark tiled shop floor, hazard stripes, cream spec cards, plain red and blue name plates
+const GR='#0B1015',CR='#FFFFFF',OR='#FF6A1A',CARD='#E9EEF3',STAMP='#E5533D',GRN='#4FB06B',TY='#D6303A',SU='#2F67C4',YEL='#F2C14E',STEEL='#7C8794',FL='#232C37';
+const L=D.lines, TOTAL=L[L.length-1][1]+1.6;
+const T_=(x,y,txt,sz,col=CR,anc='middle',cls='',extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" ${extra}>${txt}</text>`;
+const TS=(x,y,txt,sz,col=CR,anc='middle',cls='',sw=12,extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" stroke="${GR}" stroke-width="${sw}" paint-order="stroke" stroke-linejoin="round" ${extra}>${txt}</text>`;
+const fit=(txt,sz,maxw,ratio)=>Math.min(sz,maxw/(txt.length*ratio));
+const BOX={y:'#F2C14E',g:'#7BC47F',r:'#E5533D'};
+function headline(k1,k2,a=1,kind='y',y=228){ if(a<=0) return '';
+ const s1=fit(k1,54,940,.64), s2=fit(k2,70,880,.66), w=Math.min(960,k2.length*s2*.66+70), dy=(1-eo(a))*30;
+ return `<g opacity="${eo(a)}" transform="translate(0 ${dy})">`+TS(540,y,k1,s1,CR,'middle','',12,'letter-spacing="3"')
+  +`<rect x="${540-w/2}" y="${y+22}" width="${w}" height="${s2+34}" rx="18" fill="${BOX[kind]}" stroke="${GR}" stroke-width="6"/>`+T_(540,y+22+s2+4,k2,s2,GR,'middle','','letter-spacing="1"')+'</g>';}
+function tag(cx,cy,txt,a=1,sz=30,col=CARD,tcol=GR,rot=0){ if(a<=0) return '';
+ const w=Math.min(1000,txt.length*sz*.68+50),h=sz*1.75;
+ return `<g opacity="${eo(a)}" transform="translate(${cx} ${cy}) rotate(${rot}) scale(${.85+.15*eob(a)}) translate(${-cx} ${-cy})">
+ <rect x="${cx-w/2+5}" y="${cy-h/2+6}" width="${w}" height="${h}" rx="8" fill="#000" opacity=".4"/>
+ <rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="8" fill="${col}" stroke="${GR}" stroke-width="4"/>`+T_(cx,cy+sz*.35,txt,sz,tcol,'middle','m')+'</g>';}
+function mark(){ return `<g transform="translate(905 1852)"><rect x="-130" y="-30" width="260" height="60" rx="8" fill="${YEL}" stroke="${GR}" stroke-width="4"/><rect x="-130" y="-30" width="260" height="12" fill="url(#haz)"/>`
+ +T_(0,13,'FORGELORE',26,GR,'middle','m','letter-spacing="4"')+'</g>';}
+function progress(t){const p=cl(t/TOTAL);return `<rect x="0" y="0" width="1080" height="10" fill="#000" fill-opacity=".5"/><rect x="0" y="0" width="${1080*p}" height="10" fill="${OR}"/>`;}
+const arrow=(x1,y1,x2,y2,col=CR,w=9)=>{const a=Math.atan2(y2-y1,x2-x1),h=26;return `<line x1="${x1}" y1="${y1}" x2="${x2-Math.cos(a)*h*.6}" y2="${y2-Math.sin(a)*h*.6}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2} ${y2} L${x2-Math.cos(a-.45)*h} ${y2-Math.sin(a-.45)*h} L${x2-Math.cos(a+.45)*h} ${y2-Math.sin(a+.45)*h} Z" fill="${col}"/>`;};
+const check=(x,y,s=1,col=GRN)=>`<path d="M${x-20*s} ${y} l${17*s} ${19*s} l${34*s} ${-40*s}" stroke="${col}" stroke-width="${9*s}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+function flash(lt,d=.12){return lt<d?`<rect x="-600" y="-600" width="2300" height="3200" fill="#fff" opacity="${1-lt/d}"/>`:'';}
+// plain side-view coupe, centre (x,y)=ground contact middle, ~520 px wide at scale 1
+function car(x,y,sc,col,rot=0,spin=0){
+ return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})"><ellipse cx="0" cy="8" rx="270" ry="16" fill="#000" opacity=".4"/>`
+ +`<path d="M-262 -4 L-262 -50 Q-258 -86 -214 -92 L-120 -100 Q-80 -158 -2 -166 L88 -166 Q152 -160 188 -104 L246 -86 Q272 -78 272 -46 L272 -4 Z" fill="${col}" stroke="${GR}" stroke-width="8" stroke-linejoin="round"/>`
+ +`<path d="M-100 -104 Q-66 -146 -2 -150 L84 -150 Q132 -146 160 -108 Z" fill="#9FD3F2" stroke="${GR}" stroke-width="6" stroke-linejoin="round"/><path d="M30 -150 V-106" stroke="${GR}" stroke-width="6"/>`
+ +`<rect x="-262" y="-40" width="30" height="14" fill="#FFD7A0" opacity=".9"/><rect x="246" y="-46" width="26" height="14" fill="#FFF3C4" stroke="${GR}" stroke-width="3"/>`
+ +[-150,160].map(wx=>`<g transform="translate(${wx} -2) rotate(${spin})"><circle r="48" fill="#12161B" stroke="${GR}" stroke-width="6"/><circle r="26" fill="#B9C2CC" stroke="${GR}" stroke-width="5"/><path d="M-26 0 H26 M0 -26 V26" stroke="${GR}" stroke-width="5"/></g>`).join('')+'</g>';}
+function plate(cx,cy,name,col,w=360,sz=44,a=1){ if(a<=0) return ''; return `<g opacity="${eo(a)}" transform="translate(${cx} ${cy}) scale(${.85+.15*eob(a)})"><rect x="${-w/2+5}" y="-40" width="${w}" height="84" rx="10" fill="#000" opacity=".4"/><rect x="${-w/2}" y="-44" width="${w}" height="84" rx="10" fill="${col}" stroke="${GR}" stroke-width="5"/>`+T_(0,sz*.36-2,name,sz,CR,'middle','m','letter-spacing="2"')+'</g>';}
+function belt(y,t,len=1080){ let s=`<rect x="0" y="${y}" width="${len}" height="46" fill="#2E3947" stroke="${GR}" stroke-width="5"/><rect x="0" y="${y+46}" width="${len}" height="14" fill="url(#haz)"/>`; const off=(t*120)%60; for(let k=-1;k<len/60+1;k++) s+=`<rect x="${k*60+off}" y="${y+6}" width="30" height="8" fill="#4A586A"/>`; return s;}
+function stamp(cx,cy,txt,a=1,sz=64,rot=-8,col=STAMP){ if(a<=0) return ''; const w=txt.length*sz*.7+50;
+ return `<g opacity="${eo(a)}" transform="translate(${cx} ${cy}) rotate(${rot}) scale(${1.6-.6*eob(a)})"><rect x="${-w/2}" y="${-sz*.85}" width="${w}" height="${sz*1.5}" fill="none" stroke="${col}" stroke-width="8" rx="8"/>`+T_(0,sz*.3,txt,sz,col,'middle','m')+'</g>';}
+function factory(cx,cy,sc,lit=1){ // plain factory with saw-tooth roof, door, chimney; sign plate
+ return `<g transform="translate(${cx} ${cy}) scale(${sc})"><rect x="-300" y="-170" width="600" height="250" fill="#3A4757" stroke="${GR}" stroke-width="8"/>`
+ +[-300,-100,100].map(x=>`<path d="M${x} -170 L${x} -250 L${x+200} -170 Z" fill="#4A586A" stroke="${GR}" stroke-width="8" stroke-linejoin="round"/>`).join('')
+ +`<rect x="240" y="-330" width="46" height="160" fill="#5B697B" stroke="${GR}" stroke-width="7"/>`
+ +[-240,-150,-60,30].map(x=>`<rect x="${x}" y="-120" width="62" height="46" fill="${lit?'#FFE9A8':'#222B35'}" stroke="${GR}" stroke-width="5"/>`).join('')
+ +`<rect x="110" y="-70" width="150" height="150" fill="#14181E" stroke="${GR}" stroke-width="7"/></g>`;}
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.2) return i; return 0;}
+function draw(t){
+ const i=seg(t), lt=Math.max(0,t-L[i][0]), dur=L[i][1]-L[i][0];
+ let w='', top='', tint=0;
+ if(i===0){ // HOOK: Toyota coupe straining on the line, builder sign blinking
+  const sh=Math.sin(t*30)*4, bl=Math.round(.5+.5*Math.sin(t*12));
+  w+=`<path d="M300 440 L780 440 L960 1000 L120 1000 Z" fill="url(#spot)"/>`;
+  w+=belt(1010,t)+car(540+sh,1000+Math.sin(t*40)*2,1.12,TY,0,t*200);
+  w+=plate(540,830,'TOYOTA GR86',TY,520,50);
+  w+=`<g transform="translate(540 1180) rotate(-1)"><rect x="-340" y="-70" width="680" height="140" rx="10" fill="${GR}" stroke="${YEL}" stroke-width="6"/><rect x="-340" y="-70" width="680" height="26" fill="url(#haz)"/>`+T_(0,-14,'BUILT BY',34,YEL,'middle','m','letter-spacing="8"')+T_(0,46,bl?'? ? ? ? ? ?':'- - - - - -',56,CR,'middle','m')+'</g>';
+  top+=TS(540,214,"TOYOTA'S SPORTS CAR",fit("TOYOTA'S SPORTS CAR",66,960,.6),CR,'middle','',14,'letter-spacing="2"')
+     +TS(540,370,'BUILT BY WHO?',fit('BUILT BY WHO?',150,960,.62),OR,'middle','a',16,'letter-spacing="3"');
+ }
+ if(i===1){ // GR86 profile
+  const a=eo(lt/.35), k=eob(lt/.5), roll=(t*140)%1100-0;
+  w+=belt(1000,t*0)+car(lerp(1300,540,eo(lt/.6)),990,1.3,TY,0,lt*300);
+  w+=plate(540,560,'TOYOTA GR86',TY,520,50,cl((lt-.4)/.3));
+  w+=tag(280,1230,'SMALL COUPE',cl((lt-.9)/.3),34,CARD,GR,-3)+tag(800,1230,'REAR-WHEEL DRIVE',cl((lt-1.5)/.3),30,CARD,GR,3);
+  top+=headline('THE TOYOTA','GR86',a,'y');
+ }
+ if(i===2){ // twin
+  const k=eo(lt/.6);
+  w+=belt(1000,0)+car(lerp(540,300,k)-0,820,.8,TY,0)+car(lerp(1400,780,k),1100,.8,SU,0,lt*200);
+  w+=plate(300,610,'GR86',TY,260,44)+plate(780,890,'SUBARU BRZ',SU,400,44,cl((lt-.6)/.3));
+  w+=tag(540,1300,'TWINS',cl((lt-1.2)/.3),40,YEL,GR);
+  top+=headline('IT HAS A TWIN','SUBARU BRZ',eo(lt/.35),'y');
+ }
+ if(i===3){ // same shape/doors/size
+  w+=car(300,800,.62,TY)+car(780,800,.62,SU);
+  w+=plate(300,630,'GR86',TY,220,38)+plate(780,630,'BRZ',SU,220,38);
+  w+=`<g opacity="${cl((lt-.2)/.3)}"><path d="M300 850 V900 H780 V850" stroke="${CR}" stroke-width="6" fill="none" stroke-dasharray="12 10"/>`+T_(540,960,'=',90,YEL,'middle','m')+'</g>';
+  const rows=[['SHAPE',.5],['TWO DOORS',1.2],['SIZE',1.9]];
+  rows.forEach((r,k)=>{const a=cl((lt-r[1])/.3); if(a>0){w+=`<g opacity="${eo(a)}" transform="translate(0 ${(1-eob(a))*20})"><rect x="170" y="${1020+k*110}" width="740" height="90" rx="12" fill="${CARD}" stroke="${GR}" stroke-width="5"/>`+T_(220,1077+k*110,'SAME '+r[0],38,GR,'start','m')+check(850,1066+k*110,.7)+'</g>';}});
+  top+=headline('LOOK CLOSER','NEAR-IDENTICAL',eo(lt/.35),'y');
+ }
+ if(i===4){ // designed together
+  const m=eo((lt-.4)/1.0);
+  w+=`<g transform="translate(${lerp(200,380,m)} 760)"><rect x="-160" y="-110" width="320" height="220" rx="10" fill="${TY}" stroke="${GR}" stroke-width="6"/>`+T_(0,10,'TOYOTA',46,CR,'middle','m')+`</g>`;
+  w+=`<g transform="translate(${lerp(880,700,m)} 760)"><rect x="-160" y="-110" width="320" height="220" rx="10" fill="${SU}" stroke="${GR}" stroke-width="6"/>`+T_(0,10,'SUBARU',46,CR,'middle','m')+`</g>`;
+  w+=arrow(540,950,540,1080,YEL,12)+car(540,1230,.62,'#C9D2DC');
+  w+=tag(540,1370,'ONE JOINT PROJECT',cl((lt-1.4)/.3),34,YEL,GR);
+  top+=headline('TWO COMPANIES','ONE DESIGN TEAM',eo(lt/.35),'y');
+ }
+ if(i===5){ // engine
+  const g=eo((lt-.3)/1.8), hp=Math.round(228*g);
+  // flat-four: two cylinder banks horizontal
+  let eng=`<rect x="-300" y="-60" width="600" height="120" rx="14" fill="#5B697B" stroke="${GR}" stroke-width="7"/><rect x="-60" y="-86" width="120" height="172" rx="14" fill="#7C8794" stroke="${GR}" stroke-width="7"/>`;
+  [-250,-130,70,190].forEach((x,k)=>{const d=Math.sin(t*14+k*1.7)*10; eng+=`<rect x="${x}" y="${-170+(k%2?0:0)}" width="60" height="110" rx="8" fill="#9AA6B3" stroke="${GR}" stroke-width="6" transform="translate(${d} 0)"/><rect x="${x}" y="60" width="60" height="110" rx="8" fill="#9AA6B3" stroke="${GR}" stroke-width="6" transform="translate(${-d} 0)"/>`;});
+  w+=`<g transform="translate(540 760) scale(.95)">${eng}</g>`;
+  w+=`<g transform="translate(540 1060)"><rect x="-300" y="-84" width="600" height="168" rx="14" fill="${GR}" stroke="${YEL}" stroke-width="6"/>`+T_(0,-26,'HORSEPOWER',28,YEL,'middle','m','letter-spacing="6"')+T_(0,56,hp,110,CR,'middle','a')+'</g>';
+  const a1=cl((lt-1.8)/.3);
+  w+=plate(260,1260,'GR86',TY,230,40,a1)+plate(540,1260,'=',YEL,100,50,a1)+plate(820,1260,'BRZ',SU,230,40,a1);
+  w+=tag(540,1380,'FLAT-FOUR, 2.4 LITERS',cl((lt-1.0)/.3),30,CARD,GR);
+  top+=headline('SAME ENGINE','FROM SUBARU',eo(lt/.35),'y');
+ }
+ if(i===6){ // Toyota feel: tail swings
+  const sw=Math.sin(lt*5)*5*eo(lt/.6);
+  w+=belt(1130,0)+car(540,1120,1.1,TY,sw);
+  w+=plate(540,600,'TOYOTA GR86',TY,520,48);
+  w+=`<path d="M200 1190 Q300 1230 400 1190" stroke="${OR}" stroke-width="8" fill="none" stroke-dasharray="14 10" opacity="${cl((lt-.6)/.3)}"/>`;
+  w+=tag(300,1330,'LOOSER',cl((lt-.8)/.3),36,CARD,GR,-3)+tag(780,1330,'PLAYFUL',cl((lt-1.4)/.3),36,CARD,GR,3);
+  top+=headline('REVIEWERS SAY','TOYOTA: PLAYFUL',eo(lt/.35),'r');
+ }
+ if(i===7){ // Subaru feel: steady
+  w+=belt(1130,t*.5)+car(540,1120,1.1,SU,0,t*220);
+  w+=plate(540,600,'SUBARU BRZ',SU,520,48);
+  w+=arrow(150,1215,930,1215,'#9FD3F2',9);
+  w+=tag(300,1330,'CALMER',cl((lt-.8)/.3),36,CARD,GR,-3)+tag(780,1330,'STABLE',cl((lt-1.4)/.3),36,CARD,GR,3);
+  top+=headline('AND THE SUBARU','CALM AND STABLE',eo(lt/.35),'g');
+ }
+ if(i===8){ // re-hook
+  tint=.13; const q=eob((lt-.2)/.4);
+  w+=factory(540,900,1.0,1)+`<g transform="translate(540 560)"><rect x="-230" y="-48" width="460" height="96" rx="10" fill="${GR}" stroke="${YEL}" stroke-width="6"/>`+T_(0,18,'? ? ? ? ? ?',52,CR,'middle','m')+'</g>';
+  w+=`<g transform="translate(880 500) scale(${q}) rotate(${Math.sin(t*6)*5})"><circle r="80" fill="${OR}" stroke="${GR}" stroke-width="8"/>`+T_(0,38,'?',112,GR,'middle','a')+'</g>';
+  w+=car(300,1230,.5,TY)+car(780,1230,.5,SU);
+  w+=tag(540,1050,'WHICH FACTORY?',cl((lt-.8)/.3),34,CARD,GR);
+  top+=headline('BUT WAIT','WHOSE FACTORY?',eo(lt/.35),'r');
+ }
+ if(i===9){ // REVEAL
+  const k=eob((lt-.15)/.4), m=eo((lt-.7)/1.6);
+  w+=flash(lt,.18)+factory(540,860,1.0,1);
+  w+=`<g transform="translate(540 470) scale(${k})"><rect x="-300" y="-56" width="600" height="112" rx="10" fill="${SU}" stroke="${GR}" stroke-width="7"/>`+T_(0,22,'SUBARU PLANT',fit('SUBARU PLANT',64,560,.62),CR,'middle','m','letter-spacing="3"')+'</g>';
+  w+=belt(1090,t)+car(lerp(250,150,m)+0,1080,.5,TY,0,t*200)+car(lerp(760,860,m),1080,.5,SU,0,t*200);
+  w+=plate(250,950,'TOYOTA GR86',TY,300,32,cl((lt-1.4)/.3))+plate(830,950,'SUBARU BRZ',SU,300,32,cl((lt-1.4)/.3));
+  w+=tag(540,1270,'OTA, JAPAN',cl((lt-2.0)/.3),38,YEL,GR);
+  top+=headline('THE ANSWER','SUBARU BUILDS BOTH',eo((lt-.05)/.35),'g');
+ }
+ if(i===10){ // same line
+  w+=belt(1010,t*1.2);
+  [0,1,2].forEach(n=>{const x=((t*160+n*430)%1500)-200; w+=car(x,1000,.5,n%2?SU:TY,0,t*300);});
+  const rows=[['SAME LINE',.4],['SAME FLAT-FOUR',1.1],['TWO BADGES',1.8]];
+  rows.forEach((r,k)=>{const a=cl((lt-r[1])/.3); if(a>0){w+=`<g opacity="${eo(a)}"><rect x="${100}" y="${1090+k*92}" width="880" height="80" rx="12" fill="${CARD}" stroke="${GR}" stroke-width="5"/>`+T_(150,1143+k*92,r[0],34,GR,'start','m')+(k<2?check(920,1132+k*92,.7):T_(920,1143+k*92,'x2',38,STAMP,'end','m'))+'</g>';}});
+  top+=headline('ONE ASSEMBLY LINE','TWO BADGES',eo(lt/.35),'y');
+ }
+ if(i===11){ // tuned two ways: two dials
+  const dial=(cx,col,name,ang)=>`<g transform="translate(${cx} 860)"><circle r="190" fill="${CARD}" stroke="${GR}" stroke-width="8"/><circle r="170" fill="none" stroke="${col}" stroke-width="14" stroke-dasharray="20 14"/><g transform="rotate(${ang})"><rect x="-10" y="-150" width="20" height="150" rx="8" fill="${GR}"/></g><circle r="22" fill="${GR}"/>`+T_(0,-236,name,40,CR,'middle','m')+'</g>';
+  const s=eo((lt-.3)/1.2);
+  w+=dial(280,TY,'TOYOTA',lerp(0,-35,s))+dial(800,SU,'SUBARU',lerp(0,35,s));
+  w+=tag(540,1210,'SAME CAR, TUNED TWO WAYS',cl((lt-1.2)/.3),32,YEL,GR);
+  top+=headline('NOT A COPY','ONE CAR, TWO TUNES',eo(lt/.35),'y');
+ }
+ if(i===12){ // pick a side
+  const a=eob((lt-.1)/.3), b=eob((lt-.25)/.3);
+  w+=car(300,930,.52*a,TY)+car(780,1210,.52*b,SU);
+  w+=plate(300,730,'GR86',TY,260,44,a)+plate(780,1010,'BRZ',SU,260,44,b);
+  w+=`<g transform="translate(540 1100) rotate(${Math.sin(t*5)*6})"><circle r="70" fill="${OR}" stroke="${GR}" stroke-width="8"/>`+T_(0,32,'?',96,GR,'middle','a')+'</g>';
+  top+=headline('YOUR PICK','WHICH ONE?',eo(lt/.3),'y');
+ }
+ if(i===13){ // end line + follow badge
+  w+=belt(1100,t)+car(300,1090,.5,TY,0,t*200)+car(780,1090,.5,SU,0,t*200);
+  top+=TS(540,260,'SMALL DETAIL.',104,CR,'middle','a',14,'letter-spacing="3"')+TS(540,405,'BIG DIFFERENCE.',fit('BIG DIFFERENCE.',128,980,.7),OR,'middle','a',16,'letter-spacing="3"');
+  const fb=eob(cl((lt-.5)/.35));
+  if(lt>.5) w+=`<g transform="translate(540 1520) scale(${fb})"><rect x="-290" y="-48" width="580" height="96" rx="48" fill="${OR}" stroke="${GR}" stroke-width="5"/><circle cx="-232" cy="0" r="30" fill="${CR}"/><path d="M-232 -16 V16 M-248 0 H-216" stroke="${OR}" stroke-width="7"/>`+T_(28,13,'FOLLOW FORGELORE',34,CR,'middle','')+'</g>';
+ }
+ if(tint>0) top+=`<rect width="1080" height="1920" fill="${STAMP}" opacity="${tint}"/>`;
+ $('world').setAttribute('transform','translate(540 340) scale(.8) translate(-540 -340)'); $('world').innerHTML=w; $('top').innerHTML=top;
+ $('ui').innerHTML=progress(t)+mark();
+ let c=D.caps.find(c=>t>=c[0]&&t<c[1]); if(!c&&t<D.caps[0][0]) c=D.caps[0];
+ const ce=$('capt');
+ if(c&&i!==13){ce.textContent=c[2];const k=t<D.caps[0][0]?1:eob((t-c[0])/.12);ce.setAttribute('transform',`translate(540 1275) scale(${.85+.15*k}) translate(-540 -1275)`);ce.setAttribute('fill',c[3]?OR:CR);
+  ce.removeAttribute('textLength');if(ce.getComputedTextLength()>960){ce.setAttribute('textLength',960);ce.setAttribute('lengthAdjust','spacingAndGlyphs');}}
+ else ce.textContent='';
+}
+window.draw=draw;draw(0);
+</script></body></html>

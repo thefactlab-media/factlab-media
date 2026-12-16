@@ -1,0 +1,3 @@
+Facts: Toyota GR86 and Subaru BRZ are assembled by Subaru at its main plant in Ota, Gunma, Japan (Wikipedia, Toyota 86; Subaru corporate and press material); both use Subaru's 2.4-liter flat-four rated 228 hp and 184 lb-ft (Edmunds, Autoblog, manufacturer specs); reviewers describe the GR86 as looser and more playful and the BRZ as calmer and more stable (Autoblog, FRSport, Road Test Reviews).
+All brand names are plain text; TOYOTA, GR86, SUBARU and BRZ are trademarks of their owners. No logos used.
+Music: composed by tools/music/compose.py with the GeneralUser GS SoundFont. No Poly Haven assets, real footage or map data used.

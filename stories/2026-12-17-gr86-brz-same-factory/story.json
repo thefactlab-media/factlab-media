@@ -1,0 +1,182 @@
+{
+ "file_name": "gr86-brz-same-factory",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.38,
+ "start": 0.15,
+ "gemini_voice": "Despina",
+ "gemini_style": "A smooth, curious storyteller with a steady pace, a knowing tone on the opening, a short pause before the factory is named, and slower on the reveal line.",
+ "music": {
+  "mood": "curious",
+  "hit_line": 9,
+  "calm_from": 10,
+  "seed": 2117
+ },
+ "lines": [
+  {
+   "say": "Toyota's sports car wasn't built by Toyota.",
+   "cap": "Toyota's sports car wasn't built by [Toyota]",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "It's the GR86. A small, rear-wheel-drive coupe.",
+   "cap": "The [GR86.] A small, rear-wheel-drive coupe",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ],
+    [
+     "sfx/whoosh.wav",
+     0.05,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "And it has a twin. The Subaru BRZ.",
+   "cap": "And it has a [twin.] The Subaru [BRZ]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Same shape. Same two doors. Same size.",
+   "cap": "Same [shape.] Same [two doors.] Same [size]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ],
+    [
+     "sfx/clack.wav",
+     1.0,
+     0.35
+    ],
+    [
+     "sfx/clack.wav",
+     1.7,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Toyota and Subaru designed the car together.",
+   "cap": "Toyota and Subaru [designed it together]",
+   "sfx": [
+    [
+     "sfx/clink.wav",
+     0.6,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Subaru brought its flat-four engine. Two point four liters, and two hundred twenty-eight horsepower.",
+   "cap": "Same engine: [228 horsepower]",
+   "sfx": [
+    [
+     "sfx/buzz.wav",
+     0.3,
+     0.3
+    ],
+    [
+     "sfx/clink.wav",
+     2.2,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Reviewers say the Toyota feels looser and more playful.",
+   "cap": "The Toyota feels [looser and more playful]",
+   "sfx": [
+    [
+     "sfx/whoosh.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "And the Subaru feels calmer and more stable.",
+   "cap": "The Subaru feels [calmer and more stable]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "So whose factory builds both?",
+   "cap": "So [whose factory] builds both?",
+   "sfx": [
+    [
+     "sfx/whoosh.wav",
+     0.0,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Subaru's. In Ota, Japan. A Toyota, built in a Subaru factory.",
+   "cap": "A Toyota, built in a [Subaru factory]",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "Same line. Same flat-four. Two badges.",
+   "cap": "Same [line.] Same [engine.] Two [badges]",
+   "sfx": [
+    [
+     "sfx/clink.wav",
+     0.5,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "So it's not a copy. It's one car, tuned two ways.",
+   "cap": "One car, [tuned two ways]",
+   "sfx": [
+    [
+     "sfx/clink.wav",
+     0.8,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Which one would you pick?",
+   "cap": "Which one would you [pick?]",
+   "sfx": []
+  },
+  {
+   "say": "Small detail. Big difference.",
+   "cap": "Small detail [Big difference]",
+   "sfx": [
+    [
+     "sfx/twinkle.wav",
+     0.55,
+     0.4
+    ]
+   ]
+  }
+ ]
+}
