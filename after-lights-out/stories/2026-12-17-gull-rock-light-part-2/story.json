@@ -1,0 +1,145 @@
+{
+ "file_name": "The Light on Gull Rock Part 2",
+ "series": "series-2026-12-16-gull-rock-light",
+ "part": 2,
+ "voice": "af_nicole",
+ "speed": 1.0,
+ "gap": 0.4,
+ "seed": 172,
+ "hit_line": 6,
+ "gemini_voice": "Algenib",
+ "gemini_style": "A weathered, steady voice telling a sea story in a low hush, slow pace with a full stop of silence between lines, a little warmer once the old man appears, quieter on the boat in the fog, never rushing the last sentence.",
+ "cover": {
+  "lines": [
+   "THE LIGHT ON",
+   "GULL ROCK"
+  ],
+  "red_line": 1,
+  "line": 6,
+  "offset": 2.0
+ },
+ "lines": [
+  {
+   "say": "Last time, the lamp room handle turned from the inside.",
+   "cap": "Last time, the [lamp room] handle turned from the [inside].",
+   "sfx": [
+    [
+     "riser",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "The door opened. No monster. Just an old man, thin as rope, hands locked on a brass crank.",
+   "cap": "The door [opened]. No monster. Just an [old man], thin as rope, hands locked on a brass [crank].",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ],
+    [
+     "creak",
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "His name was Tom. He was the real keeper. He had not left this rock in six years.",
+   "cap": "His name was [Tom]. He was the [real keeper]. He had not left this rock in six [years].",
+   "sfx": [
+    [
+     "heart",
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "Then who gave us the keys? That was not a man, Tom said. It only wore his coat.",
+   "cap": "Then who gave us the [keys]? That was not a [man], Tom said. It only wore his [coat].",
+   "sfx": [
+    [
+     "creak",
+     2.2
+    ]
+   ]
+  },
+  {
+   "say": "Something rides in on the fog. It cannot cross the beam. The lens must never stop.",
+   "cap": "Something rides in on the [fog]. It cannot cross the [beam]. The lens must never [stop].",
+   "sfx": [
+    [
+     "riser",
+     1.5
+    ]
+   ]
+  },
+  {
+   "say": "Three nights ago his arms gave out. The light went dark.",
+   "cap": "Three nights ago his [arms] gave out. The light went [dark].",
+   "sfx": [
+    [
+     "thud",
+     1.8
+    ]
+   ]
+  },
+  {
+   "say": "Eli ran to the glass. A small boat drifted in the fog, and something in the keeper's coat stood in it, waiting.",
+   "cap": "Eli ran to the [glass]. A small [boat] drifted in the fog, and something in the keeper's [coat] stood in it, waiting.",
+   "sfx": [
+    [
+     "step",
+     1.0
+    ],
+    [
+     "hit",
+     4.0
+    ]
+   ]
+  },
+  {
+   "say": "I had feared that door all night. I was wrong. The one behind it was keeping us alive.",
+   "cap": "I had feared that [door] all night. I was [wrong]. The one behind it was keeping us [alive].",
+   "sfx": [
+    [
+     "heart",
+     1.0
+    ]
+   ]
+  },
+  {
+   "say": "We took the crank. The lens groaned, and the beam swung out.",
+   "cap": "We took the [crank]. The lens [groaned], and the beam swung out.",
+   "sfx": [
+    [
+     "creak",
+     1.2
+    ],
+    [
+     "riser",
+     2.2
+    ]
+   ]
+  },
+  {
+   "say": "The boat slid backward into the fog. The coat sank without a sound.",
+   "cap": "The boat slid [backward] into the fog. The [coat] sank without a sound.",
+   "sfx": [
+    [
+     "thud",
+     3.0
+    ]
+   ]
+  },
+  {
+   "say": "By dawn Tom slept. We kept our hands on the crank, and the fog waited at the glass.",
+   "cap": "By dawn Tom [slept]. We kept our hands on the [crank], and the fog waited at the [glass].",
+   "sfx": [
+    [
+     "heart",
+     1.0
+    ]
+   ]
+  }
+ ]
+}
