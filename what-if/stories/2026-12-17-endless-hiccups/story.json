@@ -1,0 +1,21 @@
+{
+ "file_name": "What If Your Hiccups Never Stopped",
+ "voice": "am_puck",
+ "speed": 1.1,
+ "gap": 0.3,
+ "start": 0.6,
+ "gemini_voice": "Sadachbia",
+ "gemini_style": "Read aloud like a lively, sarcastic friend telling a wild true story at a natural conversational pace, with a tiny pause after But wait and a short pause before the last line, never shouting.",
+ "music": {"mood": "curious", "hit_line": 6, "calm_from": 7, "seed": 1217},
+ "music_gain": 0.32,
+ "lines": [
+  {"say": "What if your hiccups never stopped? Gus is about to find out.", "cap": "Hiccups [never stop?]", "sfx": [["sfx/hiccup.wav", 0.05, 0.45], ["sfx/hiccup.wav", 1.2, 0.4], ["sfx/boing.wav", 2.6, 0.3]]},
+  {"say": "Bad news, it's happened. Once. To one very unlucky farmer.", "cap": "One [unlucky] farmer", "sfx": [["sfx/hiccup.wav", 0.1, 0.4], ["sfx/squeak.wav", 1.8, 0.3]]},
+  {"say": "Charles Osborne hiccuped for sixty-eight years. That's the Guinness world record.", "cap": "[68 years] of hiccups", "sfx": [["sfx/whoosh.wav", 0.0, 0.35], ["sfx/pop.wav", 3.2, 0.4]]},
+  {"say": "It started when he lifted a hog and fell. Doctors think a tiny blood vessel burst in his brain.", "cap": "Tiny [blood vessel]", "sfx": [["sfx/slide.wav", 1.9, 0.35], ["sfx/pop.wav", 3.6, 0.4]]},
+  {"say": "A hiccup is your diaphragm spasming. Then your vocal cords snap shut. That's the hic.", "cap": "Snap = [hic]", "sfx": [["sfx/boing.wav", 1.2, 0.35], ["sfx/hiccup.wav", 3.6, 0.45]]},
+  {"say": "But wait. Then one day in 1990, they just stopped. Nobody knows why.", "cap": "Then they [stopped]", "sfx": [["sfx/dun.wav", 0.1, 0.35], ["sfx/pop.wav", 2.2, 0.35]]},
+  {"say": "Yours? Usually just eating too fast, or fizzy drinks. They stop on their own.", "cap": "Fizzy drinks = [hiccups]", "sfx": [["sfx/stretch.wav", 0.2, 0.35], ["sfx/hiccup.wav", 2.0, 0.4]]},
+  {"say": "Hiccups or sneezes for life? Gus can't answer. Hic.", "cap": "Hiccups or [sneezes?]", "sfx": [["sfx/hiccup.wav", 3.0, 0.45], ["sfx/laugh.wav", 3.4, 0.25]]}
+ ]
+}
