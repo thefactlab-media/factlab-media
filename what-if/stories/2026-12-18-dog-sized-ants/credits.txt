@@ -1,0 +1,3 @@
+Pictures: Microsoft Fluent Emoji Flat (MIT): sandwich, snail, watermelon, basket (basket unused). Everything else drawn in scene.html; cast from cast/cast.js.
+Sounds (CC0): sfxmint cartoon-boing-01, cartoon-pop-01, cartoon-squeak-04, cartoon-slide-whistle-01, dun-dun-dun-01, laugh-01, crowd-ooh-01; fastmotion whoosh-fast-hard, appear-burst, transform-stretch.
+Voice: Kokoro am_puck (Gemini Leda read 64.7 s, too slow, not used). Music: tools/music/compose.py.

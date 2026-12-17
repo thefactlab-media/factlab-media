@@ -1,0 +1,120 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('file:///usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf');}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#141040}
+.l{position:absolute;left:0;top:0;width:1080px;height:1920px}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}
+</style></head><body>
+<svg id="back" class="l" viewBox="0 0 1080 1920"></svg>
+<svg id="front" class="l" viewBox="0 0 1080 1920"></svg>
+<script src="../../cast/cast.js"></script>
+<script src="../../cast/kit.js"></script>
+<script>
+const ICONS={"basket": ["0 0 32 32", "<g fill=\"none\"><path fill=\"#f3ad61\" d=\"M3 12a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h.3l3.559 11.862A3 3 0 0 0 9.732 30h12.536a3 3 0 0 0 2.873-2.138L28.7 16h.3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H11l-1-.5l-1 .5z\"/><path fill=\"#d3883e\" d=\"m3.678 16l-.29.29l.326 1.088l1.296-1.297l1.415 1.415L5.01 18.91l-1.196-1.197l.879 2.929l.317-.318l1.415 1.414l-1.08 1.08l.893 2.977l.187.186l-.1.1l.326 1.088l.48-.48l1.415 1.413l-.977.977c.236.245.51.448.814.6l.87-.87L10.443 30h1.862l1.19-1.19L14.687 30h1.862l1.19-1.19L18.93 30h1.861l1.191-1.19l1.083 1.083c.346-.096.67-.252.957-.458l-1.333-1.333l1.414-1.414l1.061 1.06l.018-.017l.318-1.06l-.69-.69l1.28-1.28l.607-2.02l-.472.471l-1.415-1.414l1.415-1.414l.907.907l.326-1.088l-.526-.526l.977-.977l.606-2.02l-.169.169l-.789-.789h-2.665l-.789.789l-.788-.789h-2.666l-.788.789L19.07 16h-2.665l-.789.789l-.789-.789h-2.665l-.789.789l-.788-.789H7.92l-.788.789L6.343 16zm2.04 3.617l1.414-1.414l1.414 1.414l-1.414 1.414zm2.12 2.121l1.415-1.414l1.414 1.414l-1.414 1.415zm2.122-2.121l1.414-1.414l1.415 1.414l-1.415 1.414zm0 4.243l1.414-1.415l1.415 1.415l-1.415 1.414zm4.95-2.122l-1.414 1.415l-1.414-1.415l1.414-1.414zm-2.828 4.243l1.414-1.414l1.414 1.414l-1.414 1.414zm2.12-2.121l1.415-1.415l1.414 1.415l-1.414 1.414zm0 4.242l1.415-1.414l1.414 1.414l-1.414 1.415zm5.658 1.415l-1.415-1.415l1.415-1.414l1.414 1.414zm-3.536-3.536l1.414-1.414l1.415 1.414l-1.415 1.414zm5.657 1.414l-1.414-1.414l1.414-1.414l1.414 1.414zm2.121-2.121l-1.414-1.414l1.414-1.415l1.415 1.415zm-2.12-2.121l-1.415-1.415l1.414-1.414l1.414 1.414zm3.535-3.536l-1.415 1.414l-1.414-1.414l1.414-1.414zm-2.122-2.121l-1.414 1.414l-1.414-1.414l1.414-1.415zm-5.657-1.415l1.415 1.415l-1.415 1.414l-1.414-1.414zm2.122 2.122l1.414 1.414l-1.414 1.414l-1.415-1.414zm-4.243 0l1.414 1.414l-1.414 1.414l-1.414-1.414zm2.121 2.121l1.415 1.414l-1.415 1.415l-1.414-1.415zm2.122 4.95l-1.415-1.414l1.415-1.415l1.414 1.415zm7.778-7.778l-1.414 1.414l-1.415-1.414l1.415-1.415zm-16.264 9.192l1.415 1.414l-1.415 1.415l-1.414-1.415zm3.536-9.192l-1.414 1.414l-1.414-1.414l1.414-1.415zm-4.243 8.485l-1.414 1.414l-1.414-1.414l1.414-1.414zM8.546 23.86l-1.414 1.414l-1.414-1.414l1.414-1.415zm.707-4.95L7.84 17.496l1.414-1.415l1.414 1.415z\"/><path fill=\"#e19747\" d=\"M13 2c-2.5 0-4 2-4 4v6h2V6c0-2.5 1.5-3 3-3h4c1.5 0 3 .5 3 3v8a1 1 0 1 0 2 0V6c0-2-1.5-4-4-4z\"/></g>"], "sandwich": ["0 0 32 32", "<g fill=\"none\"><path fill=\"#e19747\" d=\"m26.1 19.07l-9.08-5.25c-.63-.37-1.42-.37-2.05 0l-9.08 5.25H3.43v2.54c0 .32.16.64.48.82l11.07 6.4c.63.37 1.42.37 2.05 0l11.07-6.4c.32-.18.48-.5.48-.82v-2.54z\"/><path fill=\"#feefc2\" d=\"M14.97 11.73L3.9 18.13a.956.956 0 0 0 0 1.65l11.07 6.4c.63.37 1.42.37 2.05 0l11.07-6.4a.956.956 0 0 0 0-1.65l-11.07-6.4a2.08 2.08 0 0 0-2.05 0\"/><path fill=\"#f8312f\" d=\"M7.92 24c-3.7-2.14-3.7-7.48 0-9.62a6.5 6.5 0 0 1 6.5 0c.636.368 1.163.83 1.58 1.355a5.6 5.6 0 0 1 1.58-1.355a6.5 6.5 0 0 1 6.5 0c3.7 2.14 3.7 7.48 0 9.62a6.5 6.5 0 0 1-6.5 0A5.6 5.6 0 0 1 16 22.645A5.6 5.6 0 0 1 14.42 24a6.5 6.5 0 0 1-6.5 0\"/><path fill=\"#44911b\" d=\"M22.94 16.09c-1.97-.76-4.61.18-4.9 2.83c-.51-.37-1.13-.6-1.79-.64c-.06 0-.12-.01-.18-.01h-.14c-.06 0-.12 0-.18.01c-.66.05-1.28.28-1.79.64c-.29-2.64-2.93-3.59-4.9-2.83c-.69-4-6.96-3.78-7.03.65c.04 2.51 2.08 3.67 3.96 3.47c.53-.06 1.03.22 1.26.7C8 22.5 9.83 23.1 11.4 22.7c.52-.13 1.06.07 1.34.51a3.55 3.55 0 0 0 3 2.14h.01c.08.01.16.01.25.01h.02c.08 0 .16 0 .25-.01h.01a3.55 3.55 0 0 0 3-2.14c.28-.44.82-.64 1.34-.51c1.56.4 3.4-.2 4.15-1.79c.23-.48.73-.76 1.26-.7c1.88.2 3.91-.96 3.96-3.47c-.1-4.43-6.36-4.65-7.05-.65\"/><path fill=\"#fcd53f\" d=\"M14.97 7.84L3.9 14.24a.956.956 0 0 0 0 1.65l11.07 6.4c.63.37 1.42.37 2.05 0l11.07-6.4a.956.956 0 0 0 0-1.65l-11.07-6.4c-.63-.37-1.41-.37-2.05 0\"/><path fill=\"#e19747\" d=\"m26.1 10.62l-9.08-5.25c-.63-.37-1.41-.37-2.05 0l-9.08 5.25H3.43v2.54c0 .32.16.64.48.82l11.07 6.4c.63.37 1.42.37 2.05 0l11.07-6.4c.32-.18.48-.5.48-.82v-2.54z\"/><path fill=\"#feefc2\" d=\"M14.97 3.28L3.91 9.67a.956.956 0 0 0 0 1.65l11.07 6.4c.63.37 1.42.37 2.05 0l11.07-6.4a.956.956 0 0 0 0-1.65l-11.07-6.4c-.64-.36-1.42-.36-2.06.01\"/></g>"], "snail": ["0 0 32 32", "<g fill=\"none\"><path fill=\"#d3883e\" d=\"M2.5 3.75C2.5 2.79 3.29 2 4.25 2S6 2.79 6 3.75c0 .7-.41 1.3-1 1.58v3.52H3.5V5.33c-.59-.28-1-.88-1-1.58m3.5 0c0 .7.41 1.3 1 1.58v3.52h1.5V5.33c.59-.28 1-.88 1-1.58C9.5 2.79 8.71 2 7.75 2S6 2.79 6 3.75\"/><path fill=\"#212121\" d=\"M5 3.75a.75.75 0 1 1-1.5 0a.75.75 0 0 1 1.5 0m3.5 0a.75.75 0 1 1-1.5 0a.75.75 0 0 1 1.5 0\"/><path fill=\"#6d4534\" d=\"M18 5c-4.76 0-8.87 2.77-10.81 6.78V21h-.51c1.65 4.66 6.09 8 11.32 8c6.63 0 12-5.37 12-12S24.63 5 18 5\"/><path fill=\"#f3ad61\" d=\"M11.96 23.35c-1.186-.81-1.99-2.306-1.99-3.76v-8.67c0-2.2-1.78-3.98-3.98-3.98A3.973 3.973 0 0 0 2 10.92v12.76c0 3.45 2.8 6.24 6.24 6.24l20.2.08c.86 0 1.56-.7 1.56-1.56v-.42a3.99 3.99 0 0 0-3.194-3.912A8.6 8.6 0 0 1 19.605 28a8.6 8.6 0 0 1-7.644-4.65\"/><path fill=\"#a56953\" d=\"M29 19.28a9.51 9.51 0 1 1-19.02 0a9.51 9.51 0 0 1 19.02 0m-2.78 2.5a4.75 4.75 0 1 0-9.5 0a4.75 4.75 0 0 0 9.5 0\"/></g>"], "watermelon": ["0 0 32 32", "<g fill=\"none\"><path fill=\"#008463\" d=\"m29.41 21.61l-.58-.58c-5.681 5.681-17.94 0-17.94 0s-5.681-12.259 0-17.94l-.58-.58c-.68-.68-1.78-.68-2.46 0L6.47 3.89C.51 9.85.51 19.51 6.47 25.46c5.96 5.96 15.62 5.96 21.57 0l1.38-1.38c.67-.69.67-1.79-.01-2.47\"/><path fill=\"#fff3d7\" d=\"M8.14 23.785c4.95 4.95 13.094 4.946 18.044-.004l2.646-2.675v-.076l-1.19-1.19c-5.064 5.064-14.64 0-14.64 0S6.996 9.324 12.06 4.26l-1.17-1.168h-.09L8.133 5.746c-4.95 4.95-4.942 13.09.008 18.04\"/><path fill=\"#f8312f\" d=\"M9.164 22.742c4.3 4.3 11.364 4.316 15.664.016l2.812-2.832v-.086L12.057 4.264l-.116.021l-2.797 2.797c-4.3 4.3-4.28 11.36.02 15.66\"/><path fill=\"#1c1c1c\" d=\"M13.95 10.76a1.09 1.09 0 1 1-2.18 0a1.09 1.09 0 0 1 2.18 0m-2.43 6.64a1.09 1.09 0 1 0 0-2.18a1.09 1.09 0 0 0 0 2.18m4.08 4.08a1.09 1.09 0 1 0 0-2.18a1.09 1.09 0 0 0 0 2.18m1.35-5.54a1.09 1.09 0 1 0 0-2.18a1.09 1.09 0 0 0 0 2.18m5.28 3.11a1.09 1.09 0 1 1-2.18 0a1.09 1.09 0 0 1 2.18 0\"/></g>"]};
+const D=__DATA__, L=D.lines, TOTAL=L[L.length-1][1]+1.2;
+const caption=t=>KIT.caption(t,D.caps), chrome=t=>KIT.chrome(t,TOTAL), headline=KIT.headline, tag=KIT.tag, stamp=KIT.stamp;
+const INK='#1d1a2e', YEL='#ffd23f', RED='#ff4d4d', BLU='#4aa3ff', PINK='#ff5ec4', GRN='#3fbf4f';
+const $=id=>document.getElementById(id), cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=x=>{x=cl(x);return x*x*(3-2*x)}, back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,u)=>a+(b-a)*u;
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.15) return i; return 0;}
+function icon(n,x,y,sz,rot=0,a=1){const I=ICONS[n];if(!I||a<=0) return '';
+ return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${a})"><svg x="${-sz/2}" y="${-sz/2}" width="${sz}" height="${sz}" viewBox="${I[0]}">${I[1]}</svg></g>`;}
+function aaa(x,y,txt,k,rot=-6,sz=64,col='#fff'){if(k<=0) return '';return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})"><text x="0" y="0" font-size="${sz}" class="a" text-anchor="middle" fill="${col}" stroke="${INK}" stroke-width="12" paint-order="stroke">${txt}</text></g>`;}
+// ---- the ant (new for this topic). origin = ground between the feet, faces right, s=1 is about 330 px long
+const ANT='#b5472f', ANTD='#8a3220';
+function ant(x,y,s,t,o={}){const w=o.walk??1,fl=o.flip?-1:1,ph=t*9,spread=o.spread||0;
+ let g=`<g transform="translate(${x} ${y+(o.dy||0)}) scale(${fl*s} ${s}) rotate(${o.wob||0} -40 -80)">`;
+ for(const side of [1,0]) for(let j=0;j<3;j++){const bx=-55+j*48+side*8,by=-95,p=ph+j*2.1+side*Math.PI,k=Math.sin(p)*w;
+  const fx=bx+(j-1)*60+spread*(j-1)+k*22,fy=-Math.max(0,Math.cos(p))*18*w,kx=bx+(j-1)*45+(j-1)*spread*.5,ky=-185-k*8;
+  g+=`<path d="M${bx} ${by} L${kx} ${ky} L${fx} ${fy}" fill="none" stroke="${side?ANTD:INK}" stroke-width="${side?9:12}" stroke-linecap="round" stroke-linejoin="round"/>`;}
+ g+=`<ellipse cx="-128" cy="-115" rx="106" ry="72" fill="${ANT}" stroke="${INK}" stroke-width="9"/><ellipse cx="-150" cy="-135" rx="40" ry="18" fill="#d9715a" opacity=".7"/>`;
+ g+=`<ellipse cx="-5" cy="-120" rx="56" ry="46" fill="${ANT}" stroke="${INK}" stroke-width="9"/><ellipse cx="-20" cy="-136" rx="24" ry="12" fill="#d9715a" opacity=".7"/>`;
+ const aw=Math.sin(t*6)*10;
+ g+=`<path d="M118 -178 Q150 ${-250+aw} 215 ${-238+aw}" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><circle cx="215" cy="${-238+aw}" r="9" fill="${INK}"/>`;
+ g+=`<path d="M100 -182 Q110 ${-262-aw} 160 ${-270-aw}" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><circle cx="160" cy="${-270-aw}" r="9" fill="${INK}"/>`;
+ g+=`<ellipse cx="96" cy="-132" rx="64" ry="56" fill="${ANT}" stroke="${INK}" stroke-width="9"/>`;
+ g+=`<path d="M150 -112 Q186 -118 182 -80 M150 -92 Q176 -78 170 -62" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>`;
+ const lk=(o.look||0)*7,bl=(Math.sin(t*1.7)>.97)?.15:1;
+ g+=`<g transform="translate(112 -148) scale(1 ${bl})"><ellipse rx="25" ry="28" fill="#fff" stroke="${INK}" stroke-width="6"/><circle cx="${lk}" cy="2" r="11" fill="${INK}"/></g>`;
+ if(o.mood==='worry')g+=`<path d="M82 -190 L135 -176" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`;
+ if(o.carry)g+=icon(o.carry,172+(o.cx||0),-90+(o.cy||0),o.csz||130,o.crot||0);
+ if(o.holes)for(const [hx,hy,hp] of o.holes){const u=cl(o.hk??1),pu=1+.35*Math.sin(t*5+hp);
+  g+=`<circle cx="${hx}" cy="${hy}" r="${11*pu*back(u)}" fill="${YEL}" stroke="${INK}" stroke-width="5"/>`;}
+ if(o.sweat)for(let j=0;j<2;j++){const v=(t*1.6+j*.5)%1;g+=`<path d="M${60+j*70} ${-215-v*30} q-12 22 0 30 q12 -8 0 -30z" fill="#9fdcff" stroke="${INK}" stroke-width="4" opacity="${1-v}"/>`;}
+ return g+`</g>`;}
+// ---- backgrounds
+function park(t){let g=`<rect width="1080" height="1920" fill="#8fd8ff"/><circle cx="880" cy="300" r="85" fill="#ffe46b" stroke="${INK}" stroke-width="8"/>`;
+ g+=`<g transform="translate(${(t*18)%1500-300} 430)"><ellipse rx="120" ry="42" fill="#fff" stroke="${INK}" stroke-width="7"/></g>`;
+ g+=`<path d="M0 1040 Q300 960 560 1040 T1080 1010 V1920 H0Z" fill="#78d56b" stroke="${INK}" stroke-width="8"/>`;
+ g+=`<rect x="130" y="620" width="70" height="430" fill="#8a5a33" stroke="${INK}" stroke-width="8"/><circle cx="165" cy="560" r="170" fill="#4fbf5a" stroke="${INK}" stroke-width="8"/><circle cx="60" cy="640" r="110" fill="#5ccd66" stroke="${INK}" stroke-width="8"/>`;
+ for(let y=1230,j=0;y<1920;y+=110,j++)g+=`<rect y="${y}" width="1080" height="55" fill="#68c85c" opacity=".7"/>`;
+ const P=(u,v)=>[lerp(150,60,v)+u*lerp(780,960,v),lerp(1520,1830,v)];
+ for(let r=0;r<4;r++)for(let c=0;c<7;c++){const a=P(c/7,r/4),b=P((c+1)/7,r/4),d=P((c+1)/7,(r+1)/4),e=P(c/7,(r+1)/4);
+  g+=`<path d="M${a} L${b} L${d} L${e}Z" fill="${(r+c)%2?'#fff':'#ff6b6b'}"/>`;}
+ const A=P(0,0),B2=P(1,0),C=P(1,1),E=P(0,1);g+=`<path d="M${A} L${B2} L${C} L${E}Z" fill="none" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/>`;
+ return g;}
+function rays(t,c1,c2){let g=`<rect width="1080" height="1920" fill="${c1}"/>`;
+ for(let j=0;j<14;j++){const a=(j*25.7+t*6)*Math.PI/180,b=a+.19;g+=`<path d="M540 900 L${540+2400*Math.cos(a)} ${900+2400*Math.sin(a)} L${540+2400*Math.cos(b)} ${900+2400*Math.sin(b)}Z" fill="${c2}"/>`;}
+ return g;}
+function night(t,tone='#1b2a4a'){let g=`<rect width="1080" height="1920" fill="${tone}"/>`;
+ for(let j=0;j<22;j++){const x=(j*173+t*10*(1+j%3))%1080,y=(j*311)%1700+100;g+=`<circle cx="${x}" cy="${y}" r="${3+j%4}" fill="#fff" opacity=".18"/>`;}return g;}
+function dragonfly(x,y,s,t){const fl=Math.sin(t*22),wa=18+fl*22;let g=`<g transform="translate(${x} ${y}) scale(${s})">`;
+ for(const [d,c] of [[-1,.55],[1,.55],[-1,1],[1,1]]){g+=`<g transform="translate(${c===1?10:-10} -8) rotate(${d*wa+(c===1?-12:10)})"><ellipse cx="0" cy="${-d*0}" rx="${c*0+190}" ry="36" transform="translate(${d*0} ${d*60}) rotate(${d*-10})" fill="#bfeaff" fill-opacity=".8" stroke="${INK}" stroke-width="7"/></g>`;}
+ g+=`<path d="M10 -14 H330 Q352 0 330 14 H10Z" fill="#3aa86b" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/>`;
+ for(let j=0;j<5;j++)g+=`<path d="M${60+j*55} -14 V14" stroke="${INK}" stroke-width="6"/>`;
+ g+=`<ellipse cx="0" cy="0" rx="44" ry="36" fill="#2f9a5e" stroke="${INK}" stroke-width="8"/><circle cx="-58" cy="-4" r="32" fill="#2f9a5e" stroke="${INK}" stroke-width="8"/><circle cx="-66" cy="-10" r="17" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="-70" cy="-9" r="7" fill="${INK}"/>`;
+ return g+`</g>`;}
+const GX=250,GF=1695,GS=1.22;
+function picnic(t,lt,du,mode){// mode 0 = hook, 7 = loop ending
+ const z=mode===0?1+.012*lt+(lt>2.4?.03*back((lt-2.4)/.25):0):1+.008*Math.min(lt,du-.7);
+ const arrive=mode===7?ease((lt-(du-.75))/.6):1, ax=mode===7?lerp(1450,610,arrive):610+lt*30;
+ let F=`<g transform="translate(540 1500) scale(${z}) translate(-540 -1500)">`;
+ const hasS=mode===0||arrive>=1;
+ if(mode===7&&!hasS)F+=icon('sandwich',470,1710,170,Math.sin(t*4)*4);
+ if(mode===0||arrive>0)F+=ant(ax,1640,1.5,t,{carry:hasS?'sandwich':null,walk:mode===0?1:(arrive<1?1.2:1),look:.5});
+ const gm=mode===0?'shock':(arrive>0?'shock':(lt>2.2?'happy':'blank')),ga=mode===0?'up':(arrive>0?'up':'shrug');
+ F+=CAST.gus(GX,GF,{s:GS,mood:gm,arms:ga,t,look:mode===0?.8:(arrive>0?.9:-.5)});
+ return F+`</g>`+CAST.q(840,800+Math.sin(t*3)*8,{s:.55,mood:mode===0?'smug':(lt<2?'smug':'eyeroll'),arms:'point',t,talk:true});}
+function draw(t){const i=seg(t),lt=t-L[i][0],du=L[i][1]-L[i][0];let B='',F='';
+ if(i===0){B+=park(t);F+=picnic(t,lt,du,0);F+=headline('DOG-SIZED','ANTS?',cl(1-(lt-2.8)/.5));}
+ else if(i===1){B+=rays(t,'#ffe9a8','#ffdd7a');const lift=ease((lt-.3)/.5);
+  F+=ant(560,1060,2.1,t,{walk:.12,wob:Math.sin(t*5)*1.2,look:.4,mood:'worry'});
+  F+=icon('watermelon',550,lerp(780,470,lift)+Math.sin(t*5)*6,360,Math.sin(t*4)*4);
+  F+=stamp(700,760,'50x ITS WEIGHT',back((lt-1.3)/.3),5,RED,64);
+  F+=CAST.gus(230,1650,{s:1.1,mood:'shock',arms:'up',t,look:.7});}
+ else if(i===2){B+=rays(t,'#cfeaff','#bfe0ff');const c=ease((lt-1.4)/1.2);
+  F+=`<g transform="translate(260 640) rotate(${Math.sin(t*3)*2})"><rect x="-75" y="-75" width="150" height="150" rx="14" fill="#ffcf5c" stroke="${INK}" stroke-width="9"/></g>`;
+  F+=`<g transform="translate(690 560) rotate(${Math.sin(t*3+1)*2})"><rect x="-150" y="-150" width="300" height="300" rx="20" fill="#ffcf5c" stroke="${INK}" stroke-width="9"/><text x="0" y="40" font-size="150" class="a" text-anchor="middle" fill="${INK}" opacity=".5">x2</text></g>`;
+  F+=aaa(440,470,'x2',back((lt-.4)/.3),-8,90,YEL);
+  F+=tag(260,800,'WEIGHT 1',BLU,'#fff',54,-3,back((lt-.7)/.3))+tag(260,880,'MUSCLE 1',GRN,'#fff',54,3,back((lt-.9)/.3));
+  F+=tag(690,800,'WEIGHT '+Math.round(lerp(1,8,c)),RED,'#fff',54,3,back((lt-1.3)/.3))+tag(690,880,'MUSCLE '+Math.round(lerp(1,4,c)),GRN,'#fff',54,-3,back((lt-1.5)/.3));
+  F+=CAST.fizz(240,1700,{s:1,mood:lt<3?'happy':'shock',arms:'point',t,talk:true});}
+ else if(i===3){B+=park(t);const drop=cl((lt-1.4)/.45),wb=Math.sin(t*14)*3*(1-drop*.6);
+  F+=ant(700,1640,1.5,t,{flip:true,walk:.5,spread:50,wob:wb,dy:Math.sin(t*14)*5+drop*10,sweat:1,mood:'worry',carry:lt<1.4?'sandwich':null,look:.5});
+  if(lt>=1.4)F+=icon('sandwich',lerp(440,420,drop),lerp(1520,1700,drop*drop)-Math.sin(drop*Math.PI)*30,170,drop*40);
+  F+=CAST.gus(GX,GF,{s:GS,mood:lt<1.4?'nervous':'happy',arms:lt<1.4?'shrug':'up',t,look:.8});
+  F+=stamp(560,700,'TOO WEAK',back((lt-2.4)/.3),-6,RED,86);}
+ else if(i===4){B+=night(t);const hk=back((lt-.7)/.4);
+  const holes=[[-190,-80,0],[-130,-48,1],[-70,-62,2],[-30,-80,3],[20,-76,4]];
+  F+=ant(520,960,2.0,t,{walk:.1,holes,hk,mood:'worry',look:-.3});
+  for(const [hx,hy,hp] of holes){const px=520+hx*2.0,py=960+hy*2.0,u=((t*1.2+hp*.2)%1);F+=`<circle cx="${px}" cy="${py+60-u*50}" r="7" fill="#fff" opacity="${hk>.5?1-u:0}"/>`;}
+  F+=tag(250,520,'NO LUNGS',RED,'#fff',64,-4,back((lt-.3)/.3))+tag(760,420,'TINY HOLES',YEL,INK,56,3,back((lt-1.6)/.3));
+  F+=CAST.fizz(190,1700,{s:1,mood:lt<3?'happy':'nervous',arms:'point',t,talk:true});}
+ else if(i===5){B+=night(t,'#25204a');const u=ease((lt-.2)/(du-.6));
+  F+=`<path d="M120 760 H900" stroke="#9fdcff" stroke-width="86" stroke-linecap="round"/><path d="M120 760 H900" stroke="${INK}" stroke-width="86" stroke-linecap="round" opacity=".25"/><path d="M120 760 H900" stroke="#e8f7ff" stroke-width="64" stroke-linecap="round"/>`;
+  F+=`<circle cx="940" cy="760" r="55" fill="#ff8a7a" stroke="${INK}" stroke-width="8"/>`+aaa(940,790,'?',1,0,90,'#fff');
+  const sx=lerp(150,820,u);
+  F+=icon('snail',sx,670+Math.sin(t*6)*3,150,Math.sin(t*5)*3)+`<circle cx="${sx-10}" cy="${760}" r="22" fill="${BLU}" stroke="${INK}" stroke-width="5"/><text x="${sx-10}" y="770" font-size="22" text-anchor="middle" fill="#fff">O2</text>`;
+  F+=tag(540,420,'TOO SLOW',RED,'#fff',72,-3,back((lt-.9)/.3));
+  F+=CAST.gus(260,1650,{s:1.2,mood:lt<2.8?'nervous':'dizzy',arms:'shrug',t,look:.5});}
+ else if(i===6){B+=`<rect width="1080" height="1920" fill="#bfe8a0"/><path d="M0 1100 Q300 1020 560 1100 T1080 1070 V1920 H0Z" fill="#7fcf74" stroke="${INK}" stroke-width="8"/>`+`<g transform="translate(${(t*16)%1500-300} 460)"><ellipse rx="120" ry="40" fill="#fff" opacity=".8"/></g>`;
+  F+=dragonfly(500+Math.sin(t*2)*40,640+Math.cos(t*3)*20,1.15,t);
+  F+=tag(540,380,'300 MILLION YEARS AGO',YEL,INK,46,-2,back((lt-.9)/.3))+tag(540,880,'MORE OXYGEN',GRN,'#fff',56,3,back((lt-2.3)/.3));
+  F+=CAST.q(300,1640,{s:.9,mood:lt<1.5?'eyeroll':'wink',arms:'point',t,talk:true});
+  F+=CAST.gus(740,1650,{s:.9,mood:'shock',arms:'up',t,look:-.6});}
+ else{B+=park(t);F+=picnic(t,lt,du,7);}
+ $('back').innerHTML=B;$('front').innerHTML=F+caption(t)+chrome(t);}
+window.draw=draw;draw(0);
+</script></body></html>

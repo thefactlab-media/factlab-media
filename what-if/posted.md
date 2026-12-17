@@ -16,3 +16,4 @@ one-word main subject used by the no-repeat rules.
 | 2026-12-14 | What If You Microwaved Two Grapes? | food | grapes | Gemini Fenrir (natural speed) | none | scheduled 2026-12-14 18:30 Toronto (first video on the new 30-40 s rules) |
 | 2026-12-16 | What If Plants Could Scream? | plants | plants screaming | Gemini Zubenelgenubi (natural speed) | none (Blender not installed) | scheduled 2026-12-16 18:30 Toronto |
 | 2026-12-17 | What If Your Hiccups Never Stopped? | body | hiccups | Gemini Sadachbia (natural speed) | none (Blender not installed) | scheduled 2026-12-17 18:30 Toronto |
+| 2026-12-18 | What If Ants Were the Size of Dogs? | tiny | ants | Kokoro am_puck (Gemini Leda read 64.7 s, too slow) | none (Blender not installed) | scheduled 2026-12-18 18:30 Toronto |

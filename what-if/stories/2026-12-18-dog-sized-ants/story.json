@@ -1,0 +1,144 @@
+{
+ "file_name": "What If Ants Were the Size of Dogs",
+ "voice": "am_puck",
+ "speed": 1.1,
+ "gap": 0.3,
+ "start": 0.6,
+ "music": {
+  "mood": "curious",
+  "hit_line": 6,
+  "calm_from": 7,
+  "seed": 1218
+ },
+ "music_gain": 0.32,
+ "lines": [
+  {
+   "say": "What if ants were dog-sized? Gus's sandwich just left.",
+   "cap": "[Dog-sized] ants?",
+   "sfx": [
+    [
+     "sfx/whoosh.wav",
+     0.05,
+     0.4
+    ],
+    [
+     "sfx/squeak.wav",
+     1.9,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "Rude. And real ants already lift up to fifty times their own weight.",
+   "cap": "Lift [50x] their weight",
+   "sfx": [
+    [
+     "sfx/pop.wav",
+     0.2,
+     0.35
+    ],
+    [
+     "sfx/boing.wav",
+     3.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "Double an ant's size and it gets eight times heavier, but only four times stronger.",
+   "cap": "[8x] heavier, [4x] stronger",
+   "sfx": [
+    [
+     "sfx/whoosh.wav",
+     0.0,
+     0.3
+    ],
+    [
+     "sfx/pop.wav",
+     3.2,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "So a dog-sized ant? Wobbly. Weak. Your sandwich is safe.",
+   "cap": "Wobbly and [weak]",
+   "sfx": [
+    [
+     "sfx/slide.wav",
+     1.2,
+     0.35
+    ],
+    [
+     "sfx/laugh.wav",
+     3.0,
+     0.25
+    ]
+   ]
+  },
+  {
+   "say": "Worse, ants have no lungs. They breathe through tiny holes in their sides.",
+   "cap": "[No lungs], tiny holes",
+   "sfx": [
+    [
+     "sfx/pop.wav",
+     0.8,
+     0.4
+    ],
+    [
+     "sfx/squeak.wav",
+     3.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "Air creeps through those tubes slowly. Scientists think a giant body would run out of oxygen.",
+   "cap": "Air creeps [slowly]",
+   "sfx": [
+    [
+     "sfx/stretch.wav",
+     0.2,
+     0.35
+    ],
+    [
+     "sfx/ooh.wav",
+     3.6,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "But wait. Giant bugs did exist, three hundred million years ago, in air with more oxygen.",
+   "cap": "Giant bugs [existed]",
+   "sfx": [
+    [
+     "sfx/dun.wav",
+     0.1,
+     0.35
+    ],
+    [
+     "sfx/burst.wav",
+     2.8,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "So no dog-sized ants. Phew. Gus, where did your sandwich go?",
+   "cap": "Gus, [where's] the sandwich?",
+   "sfx": [
+    [
+     "sfx/boing.wav",
+     2.4,
+     0.3
+    ],
+    [
+     "sfx/whoosh.wav",
+     3.0,
+     0.4
+    ]
+   ]
+  }
+ ]
+}

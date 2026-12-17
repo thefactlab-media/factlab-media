@@ -23,3 +23,4 @@ retention curve falls fastest and which script line was playing.
 - Length matters less than the opening: the 58 s Cried in Space kept 75%; the 44 s Visible Farts kept 54%.
 - Anything after the punchline loses people (Space Station: steepest drop in the last 3 s).
 | 2026-12-14 | What If You Lived One Day in Ancient Rome? | 0:46 | 944 | 505 | 51.3 | 18 | 0 | 2 | not checked |
+| 2026-12-14 | What If You Microwaved Two Grapes? | 0:35 | 59 | 43 | 55.2 | 1 | 0 | 0 | not checked (shown late, 59 views) |
