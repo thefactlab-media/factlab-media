@@ -1,0 +1,242 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('fonts/Anton-Regular.ttf');}
+@font-face{font-family:Mono;src:url('file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf');}
+*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#EADFC2;position:relative}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none;object-fit:cover}
+#film{position:absolute;display:none;overflow:hidden}#filmimg{width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;filter:sepia(.35) contrast(1.05)}
+svg{position:absolute;left:0;top:0}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}.m{font-family:Mono,monospace;font-weight:700}
+</style></head><body>
+<img id="bg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<div id="film"><img id="filmimg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 .25  0 0 0 0 .17  0 0 0 0 .08  0 0 0 .16 0"/></filter>
+ <radialGradient id="vign" cx=".5" cy=".5" r=".8"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#5A3A14" stop-opacity=".38"/></radialGradient>
+ <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#3A2A1C" stroke-width="2.2" opacity=".35"/></pattern>
+</defs>
+<g id="base"><rect width="1080" height="1920" fill="#EADFC2"/><g id="frame"></g><rect width="1080" height="1920" filter="url(#grain)"/><rect width="1080" height="1920" fill="url(#vign)"/></g>
+<g id="world"></g><g id="top"></g>
+<g id="cap"><text id="capt" x="540" y="1275" text-anchor="middle" font-size="80" fill="#3A2A1C" stroke="#F3EAD0" stroke-width="16" paint-order="stroke" letter-spacing="1"></text></g>
+<g id="ui"></g>
+</svg>
+<script>
+const D=__DATA__;
+const _pre=[new Image(),new Image()];_pre[0].src='assets/lake.jpg';_pre[1].src='assets/tremont.jpg';
+const PIN=/*PIN*/{"1": [0.4948461651802063, -0.34627532958984375], "2": [0.4948478043079376, -0.3466721773147583], "3": [0.4948526620864868, -0.34785521030426025], "4": [0.4948604702949524, -0.3498145341873169], "5": [0.4948713779449463, -0.3525439500808716], "6": [0.4948851764202118, -0.3560408353805542], "7": [0.4949018657207489, -0.3603062629699707], "8": [0.49492132663726807, -0.3653446435928345], "9": [0.4949435889720917, -0.3711622953414917], "10": [0.494968444108963, -0.37777137756347656], "11": [0.49499601125717163, -0.3851853609085083], "12": [0.49502623081207275, -0.3934214115142822], "13": [0.49505895376205444, -0.4025009870529175], "14": [0.49509426951408386, -0.4124484062194824], "15": [0.49513208866119385, -0.42329156398773193], "16": [0.4951724410057068, -0.43506383895874023], "17": [0.4952152669429779, -0.44780123233795166], "18": [0.49526044726371765, -0.4615447521209717], "19": [0.49530819058418274, -0.47634053230285645], "20": [0.49535834789276123, -0.4922395944595337], "21": [0.4954109489917755, -0.50929856300354], "22": [0.4954659938812256, -0.5275804996490479], "23": [0.4955233931541443, -0.5471553802490234], "24": [0.49558335542678833, -0.5680996179580688], "25": [0.4956457316875458, -0.5904996395111084], "26": [0.495710551738739, -0.6144485473632812], "27": [0.49577775597572327, -0.6400508880615234], "28": [0.49584758281707764, -0.6674227714538574], "29": [0.4959198832511902, -0.6966913938522339], "30": [0.49599456787109375, -0.7279987335205078], "31": [0.4960719347000122, -0.7615021467208862], "32": [0.49615180492401123, -0.7973774671554565], "33": [0.49623429775238037, -0.8358181715011597], "34": [0.49631932377815247, -0.8770444393157959], "35": [0.49640706181526184, -0.9212974309921265], "36": [0.49649742245674133, -0.96885085105896], "37": [0.4965905249118805, -1.0200128555297852], "38": [0.49668633937835693, -1.0751261711120605], "39": [0.4967849850654602, -1.1345851421356201], "40": [0.4968864321708679, -1.1988286972045898], "41": [0.49699079990386963, -1.2683606147766113], "42": [0.4970979392528534, -1.3437550067901611], "43": [0.4972081780433655, -1.425666093826294], "44": [0.49732136726379395, -1.5148522853851318], "45": [0.49743765592575073, -1.6121807098388672], "46": [0.4975571036338806, -1.7186634540557861], "47": [0.49767959117889404, -1.8354713916778564], "48": [0.49780547618865967, -1.9639885425567627], "49": [0.4979346692562103, -2.105837106704712], "50": [0.49806728959083557, -2.2629330158233643], "51": [0.4982033967971802, -2.4375765323638916], "52": [0.4983431100845337, -2.6325228214263916], "53": [0.49848654866218567, -2.851109504699707], "54": [0.4986339509487152, -3.097416400909424], "55": [0.4987853169441223, -3.376485824584961], "56": [0.4989410638809204, -3.694593906402588], "57": [0.4991014301776886, -4.059685707092285], "58": [0.49926674365997314, -4.481901168823242], "59": [0.4994376003742218, -4.974459171295166], "60": [0.4996146559715271, -5.554836273193359], "61": [0.49981528520584106, -5.615450859069824], "62": [0.49999403953552246, -4.741626262664795], "63": [0.5001031160354614, -3.5600008964538574], "64": [0.5001526474952698, -2.5050253868103027], "65": [0.5001670718193054, -1.6908679008483887], "66": [0.5001639723777771, -1.0916862487792969], "67": [0.5001530051231384, -0.6543596982955933], "68": [0.5001387596130371, -0.33347034454345703], "69": [0.5001236200332642, -0.09648501873016357], "70": [0.5001087188720703, 0.07846415042877197], "71": [0.5000942945480347, 0.2054765820503235], "72": [0.5000807046890259, 0.2929772138595581], "73": [0.5000678896903992, 0.34484028816223145], "74": [0.5000557899475098, 0.36051058769226074], "75": [0.5000436902046204, 0.35460448265075684], "76": [0.5000314116477966, 0.34544092416763306], "77": [0.5000197291374207, 0.33427202701568604], "78": [0.5000097751617432, 0.3225533962249756], "79": [0.5000026822090149, 0.31198203563690186], "80": [0.5, 0.30449795722961426], "81": [0.49997031688690186, 0.30163437128067017], "82": [0.4998812973499298, 0.30252283811569214], "83": [0.49973347783088684, 0.30551350116729736], "84": [0.49952754378318787, 0.3088042736053467], "85": [0.49926355481147766, 0.3104659914970398], "86": [0.49894043803215027, 0.30842334032058716], "87": [0.4985578656196594, 0.3037646412849426], "88": [0.4981178641319275, 0.29906201362609863], "89": [0.49762171506881714, 0.29432255029678345], "90": [0.4970708191394806, 0.28955405950546265], "91": [0.4964671730995178, 0.28476482629776], "92": [0.49581292271614075, 0.2799636721611023], "93": [0.49511051177978516, 0.27515965700149536], "94": [0.4943629503250122, 0.27036285400390625], "95": [0.493573397397995, 0.265583336353302], "96": [0.49274539947509766, 0.26083189249038696], "97": [0.4918828010559082, 0.25611960887908936], "98": [0.49098995327949524, 0.2514583468437195], "99": [0.49007123708724976, 0.24685996770858765], "100": [0.4891316294670105, 0.24233722686767578], "101": [0.488176167011261, 0.23790282011032104], "102": [0.4872102439403534, 0.2335699200630188], "103": [0.48623955249786377, 0.22935235500335693], "104": [0.4852699935436249, 0.22526365518569946], "105": [0.48430773615837097, 0.22131818532943726], "106": [0.48335903882980347, 0.2175302505493164], "107": [0.48243024945259094, 0.213914155960083], "108": [0.48152807354927063, 0.21048450469970703], "109": [0.4806594252586365, 0.20725584030151367], "110": [0.47983092069625854, 0.20424264669418335], "111": [0.47904953360557556, 0.20145905017852783], "112": [0.47832226753234863, 0.1989191174507141], "113": [0.47765594720840454, 0.19663643836975098], "114": [0.47705742716789246, 0.1946238875389099], "115": [0.4765336215496063, 0.19289380311965942], "116": [0.476091206073761, 0.1914578080177307], "117": [0.4757365882396698, 0.19032657146453857], "118": [0.47547614574432373, 0.18950915336608887], "119": [0.475315660238266, 0.18901395797729492], "120": [0.47526100277900696, 0.18884772062301636]}/*END*/;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eob=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// look: 1860 city engineer's plate: aged cream paper, sepia ink, hatching, one orange accent
+const INK='#3A2A1C',PAPER='#F3EAD0',OR='#FF6A1A',RD='#A8321C',BLU='#5E8794',GRN='#5E7F4F',YEL='#E0B04A',GRY='#8C7B66',CARD='#F8F1DC',SOIL='#B58A5A',BRK='#B4603F',WTR='#8FB0B8';
+const L=D.lines, TOTAL=L[L.length-1][1]+1.6;
+const T_=(x,y,txt,sz,col=INK,anc='middle',cls='',extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" ${extra}>${txt}</text>`;
+const TS=(x,y,txt,sz,col=INK,anc='middle',cls='',sw=12,extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" stroke="${PAPER}" stroke-width="${sw}" paint-order="stroke" stroke-linejoin="round" ${extra}>${txt}</text>`;
+function fit(txt,sz,maxw,ratio){return Math.min(sz,maxw/(txt.length*ratio));}
+const BOX={y:YEL,g:'#9DBB8A',r:'#D9735C'};
+function headline(k1,k2,a=1,kind='y',y=228){ if(a<=0) return '';
+ const s1=fit(k1,54,940,.64), s2=fit(k2,70,880,.66), w=Math.min(960,k2.length*s2*.66+70), dy=(1-eo(a))*30;
+ return `<g opacity="${eo(a)}" transform="translate(0 ${dy})">`+TS(540,y,k1,s1,INK,'middle','',12,'letter-spacing="3"')
+  +`<rect x="${540-w/2}" y="${y+22}" width="${w}" height="${s2+34}" rx="10" fill="${BOX[kind]}" stroke="${INK}" stroke-width="6"/>`+T_(540,y+22+s2+4,k2,s2,INK,'middle','','letter-spacing="1"')+'</g>';}
+function tag(cx,cy,txt,a=1,sz=30,col=CARD,tcol=INK,rot=0){ if(a<=0) return '';
+ const w=Math.min(1000,txt.length*sz*.68+50),h=sz*1.75;
+ return `<g opacity="${eo(a)}" transform="translate(${cx} ${cy}) rotate(${rot}) scale(${.85+.15*eob(a)}) translate(${-cx} ${-cy})">
+ <rect x="${cx-w/2+5}" y="${cy-h/2+6}" width="${w}" height="${h}" rx="4" fill="#000" opacity=".22"/>
+ <rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="4" fill="${col}" stroke="${INK}" stroke-width="4"/>`+T_(cx,cy+sz*.35,txt,sz,tcol,'middle','m')+'</g>';}
+function mark(){ return `<g transform="translate(905 1852)"><rect x="-130" y="-30" width="260" height="60" rx="4" fill="${INK}" transform="rotate(-2)"/>`
+ +`<rect x="-122" y="-22" width="244" height="44" rx="2" fill="none" stroke="${PAPER}" stroke-width="2" stroke-dasharray="6 4" transform="rotate(-2)"/>`+T_(0,9,'FORGELORE',26,PAPER,'middle','m','letter-spacing="4" transform="rotate(-2)"')+'</g>';}
+function progress(t){const p=cl(t/TOTAL);return `<rect x="0" y="0" width="1080" height="10" fill="#000" fill-opacity=".18"/><rect x="0" y="0" width="${1080*p}" height="10" fill="${OR}"/>`;}
+const pad=n=>String(n).padStart(4,'0');
+let curBg=null,curFilm=null;
+function setBg(src,zoom=1,pos='50% 50%'){const im=$('bg');if(!src){im.style.display='none';return null;}im.style.display='block';im.style.objectPosition=pos;im.style.transform=`scale(${zoom})`;if(src===curBg) return null;curBg=src;im.src=src;return im.decode().catch(()=>{});}
+function setFilm(src,zoom,box){const f=$('film'),im=$('filmimg');if(!src){f.style.display='none';return null;}f.style.display='block';
+ const [x,y,w,h]=box;f.style.left=x+'px';f.style.top=y+'px';f.style.width=w+'px';f.style.height=h+'px';im.style.transform=`scale(${zoom})`;if(src===curFilm) return null;curFilm=src;im.src=src;return im.decode().catch(()=>{});}
+function flash(lt,d=.12){return lt<d?`<rect width="1080" height="1920" fill="#fff" opacity="${1-lt/d}"/>`:'';}
+function rnd(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+// ---- plate frame: thin double border and a title block
+(function(){$('frame').innerHTML=`<rect x="28" y="28" width="1024" height="1864" fill="none" stroke="${INK}" stroke-width="4" opacity=".55"/><rect x="40" y="40" width="1000" height="1840" fill="none" stroke="${INK}" stroke-width="1.5" opacity=".45"/>`;})();
+// ---- drawing helpers
+const ground=(y,col=SOIL,x0=0,x1=1080,d=300)=>`<rect x="${x0}" y="${y}" width="${x1-x0}" height="${d}" fill="${col}" stroke="${INK}" stroke-width="5"/><rect x="${x0}" y="${y}" width="${x1-x0}" height="${d}" fill="url(#hatch)"/>`;
+function shop(cx,by,w,h,o={}){ // brick shop front: base y, with awning, windows, door
+ const x0=cx-w/2,top=by-h;let g=`<g stroke="${INK}" stroke-width="5" stroke-linejoin="round"><rect x="${x0}" y="${top}" width="${w}" height="${h}" fill="${o.col||BRK}"/>`;
+ const rows=o.rows||2,cols=Math.max(2,Math.round(w/70));
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const lit=o.lit&&rnd(r*9+c+cx)>.3;g+=`<rect x="${x0+14+c*((w-28)/cols)}" y="${top+14+r*((h-80)/rows)}" width="${(w-28)/cols-14}" height="${(h-80)/rows-14}" fill="${lit?'#FFD98A':'#CFE0E4'}"/>`;}
+ g+=`<rect x="${x0}" y="${top-12}" width="${w}" height="14" fill="${o.cornice||'#8A4A30'}"/>`;
+ g+=`<path d="M${x0} ${by-62} L${x0+w} ${by-62} L${x0+w+8} ${by-34} L${x0-8} ${by-34}Z" fill="${o.aw||OR}"/><rect x="${cx-16}" y="${by-34}" width="32" height="34" fill="#4A2E1C"/></g>`;return g;}
+function jack(x,y,ext=1,s=1){ // jackscrew: base plate, threaded screw, head under a beam
+ const h=70*s+ext*26;let g=`<g stroke="${INK}" stroke-width="4" stroke-linejoin="round"><rect x="${x-24*s}" y="${y-10*s}" width="${48*s}" height="${10*s}" fill="#6B5B4A"/><rect x="${x-8*s}" y="${y-h}" width="${16*s}" height="${h-10*s}" fill="#9A8A74"/>`;
+ for(let k=0;k<Math.floor(h/(12*s));k++)g+=`<line x1="${x-8*s}" y1="${y-14*s-k*12*s}" x2="${x+8*s}" y2="${y-8*s-k*12*s}"/>`;
+ g+=`<rect x="${x-18*s}" y="${y-h-8*s}" width="${36*s}" height="${9*s}" fill="#6B5B4A"/><line x1="${x-34*s}" y1="${y-h*.45}" x2="${x+34*s}" y2="${y-h*.45}" stroke-width="7" stroke-linecap="round"/></g>`;return g;}
+function man(x,y,s=1,col=INK){return `<g transform="translate(${x} ${y}) scale(${s})" stroke="${INK}" stroke-width="3" fill="${col}"><circle cx="0" cy="-34" r="7"/><path d="M-8 -26 H8 L10 -4 H-10Z"/><rect x="-8" y="-4" width="6" height="14"/><rect x="2" y="-4" width="6" height="14"/></g>`;}
+function car(x,y,s=1,col=GRY){return `<g transform="translate(${x} ${y}) scale(${s})" stroke="${INK}" stroke-width="3" fill="${col}"><path d="M-30 0 V-12 L-20 -22 H14 L26 -12 H30 V0Z"/><circle cx="-16" cy="2" r="7" fill="${INK}"/><circle cx="16" cy="2" r="7" fill="${INK}"/></g>`;}
+function arrow(x1,y1,x2,y2,col=RD,w=12){const a=Math.atan2(y2-y1,x2-x1),h=34;return `<g stroke="${col}" stroke-width="${w}" stroke-linecap="round" fill="${col}"><line x1="${x1}" y1="${y1}" x2="${x2-Math.cos(a)*h*.6}" y2="${y2-Math.sin(a)*h*.6}"/><polygon stroke="none" points="${x2},${y2} ${x2-Math.cos(a-.45)*h},${y2-Math.sin(a-.45)*h} ${x2-Math.cos(a+.45)*h},${y2-Math.sin(a+.45)*h}"/></g>`;}
+function pipe(cx,cy,r=22){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#CBB892" stroke="${INK}" stroke-width="6"/><circle cx="${cx}" cy="${cy}" r="${r*.55}" fill="#5A4636"/>`;}
+function stamp(cx,cy,txt,col,sc,rot=-8,sz=64){if(sc<=0)return '';const w=txt.length*sz*.62+50;return `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${sc})"><rect x="${-w/2}" y="${-sz*.8}" width="${w}" height="${sz*1.6}" rx="8" fill="none" stroke="${col}" stroke-width="9"/>`+T_(0,sz*.3,txt,sz,col,'middle','m','letter-spacing="4"')+'</g>';}
+function board(cx,cy,lab,val,w=300){return `<g transform="translate(${cx} ${cy})"><rect x="${-w/2}" y="-50" width="${w}" height="100" rx="8" fill="${INK}"/>`+T_(0,-12,lab,24,'#F2C14E','middle','m')+T_(0,34,val,42,'#FFF6D8','middle','m')+'</g>';}
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.2) return i; return 0;}
+function draw(t){
+ const i=seg(t), lt=Math.max(0,t-L[i][0]), dur=L[i][1]-L[i][0], p=cl(lt/dur);
+ let w='', top='', bg=null, film=null, tint=0, photo=false, mapmode=false, shake=0;
+ if(i===0){ // HOOK: a block of shops on jackscrews, men and screws counting up, customers still walking in
+  const k=cl(t/(dur+.2)), kk=.3+.7*k, men=Math.round(600*kk), scr=Math.round(6000*kk), lift=kk*70;
+  w+=ground(1090,SOIL,40,1040,160);
+  for(let n=0;n<7;n++)w+=jack(130+n*136,1090,kk,1.1);
+  w+=`<rect x="70" y="${1000-lift}" width="940" height="24" fill="#6B4A2A" stroke="${INK}" stroke-width="5"/>`;
+  const cols=[BRK,'#9A5A3A','#B4784F','#A04E34','#B4603F'];
+  for(let n=0;n<5;n++)w+=shop(168+n*186,1000-lift,176,300+(n%2)*30,{col:cols[n],aw:n%2?OR:'#C98A2B',lit:1});
+  for(let n=0;n<6;n++){const px=((n*190+t*60)%1000)+40;w+=man(px,1130,.8,'#5A4636');}
+  w+=board(300,610,'MEN',men,330)+board(780,610,'JACKSCREWS',scr.toLocaleString('en-US'),360);
+  w+=`<g opacity="${.6+.4*Math.sin(t*12)>0?1:.5}">`+T_(540,1260-0,'',10)+'</g>';
+  top+=TS(540,215,'600 MEN. 6,000 SCREWS.',fit('600 MEN. 6,000 SCREWS.',70,980,.66),INK,'middle','',12,'letter-spacing="1"')+TS(540,360,'SHOPS STAYED OPEN',fit('SHOPS STAYED OPEN',140,980,.5),OR,'middle','a',16,'letter-spacing="3"');
+ }
+ if(i===1){ // 3D OpenStreetMap swoop
+  mapmode=true;
+  const sp=Math.max(1,120/(0.78*dur*24)); const f=cl(Math.floor(lt*24*sp)+1,1,120); bg=setBg(`shots/mapshot/f${pad(f)}.png`);
+  const pp=PIN[String(f)];
+  if(pp&&f>=78){const px=pp[0]*1080,py=pp[1]*1920,a=cl((f-78)/10);
+   w+=`<g opacity="${a}"><line x1="${px}" y1="${py-14}" x2="${px}" y2="${py-80}" stroke="${INK}" stroke-width="3"/></g>`+tag(px,py+95,'LAKE STREET, CLARK TO LASALLE',a,24);}
+  top+=headline('CHICAGO, 1856','FLAT, WET GROUND',eo(lt/.4),'y');
+  w+=TS(70,1336,'© OpenStreetMap contributors',26,INK,'start','',7);
+  w+=flash(lt); shake=lt<.4?(1-lt/.4)*14:0;
+ }
+ if(i===2){ // mud street + cholera
+  const a=eo(lt/.5);
+  w+=`<rect x="40" y="520" width="1000" height="300" fill="#C9DDE2" opacity=".55"/>`;
+  w+=`<path d="M40 650 Q300 640 520 650 T1040 650" fill="none" stroke="${BLU}" stroke-width="6" stroke-dasharray="12 10"/>`+T_(900,610,'LAKE LEVEL',26,BLU,'middle','m');
+  w+=`<path d="M40 700 Q200 690 330 705 T620 700 T900 706 T1040 700 V820 H40Z" fill="#8B6B45" stroke="${INK}" stroke-width="5"/><rect x="40" y="700" width="1000" height="120" fill="url(#hatch)"/>`;
+  for(let n=0;n<4;n++){const px=140+n*250,rr=1+.15*Math.sin(t*2+n);w+=`<ellipse cx="${px}" cy="${712}" rx="${70*rr}" ry="12" fill="${WTR}" stroke="${INK}" stroke-width="4"/>`;}
+  w+=`<g transform="translate(600 690)"><circle r="48" fill="#6B4A2A" stroke="${INK}" stroke-width="6"/><circle r="10" fill="${INK}"/><path d="M-48 0 H48 M0 -48 V48 M-34 -34 L34 34 M34 -34 L-34 34" stroke="${INK}" stroke-width="4"/></g>`;
+  w+=tag(240,560,'AFTER RAIN: MUD',cl((lt-.4)/.3),28,CARD);
+  const b=cl((lt-1.6)/.4);
+  for(let n=0;n<100;n++){const c=n%20,r=Math.floor(n/20),hit=n<6;w+=`<g opacity="${b}">`+man(110+c*44,985+r*50,.9,hit?RD:'#8C7B66')+'</g>';}
+  w+=tag(540,880,'1854: CHOLERA KILLED ABOUT 6 IN EVERY 100',b,26,'#E9B8A8');
+  top+=headline('THE PROBLEM','MUD, WATER AND DISEASE',eo(lt/.4),'r');
+ }
+ if(i===3){ // sewer plan: pipes to the river
+  const g=eo(cl((lt-.6)/(dur-1.6)));
+  w+=`<rect x="40" y="470" width="1000" height="110" fill="${WTR}" stroke="${INK}" stroke-width="5"/>`+T_(540,540,'CHICAGO RIVER',34,INK,'middle','m','letter-spacing="8"');
+  for(let r=0;r<2;r++)for(let c=0;c<4;c++)w+=`<rect x="${90+c*240}" y="${640+r*280}" width="200" height="200" fill="${CARD}" stroke="${INK}" stroke-width="4"/><rect x="${90+c*240}" y="${640+r*280}" width="200" height="200" fill="url(#hatch)" opacity=".5"/>`;
+  let pp='';for(let c=0;c<4;c++){const x=190+c*240;pp+=`<line x1="${x}" y1="${1130*1}" x2="${x}" y2="${lerp(1130,580,g)}" stroke="${BRK}" stroke-width="12" stroke-linecap="round"/>`;}
+  w+=`<line x1="${70}" y1="${1130}" x2="${1010}" y2="${1130}" stroke="${BRK}" stroke-width="12" stroke-linecap="round" opacity="${cl(g*4)}"/>`+pp;
+  w+=`<line x1="70" y1="920" x2="1010" y2="920" stroke="${BRK}" stroke-width="12" stroke-linecap="round" opacity="${cl(g*2)}"/>`;
+  w+=tag(540,1090,'ELLIS CHESBROUGH, ENGINEER',cl((lt-.4)/.3),26,CARD)+tag(540,1170,'A FULL SEWER SYSTEM',cl((lt-2.4)/.3),26,'#CFE3C4');
+  top+=headline('THE PLAN','SEWERS FOR THE WHOLE CITY',eo(lt/.4),'y');
+ }
+ if(i===4){ // gravity: slope flows, flat does not
+  const a=eob((lt-.3)/.4), b=eob((lt-2.2)/.4);
+  w+=`<g opacity="${cl(a)}"><g transform="rotate(14 540 680)"><rect x="140" y="650" width="800" height="52" rx="26" fill="#CBB892" stroke="${INK}" stroke-width="6"/><circle cx="${lerp(220,860,(lt*.5)%1)}" cy="676" r="16" fill="${BLU}"/></g>`+tag(300,520,'DOWNHILL: IT FLOWS',1,28,'#CFE3C4')+'</g>';
+  w+=`<g opacity="${cl(b)}"><rect x="140" y="1000" width="800" height="52" rx="26" fill="#CBB892" stroke="${INK}" stroke-width="6"/><circle cx="500" cy="1026" r="16" fill="${BLU}"/><circle cx="530" cy="1026" r="16" fill="${BLU}"/><circle cx="560" cy="1026" r="16" fill="${BLU}"/>`+tag(540,900,'CHICAGO: NO SLOPE',1,28,'#E9B8A8')+T_(540,1170,'STUCK',80,RD,'middle','a','letter-spacing="6"')+'</g>';
+  top+=headline('THE CATCH','SEWERS NEED GRAVITY',eo(lt/.4),'r');
+ }
+ if(i===5){ // re-hook: level line with the lake
+  tint=.10*Math.sin(Math.min(1,lt/.5)*Math.PI/2);
+  w+=`<rect x="40" y="800" width="400" height="300" fill="#8B6B45" stroke="${INK}" stroke-width="5"/><rect x="40" y="800" width="400" height="300" fill="url(#hatch)"/>`+`<rect x="440" y="800" width="600" height="300" fill="${WTR}" stroke="${INK}" stroke-width="5"/>`;
+  w+=`<line x1="40" y1="800" x2="1040" y2="800" stroke="${RD}" stroke-width="8" stroke-dasharray="20 12"/>`+T_(240,880,'CITY',44,PAPER,'middle','m')+T_(740,880,'LAKE MICHIGAN',44,INK,'middle','m');
+  w+=`<g transform="translate(540 600) scale(${eob((lt-.4)/.4)})">`+T_(0,0,'?',260,OR,'middle','a')+'</g>';
+  top+=headline('BUT HERE\'S THE QUESTION','WHERE DOES THE WATER GO?',eo(lt/.35),'r');
+ }
+ if(i===6){ // reveal: pipe laid, soil piled on top, the street rises
+  const k=eo(cl((lt-.6)/2.6)), rise=k*190;
+  w+=ground(1010-rise*0+0,SOIL,40,1040,250);
+  w+=`<rect x="40" y="${1010-rise}" width="1000" height="${rise+4}" fill="#9B7347" stroke="${INK}" stroke-width="5"/><rect x="40" y="${1010-rise}" width="1000" height="${rise+4}" fill="url(#hatch)"/>`;
+  w+=`<line x1="40" y1="1010" x2="1040" y2="1010" stroke="${RD}" stroke-width="5" stroke-dasharray="16 10"/>`+T_(150,1040,'OLD STREET',24,INK,'middle','m');
+  w+=pipe(540,1062,30)+tag(780,1160,'PIPE LAID AT OLD STREET LEVEL',cl((lt-.2)/.3),24,CARD);
+  w+=arrow(900,1000,900,1000-rise-20-60*k,RD,14);
+  w+=tag(260,1010-rise-40,'NEW STREET',cl(k*3),26,'#CFE3C4');
+  w+=stamp(540,690,'BUILD UP',RD,eob((lt-2.2)/.4),-5,110);
+  w+=flash(lt); shake=lt<.5?(1-lt/.5)*14:0;
+  top+=headline('THE REVEAL','RAISE THE WHOLE CITY',eo(lt/.35),'r');
+ }
+ if(i===7){ // buildings left in a hole, then jacks go in
+  const k=eo(cl((lt-2)/2));
+  w+=ground(780,'#9B7347',40,420,500)+ground(1010,SOIL,420,1040,280);
+  w+=`<rect x="40" y="780" width="380" height="${230}" fill="#9B7347"/>`;
+  w+=ground(780,'#9B7347',40,1040,60);
+  w+=`<rect x="440" y="780" width="600" height="20" fill="#9B7347" stroke="${INK}" stroke-width="4"/>`;
+  w+=shop(250,1010-k*0,260,250,{col:BRK});
+  for(let n=0;n<3;n++)w+=`<g opacity="${cl((lt-1.8-n*.2)/.3)}">`+jack(160+n*90,1010,1,.9)+'</g>';
+  w+=tag(740,880,'NEW STREET',cl((lt-.3)/.3),26,'#CFE3C4')+tag(250,1150,'DOORS NOW BELOW THE STREET',cl((lt-.9)/.3),24,'#E9B8A8');
+  w+=arrow(250,1100,250,1040,RD,10);
+  top+=headline('THE NEW PROBLEM','BUILDINGS IN A HOLE',eo(lt/.4),'r');
+ }
+ if(i===8){ // the lift
+  const k=eo(cl((lt-.5)/(dur-1.4))), lift=k*120;
+  w+=ground(1090,SOIL,40,1040,160);
+  for(let n=0;n<7;n++)w+=jack(130+n*136,1090,k,1.1);
+  w+=`<rect x="70" y="${1000-lift}" width="940" height="24" fill="#6B4A2A" stroke="${INK}" stroke-width="5"/>`;
+  for(let n=0;n<5;n++)w+=shop(168+n*186,1000-lift,176,260+(n%2)*30,{col:[BRK,'#9A5A3A','#B4784F','#A04E34','#B4603F'][n],aw:n%2?OR:'#C98A2B',lit:1});
+  for(let n=0;n<14;n++)w+=man(90+n*68,1160,.75,'#5A4636');
+  w+=`<line x1="1030" y1="1000" x2="1030" y2="${1000-120}" stroke="${INK}" stroke-width="4"/>`+`<circle cx="1030" cy="${1000-lift}" r="9" fill="${OR}" stroke="${INK}" stroke-width="3"/>`;
+  w+=tag(280,450,'600 MEN',cl((lt-.2)/.3),30,CARD)+tag(790,450,'6,000 JACKSCREWS',cl((lt-1)/.3),30,CARD)+tag(280,530,'5 DAYS',cl((lt-1.8)/.3),30,CARD)+tag(790,530,'LIFT: 4 FT 8 IN',cl((lt-2.6)/.3),30,'#CFE3C4');
+  top+=headline('LAKE STREET, 1860','A 320 FT BLOCK, LIFTED',eo(lt/.4),'y');
+ }
+ if(i===9){ // weight: 21 cars, each icon = 1,000
+  w+=tag(540,520,'ABOUT 35,000 TONS',cl(lt/.3),34,CARD);
+  for(let n=0;n<21;n++){const c=n%7,r=Math.floor(n/7),a=cl((lt-.5-n*.12)/.2);if(a>0)w+=`<g opacity="${a}">`+car(160+c*125,760+r*150,2,n%2?GRY:'#A8814F')+'</g>';}
+  w+=tag(540,1230,'1 ICON = 1,000 CARS',cl((lt-3)/.3),28,'#CFE3C4');
+  top+=headline('THE WEIGHT','MORE THAN 20,000 CARS',eo(lt/.4),'y');
+ }
+ if(i===10){ // hotel lifted with guests inside, then the real photo
+  const PF=Math.min(2.6,dur*.4), s0=dur-PF;
+  if(lt<s0){
+   const k=eo(cl((lt-.4)/(s0-1)));const lift=k*110;
+   w+=ground(1100,SOIL,40,1040,150);
+   w+=jack(260,1100,k,1.2)+jack(540,1100,k,1.2)+jack(820,1100,k,1.2);
+   w+=`<rect x="200" y="${1010-lift}" width="680" height="24" fill="#6B4A2A" stroke="${INK}" stroke-width="5"/>`;
+   w+=`<g stroke="${INK}" stroke-width="5"><rect x="230" y="${1010-lift-560}" width="620" height="560" fill="${BRK}"/>`;
+   for(let r=0;r<6;r++)for(let c=0;c<5;c++){w+=`<rect x="${255+c*116}" y="${1010-lift-540+r*88}" width="76" height="62" fill="#FFD98A"/>`;}
+   w+=`</g>`;
+   for(let r=0;r<6;r++)for(let c=0;c<5;c++)if(rnd(r*5+c+3)>.45)w+=`<circle cx="${293+c*116}" cy="${1010-lift-512+r*88}" r="11" fill="${INK}"/>`;
+   w+=tag(540,520,'SIX STORIES, GUESTS STILL INSIDE',cl((lt-.2)/.3),26,CARD);
+   top+=headline('THE HOTEL','UP 6 FT, GUESTS INSIDE',eo(lt/.4),'y');
+  } else {
+   const q=lt-s0; photo=true; film=['assets/tremont.jpg',1+.05*(q/PF),[130,350,820,700]];
+   w+=`<rect x="118" y="338" width="844" height="724" fill="none" stroke="${INK}" stroke-width="12"/>`+tag(430,1110,'TREMONT HOUSE, 1860s. LIBRARY OF CONGRESS',cl((q-.2)/.3),22,CARD,INK,-1.5);
+   top+=headline('TREMONT HOUSE','CHICAGO, 1860s',eo(q/.35),'y');
+  }
+ }
+ if(i===11){ // result: sewer carries waste to the river; real street photo
+  const PF=Math.min(2.4,dur*.38), s0=dur-PF;
+  if(lt<s0){
+   const g=lt;
+   w+=`<rect x="40" y="520" width="1000" height="130" fill="${WTR}" stroke="${INK}" stroke-width="5"/>`+T_(540,600,'CHICAGO RIVER',36,INK,'middle','m','letter-spacing="8"');
+   w+=ground(760,SOIL,40,1040,420);
+   w+=`<rect x="40" y="740" width="1000" height="26" fill="#6B6055" stroke="${INK}" stroke-width="4"/>`;
+   w+=`<rect x="70" y="900" width="940" height="52" rx="26" fill="#CBB892" stroke="${INK}" stroke-width="6"/>`;
+   for(let n=0;n<9;n++){const px=((n*110+g*130)%900)+90;w+=`<circle cx="${px}" cy="926" r="13" fill="${BLU}"/>`;}
+   w+=arrow(540,880,540,670,BLU,10);
+   w+=tag(540,1060,'SEWERS CARRY WASTE TO THE RIVER',cl((lt-.4)/.3),26,'#CFE3C4');
+   top+=headline('THE RESULT','CHICAGO GOT ITS SEWERS',eo(lt/.4),'g');
+  } else {
+   const q=lt-s0; photo=true; film=['assets/lake.jpg',1+.05*(q/PF),[130,350,820,740]];
+   w+=`<rect x="118" y="338" width="844" height="764" fill="none" stroke="${INK}" stroke-width="12"/>`+tag(430,1150,'LAKE STREET, 1860s. LIBRARY OF CONGRESS',cl((q-.2)/.3),22,CARD,INK,-1.5);
+   top+=headline('LAKE STREET','CHICAGO, 1860s',eo(q/.35),'y');
+  }
+ }
+ if(i===12){
+  w+=ground(1180,SOIL,200,880,120)+jack(540,1180,1,2.6);
+  top+=TS(540,260,'SMALL DETAIL.',104,INK,'middle','a',14,'letter-spacing="3"')+TS(540,405,'BIG FAILURE.',fit('BIG FAILURE.',128,980,.7),OR,'middle','a',16,'letter-spacing="3"');
+  const fb=eob(cl((lt-.5)/.35));
+  if(lt>.5) w+=`<g transform="translate(540 1560) scale(${fb})"><rect x="-290" y="-48" width="580" height="96" rx="48" fill="${OR}" stroke="${INK}" stroke-width="5"/><circle cx="-232" cy="0" r="30" fill="${PAPER}"/><path d="M-232 -16 V16 M-248 0 H-216" stroke="${OR}" stroke-width="7" stroke-linecap="round"/>`+T_(30,14,'FORGELORE',40,PAPER,'middle','m','letter-spacing="4"')+'</g>';
+ }
+ if(tint>0) w+=`<rect width="1080" height="1920" fill="${RD}" opacity="${tint}"/>`;
+ const fp=setFilm(film?film[0]:null,film?film[1]:1,film?film[2]:[0,0,0,0]);
+ if(!bg) setBg(null);
+ const full=!!bg;
+ $('base').style.display=full?'none':'block';
+ document.body.style.background=mapmode?'linear-gradient(180deg,#E7DCC0 0%,#EFE6CC 50%,#F3E6C4 100%)':'#EADFC2';
+ $('world').innerHTML=w; $('top').innerHTML=top;
+ $('world').setAttribute('transform',shake?`translate(${Math.sin(t*90)*shake} ${Math.cos(t*77)*shake})`:'');
+ $('ui').innerHTML=progress(t)+mark();
+ let c=D.caps.find(c=>t>=c[0]&&t<c[1]); if(!c&&t<D.caps[0][0]) c=D.caps[0];
+ const ce=$('capt');
+ if(c&&i!==12){ce.textContent=c[2];const k=t<D.caps[0][0]?1:eob((t-c[0])/.12);ce.setAttribute('transform',`translate(540 1275) scale(${.85+.15*k}) translate(-540 -1275)`);ce.setAttribute('fill',c[3]?OR:INK);
+  ce.removeAttribute('textLength');if(ce.getComputedTextLength()>960){ce.setAttribute('textLength',960);ce.setAttribute('lengthAdjust','spacingAndGlyphs');}}
+ else ce.textContent='';
+ return (bg&&fp)?Promise.all([bg,fp]):(bg||fp||null);
+}
+window.draw=draw;draw(0);
+</script></body></html>

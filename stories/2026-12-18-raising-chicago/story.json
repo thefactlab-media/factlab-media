@@ -1,0 +1,101 @@
+{
+ "file_name": "raising-chicago",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.28,
+ "start": 0.15,
+ "gemini_voice": "Rasalgethi",
+ "gemini_style": "Speak as a clear, lively documentary narrator at a brisk but natural pace, with quiet wonder in the build-up, a short pause before the reveal about building up instead of digging down, then a warm, matter-of-fact tone for the ending.",
+ "music": {
+  "mood": "tense",
+  "hit_line": 6,
+  "calm_from": 10,
+  "seed": 1860
+ },
+ "lines": [
+  {
+   "say": "Six hundred men lifted a whole block of shops. And the shops stayed open.",
+   "cap": "[600 men] lifted a whole block and the shops stayed [open]",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "Chicago, 1856. A booming city on flat, wet ground, barely above Lake Michigan.",
+   "cap": "[Chicago, 1856] flat wet ground barely above the [lake]",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     0.0,
+     0.7
+    ],
+    [
+     "sfx/whoosh.wav",
+     0.1,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "After rain, the streets turned to mud. In 1854, cholera killed about six percent of the people.",
+   "cap": "Streets turned to [mud] in 1854 cholera killed [6%] of the people"
+  },
+  {
+   "say": "Engineer Ellis Chesbrough planned a full sewer system, the first for a big American city.",
+   "cap": "Engineer [Ellis Chesbrough] planned a full [sewer system]"
+  },
+  {
+   "say": "But sewers work by gravity. Water has to run downhill. And Chicago had no hill.",
+   "cap": "Sewers need [gravity] and Chicago had no [hill]"
+  },
+  {
+   "say": "So how do you drain a city that sits level with the lake?",
+   "cap": "So how do you drain a city [level] with the [lake]",
+   "sfx": [
+    [
+     "sfx/warn.wav",
+     0.0,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "You don't dig down. You build up. Bury the pipes at street level, and raise the city on top.",
+   "cap": "You don't dig down you [build up] [raise] the city on top",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     0.0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "say": "Which left every building sitting in a hole. So the buildings went up too.",
+   "cap": "Every building sat in a [hole] so the buildings went [up] too"
+  },
+  {
+   "say": "In 1860, six hundred men worked six thousand jackscrews. Five days. Four feet, eight inches.",
+   "cap": "[600 men] [6,000 jackscrews] five days [4 ft 8 in]"
+  },
+  {
+   "say": "About thirty-five thousand tons. More than twenty thousand cars.",
+   "cap": "[35,000 tons] more than [20,000 cars]"
+  },
+  {
+   "say": "A six-story hotel went up six feet, with its guests still inside.",
+   "cap": "A [six-story hotel] up [6 feet] with guests [inside]"
+  },
+  {
+   "say": "It took years. But the pipes carried the waste to the river.",
+   "cap": "It took [years] the pipes carried the waste to the [river]"
+  },
+  {
+   "say": "Small detail. Big failure.",
+   "cap": "Small detail. Big failure."
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+Map data: (c) OpenStreetMap contributors (ODbL), downloaded from api.openstreetmap.org; shown as a painted ground plus extruded buildings; the orange block of shops is a stylised model.
+Photo (line 10, about 2.6 s): "Tremont House, cor. Lake and Dearborn streets", Chicago, between 1860 and 1870, stereograph, Library of Congress Prints & Photographs Division, LOT 12069, "No known restrictions on publication". https://www.loc.gov/pictures/item/2023636832/
+Photo (line 11, about 2.4 s): "Lake Street, looking east from Clark", Chicago, between 1860 and 1870, stereograph, Library of Congress Prints & Photographs Division, LOT 12069, "No known restrictions on publication". https://www.loc.gov/pictures/item/2023636831/
+Fonts: Poppins Bold and Anton (SIL Open Font License) from github.com/google/fonts.
+Music: composed with tools/music/compose.py, GeneralUser GS SoundFont. Voice: Google Gemini TTS (Rasalgethi).
+Facts: Wikipedia, "Raising of Chicago" (Lake Street block 1860: 320 ft, 600 men, 6,000 jackscrews, 5 days, 4 ft 8 in, about 35,000 short tons; Tremont House raised 6 ft with guests inside; 1854 cholera outbreak killed about 6 percent of the population; Chesbrough sewer plan 1856); Encyclopedia of Chicago, "Sanitation" (1855 comprehensive sewer system, flat topography, raising the grade); ASCE, Ellis Sylvester Chesbrough.
+Note: sources differ on the exact year and jackscrew count for the Tremont House lift, so the video states only the six-foot rise and the guests staying inside.
