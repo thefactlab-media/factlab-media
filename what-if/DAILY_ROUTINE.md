@@ -70,7 +70,11 @@ of them by 0:10, during line 1 (a plain stat: "the average person passes gas 8 t
 reached the end (average view 0:24, 54%). The hook line had already finished its own joke ("your dog would finally have
 proof"), so nothing was left to wait for. "What If You Lived One Day in Ancient Rome?" was swiped away by 47% on the first
 frame. Most videos stall at 1-1.4K views. So: shorter, no setup, an open question that is only answered at the end.
-- Each line is 1-2 short sentences (at most about 15 words), said like a funny friend, not a teacher. No line may be pure
+- FLOW FIRST (tools/SCRIPT_FLOW.md, added 2026-12-19): write the whole script as ONE paragraph a funny friend would say in one
+  go, then cut it into lines. Every line carries on from the one before (so, but, because, which means). Full sentences, no
+  strings of one-word jokes ("Wobbly. Weak. Phew."): at most 2 fragments in the whole script. The jokes come out of the fact
+  being explained. At most one running gag, set up in line 0, kept consistent in every line, and paid off at the end.
+- Each line is 1-2 sentences (at most about 15 words), said like a funny friend, not a teacher. No line may be pure
   background: every line shows something happening to Gus.
 - Structure:
   a) HOOK (line 0, at most 10 words, under 3 s): the question plus a tease that stops before the answer ("It's worse than
@@ -91,6 +95,10 @@ frame. Most videos stall at 1-1.4K views. So: shorter, no setup, an open questio
   ("Sadly, it's a scar."). Line 0 is something physical happening to Gus that people can picture (stats.md lessons).
 - Self-check before director.md: read line 0 alone. Would a stranger stay to hear the answer? Read lines 0-2 aloud with
   a timer: line 1 must begin by 3 s and the first fact must land by about 8 s. Total read time 30-40 s.
+- Read-through (every video, before the voice): run `python3 tools/script_flow_check.py <story dir>`, fix every WARN, then
+  read the printed paragraph as one story and answer the questions in tools/SCRIPT_FLOW.md (one-sentence story, does each line
+  follow the last, anything set up and not paid off or contradicting itself, any bare list, does the ending fit). Rewrite
+  until all pass. The gemini_style asks for one continuous telling, not a pause after every line.
 
 ## 3b. Director mode (every video, before any drawing)
 **MANDATORY ORDER (never skip): write `director.md` FIRST, with a full block for EVERY line (SHOT, ACTION, GAG, SOUND, CUT), and only then create scene.html. Do not write scene.html or run any build until director.md exists. Write it in the story folder before drawing, never afterwards as a summary. Before building, check it against the rules below: hook is a close-up, framing varies every line, payoff has the biggest shot, a beat of silence or music drop right before the punchline. Then build scene.html line by line from the blocks.**

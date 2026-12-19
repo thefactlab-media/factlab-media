@@ -49,6 +49,14 @@ the post in Buffer before it goes out. Everything lives in this folder: `after-l
   `hit_line` (the line where the scare lands), per-line `say`, `cap` with [highlighted] words in red, `sfx` offsets in seconds
   (names: boom, hit, heart, creak, step, slam, riser, ding, thud), and a `cover` block (title lines, red_line, line, offset).
 - Captions in `cap` must not leave stray punctuation alone; keep `cap` equal to `say` plus highlights.
+- FLOW (tools/SCRIPT_FLOW.md, added 2026-12-19): write the story first as ONE paragraph, told the way a person tells it out loud,
+  then cut it into lines. One narrator, one tense, one chain of cause and effect; every line follows from the one before
+  (then, but, so, until, because). Mostly full sentences; at most 2 short fragments ("No monster.") in the whole story.
+  Nothing set up is left hanging, and nothing appears at the end that was never set up.
+- Read-through (every story, before the voice): run `python3 tools/script_flow_check.py <story dir>`, fix every WARN or keep
+  it for a clear reason, then read the printed paragraph as one story and answer the questions in tools/SCRIPT_FLOW.md.
+  Rewrite until it reads as one continuous story. The gemini_style asks for one continuous telling that pauses where the
+  story turns, never "a full stop of silence between lines".
 
 ## 2b. Series parts (2-part stories)
 - Each part is 50-75 seconds, 9-13 lines, and works as a watchable short on its own.
