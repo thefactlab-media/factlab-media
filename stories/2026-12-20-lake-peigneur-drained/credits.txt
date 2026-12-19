@@ -1,0 +1,4 @@
+Map data © OpenStreetMap contributors (ODbL), used for the 3D map shot of Lake Peigneur, Louisiana (current lake outline; the platform marker is approximate and stylised).
+Sky/world: plain Blender world colour, no Poly Haven assets used.
+Music: new score from tools/music/compose.py with the GeneralUser GS SoundFont. Voice: Google Gemini TTS (Sadaltager).
+No real footage or photos used. Sources: Wikipedia Lake Peigneur; 64 Parishes (Lake Peigneur Drilling Accident); UPI archives 1980-11-21 and 1983-07-07; Damn Interesting.
