@@ -37,6 +37,29 @@ sounds like a string of separate sound bites. The fix is in the writing.
 8. **gemini_style:** ask for one continuous telling, pausing only where the story turns. Never ask for "a full stop of
    silence between lines" or a pause after every line.
 
+## Sound like a person, not AI slop (added 2026-12-19, every channel)
+
+A real narrator talks to one person. Read every line in your head and ask: would a real person say this exact sentence
+to a friend? If not, rewrite it.
+
+Do:
+- Use contractions (it's, didn't, they'd, you're, that's). A script with none sounds like a robot reading a card.
+- Plain words and concrete details (the street, the smell, the exact number, what someone actually did), not vague drama
+  ("something terrifying", "everything changed", "nothing would ever be the same").
+- Vary sentence length the way people talk; some sentences run on with "and", some are short. Short is fine, chopped is not.
+- Reactions come from the moment and are said once, in a full sentence ("Gus did not enjoy that." not "Rude.").
+
+Never (these are AI tells; tools/script_flow_check.py flags them):
+- Stock lines: "here's the thing", "here's the kicker", "here's where it gets", "turns out", "plot twist", "spoiler",
+  "let that sink in", "and that's not all", "but that's not all", "what if I told you", "little did they know",
+  "the rest is history", "buckle up", "mind-blowing", "wild, right", "science is wild/weird", "nature said no",
+  "yeah, no", "imagine this", "in a world where", "fun fact", "you won't believe", "the answer might surprise you",
+  "make it make sense", "it's giving", "and honestly?", "game changer", "changed everything forever".
+- Formula shapes: "Not X. Not Y. Just Z."; "It's not X. It's Y."; a question answered with a one-word sentence
+  ("So a dog-sized ant? Wobbly."); three short sentences in a row ("Cold. Dark. Silent."); a one-word reaction line
+  ("Rude." "Phew." "Yikes.").
+- Describing the picture ("as you can see") or ending on a moral ("and that's why we should always...").
+
 ## Read-through check (every video, after writing story.json, BEFORE the voice)
 
 1. Run `python3 tools/script_flow_check.py <story dir>`. It prints the whole narration as one paragraph and flags
@@ -46,6 +69,7 @@ sounds like a string of separate sound bites. The fix is in the writing.
    - Does every line follow from the one before it?
    - Is anything set up and not paid off, or paid off without being set up? Does any gag or detail contradict itself?
    - Is any sentence just a number, a noun or a list?
+   - Would a real person say every sentence like this out loud? Any stock AI line or formula shape from the list above?
    - Does the ending fit the story that was told?
 3. If any answer fails, rewrite (merge fragments, add the joining words, cut the stray joke or fact), run the check again
    and read again. Only then make the voice. Keep `cap` equal to `say` plus highlights after any rewrite.

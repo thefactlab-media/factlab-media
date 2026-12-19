@@ -57,6 +57,10 @@ the post in Buffer before it goes out. Everything lives in this folder: `after-l
   it for a clear reason, then read the printed paragraph as one story and answer the questions in tools/SCRIPT_FLOW.md.
   Rewrite until it reads as one continuous story. The gemini_style asks for one continuous telling that pauses where the
   story turns, never "a full stop of silence between lines".
+- SOUND HUMAN (tools/SCRIPT_FLOW.md "Sound like a person, not AI slop"): tell it like a real person remembering a night,
+  with contractions, plain words and concrete details, not vague drama ("something terrifying", "nothing would ever be the same").
+  None of its stock AI lines ("little did I know", "plot twist"...) and none of its formula shapes ("Cold. Dark. Silent.",
+  "Not X. Not Y.").
 
 ## 2b. Series parts (2-part stories)
 - Each part is 50-75 seconds, 9-13 lines, and works as a watchable short on its own.

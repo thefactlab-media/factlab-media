@@ -83,7 +83,8 @@ frame. Most videos stall at 1-1.4K views. So: shorter, no setup, an open questio
      Fold "how it works normally" into half a sentence of a later line only if the joke needs it.
   c) ESCALATION (3-4 lines): one real science fact per line (at least 3 in the video), each a bit more surprising than
      the last, said as a joke but true. Put a number in a line only when it is surprising on its own.
-  d) RE-HOOK at about 50-60%: "But wait..." with the twist that makes them stay.
+  d) RE-HOOK at about 50-60%: the twist that makes them stay, said the way a person would turn the story ("But wait..."
+     is allowed, not every time).
   e) PAYOFF (1 line): the answer the hook promised, then the funniest true detail.
   f) PUNCHLINE (last line, inside the last 3 s): a short joke callback that answers the hook and runs straight back into
      line 0 so the Short loops. On every other video (alternate with the last row of posted.md), make the punchline a
@@ -99,6 +100,9 @@ frame. Most videos stall at 1-1.4K views. So: shorter, no setup, an open questio
   read the printed paragraph as one story and answer the questions in tools/SCRIPT_FLOW.md (one-sentence story, does each line
   follow the last, anything set up and not paid off or contradicting itself, any bare list, does the ending fit). Rewrite
   until all pass. The gemini_style asks for one continuous telling, not a pause after every line.
+- SOUND HUMAN (tools/SCRIPT_FLOW.md "Sound like a person, not AI slop"): contractions, plain words, reactions said once in a
+  full sentence. None of its stock AI lines ("turns out", "plot twist", "science is weird", "nature said no"...) and none of
+  its formula shapes ("So X? Wobbly.", "Not X. Not Y.", one-word reactions like "Rude." or "Phew.").
 
 ## 3b. Director mode (every video, before any drawing)
 **MANDATORY ORDER (never skip): write `director.md` FIRST, with a full block for EVERY line (SHOT, ACTION, GAG, SOUND, CUT), and only then create scene.html. Do not write scene.html or run any build until director.md exists. Write it in the story folder before drawing, never afterwards as a summary. Before building, check it against the rules below: hook is a close-up, framing varies every line, payoff has the biggest shot, a beat of silence or music drop right before the punchline. Then build scene.html line by line from the blocks.**
