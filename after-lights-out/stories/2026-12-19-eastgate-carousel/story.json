@@ -1,0 +1,141 @@
+{
+ "file_name": "The Carousel at Eastgate",
+ "voice": "af_nicole",
+ "speed": 1.0,
+ "gap": 0.4,
+ "seed": 1219,
+ "hit_line": 6,
+ "gemini_voice": "Gacrux",
+ "gemini_style": "A calm older woman telling a memory, at a brisk natural conversational pace with only brief pauses, lower on the carousel lines",
+ "cover": {
+  "lines": [
+   "THE CAROUSEL",
+   "AT EASTGATE"
+  ],
+  "red_line": 1,
+  "line": 6,
+  "offset": 2.0
+ },
+ "lines": [
+  {
+   "say": "I told the police Harold wandered off, because they'd never believe where he really went.",
+   "cap": "I told the police Harold [wandered off], because they'd never believe where he [really went].",
+   "sfx": [
+    [
+     "riser",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "Five of us from church walk Eastgate Mall before it opens.",
+   "cap": "Five of us from church walk [Eastgate Mall] before it opens.",
+   "sfx": [
+    [
+     "step",
+     0.5
+    ],
+    [
+     "step",
+     1.4
+    ]
+   ]
+  },
+  {
+   "say": "On Tuesday, the old carousel started playing a slow, tinny waltz, though nobody has plugged it in for years.",
+   "cap": "On Tuesday, the old [carousel] started playing a slow, tinny [waltz], though nobody has [plugged it in] for years.",
+   "sfx": [
+    [
+     "ding",
+     5.2
+    ]
+   ]
+  },
+  {
+   "say": "Harold went to pull the plug, but the cord was coiled on the tile, connected to nothing.",
+   "cap": "Harold went to pull the plug, but the cord was coiled on the tile, [connected to nothing].",
+   "sfx": [
+    [
+     "creak",
+     0.5
+    ],
+    [
+     "thud",
+     4.0
+    ]
+   ]
+  },
+  {
+   "say": "The horses were turning, and all but one carried a pale, child-sized rider, sitting perfectly still.",
+   "cap": "The horses were turning, and all but one carried a [pale, child-sized rider], sitting perfectly still.",
+   "sfx": [
+    [
+     "heart",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "My friend Dot whispered that it never let a child go home without one more ride.",
+   "cap": "My friend Dot whispered that it never let a [child] go home without [one more ride].",
+   "sfx": [
+    [
+     "heart",
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "The empty horse slowed beside Harold, and he climbed on as if somebody had asked him politely.",
+   "cap": "The [empty horse] slowed beside Harold, and he climbed on as if somebody had [asked him politely].",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ],
+    [
+     "hit",
+     4.3
+    ]
+   ]
+  },
+  {
+   "say": "We grabbed his coat, but he smiled, said he'd be a minute, and rode out of the light.",
+   "cap": "We grabbed his coat, but he smiled, said he'd be a minute, and rode [out of the light].",
+   "sfx": [
+    [
+     "thud",
+     0.3
+    ],
+    [
+     "heart",
+     3.5
+    ]
+   ]
+  },
+  {
+   "say": "We ran for the doors, and when I looked back, the music had stopped and every horse had a rider.",
+   "cap": "We ran for the doors, and when I looked back, the music had stopped and [every horse had a rider].",
+   "sfx": [
+    [
+     "slam",
+     0.0
+    ],
+    [
+     "toll",
+     3.0
+    ]
+   ]
+  },
+  {
+   "say": "That's why I told the police he wandered off. If you ever hear a waltz in an empty building, don't walk toward it, no matter how politely it asks.",
+   "cap": "That's why I told the police he wandered off. If you ever hear a [waltz] in an empty building, [don't walk toward it], no matter how politely it asks.",
+   "sfx": [
+    [
+     "creak",
+     1.0
+    ]
+   ]
+  }
+ ]
+}
