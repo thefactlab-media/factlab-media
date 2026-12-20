@@ -105,3 +105,4 @@ CLOSING LINE (the last spoken line)
 | 2026-12-16 (series) | glimpsed creature | a pair of siblings | a person behaving wrongly | the narrator was wrong about who the danger was (Part 2) | a question to the viewer | plain name | final image (Part 2) |
 | 2026-12-17 (series part 2) | glimpsed creature | a pair of siblings | something seen and then gone | the narrator was wrong about who the danger was | recap line | plain name | final image |
 | 2026-12-19 | classic haunting with a backstory (carousel that keeps children) | an elderly narrator | the place itself is alive or hungry | escape, but someone else did not | a confession | a plain object or name | talks to the viewer with if you ever |
+| 2026-12-20 | warning from someone else (ghost flagman at a dead railroad crossing) | second person | something seen and then gone | bittersweet: the ghost meant no harm | a line of dialogue | a quote from the story | a final image, no advice |

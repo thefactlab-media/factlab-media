@@ -1,0 +1,140 @@
+{
+ "file_name": "The 2:10 Is Coming",
+ "voice": "af_nicole",
+ "speed": 1.0,
+ "gap": 0.4,
+ "seed": 1220,
+ "hit_line": 5,
+ "gemini_voice": "Algenib",
+ "gemini_style": "A gravelly, steady storyteller on a country road at night, one continuous telling at a natural pace, lower and slower as the headlight grows, a short breath where the story turns.",
+ "cover": {
+  "lines": [
+   "THE 2:10",
+   "IS COMING"
+  ],
+  "red_line": 1,
+  "line": 6,
+  "offset": 2.0
+ },
+ "lines": [
+  {
+   "say": "Get off the tracks, a voice shouted, the 2:10 is coming.",
+   "cap": "Get off the [tracks], a voice shouted, the [2:10] is coming.",
+   "sfx": [
+    [
+     "riser",
+     0.2
+    ],
+    [
+     "ding",
+     1.8
+    ]
+   ]
+  },
+  {
+   "say": "It was two in the morning, and your car had died on a railroad crossing, the key clicking and nothing catching.",
+   "cap": "It was two in the morning, and your car had died on a [railroad crossing], the key clicking and [nothing catching].",
+   "sfx": [
+    [
+     "thud",
+     3.2
+    ]
+   ]
+  },
+  {
+   "say": "Then the bell started ringing and the red lights began to flash, though no train had run there in thirty years.",
+   "cap": "Then the [bell] started ringing and the red lights began to flash, though no train had run there in [thirty years].",
+   "sfx": [
+    [
+     "toll",
+     0.3
+    ],
+    [
+     "toll",
+     2.2
+    ]
+   ]
+  },
+  {
+   "say": "Out of the fog walked an old man with a lantern, and he was the one shouting at you to move.",
+   "cap": "Out of the fog walked an [old man] with a [lantern], and he was the one [shouting at you to move].",
+   "sfx": [
+    [
+     "step",
+     0.4
+    ],
+    [
+     "step",
+     1.3
+    ],
+    [
+     "creak",
+     3.0
+    ]
+   ]
+  },
+  {
+   "say": "The door wouldn't open, it was frozen shut, and far down the line a single headlight appeared without a sound.",
+   "cap": "The door wouldn't open, it was [frozen shut], and far down the line a single [headlight] appeared without a sound.",
+   "sfx": [
+    [
+     "thud",
+     0.8
+    ],
+    [
+     "riser",
+     2.5
+    ]
+   ]
+  },
+  {
+   "say": "It swelled until it filled the windshield, and then the old man laid his palm on your hood and the engine roared to life.",
+   "cap": "It swelled until it filled the windshield, and then the old man laid his [palm on your hood] and the engine [roared to life].",
+   "sfx": [
+    [
+     "hit",
+     4.2
+    ]
+   ]
+  },
+  {
+   "say": "You floored it, and in the mirror a silent train slid through the spot where you'd been, every window full of pale faces turned toward you.",
+   "cap": "You floored it, and in the mirror a [silent train] slid through the spot where you'd been, every window full of [pale faces] turned toward you.",
+   "sfx": [
+    [
+     "slam",
+     0.2
+    ],
+    [
+     "heart",
+     3.5
+    ]
+   ]
+  },
+  {
+   "say": "Then the bell stopped, the lantern went dark, and there was nothing left but rust and weeds under the snow.",
+   "cap": "Then the bell stopped, the lantern went [dark], and there was nothing left but [rust and weeds] under the snow.",
+   "sfx": [
+    [
+     "toll",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "At sunrise you walked back and found a lantern on the rail, still warm, beside a stone for the flagman who'd died saving a stalled car.",
+   "cap": "At sunrise you walked back and found a [lantern] on the rail, still [warm], beside a stone for the flagman who'd [died saving a stalled car].",
+   "sfx": [
+    [
+     "creak",
+     1.0
+    ]
+   ]
+  },
+  {
+   "say": "You left it there, and drove home slowly.",
+   "cap": "You left it there, and drove home [slowly].",
+   "sfx": []
+  }
+ ]
+}
