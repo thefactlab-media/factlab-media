@@ -1,0 +1,102 @@
+{
+ "file_name": "comet-fatigue-windows",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.28,
+ "start": 0.15,
+ "gemini_voice": "Alnilam",
+ "gemini_style": "Speak as a firm, clear documentary narrator at a steady natural pace, building quiet tension through the two crashes, then slowing slightly for the sentence about the crack and finishing calm and matter-of-fact.",
+ "music": {
+  "mood": "tense",
+  "hit_line": 6,
+  "calm_from": 9,
+  "seed": 1954,
+  "hit_offset": 5.9
+ },
+ "lines": [
+  {
+   "say": "The first jet airliner was tested to twice its working pressure, and one still broke apart after nearly thirteen hundred flights.",
+   "cap": "Tested to [twice] its pressure, yet one broke apart after [1,290 flights]",
+   "sfx": [
+    [
+     "sfx/riser.wav",
+     0.0,
+     0.45
+    ]
+   ]
+  },
+  {
+   "say": "It was the de Havilland Comet, and from 1952 it flew passengers from London to Johannesburg.",
+   "cap": "The de Havilland [Comet] flew passengers from London to [Johannesburg]",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     0.0,
+     0.7
+    ],
+    [
+     "sfx/whoosh.wav",
+     0.1,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Its cabin was sealed and pumped up like a balloon, so the skin swelled and relaxed on every flight.",
+   "cap": "The cabin was sealed and pumped up like a [balloon]"
+  },
+  {
+   "say": "Then in January 1954, a Comet leaving Rome broke up over the island of Elba, and the whole fleet was grounded.",
+   "cap": "January [1954]: a Comet broke up over [Elba]"
+  },
+  {
+   "say": "After ten weeks of checks they flew again, but in April another Comet came apart near Naples, and fifty-six people had died in all.",
+   "cap": "[10 weeks] later, a second one near [Naples]"
+  },
+  {
+   "say": "So why did investigators seal a whole Comet inside a tank of water?",
+   "cap": "So why seal a whole Comet in a [tank of water]?",
+   "sfx": [
+    [
+     "sfx/whoosh.wav",
+     0.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "They pumped water in and out of the cabin to copy one flight after another, and after about three thousand of them, the skin split open.",
+   "cap": "After about [3,000 flights] the skin split open",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     5.9,
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "The crack began at a bolt hole in the corner of a cutout, and the wreckage from Elba showed the same thing at the corner of a small window in the roof.",
+   "cap": "It began at a [corner] and on the Elba wreckage too"
+  },
+  {
+   "say": "A sharp corner works like the nick in a candy wrapper, because all the stress piles up right there.",
+   "cap": "A sharp corner works like a [nick] in a candy wrapper"
+  },
+  {
+   "say": "Today's airliners have rounded windows, and they're fatigue-tested before they carry anyone.",
+   "cap": "Now windows are [rounded] and planes are [fatigue-tested]"
+  },
+  {
+   "say": "Small detail. Big failure.",
+   "cap": "Small detail. Big [failure].",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     0.0,
+     0.6
+    ]
+   ]
+  }
+ ]
+}

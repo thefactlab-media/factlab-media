@@ -1,0 +1,6 @@
+Real photo (line 7, 0 to 3.2 s of that line, about 50.6 to 53.8 s of the video):
+ "De Havilland Comet 1A G-ALYU Fuselage Panel" by Clemens Vasters, CC BY 2.0
+ https://commons.wikimedia.org/wiki/File:De_Havilland_Comet_1A_G-ALYU_Fuselage_Panel_(27698073420).jpg
+Facts: Wikipedia (De Havilland Comet); Engineers Ireland, "Beyond the limits of imagination: what do the Comet aircraft failures teach us"; FAA Lessons Learned, DH-106 Comet 1; museum placard on the G-ALYU panel (3,057 pressurised flights).
+Music: composed with tools/music/compose.py, GeneralUser GS SoundFont (free for commercial use). Sound effects: made with Earshot.
+No Poly Haven, no OpenStreetMap, no video footage used.
