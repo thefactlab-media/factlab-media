@@ -1,0 +1,226 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('fonts/Anton-Regular.ttf');}
+@font-face{font-family:Mono;src:url('file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf');}
+*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#E6DCC1;position:relative}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none;object-fit:cover}
+svg{position:absolute;left:0;top:0}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}.m{font-family:Mono,monospace;font-weight:700}
+</style></head><body>
+<img id="bg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ <pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0H0V54" fill="none" stroke="#14304D" stroke-width="1.3" opacity=".09"/></pattern>
+ <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#14304D" stroke-width="2" opacity=".28"/></pattern>
+ <radialGradient id="vign" cx=".5" cy=".5" r=".8"><stop offset=".65" stop-color="#3a2a10" stop-opacity="0"/><stop offset="1" stop-color="#3a2a10" stop-opacity=".28"/></radialGradient>
+</defs>
+<g id="base"><rect width="1080" height="1920" fill="#E6DCC1"/><rect width="1080" height="1920" fill="url(#grid)"/><g id="frame"></g><rect width="1080" height="1920" fill="url(#vign)"/></g>
+<g id="world"></g><g id="top"></g>
+<g id="cap"><text id="capt" x="540" y="1275" text-anchor="middle" font-size="80" fill="#fff" stroke="#14304D" stroke-width="16" paint-order="stroke" letter-spacing="1"></text></g>
+<g id="ui"></g>
+</svg>
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eob=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// look: 1954 court-of-inquiry exhibit plate: cream drawing paper, navy ink, steel grey, rust red warnings, one orange accent
+const BGC='#E6DCC1',INK='#14304D',PAPER='#FFF8E6',OR='#FF6A1A',RD='#C8402A',YEL='#F2C14E',GRN='#6FB07A',STEEL='#9DB0C2',STEEL2='#C9D5E0',WTR='#6FA8C4',WTR2='#4B86A6';
+const L=D.lines, TOTAL=L[L.length-1][1]+1.6;
+const T_=(x,y,txt,sz,col=INK,anc='middle',cls='',extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" ${extra}>${txt}</text>`;
+const TS=(x,y,txt,sz,col=PAPER,anc='middle',cls='',sw=12,extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" stroke="${INK}" stroke-width="${sw}" paint-order="stroke" stroke-linejoin="round" ${extra}>${txt}</text>`;
+function fit(txt,sz,maxw,ratio){return Math.min(sz,maxw/(txt.length*ratio));}
+const BOX={y:YEL,g:GRN,r:'#E5533D'};
+function headline(k1,k2,a=1,kind='y',y=228){ if(a<=0) return '';
+ const s1=fit(k1,54,940,.64), s2=fit(k2,70,880,.66), w=Math.min(960,k2.length*s2*.66+70), dy=(1-eo(a))*30;
+ return `<g opacity="${eo(a)}" transform="translate(0 ${dy})">`+TS(540,y,k1,s1,PAPER,'middle','',12,'letter-spacing="3"')
+  +`<rect x="${540-w/2}" y="${y+22}" width="${w}" height="${s2+34}" rx="10" fill="${BOX[kind]}" stroke="${INK}" stroke-width="6"/>`+T_(540,y+22+s2+4,k2,s2,INK,'middle','','letter-spacing="1"')+'</g>';}
+function tag(cx,cy,txt,a=1,sz=30,col=PAPER,tcol=INK,rot=0){ if(a<=0) return '';
+ const w=Math.min(1000,txt.length*sz*.68+50),h=sz*1.75;
+ return `<g opacity="${eo(a)}" transform="translate(${cx} ${cy}) rotate(${rot}) scale(${.85+.15*eob(a)}) translate(${-cx} ${-cy})">
+ <rect x="${cx-w/2+5}" y="${cy-h/2+6}" width="${w}" height="${h}" rx="4" fill="#000" opacity=".25"/>
+ <rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="4" fill="${col}" stroke="${INK}" stroke-width="4"/>`+T_(cx,cy+sz*.35,txt,sz,tcol,'middle','m')+'</g>';}
+function mark(){ return `<g transform="translate(905 1852)"><rect x="-130" y="-30" width="260" height="60" rx="4" fill="${PAPER}" stroke="${INK}" stroke-width="3" transform="rotate(-2)"/>`
+ +`<rect x="-122" y="-22" width="244" height="44" rx="2" fill="none" stroke="${INK}" stroke-width="2" stroke-dasharray="6 4" transform="rotate(-2)"/>`+T_(0,9,'FORGELORE',26,INK,'middle','m','letter-spacing="4" transform="rotate(-2)"')+'</g>';}
+function progress(t){const p=cl(t/TOTAL);return `<rect x="0" y="0" width="1080" height="10" fill="#000" fill-opacity=".2"/><rect x="0" y="0" width="${1080*p}" height="10" fill="${OR}"/>`;}
+const pad=n=>String(n).padStart(4,'0');
+let curBg=null,bgUsed=false;
+function setBg(src){const im=$('bg');if(!src){im.style.display='none';curBg=null;return null;}bgUsed=true;im.style.display='block';if(src===curBg) return null;curBg=src;im.src=src;return im.decode().catch(()=>{});}
+function flash(lt,d=.12){return lt<d?`<rect width="1080" height="1920" fill="#fff" opacity="${1-lt/d}"/>`:'';}
+function rnd(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+(function(){$('frame').innerHTML=`<rect x="28" y="28" width="1024" height="1864" fill="none" stroke="${INK}" stroke-width="3" opacity=".55"/><rect x="40" y="40" width="1000" height="1840" fill="none" stroke="${INK}" stroke-width="1.5" opacity=".4"/>`
+ +T_(64,1866,'EXHIBIT C-1 / DH.106 COMET 1 / FATIGUE',20,INK,'start','m','opacity=".55" letter-spacing="2"');})();
+// ---- drawing helpers
+function fuse(cx,cy,s=1,o={}){ // side view of the airliner. o.swell inflates the skin, o.hot colours the windows' corners
+ const sw=o.swell||0, fill=o.fill||STEEL2;
+ let g=`<g transform="translate(${cx} ${cy}) scale(${s} ${s*(1+sw)})" stroke="${INK}" stroke-width="${o.sw||5}" stroke-linejoin="round">`;
+ g+=`<path d="M-450 8 Q-450 -50 -370 -56 L300 -50 Q380 -44 450 -18 L450 24 Q380 48 300 50 L-370 56 Q-450 52 -450 8Z" fill="${fill}"/>`;
+ g+=`<path d="M360 -46 L440 -150 L476 -150 L452 -16Z" fill="${fill}"/><path d="M380 -20 L520 -30 L500 -6 L440 4Z" fill="${fill}"/>`;
+ g+=`<path d="M-120 40 L60 40 L-30 150 L-110 150Z" fill="${STEEL}"/><ellipse cx="-40" cy="60" rx="90" ry="15" fill="${STEEL}"/>`;
+ g+=`<path d="M-405 -22 L-340 -26 L-335 -4 L-410 -2Z" fill="${INK}" stroke="none"/>`;
+ for(let k=0;k<13;k++){const x=-300+k*50;g+=`<rect x="${x}" y="-26" width="20" height="26" rx="5" fill="${o.win||PAPER}" stroke-width="3.5"/>`;}
+ g+=`<line x1="-440" y1="26" x2="440" y2="26" stroke="${OR}" stroke-width="7"/>`;
+ return g+'</g>';}
+function jet(x,y,rot=0,s=1,col=INK){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})" fill="${col}"><ellipse cx="0" cy="0" rx="46" ry="8"/><path d="M-6 0 L-30 -38 L-16 -38 L18 0 L-16 38 L-30 38Z"/><path d="M-40 0 L-52 -16 L-44 -16 L-30 0 L-44 16 L-52 16Z"/></g>`;}
+function arrow(x1,y1,x2,y2,col=RD,w=10){const a=Math.atan2(y2-y1,x2-x1),h=28;return `<g stroke="${col}" stroke-width="${w}" stroke-linecap="round" fill="${col}"><line x1="${x1}" y1="${y1}" x2="${x2-Math.cos(a)*h*.6}" y2="${y2-Math.sin(a)*h*.6}"/><path stroke="none" d="M${x2} ${y2} L${x2-Math.cos(a-.45)*h} ${y2-Math.sin(a-.45)*h} L${x2-Math.cos(a+.45)*h} ${y2-Math.sin(a+.45)*h}Z"/></g>`;}
+function board(cx,cy,lab,val,w=330,vc=PAPER,bc=INK){return `<g transform="translate(${cx} ${cy})"><rect x="${-w/2}" y="-55" width="${w}" height="110" rx="8" fill="${bc}" stroke="${PAPER}" stroke-width="3"/>`+T_(0,-15,lab,24,YEL,'middle','m','letter-spacing="3"')+T_(0,38,val,56,vc,'middle','m')+'</g>';}
+function crack(x,y,len,ang=-40,col=RD,w=7){let d=`M${x} ${y}`,px=x,py=y;const n=Math.max(1,Math.floor(len/18));for(let k=1;k<=n;k++){const a=ang*Math.PI/180+(rnd(k+3)-.5)*.9;px+=Math.cos(a)*18;py+=Math.sin(a)*18;d+=` L${px.toFixed(1)} ${py.toFixed(1)}`;}return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;}
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.2) return i; return 0;}
+function tank(x0,y0,x1,y1,level,ph){ // water tank section
+ let g=`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="#fff" fill-opacity=".35" stroke="${INK}" stroke-width="8"/>`;
+ let d=`M${x0+4} ${level}`;for(let x=x0+4;x<=x1-4;x+=20)d+=` L${x} ${level+Math.sin(x*.03+ph)*6}`;d+=` L${x1-4} ${y1-4} L${x0+4} ${y1-4}Z`;
+ return g+`<path d="${d}" fill="${WTR}" opacity=".78"/>`;}
+function draw(t){
+ const i=seg(t), lt=Math.max(0,t-L[i][0]), dur=L[i][1]-L[i][0], p=cl(lt/dur);
+ let w='', top='', bg=null, tint=0, shake=0; bgUsed=false;
+ if(i===0){ // HOOK: the airliner swelling under pressure, flight counter climbing
+  const k=cl(t/(dur+.2)), fl=Math.round(lerp(640,1290,eo(k))), ph=Math.sin(t*5);
+  const red=k>.8;
+  w+=fuse(510,900,.86,{swell:.012*(1+ph)*(.5+k)});
+  for(let n=0;n<9;n++){const x=190+n*82, ln=18+k*46+ph*7;
+   w+=arrow(x,838,x,838-ln,red?RD:INK,6)+arrow(x,962,x,962+ln,red?RD:INK,6);}
+  w+=board(300,1130,'FLIGHTS',fl.toLocaleString('en-US'),340,red?'#FF8A6E':PAPER);
+  w+=tag(790,1130,'CABIN PRESSURE: 2X PROOF TEST',1,22,PAPER);
+  if(k>.55) w+=`<g opacity="${Math.sin(t*16)>0?1:.35}">`+tag(540,1060,'WARNING',1,30,RD,PAPER)+'</g>';
+  top+=TS(540,215,'TESTED TO 2X PRESSURE',fit('TESTED TO 2X PRESSURE',68,980,.64),PAPER,'middle','',12,'letter-spacing="2"')+TS(540,360,'1,290 FLIGHTS LATER',fit('1,290 FLIGHTS LATER',132,980,.5),OR,'middle','a',16,'letter-spacing="2"');
+ }
+ if(i===1){ // route: London to Johannesburg, May 1952
+  const a=eo(lt/.5), r=cl((lt-.3)/(dur-.6));
+  w+=`<g opacity=".5">`;for(let n=0;n<8;n++){w+=`<line x1="80" y1="${480+n*115}" x2="1000" y2="${480+n*115}" stroke="${INK}" stroke-width="1.5" stroke-dasharray="3 9"/>`;}w+=`</g>`;
+  const P=(u)=>{const x=lerp(330,700,u)+Math.sin(u*Math.PI)*-120, y=lerp(560,1020,u);return [x,y];};
+  let d='';for(let u=0;u<=1.001;u+=.02){const q=P(u);d+=(u?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1);}
+  w+=`<path d="${d}" fill="none" stroke="${INK}" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round" opacity=".6"/>`;
+  const q=P(r),q2=P(Math.min(1,r+.02)), ang=Math.atan2(q2[1]-q[1],q2[0]-q[0])*180/Math.PI;
+  const done=P(r); let dd='';for(let u=0;u<=r+.001;u+=.02){const z=P(u);dd+=(u?'L':'M')+z[0].toFixed(1)+' '+z[1].toFixed(1);}
+  w+=`<path d="${dd}" fill="none" stroke="${OR}" stroke-width="8" stroke-linecap="round"/>`+jet(q[0],q[1],ang,1.3);
+  w+=`<circle cx="330" cy="560" r="16" fill="${INK}"/><circle cx="700" cy="1020" r="16" fill="${INK}"/>`;
+  w+=tag(330,500,'LONDON',a,30,PAPER)+tag(700,1085,'JOHANNESBURG',a,30,PAPER);
+  w+=tag(540,1165,'MAY 1952: FIRST JET AIRLINER SERVICE',cl((lt-.6)/.4),22,YEL,INK,0);
+  top+=headline('THE DE HAVILLAND COMET','FIRST JET AIRLINER',eo(lt/.4),'y');
+  w+=flash(lt); shake=lt<.4?(1-lt/.4)*14:0;
+ }
+ if(i===2){ // sealed cabin like a balloon
+  const ph=Math.sin(t*3.2), R=230*(1+.035*ph), CY=790;
+  w+=`<circle cx="540" cy="${CY}" r="${R+14}" fill="none" stroke="${RD}" stroke-width="3" stroke-dasharray="8 8" opacity="${.35+.35*ph}"/>`;
+  w+=`<circle cx="540" cy="${CY}" r="${R}" fill="${PAPER}" stroke="${INK}" stroke-width="20"/><rect x="${540-R+30}" y="${CY+20}" width="${2*R-60}" height="14" fill="${STEEL}" stroke="${INK}" stroke-width="3"/>`;
+  for(let n=0;n<7;n++){const x=380+n*53;w+=`<circle cx="${x}" cy="${CY-14}" r="14" fill="${INK}"/><rect x="${x-13}" y="${CY}" width="26" height="22" rx="4" fill="${INK}"/>`;}
+  for(let n=0;n<12;n++){const an=n*Math.PI/6+.26,x1=540+Math.cos(an)*(R+22),y1=CY+Math.sin(an)*(R+22),x2=540+Math.cos(an)*(R+22+34+ph*14),y2=CY+Math.sin(an)*(R+22+34+ph*14);w+=arrow(x1,y1,x2,y2,RD,7);}
+  const bs=1+.07*ph; w+=`<g transform="translate(900 1010) scale(${bs}) translate(-900 -1010)"><ellipse cx="900" cy="1010" rx="70" ry="84" fill="${OR}" stroke="${INK}" stroke-width="6"/><path d="M900 1094 L888 1116 H912Z" fill="${OR}" stroke="${INK}" stroke-width="4"/><path d="M900 1116 q-20 40 10 70" fill="none" stroke="${INK}" stroke-width="4"/></g>`;
+  w+=tag(540,1110,'SEALED CABIN, END-ON VIEW',cl((lt-.3)/.3),24,PAPER)+tag(260,1030,'SKIN SWELLS AND RELAXES',cl((lt-1.2)/.4),22,YEL);
+  top+=headline('HIGH UP, THE CABIN IS','PUMPED UP LIKE A BALLOON',eo(lt/.4),'y');
+ }
+ if(i===3){ // Elba, 10 January 1954
+  for(let n=0;n<9;n++){w+=`<path d="M${60+((n*131)%900)} ${1080+(n%4)*35} q20 -14 40 0 t40 0" fill="none" stroke="${WTR2}" stroke-width="5" opacity=".7"/>`;}
+  w+=`<path d="M470 1030 q40 -50 110 -30 q60 10 60 50 q-30 40 -90 36 q-80 6 -80 -56Z" fill="${GRN}" stroke="${INK}" stroke-width="5"/>`;
+  const r=cl((lt-.2)/2.6), X=(u)=>[lerp(200,540,u), lerp(560,980,u)+Math.sin(u*3)*-70];
+  let dd='';for(let u=0;u<=r+.001;u+=.02){const z=X(u);dd+=(u?'L':'M')+z[0].toFixed(1)+' '+z[1].toFixed(1);}
+  const q=X(r);
+  if(r<1) w+=`<path d="${dd}" fill="none" stroke="${INK}" stroke-width="5" stroke-dasharray="4 12" stroke-linecap="round"/>`+jet(q[0],q[1],62,1.2);
+  else w+=`<path d="${dd}" fill="none" stroke="${INK}" stroke-width="5" stroke-dasharray="4 12" stroke-linecap="round"/>`+`<circle cx="${q[0]}" cy="${q[1]}" r="${24+((lt*30)%40)}" fill="none" stroke="${RD}" stroke-width="6" opacity="${1-((lt*30)%40)/40}"/>`;
+  w+=`<circle cx="200" cy="560" r="14" fill="${INK}"/>`+tag(200,505,'ROME',cl(lt/.3),28,PAPER)+tag(780,1040,'ELBA',cl((lt-.4)/.3),28,PAPER);
+  w+=tag(540,1150,'10 JANUARY 1954',cl((lt-2)/.3),26,YEL);
+  const s=cl((lt-3.4)/.35); if(s>0) w+=`<g transform="translate(540 760) rotate(-8) scale(${eob(s)})"><rect x="-260" y="-60" width="520" height="120" rx="10" fill="none" stroke="${RD}" stroke-width="10"/>`+T_(0,22,'FLEET GROUNDED',58,RD,'middle','m','letter-spacing="3"')+'</g>';
+  top+=headline('OVER THE ISLAND OF ELBA','ITALY, JANUARY 1954',eo(lt/.4),'y');
+ }
+ if(i===4){ // timeline, ten weeks, second crash
+  const X0=150,X1=930; w+=`<line x1="${X0}" y1="880" x2="${X1}" y2="880" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`;
+  const day=d=>X0+(d/88)*(X1-X0);
+  const m=[[0,'10 JAN','ELBA',RD,.2],[72,'23 MAR','BACK IN SERVICE',GRN,1.4],[88,'8 APR','NAPLES',RD,3.2]];
+  m.forEach((q,n)=>{const a=cl((lt-q[4])/.35);if(a>0){const x=day(q[0]);w+=`<g opacity="${a}"><circle cx="${x}" cy="880" r="${20*eob(a)}" fill="${q[3]}" stroke="${INK}" stroke-width="5"/></g>`+tag(Math.min(900,Math.max(180,x)),n==1?800:960,q[1],a,24,PAPER)+tag(Math.min(880,Math.max(200,x)),n==1?740:1020,q[2],a,26,q[3]===GRN?GRN:PAPER);}});
+  const b=cl((lt-.8)/.6); if(b>0){w+=`<g opacity="${b}"><path d="M${day(2)} 870 V850 H${day(72)} V870" fill="none" stroke="${INK}" stroke-width="6"/></g>`+tag((day(2)+day(72))/2,900-90,'10 WEEKS OF CHECKS',b,26,YEL);}
+  w+=tag(540,1160,'56 PEOPLE LOST IN ALL',cl((lt-4)/.4),30,PAPER);
+  top+=headline('THEN, A SECOND ONE','NEAR NAPLES, APRIL 1954',eo(lt/.4),'y');
+ }
+ if(i===5){ // re-hook: why a tank of water
+  tint=.06;
+  w+=tank(110,640,970,1190,720,t*3);
+  const bob=Math.sin(t*3)*4;
+  w+=`<g clip-path="none">`+fuse(540,930+bob,.88,{fill:'#E3EDF4'})+`</g>`;
+  w+=`<path d="M110 720 H970 V1186 H110Z" fill="${WTR}" opacity=".35"/>`;
+  w+=tag(540,610,'RAE FARNBOROUGH, ENGLAND',cl(lt/.4),24,PAPER);
+  const q=cl((lt-.6)/.4); if(q>0) w+=`<g transform="translate(540 1110) scale(${eob(q)})">`+T_(0,40,'?',150,RD,'middle','a')+'</g>';
+  top+=headline('THE STRANGE PART','A TANK OF WATER',eo(lt/.4),'r');
+ }
+ if(i===6){ // pump water in and out, count flights, skin splits
+  const hit=dur*.9, pre=lt<hit, k=cl(lt/hit), cnt=Math.round(3057*eo(k)), ph=Math.sin(lt*5.5);
+  w+=tank(110,640,970,1190,720,t*3);
+  w+=fuse(540,930,.88,{fill:'#E3EDF4',swell:pre?.012*(1+ph)*(.4+k):.02});
+  w+=`<path d="M110 720 H970 V1186 H110Z" fill="${WTR}" opacity="${.35}"/>`;
+  if(pre){ const dirn=ph>0?1:-1; w+=arrow(540,1120-dirn*0,540+dirn*0,1120,RD,0.1);
+   w+=arrow(300,1060,300,1060+dirn*-60,RD,9)+arrow(780,1060,780,1060+dirn*-60,RD,9);}
+  w+=board(300,1320-200+10,'FLIGHTS COPIED',cnt.toLocaleString('en-US'),400,pre?PAPER:'#FF8A6E');
+  if(!pre){ const c=cl((lt-hit)/.25); shake=(1-cl((lt-hit)/.5))*22;
+   w+=crack(440,900,200*eo(c),-20,RD,10)+flash(lt-hit,.15);
+   const s=cl((lt-hit-.15)/.2); w+=`<g transform="translate(700 1110) rotate(-6) scale(${eob(s)})"><rect x="-140" y="-45" width="280" height="90" rx="8" fill="none" stroke="${RD}" stroke-width="9"/>`+T_(0,18,'SPLIT',56,RD,'middle','m','letter-spacing="4"')+'</g>';}
+  top+=headline('INSIDE THE TANK','WATER IN, WATER OUT',eo(lt/.4),'y');
+ }
+ if(i===7){ // reveal: real museum photo of the test panel, then the drawn corner
+  const PH=3.2;
+  if(lt<PH){ const f=cl(Math.floor(lt*30)+1,1,96); bg=setBg(`assets/panel/f${pad(f)}.png`);
+   w+=tag(540,290,'COMET TEST FUSELAGE, MUSEUM PHOTO',cl(lt/.3),24,PAPER);
+   w+=TS(70,1336,'Photo: Clemens Vasters, CC BY 2.0',24,PAPER,'start','',7);
+   w+=flash(lt,.1);
+  } else {
+   const u=lt-PH, a=eo(u/.5);
+   w+=`<rect x="300" y="660" width="480" height="380" rx="26" fill="${PAPER}" stroke="${INK}" stroke-width="10"/>`;
+   w+=`<rect x="250" y="610" width="580" height="480" rx="10" fill="url(#hatch)" opacity=".6"/>`;
+   w+=`<rect x="300" y="660" width="480" height="380" rx="26" fill="${PAPER}" stroke="${INK}" stroke-width="10"/>`;
+   for(let n=0;n<10;n++){const x=330+n*46;w+=`<circle cx="${x}" cy="640" r="6" fill="${INK}"/><circle cx="${x}" cy="1062" r="6" fill="${INK}"/>`;}
+   for(let n=0;n<7;n++){const y=700+n*46;w+=`<circle cx="276" cy="${y}" r="6" fill="${INK}"/><circle cx="804" cy="${y}" r="6" fill="${INK}"/>`;}
+   w+=`<circle cx="276" cy="640" r="10" fill="${PAPER}" stroke="${RD}" stroke-width="6"/>`;
+   w+=crack(276,640,300*eo(u/3.5),-5,RD,9);
+   w+=tag(430,560,'BOLT HOLE AT THE CORNER',cl((u-.4)/.3),24,YEL);
+   w+=tag(540,1190,'ELBA WRECKAGE: SAME CORNER, ROOF WINDOW',cl((u-2.2)/.4),22,PAPER);
+   top+=headline('IT STARTED AT A CORNER','ONE BOLT HOLE',eo(u/.4),'r');
+  }
+ }
+ if(i===8){ // nick in a wrapper; sharp vs round corner
+  const a=eo(lt/.4), tr=cl((lt-.8)/2.4);
+  w+=`<g transform="translate(540 640)"><path d="M-330 -90 H330 L360 -60 L330 -30 L360 0 L330 30 L360 60 L330 90 H-330 L-360 60 L-330 30 L-360 0 L-330 -30 L-360 -60Z" fill="${OR}" stroke="${INK}" stroke-width="6"/>`
+   +`<path d="M-60 -90 L-48 -68 L-36 -90Z" fill="${BGC}" stroke="${INK}" stroke-width="3"/>`
+   +`<path d="M-48 -68 L${-48+tr*140} ${-68+tr*100} L${-48+tr*280} ${-68+tr*150}" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>`;
+  w+=tag(540,790,'CANDY WRAPPER: ONE TINY NICK',cl((lt-.4)/.4),24,YEL);
+  const sx=300, rx=780, y0=930;
+  w+=`<rect x="170" y="${y0-40}" width="330" height="330" fill="${PAPER}" stroke="${INK}" stroke-width="6"/><rect x="580" y="${y0-40}" width="330" height="330" fill="${PAPER}" stroke="${INK}" stroke-width="6"/>`;
+  w+=`<rect x="255" y="${y0+45}" width="160" height="150" fill="${BGC}" stroke="${INK}" stroke-width="6"/><rect x="665" y="${y0+45}" width="160" height="150" rx="62" fill="${BGC}" stroke="${INK}" stroke-width="6"/>`;
+  const sp=cl((lt-2.2)/.5);
+  for(let n=0;n<4;n++){const o=18+n*16;
+   w+=`<path d="M${255-o} ${y0-40} V${y0+45-o} H${255+160+o} V${y0-40}" fill="none" stroke="${RD}" stroke-width="${5}" opacity="${sp*(1-n*.12)}"/>`;
+   w+=`<path d="M${665-o} ${y0-40} V${y0+45-o+10} Q${665-o} ${y0+45-o-20} ${665+80} ${y0+45-o-20} Q${665+160+o} ${y0+45-o-20} ${665+160+o} ${y0+45-o+10} V${y0-40}" fill="none" stroke="${GRN}" stroke-width="5" opacity="${sp*(1-n*.12)}"/>`;}
+  w+=tag(335,y0+330,'SHARP: STRESS PILES UP',sp,22,RD,PAPER)+tag(745,y0+330,'ROUND: IT SPREADS OUT',sp,22,GRN,INK);
+  top+=headline('A SHARP CORNER','STRESS PILES UP RIGHT THERE',eo(lt/.4),'y');
+ }
+ if(i===9){ // rounded windows, tested first
+  const a=eo(lt/.4);
+  w+=`<g transform="translate(540 840)"><rect x="-200" y="-260" width="400" height="520" rx="190" fill="${PAPER}" stroke="${INK}" stroke-width="14"/><rect x="-156" y="-214" width="312" height="428" rx="150" fill="${STEEL2}" stroke="${INK}" stroke-width="6"/><path d="M-120 -100 Q-30 -170 60 -150" fill="none" stroke="${PAPER}" stroke-width="12" stroke-linecap="round" opacity=".8"/></g>`;
+  for(let n=0;n<5;n++){const an=-1.2+n*.6,r=270;w+=`<path d="M${540+Math.cos(an)*r} ${880+Math.sin(an)*r*1.1} q${Math.cos(an)*40} ${Math.sin(an)*40} 0 0" stroke="${GRN}" stroke-width="5" fill="none"/>`;}
+  w+=tag(540,1155,'ROUNDED WINDOWS',cl((lt-.4)/.3),30,GRN,INK);
+  w+=tag(790,660,'FATIGUE-TESTED FIRST',cl((lt-1.4)/.3),24,PAPER);
+  top+=headline('TODAY','ROUND AND TESTED FIRST',eo(lt/.4),'g');
+ }
+ if(i===10){ // end card
+  const f=eob(cl((lt-.2)/.3));
+  w+=`<g transform="translate(540 900) scale(${f})"><rect x="-170" y="-130" width="340" height="260" rx="10" fill="${PAPER}" stroke="${INK}" stroke-width="12"/>`+crack(-170,-130,170,40,RD,9)+'</g>';
+  top+=TS(540,260,'SMALL DETAIL.',104,PAPER,'middle','a',14,'letter-spacing="3"')+TS(540,405,'BIG FAILURE.',fit('BIG FAILURE.',128,980,.7),OR,'middle','a',16,'letter-spacing="3"');
+  const fb=eob(cl((lt-.5)/.35));
+  if(lt>.5) w+=`<g transform="translate(540 1560) scale(${fb})"><rect x="-290" y="-48" width="580" height="96" rx="48" fill="${OR}" stroke="${INK}" stroke-width="5"/><circle cx="-232" cy="0" r="30" fill="${PAPER}"/><path d="M-232 -16 V16 M-248 0 H-216" stroke="${OR}" stroke-width="7" stroke-linecap="round"/>`+T_(30,14,'FORGELORE',40,PAPER,'middle','m','letter-spacing="4"')+'</g>';
+ }
+ if(tint>0) w+=`<rect width="1080" height="1920" fill="${RD}" opacity="${tint}"/>`;
+ if(!bgUsed) setBg(null);
+ const full=!!bg||bgUsed;
+ $('base').style.display=full?'none':'block';
+ document.body.style.background=BGC;
+ $('world').innerHTML=w; $('top').innerHTML=top;
+ $('world').setAttribute('transform',shake?`translate(${Math.sin(t*90)*shake} ${Math.cos(t*77)*shake})`:'');
+ $('ui').innerHTML=progress(t)+mark();
+ let c=D.caps.find(c=>t>=c[0]&&t<c[1]); if(!c&&t<D.caps[0][0]) c=D.caps[0];
+ const ce=$('capt');
+ if(c&&i!==10){ce.textContent=c[2];const k=t<D.caps[0][0]?1:eob((t-c[0])/.12);ce.setAttribute('transform',`translate(540 1275) scale(${.85+.15*k}) translate(-540 -1275)`);ce.setAttribute('fill',c[3]?OR:'#fff');
+  ce.removeAttribute('textLength');if(ce.getComputedTextLength()>960){ce.setAttribute('textLength',960);ce.setAttribute('lengthAdjust','spacingAndGlyphs');}}
+ else ce.textContent='';
+ return bg||null;
+}
+window.draw=draw;draw(0);
+</script></body></html>

@@ -18,7 +18,7 @@ Every fact is checked against reliable sources before a video is made; a topic t
 - [x] 2026-12-16 Citicorp Center (1978) - a student's question and secret night-time welding
 - [x] 2026-12-18 Raising Chicago (1850s-60s) - jacking up whole buildings to fit sewers underneath
 - [x] 2026-12-20 Lake Peigneur (1980) - a drill pierced a salt mine and a lake drained into it
-- [ ] de Havilland Comet (1954) - why airplane windows are round
+- [x] 2026-12-21 de Havilland Comet (1954) - why airplane windows are round
 - [ ] Apollo 11's 1202 alarm (1969) - the computer overload during the landing
 - [ ] Hartford Civic Center roof collapse (1978) - hours after the crowd went home
 - [ ] Galveston grade raising - lifting a whole city after the 1900 storm
