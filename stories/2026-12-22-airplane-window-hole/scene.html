@@ -1,0 +1,187 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('file:///usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf');}
+@font-face{font-family:Mono;src:url('file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf');}
+*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#141A3C;position:relative}
+svg{position:absolute;left:0;top:0}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}.m{font-family:Mono,monospace;font-weight:700}
+</style></head><body>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1233"/><stop offset=".55" stop-color="#241E5C"/><stop offset="1" stop-color="#5A2F6B"/></linearGradient>
+ <radialGradient id="vign" cx=".5" cy=".42" r=".8"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+ <linearGradient id="cab" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB547" stop-opacity=".05"/><stop offset="1" stop-color="#FFB547" stop-opacity=".28"/></linearGradient>
+</defs>
+<g id="base"><rect width="1080" height="1920" fill="url(#sky)"/><g id="stars"></g><rect width="1080" height="1920" fill="url(#vign)"/></g>
+<g id="world"></g><g id="top"></g>
+<g id="cap"><text id="capt" x="540" y="1275" text-anchor="middle" font-size="80" fill="#FFFFFF" stroke="#0A0D26" stroke-width="16" paint-order="stroke" letter-spacing="1"></text></g>
+<g id="ui"></g>
+</svg>
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eob=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// look: night-flight cutaway. indigo dusk sky with stars, cream window frames, warm amber cabin glow, pale-blue acrylic sheets, thin white section lines
+const GR='#0A0D26',CR='#FFFFFF',OR='#FF6A1A',CARD='#F4EAD5',STAMP='#E5533D',GRN='#5FC48A',YEL='#F2C14E',AMB='#FFB547',AIR='#7FD0FF',ACR='#BFE6FF';
+const L=D.lines, TOTAL=L[L.length-1][1]+1.6;
+const rnd=(n)=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+{let s='';for(let k=0;k<70;k++){s+=`<circle cx="${rnd(k)*1080}" cy="${rnd(k+99)*1500}" r="${1+rnd(k+7)*2.2}" fill="#fff" opacity="${.25+rnd(k+3)*.6}"/>`;}$('stars').innerHTML=s;}
+const T_=(x,y,txt,sz,col=CR,anc='middle',cls='',extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" ${extra}>${txt}</text>`;
+const TS=(x,y,txt,sz,col=CR,anc='middle',cls='',sw=12,extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" stroke="${GR}" stroke-width="${sw}" paint-order="stroke" stroke-linejoin="round" ${extra}>${txt}</text>`;
+const fit=(txt,sz,maxw,ratio)=>Math.min(sz,maxw/(txt.length*ratio));
+const BOX={y:'#F2C14E',g:'#7BC47F',r:'#E5533D'};
+function headline(k1,k2,a=1,kind='y',y=228){ if(a<=0) return '';
+ const s1=fit(k1,54,940,.64), s2=fit(k2,70,880,.66), w=Math.min(960,k2.length*s2*.66+70), dy=(1-eo(a))*30;
+ return `<g opacity="${eo(a)}" transform="translate(0 ${dy})">`+TS(540,y,k1,s1,CR,'middle','',12,'letter-spacing="3"')
+  +`<rect x="${540-w/2}" y="${y+22}" width="${w}" height="${s2+34}" rx="18" fill="${BOX[kind]}" stroke="${GR}" stroke-width="6"/>`+T_(540,y+22+s2+4,k2,s2,GR,'middle','','letter-spacing="1"')+'</g>';}
+function tag(cx,cy,txt,a=1,sz=30,col=CARD,tcol=GR,rot=0){ if(a<=0) return '';
+ const w=Math.min(1000,txt.length*sz*.68+50),h=sz*1.75;
+ return `<g opacity="${eo(a)}" transform="translate(${cx} ${cy}) rotate(${rot}) scale(${.85+.15*eob(a)}) translate(${-cx} ${-cy})">
+ <rect x="${cx-w/2+5}" y="${cy-h/2+6}" width="${w}" height="${h}" rx="22" fill="#000" opacity=".4"/>
+ <rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="22" fill="${col}" stroke="${GR}" stroke-width="4"/>`+T_(cx,cy+sz*.35,txt,sz,tcol,'middle','m')+'</g>';}
+function mark(){ return `<g transform="translate(905 1852)"><rect x="-130" y="-30" width="260" height="60" rx="30" fill="${CARD}" stroke="${GR}" stroke-width="4"/><circle cx="-100" cy="0" r="9" fill="${OR}"/>`
+ +T_(10,10,'FORGELORE',25,GR,'middle','m','letter-spacing="4"')+'</g>';}
+function progress(t){const p=cl(t/TOTAL);return `<rect x="0" y="0" width="1080" height="10" fill="#000" fill-opacity=".5"/><rect x="0" y="0" width="${1080*p}" height="10" fill="${OR}"/>`;}
+const arrow=(x1,y1,x2,y2,col=CR,w=9)=>{const a=Math.atan2(y2-y1,x2-x1),h=26;return `<line x1="${x1}" y1="${y1}" x2="${x2-Math.cos(a)*h*.6}" y2="${y2-Math.sin(a)*h*.6}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2} ${y2} L${x2-Math.cos(a-.45)*h} ${y2-Math.sin(a-.45)*h} L${x2-Math.cos(a+.45)*h} ${y2-Math.sin(a+.45)*h} Z" fill="${col}"/>`;};
+const check=(x,y,s=1,col=GRN)=>`<path d="M${x-20*s} ${y} l${17*s} ${19*s} l${34*s} ${-40*s}" stroke="${col}" stroke-width="${9*s}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+function flash(lt,d=.12){return lt<d?`<rect x="-600" y="-600" width="2300" height="3200" fill="#fff" opacity="${1-lt/d}"/>`:'';}
+// dots wandering inside a box
+function dots(x0,x1,y0,y1,n,t,col,sp=1,seed=0,r=7){let s='';for(let k=0;k<n;k++){const px=x0+(x1-x0)*(.5+.5*Math.sin(t*sp*(.7+rnd(k+seed)*.9)+rnd(k+seed+5)*6.28));const py=y0+(y1-y0)*(.5+.5*Math.sin(t*sp*(.6+rnd(k+seed+9)*.8)+rnd(k+seed+13)*6.28));s+=`<circle cx="${px}" cy="${py}" r="${r}" fill="${col}" opacity=".85"/>`;}return s;}
+// window frame (oval, cream) with glass view, centre (cx,cy)
+function winframe(cx,cy,sc,shake=0,bulge=0){return `<g transform="translate(${cx+shake} ${cy}) scale(${sc})"><rect x="-300" y="-430" width="600" height="860" rx="290" fill="${CARD}" stroke="${GR}" stroke-width="10"/><rect x="-250" y="-380" width="500" height="760" rx="245" fill="url(#sky)" stroke="${GR}" stroke-width="8"/>`
+ +`<g clip-path="inset(0)"></g>`+'</g>';}
+// cross-section: outside at left, cabin at right. opts: load(0-1 outer pane push), crack(0-1), flow(0-1), gap(n dots in gap), hl: 'outer'|'middle'|'inner'|''
+const PX={o:300,m:520,i:740},PW=40,PY0=440,PY1=1160,HY=1080;
+function cs(t,o={}){
+ let s='';
+ s+=`<rect x="780" y="${PY0-30}" width="260" height="${PY1-PY0+60}" fill="url(#cab)"/>`;
+ // dots: outside sparse, cabin dense, gap
+ s+=dots(60,290,PY0+20,PY1-20,o.outN??6,t,AIR,1.2,1,6);
+ s+=dots(800,1030,PY0+20,PY1-20,o.cabN??44,t,AMB,2.2,40,7);
+ s+=dots(346,514,PY0+20,PY1-20,o.gapN??6,t,AIR,1.2,80,6);
+ if(o.midN) s+=dots(566,734,PY0+20,PY1-20,o.midN,t,AMB,2,120,6);
+ const pane=(k,name,col,hl,lab)=>{const x=PX[k],a=hl?1:.55;let r=`<rect x="${x}" y="${PY0}" width="${PW}" height="${PY1-PY0}" rx="8" fill="${col}" fill-opacity="${hl?.9:.5}" stroke="${hl?CR:'#9fb6d9'}" stroke-width="${hl?7:4}"/>`;return r;};
+ // outer pane (bends under load)
+ const bend=(o.load||0)*14;
+ s+=`<path d="M${PX.o} ${PY0} Q${PX.o-bend*2} ${(PY0+PY1)/2} ${PX.o} ${PY1} L${PX.o+PW} ${PY1} Q${PX.o+PW-bend*2} ${(PY0+PY1)/2} ${PX.o+PW} ${PY0} Z" fill="${ACR}" fill-opacity="${o.hl==='outer'?.95:.55}" stroke="${o.hl==='outer'?CR:'#9fb6d9'}" stroke-width="${o.hl==='outer'?7:4}"/>`;
+ // middle pane with optional hole
+ const mcol=o.hl==='middle'?GRN:ACR;
+ s+=`<rect x="${PX.m}" y="${PY0}" width="${PW}" height="${HY-PY0-10}" rx="6" fill="${mcol}" fill-opacity="${o.hl==='middle'?.9:.55}" stroke="${o.hl==='middle'?CR:'#9fb6d9'}" stroke-width="${o.hl==='middle'?7:4}"/>`
+  +`<rect x="${PX.m}" y="${HY+10}" width="${PW}" height="${PY1-HY-10}" rx="6" fill="${mcol}" fill-opacity="${o.hl==='middle'?.9:.55}" stroke="${o.hl==='middle'?CR:'#9fb6d9'}" stroke-width="${o.hl==='middle'?7:4}"/>`;
+ if(!o.nohole){ const pu=1+.18*Math.sin(t*8)*(o.pulse||0); s+=`<circle cx="${PX.m+PW/2}" cy="${HY}" r="${(o.holeR||13)*pu}" fill="${o.holeHi?OR:'none'}" opacity="${o.holeHi?.95:0}"/>`; }
+ // inner scratch pane (thin)
+ s+=`<rect x="${PX.i+12}" y="${PY0}" width="14" height="${PY1-PY0}" rx="5" fill="${ACR}" fill-opacity="${o.hl==='inner'?.9:.35}" stroke="${o.hl==='inner'?CR:'#9fb6d9'}" stroke-width="3" stroke-dasharray="${o.hl==='inner'?0:'10 8'}"/>`;
+ // crack on outer pane
+ if(o.crack>0){const c=o.crack,pts=[[PX.o+20,740],[PX.o+4,800],[PX.o+34,860],[PX.o+8,920],[PX.o+30,990]];let d='M'+pts[0].join(' ');for(let k=1;k<pts.length;k++) if(k/pts.length<=c) d+=' L'+pts[k].join(' ');s+=`<path d="${d}" stroke="${STAMP}" stroke-width="7" fill="none" stroke-linecap="round"/>`;}
+ // flow through the hole
+ if(o.flow>0){for(let k=0;k<6;k++){const u=((t*1.1+k/6)%1);const x=lerp(PX.m+PW+60,PX.m-90,u),y=HY+Math.sin(u*9+k)*8;s+=`<circle cx="${x}" cy="${y}" r="9" fill="${AMB}" opacity="${o.flow*(1-Math.abs(u-.5)*.6)}"/>`;}}
+ // pane labels
+ const lab=(k,txt,hl)=>T_(PX[k]+(k==='i'?19:PW/2),PY0-48,txt,hl?36:30,hl?CR:'#cdd8ee','middle','m');
+ s+=lab('o','OUTER',o.hl==='outer')+lab('m','MIDDLE',o.hl==='middle')+lab('i','INNER',o.hl==='inner');
+ s+=T_(170,PY1+70,'OUTSIDE',30,AIR,'middle','m')+T_(910,PY1+70,'CABIN',30,AMB,'middle','m');
+ return s;}
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.2) return i; return 0;}
+function draw(t){
+ const i=seg(t), lt=Math.max(0,t-L[i][0]), dur=L[i][1]-L[i][0];
+ let w='', top='', tint=0;
+ if(i===0){ // HOOK: window with the tiny dot, altitude climbing, glass straining
+  const g=eo(t/3.0), alt=Math.round(35000*g), sh=Math.sin(t*34)*3*g;
+  w+=winframe(540,790,.8,sh);
+  // outside view inside the glass: clouds and stars slide
+  w+=`<g transform="translate(${540+sh} 790) scale(.8)"><clipPath id="gl"><rect x="-250" y="-380" width="500" height="760" rx="245"/></clipPath><g clip-path="url(#gl)">`;
+  for(let k=0;k<5;k++){const cx=((t*90*(1+k*.3)+k*140)%700)-300;w+=`<ellipse cx="${cx}" cy="${-200+k*110}" rx="${90+k*14}" ry="26" fill="#fff" opacity="${.18-.02*k}"/>`;}
+  w+=`<rect x="-250" y="-380" width="500" height="760" fill="${AMB}" opacity="${.12*g}"/></g>`;
+  // the tiny dot, near the bottom of the glass, ringed
+  w+=`<circle cx="0" cy="300" r="9" fill="${GR}" stroke="${CR}" stroke-width="3"/><circle cx="0" cy="300" r="${30+8*Math.sin(t*6)}" fill="none" stroke="${OR}" stroke-width="5" opacity=".9"/></g>`;
+  // pressure arrows pushing outward, growing red
+  for(let k=0;k<3;k++){const y=600+k*180, len=40+130*g; w+=arrow(540+sh-40,y,540+sh-40-len,y,g>.6?STAMP:CR,12);}
+  w+=`<g transform="translate(540 1180)"><rect x="-300" y="-48" width="600" height="96" rx="20" fill="${GR}" stroke="${AMB}" stroke-width="6"/>`+T_(-270,-8,'ALTITUDE',24,AMB,'start','m','letter-spacing="5"')+T_(270,28,alt.toLocaleString('en-US')+' FT',58,g>.85?STAMP:CR,'end','m')+'</g>';
+  top+=TS(540,214,'A HOLE IN YOUR WINDOW',fit('A HOLE IN YOUR WINDOW',66,960,.6),CR,'middle','',14,'letter-spacing="2"')
+     +TS(540,370,'ON PURPOSE',fit('ON PURPOSE',150,960,.62),OR,'middle','a',16,'letter-spacing="3"');
+ }
+ if(i===1){ // zoom to the dot
+  const z=1+eo(lt/1.4)*.2, a=eo(lt/.35);
+  w+=`<g transform="translate(540 1000) scale(${z}) translate(-540 -1000)">`+winframe(540,790,.8,0)+`<circle cx="540" cy="1030" r="9" fill="${GR}" stroke="${CR}" stroke-width="3"/></g>`;
+  w+=`<g transform="translate(540 1030) scale(${z})" opacity="${cl((lt-.5)/.3)}"><circle r="${44+5*Math.sin(t*7)}" fill="none" stroke="${OR}" stroke-width="8"/></g>`;
+  w+=tag(540,1420,'TINY DOT, NEAR THE BOTTOM',cl((lt-.9)/.3),32,CARD,GR);
+  top+=headline('LOOK CLOSER','NEAR THE BOTTOM',a,'y');
+ }
+ if(i===2){ // three sheets
+  const h=lt>1.6?'outer':''; 
+  w+=cs(t,{hl:h,nohole:true});
+  const rows=[['OUTER',.5,'TAKES THE LOAD'],['MIDDLE',1.1,'SPARE'],['INNER',1.7,'SCRATCH GUARD']];
+  top+=headline('ONE WINDOW','THREE SHEETS',eo(lt/.35),'y');
+  w+=tag(540,1420,'THREE SHEETS OF ACRYLIC',cl((lt-.4)/.3),30,CARD,GR);
+ }
+ if(i===3){ // pressure difference
+  const p=eo(lt/1.2);
+  w+=cs(t,{hl:'outer',load:p,nohole:true,outN:4,cabN:46});
+  for(let k=0;k<3;k++){const y=620+k*190;w+=arrow(760,y,PX.o+PW+10,y,STAMP,11);} 
+  w+=tag(790,1420,'CABIN: ABOUT 11 PSI',cl((lt-.6)/.3),24,AMB,GR);
+  w+=tag(290,1420,'AT 35,000 FT: ABOUT 3.4 PSI',cl((lt-1.6)/.3),22,AIR,GR);
+  top+=headline('AT CRUISING ALTITUDE','PUSHED OUTWARD',eo(lt/.35),'y');
+ }
+ if(i===4){ // spare, 1.5x, outer cracks, spare holds
+  const c=eo((lt-1.6)/1.0);
+  w+=cs(t,{hl:'middle',load:1,crack:c,nohole:true,outN:4,cabN:40,midN:0});
+  w+=`<g transform="translate(660 760) scale(${eob((lt-.5)/.4)})"><circle r="78" fill="${GRN}" stroke="${GR}" stroke-width="7"/>`+T_(0,22,'1.5x',58,GR,'middle','a')+'</g>';
+  w+=tag(540,1420,'READY TO TAKE OVER',cl((lt-1.2)/.3),30,CARD,GR);
+  top+=headline('THE MIDDLE SHEET','A BUILT-IN SPARE',eo(lt/.35),'g');
+ }
+ if(i===5){ // re-hook
+  tint=.12; const q=eob((lt-.2)/.4);
+  w+=cs(t,{hl:'middle',nohole:false,holeHi:true,pulse:1,holeR:15,outN:4,cabN:40});
+  w+=`<g transform="translate(140 360) scale(${q}) rotate(${Math.sin(t*6)*5})"><circle r="70" fill="${OR}" stroke="${GR}" stroke-width="8"/>`+T_(0,34,'?',100,GR,'middle','a')+'</g>';
+  w+=tag(540,1420,'A HOLE IN THE SPARE',cl((lt-.7)/.3),32,CARD,GR);
+  top+=headline('BUT WAIT','WHY A HOLE?',eo(lt/.35),'r');
+ }
+ if(i===6){ // REVEAL: air flows through the hole, outer takes push, spare rests
+  const f=eo((lt-.4)/.8);
+  w+=flash(lt,.18)+cs(t,{hl:'middle',load:1,flow:f,holeHi:true,holeR:15,outN:4,cabN:40,gapN:Math.round(6+30*f)});
+  w+=`<g opacity="${cl((lt-1.6)/.3)}">`+arrow(580,620,330,620,STAMP,11)+T_(430,580,'ALL THE PUSH',26,STAMP,'middle','m')+T_(630,820,'RESTING',34,GRN,'middle','m')+check(630,880,.9)+'</g>';
+  w+=tag(540,1420,'CABIN AIR FILLS THE GAP',cl((lt-1.0)/.3),30,AMB,GR);
+  top+=headline('THE ANSWER','A PRESSURE VALVE',eo((lt-.05)/.35),'g');
+ }
+ if(i===7){ // door analogy
+  const step=eo((lt-1.4)/.8);
+  const person=(x,y,col,lean)=>`<g transform="translate(${x} ${y}) rotate(${lean})"><circle cx="0" cy="-150" r="36" fill="${col}" stroke="${GR}" stroke-width="6"/><rect x="-34" y="-110" width="68" height="140" rx="26" fill="${col}" stroke="${GR}" stroke-width="6"/><rect x="${lean<0?20:-20}" y="-96" width="86" height="22" rx="11" fill="${col}" stroke="${GR}" stroke-width="5" transform="rotate(${lean<0?-18:18} 0 -90)"/></g>`;
+  w+=`<rect x="460" y="420" width="150" height="700" rx="10" fill="#8A5A3C" stroke="${GR}" stroke-width="8"/><circle cx="578" cy="800" r="14" fill="${YEL}"/>`;
+  w+=person(380,1100,AIR,-8)+person(lerp(690,860,step),1100,AMB,lerp(8,0,step));
+  w+=tag(300,1420,'TAKES THE PUSH',cl((lt-.6)/.3),26,AIR,GR)+tag(780,1420,'STEPS BACK',cl((lt-1.6)/.3),26,AMB,GR);
+  top+=headline('THINK OF A DOOR','TWO PEOPLE LEANING',eo(lt/.35),'y');
+ }
+ if(i===8){ // damp air out, clear window
+  const dp=eo(lt/1.6);
+  w+=cs(t,{hl:'',flow:1,holeHi:true,holeR:15,outN:4,cabN:34,gapN:24});
+  for(let k=0;k<5;k++){const u=((t*.6+k/5)%1);w+=`<path d="M${lerp(480,420,u)} ${lerp(HY-10,HY-320,u)} q-14 -22 0 -40 q14 22 0 40z" fill="${ACR}" opacity="${.9*(1-u)}"/>`;}
+  w+=tag(540,1420,'NO FOG IN THE GAP',cl((lt-.8)/.3),30,CARD,GR);
+  top+=headline('BONUS','IT LETS DAMP AIR OUT',eo(lt/.35),'y');
+ }
+ if(i===9){ // question
+  const q=eob((lt-.2)/.4);
+  w+=winframe(540,800,.8,0);
+  w+=`<g transform="translate(540 800)"><path d="M-240 120 L40 60 L240 40 L240 120 L-100 160 Z" fill="#9AA8C6" stroke="${GR}" stroke-width="6" transform="scale(.8)"/></g>`;
+  w+=`<g transform="translate(540 1120) scale(${q}) rotate(${Math.sin(t*5)*6})"><circle r="68" fill="${OR}" stroke="${GR}" stroke-width="8"/>`+T_(0,32,'?',96,GR,'middle','a')+'</g>';
+  w+=tag(540,1420,'WINDOW OR WING?',cl((lt-.6)/.3),32,CARD,GR);
+  top+=headline('YOUR TURN','SPOTTED YOURS?',eo(lt/.3),'y');
+ }
+ if(i===10){ // end
+  w+=winframe(540,1000,.62,0);
+  top+=TS(540,260,'SMALL DETAIL.',104,CR,'middle','a',14,'letter-spacing="3"')+TS(540,405,'BIG DIFFERENCE.',fit('BIG DIFFERENCE.',128,980,.7),OR,'middle','a',16,'letter-spacing="3"');
+  const fb=eob(cl((lt-.5)/.35));
+  if(lt>.5) w+=`<g transform="translate(540 1520) scale(${fb})"><rect x="-290" y="-48" width="580" height="96" rx="48" fill="${OR}" stroke="${GR}" stroke-width="5"/><circle cx="-232" cy="0" r="30" fill="${CR}"/><path d="M-232 -16 V16 M-248 0 H-216" stroke="${OR}" stroke-width="7"/>`+T_(28,13,'FOLLOW FORGELORE',34,CR,'middle','')+'</g>';
+ }
+ if(tint>0) top+=`<rect width="1080" height="1920" fill="${STAMP}" opacity="${tint}"/>`;
+ $('world').innerHTML=w; $('top').innerHTML=top;
+ $('ui').innerHTML=progress(t)+mark();
+ let c=D.caps.find(c=>t>=c[0]&&t<c[1]); if(!c&&t<D.caps[0][0]) c=D.caps[0];
+ const ce=$('capt');
+ if(c&&i!==10){ce.textContent=c[2];const k=t<D.caps[0][0]?1:eob((t-c[0])/.12);ce.setAttribute('transform',`translate(540 1275) scale(${.85+.15*k}) translate(-540 -1275)`);ce.setAttribute('fill',c[3]?OR:CR);
+  ce.removeAttribute('textLength');if(ce.getComputedTextLength()>960){ce.setAttribute('textLength',960);ce.setAttribute('lengthAdjust','spacingAndGlyphs');}}
+ else ce.textContent='';
+}
+window.draw=draw;draw(0);
+</script></body></html>

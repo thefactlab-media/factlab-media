@@ -1,0 +1,4 @@
+Sources (facts only, no media used):
+Gizmodo, Why is there a hole in airplane windows; Mental Floss, Why airplane windows have tiny holes (2026).
+Sound effects: made with Earshot. Music: composed with tools/music/compose.py (GeneralUser GS SoundFont).
+No third-party footage, photos or maps used.

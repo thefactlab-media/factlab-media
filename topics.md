@@ -45,7 +45,7 @@ Every fact is checked against reliable sources before a video is made; a topic t
 - [x] 2026-12-12 Milwaukee and Ryobi - two rival-looking tool brands with the same parent company
 - [x] 2026-12-15 DeWalt, Craftsman, Black+Decker and Stanley - four tool brands under one roof
 - [x] 2026-12-17 Toyota GR86 and Subaru BRZ - a Toyota built in a Subaru factory
-- [ ] The tiny hole in airplane windows - what it's for
+- [x] 2026-12-22 The tiny hole in airplane windows - what it's for
 - [ ] The hole in a pen cap - why it's there
 - [ ] Why tires are black - they used to be white
 - [ ] Jeans rivets - the little copper rivets and the 1873 patent behind them

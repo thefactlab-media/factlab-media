@@ -1,0 +1,129 @@
+{
+ "file_name": "airplane-window-hole",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.38,
+ "start": 0.15,
+ "gemini_voice": "Achird",
+ "gemini_style": "A friendly, curious storyteller telling a friend about something they just noticed, at a brisk, lively, conversational pace with short pauses only where the story turns, and a little slower on the answer.",
+ "music": {
+  "mood": "curious",
+  "hit_line": 6,
+  "calm_from": 8,
+  "seed": 2212
+ },
+ "lines": [
+  {
+   "say": "There's a hole in your airplane window, and the engineers drilled it there on purpose.",
+   "cap": "A [hole] in your airplane window, drilled [on purpose]",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "Look near the bottom of the glass and you'll spot a tiny dot.",
+   "cap": "Near the bottom, a [tiny dot]",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "That window is three sheets of acrylic, and only the outer one takes the heavy load.",
+   "cap": "[Three] sheets. Only the [outer] one takes the load",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "At thirty-five thousand feet the air outside pushes with about a third of the cabin's pressure, so the window gets shoved outward all flight.",
+   "cap": "Outside pressure: about [a third] of the cabin's",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "The middle sheet is a spare, rated on a Boeing seven thirty-seven for one and a half times cabin pressure, ready to take over if the outer one cracks.",
+   "cap": "The middle sheet is a [spare]: [1.5x] cabin pressure",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "So why would anyone drill a hole through the one sheet that has to be ready?",
+   "cap": "So why a [hole] in the [spare]?",
+   "sfx": [
+    [
+     "sfx/whoosh.wav",
+     0.05,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "Because that hole lets cabin air seep into the gap, so the outer sheet takes the whole push and the spare has nothing leaning on it.",
+   "cap": "Cabin air fills the gap. The spare [rests]",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "It's like two people holding a door shut, and the hole lets one step back and save their strength.",
+   "cap": "Two people on a door: one [steps back]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "It also lets damp air drift out of the gap, which keeps the window from fogging over.",
+   "cap": "It also lets [damp air] out",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Did you ever spot yours, or were you always looking at the wing?",
+   "cap": "Did you ever [spot yours]?",
+   "sfx": []
+  },
+  {
+   "say": "Small detail. Big difference.",
+   "cap": "Small detail [Big difference]",
+   "sfx": [
+    [
+     "sfx/twinkle.wav",
+     0.55,
+     0.4
+    ]
+   ]
+  }
+ ]
+}
