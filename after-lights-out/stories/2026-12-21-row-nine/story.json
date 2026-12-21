@@ -1,0 +1,118 @@
+{
+ "file_name": "Who Waits in Row Nine After Closing",
+ "voice": "af_nicole",
+ "speed": 1.0,
+ "gap": 0.4,
+ "seed": 1221,
+ "hit_line": 4,
+ "gemini_voice": "Enceladus",
+ "gemini_style": "A breathy, close-to-the-mic confession from a tired old projectionist, one continuous telling at a steady brisk pace with no long gaps, quieter as the lot fills up, a short breath where the story turns.",
+ "cover": {
+  "lines": [
+   "WHO WAITS IN",
+   "ROW NINE?"
+  ],
+  "red_line": 1,
+  "line": 4,
+  "offset": 1.5
+ },
+ "lines": [
+  {
+   "say": "Don't turn the lights on till the car in row nine leaves, Mr. Hale told me, and I laughed.",
+   "cap": "Don't turn the [lights] on till the car in [row nine] leaves, Mr. Hale told me, and I laughed.",
+   "sfx": [
+    [
+     "riser",
+     0.2
+    ],
+    [
+     "ding",
+     2.2
+    ]
+   ]
+  },
+  {
+   "say": "I ran the projector at the Starlite Drive-In, and every closing night one car sat in row nine after the credits, windows fogged from inside.",
+   "cap": "I ran the projector at the Starlite Drive-In, and every closing night [one car] sat in [row nine] after the credits, windows [fogged from inside].",
+   "sfx": [
+    [
+     "thud",
+     4.5
+    ]
+   ]
+  },
+  {
+   "say": "Hale said a projector man once stopped a movie early, and those people were still waiting to make sure it never happened again.",
+   "cap": "Hale said a projector man once [stopped a movie early], and those people were [still waiting] to make sure it never happened again.",
+   "sfx": []
+  },
+  {
+   "say": "After eleven years I was tired, so one snowy night I cut the reel mid-scene and threw on every floodlight.",
+   "cap": "After [eleven years] I was tired, so one snowy night I [cut the reel] mid-scene and threw on every floodlight.",
+   "sfx": [
+    [
+     "slam",
+     4.2
+    ],
+    [
+     "riser",
+     4.6
+    ]
+   ]
+  },
+  {
+   "say": "That's when I saw the lot was full, hundreds of cars, all fogged from inside, silent only because the movie played.",
+   "cap": "That's when I saw the lot was [full], hundreds of cars, all fogged from inside, [silent] only because the movie played.",
+   "sfx": [
+    [
+     "hit",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "Then every speaker crackled on at once, and a hundred voices asked me, politely, why I'd stopped.",
+   "cap": "Then every [speaker] crackled on at once, and a hundred voices asked me, politely, [why I'd stopped].",
+   "sfx": [
+    [
+     "heart",
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "I ran back, threaded the reel where I'd cut it, and played the scene to the end.",
+   "cap": "I ran back, threaded the reel where I'd cut it, and played the scene [to the end].",
+   "sfx": [
+    [
+     "step",
+     0.5
+    ],
+    [
+     "step",
+     1.0
+    ]
+   ]
+  },
+  {
+   "say": "The cars rolled out through the gate one by one, until only row nine was left.",
+   "cap": "The cars rolled out through the gate one by one, until only [row nine] was left.",
+   "sfx": [
+    [
+     "boom",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "By sunrise it was gone too, and the last speaker crackled, thanks for finishing it, see you next season.",
+   "cap": "By sunrise it was gone too, and the last speaker crackled, thanks for finishing it, [see you next season].",
+   "sfx": [
+    [
+     "ding",
+     4.5
+    ]
+   ]
+  }
+ ]
+}
