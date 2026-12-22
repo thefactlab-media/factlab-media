@@ -1,0 +1,123 @@
+{
+ "file_name": "Never Answer the Second Voice at Cedar Flats",
+ "voice": "af_nicole",
+ "speed": 1.0,
+ "gap": 0.4,
+ "seed": 1222,
+ "hit_line": 4,
+ "gemini_voice": "Achernar",
+ "gemini_style": "A soft, hushed, frightened telling by a wife remembering a camping night, one continuous breathy narration at a brisk steady pace with no long gaps, dropping quieter where the voice turns into hers, a short breath before the last line.",
+ "cover": {
+  "lines": [
+   "NEVER ANSWER",
+   "THE 2ND VOICE"
+  ],
+  "red_line": 1,
+  "line": 4,
+  "offset": 1.5
+ },
+ "lines": [
+  {
+   "say": "I was already saying his name when I remembered Dan was asleep beside me.",
+   "cap": "I was already saying his [name] when I remembered Dan was [asleep] beside me.",
+   "sfx": [
+    [
+     "riser",
+     0.2
+    ],
+    [
+     "ding",
+     2.4
+    ]
+   ]
+  },
+  {
+   "say": "At midnight, someone in the trees called, Nora, come see this, in my husband's voice.",
+   "cap": "At midnight, someone in the trees called, Nora, come see this, in my [husband's voice].",
+   "sfx": [
+    [
+     "thud",
+     3.0
+    ]
+   ]
+  },
+  {
+   "say": "I answered before I understood, because he was right there in his sleeping bag, breathing slow.",
+   "cap": "I [answered] before I understood, because he was right there in his sleeping bag, [breathing slow].",
+   "sfx": []
+  },
+  {
+   "say": "It laughed his little laugh, then said my name again, closer.",
+   "cap": "It laughed his little laugh, then said my name again, [closer].",
+   "sfx": [
+    [
+     "step",
+     2.2
+    ]
+   ]
+  },
+  {
+   "say": "Dan woke, covered my mouth, and whispered that the woods borrow your voice once you answer.",
+   "cap": "Dan woke, [covered my mouth], and whispered that the woods [borrow your voice] once you answer.",
+   "sfx": [
+    [
+     "hit",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "I told him I already had, and outside the voice started over, only now it was mine.",
+   "cap": "I told him I already had, and outside the voice started over, only now it was [mine].",
+   "sfx": [
+    [
+     "heart",
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "It said, Dan, it's freezing, come out here, and he reached for the zipper, so I grabbed his wrist and held on all night while it circled the tent.",
+   "cap": "It said, Dan, it's freezing, come out here, and he reached for the [zipper], so I grabbed his wrist and held on [all night] while it circled the tent.",
+   "sfx": [
+    [
+     "creak",
+     2.0
+    ],
+    [
+     "step",
+     5.0
+    ],
+    [
+     "step",
+     6.5
+    ]
+   ]
+  },
+  {
+   "say": "At dawn it went quiet, and we walked to the car hand in hand.",
+   "cap": "At dawn it went [quiet], and we walked to the car hand in hand.",
+   "sfx": []
+  },
+  {
+   "say": "Then something in the trees behind us called, Nora, wait for me, in Dan's voice, while Dan kept walking beside me, silent.",
+   "cap": "Then something in the trees behind us called, Nora, wait for me, in [Dan's voice], while Dan kept walking beside me, [silent].",
+   "sfx": [
+    [
+     "boom",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "I still hold his hand, and I haven't asked him to say my name.",
+   "cap": "I still hold his hand, and I haven't asked him to [say my name].",
+   "sfx": [
+    [
+     "heart",
+     0.2
+    ]
+   ]
+  }
+ ]
+}
