@@ -1,0 +1,6 @@
+Real photos (NASA, public domain, via images.nasa.gov):
+ - NASA 6900992, Lunar Module Eagle in lunar orbit, Apollo 11 (line 1, first 3.2 s of that line)
+ - NASA AS11-40-5903, Apollo 11 lunar surface photo (line 9, last 2.8 s of that line)
+Facts: NASA Apollo Lunar Surface Journal (1201 and 1202 program alarms, computer memory); Smithsonian Air & Space, "Troubleshooting 101 (1201 actually, and 1202 too)"; Space.com interview with Steve Bales; Science Museum Group blog on the landing.
+Music: composed with tools/music/compose.py, GeneralUser GS SoundFont (free for commercial use). Sound effects: the repo's stock riser, boom and whoosh (Earshot failed to install this run).
+No Poly Haven, no OpenStreetMap, no video footage used.

@@ -1,0 +1,251 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('fonts/Anton-Regular.ttf');}
+@font-face{font-family:Mono;src:url('file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf');}
+*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#101417;position:relative}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none;object-fit:cover}
+svg{position:absolute;left:0;top:0}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}.m{font-family:Mono,monospace;font-weight:700}
+</style></head><body>
+<img id="bg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#5CFF9D" stroke-width="2" opacity=".12"/></pattern>
+ <linearGradient id="pan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2227"/><stop offset="1" stop-color="#0D1114"/></linearGradient>
+ <radialGradient id="vign" cx=".5" cy=".5" r=".8"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+</defs>
+<g id="base"><rect width="1080" height="1920" fill="url(#pan)"/><g id="frame"></g></g>
+<g id="world"></g><g id="top"></g>
+<g id="cap"><text id="capt" x="540" y="1275" text-anchor="middle" font-size="80" fill="#fff" stroke="#0A0D0F" stroke-width="16" paint-order="stroke" letter-spacing="1"></text></g>
+<g id="ui"></g>
+</svg>
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eob=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// look: 1969 guidance-computer panel: gunmetal plate with rivets, green electroluminescent digits, amber lamps, white stencil labels, brand orange accent
+const BGC='#101417',INK='#0A0D0F',PAPER='#EEF3F0',OR='#FF6A1A',RD='#FF4B3E',YEL='#F2C14E',GRN='#5CFF9D',GRND='#1E6B45',PNL='#262F35',PNL2='#38444C',STEEL='#9AA5AB',GOLD='#D9A441',MOON='#8A8F92',MOOND='#5C6063';
+const L=D.lines, TOTAL=L[L.length-1][1]+1.6;
+const T_=(x,y,txt,sz,col=PAPER,anc='middle',cls='',extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" ${extra}>${txt}</text>`;
+const TS=(x,y,txt,sz,col=PAPER,anc='middle',cls='',sw=12,extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" stroke="${INK}" stroke-width="${sw}" paint-order="stroke" stroke-linejoin="round" ${extra}>${txt}</text>`;
+function fit(txt,sz,maxw,ratio){return Math.min(sz,maxw/(txt.length*ratio));}
+const BOX={y:YEL,g:GRN,r:'#FF5A4A'};
+function headline(k1,k2,a=1,kind='y',y=228){ if(a<=0) return '';
+ const s1=fit(k1,54,940,.64), s2=fit(k2,70,880,.66), w=Math.min(960,k2.length*s2*.66+70), dy=(1-eo(a))*30;
+ return `<g opacity="${eo(a)}" transform="translate(0 ${dy})">`+TS(540,y,k1,s1,PAPER,'middle','',12,'letter-spacing="3"')
+  +`<rect x="${540-w/2}" y="${y+22}" width="${w}" height="${s2+34}" rx="10" fill="${BOX[kind]}" stroke="${INK}" stroke-width="6"/>`+T_(540,y+22+s2+4,k2,s2,INK,'middle','','letter-spacing="1"')+'</g>';}
+function tag(cx,cy,txt,a=1,sz=30,col=PAPER,tcol=INK,rot=0){ if(a<=0) return '';
+ const w=Math.min(1000,txt.length*sz*.68+50),h=sz*1.75;
+ return `<g opacity="${eo(a)}" transform="translate(${cx} ${cy}) rotate(${rot}) scale(${.85+.15*eob(a)}) translate(${-cx} ${-cy})">
+ <rect x="${cx-w/2+5}" y="${cy-h/2+6}" width="${w}" height="${h}" rx="4" fill="#000" opacity=".35"/>
+ <rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="4" fill="${col}" stroke="${INK}" stroke-width="4"/>`+T_(cx,cy+sz*.35,txt,sz,tcol,'middle','m')+'</g>';}
+function mark(){ return `<g transform="translate(905 1852) rotate(-2)"><rect x="-130" y="-30" width="260" height="60" rx="6" fill="${PNL2}" stroke="${STEEL}" stroke-width="3"/>`
+ +[[-114,-14],[114,-14],[-114,14],[114,14]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${STEEL}"/>`).join('')+T_(0,9,'FORGELORE',26,PAPER,'middle','m','letter-spacing="4"')+'</g>';}
+function progress(t){const p=cl(t/TOTAL);return `<rect x="0" y="0" width="1080" height="10" fill="#000" fill-opacity=".4"/><rect x="0" y="0" width="${1080*p}" height="10" fill="${OR}"/>`;}
+const pad=n=>String(n).padStart(4,'0');
+let curBg=null,bgUsed=false;
+function setBg(src){const im=$('bg');if(!src){im.style.display='none';curBg=null;return null;}bgUsed=true;im.style.display='block';if(src===curBg) return null;curBg=src;im.src=src;return im.decode().catch(()=>{});}
+function flash(lt,d=.12){return lt<d?`<rect width="1080" height="1920" fill="#fff" opacity="${1-lt/d}"/>`:'';}
+function rnd(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+(function(){ let s=`<rect x="26" y="26" width="1028" height="1868" rx="14" fill="none" stroke="${PNL2}" stroke-width="6"/>`;
+ [[44,44],[1036,44],[44,1876],[1036,1876]].forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="${PNL2}" stroke="${INK}" stroke-width="2"/><path d="M${p[0]-6} ${p[1]-6}L${p[0]+6} ${p[1]+6}" stroke="${INK}" stroke-width="2"/>`);
+ s+=T_(70,1866,'APOLLO 11 / LM GUIDANCE COMPUTER',20,STEEL,'start','m','opacity=".7" letter-spacing="2"');
+ $('frame').innerHTML=s;})();
+// ---- drawing helpers
+function stars(n=60,seed=1,y1=1200){let s='';for(let k=0;k<n;k++){s+=`<circle cx="${rnd(k+seed)*1080}" cy="${60+rnd(k*3+seed)*y1}" r="${1+rnd(k*7+seed)*2}" fill="#fff" opacity="${.3+rnd(k+9)*.6}"/>`;}return s;}
+function moon(y0,x0=0){ // lunar surface band from y0 down to 1290
+ let s=`<path d="M0 ${y0+20} Q270 ${y0-18} 540 ${y0+6} T1080 ${y0-8} V1300 H0Z" fill="${MOON}" stroke="${INK}" stroke-width="6"/>`;
+ for(let k=0;k<9;k++){const cx=(rnd(k+4)*1080+x0)%1080,cy=y0+50+rnd(k*5+2)*(1260-y0-70),rx=30+rnd(k)*70;s+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${rx*.28}" fill="${MOOND}" stroke="${INK}" stroke-width="3" opacity=".8"/>`;}
+ return s;}
+function lm(x,y,sc=1,flame=0,rot=0,o={}){ // lunar module, descent stage + ascent stage + legs
+ const f=flame?`<path d="M-20 112 L0 ${112+70*flame+10*Math.sin(D.t*40)} L20 112Z" fill="${OR}" stroke="${YEL}" stroke-width="3"/>`:'';
+ return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M-80 62 L-170 150 M80 62 L170 150 M-40 80 L-70 150 M40 80 L70 150" stroke="${STEEL}" stroke-width="9" fill="none"/>
+ <ellipse cx="-172" cy="153" rx="24" ry="8" fill="${GOLD}"/><ellipse cx="172" cy="153" rx="24" ry="8" fill="${GOLD}"/>
+ ${f}<path d="M-20 100 L20 100 L32 128 L-32 128Z" fill="#555E63"/>
+ <path d="M-95 20 L-60 -6 L60 -6 L95 20 L95 70 L60 96 L-60 96 L-95 70Z" fill="${GOLD}"/>
+ <path d="M-60 -6 L-45 -64 L-10 -86 L35 -86 L58 -50 L60 -6Z" fill="${STEEL}"/>
+ <path d="M-30 -52 L-4 -66 L12 -52 L-8 -36Z" fill="#1c2a33"/>
+ <path d="M-60 -50 L-100 -62" stroke="${STEEL}" stroke-width="6"/><circle cx="-104" cy="-63" r="9" fill="${PAPER}"/>
+ <g transform="translate(${o.dish?10:0} 0)"><ellipse cx="25" cy="-92" rx="${o.dish?26:20}" ry="8" transform="rotate(-25 25 -92)" fill="${o.dish?OR:PAPER}"/></g></g>`;}
+function dsky(cx,cy,s=1,o={}){ // the guidance computer's display and keyboard
+ const lamp=(x,y,txt,on,col)=>`<rect x="${x}" y="${y}" width="86" height="40" rx="4" fill="${on?col:'#2b3338'}" stroke="${INK}" stroke-width="3" ${on?'filter="url(#glow)"':''}/>`+T_(x+43,y+27,txt,18,on?INK:'#56636b','middle','m');
+ const dig=(x,y,txt,w=130)=>`<rect x="${x}" y="${y}" width="${w}" height="64" rx="4" fill="#04110a" stroke="${INK}" stroke-width="3"/>`+T_(x+w/2,y+48,txt,48,GRN,'middle','m','letter-spacing="6" filter="url(#glow)"');
+ let g=`<g transform="translate(${cx} ${cy}) scale(${s})"><rect x="-230" y="-300" width="460" height="600" rx="16" fill="${PNL}" stroke="${STEEL}" stroke-width="6"/>`;
+ [[-212,-282],[212,-282],[-212,282],[212,282]].forEach(p=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${PNL2}" stroke="${INK}" stroke-width="2"/>`);
+ g+=lamp(-208,-270,'UPLINK',0)+lamp(-208,-224,'PROG',o.prog,'#FFB02E')+lamp(-208,-178,'KEY REL',0);
+ g+=lamp(-110,-270,'NO ATT',0)+lamp(-110,-224,'TRACKER',0)+lamp(-110,-178,'ALT',0);
+ g+=`<rect x="-6" y="-268" width="226" height="128" rx="6" fill="#0b1a12" stroke="${INK}" stroke-width="4"/>`+T_(14,-240,'PROG',16,GRN,'start','m')+T_(120,-240,'VERB',16,GRN,'start','m')
+ +T_(14,-176,o.code||'00',46,GRN,'start','m','filter="url(#glow)" letter-spacing="4"')+T_(120,-176,o.verb||'16',46,GRN,'start','m','filter="url(#glow)" letter-spacing="4"');
+ g+=dig(-208,-112,o.r1||'+00000',416)+dig(-208,-40,o.r2||'+00000',416)+dig(-208,32,o.r3||'+00000',416);
+ for(let r=0;r<3;r++)for(let c=0;c<4;c++)g+=`<rect x="${-200+c*104}" y="${120+r*58}" width="88" height="44" rx="5" fill="${PNL2}" stroke="${INK}" stroke-width="3"/>`+T_(-156+c*104,150+r*58,'01234567890+-'[(r*4+c)%13],26,PAPER,'middle','m');
+ return g+'</g>';}
+function card(x,y,rot,col,lab,a=1,w=220){ if(a<=0) return ''; return `<g opacity="${cl(a)}" transform="translate(${x} ${y}) rotate(${rot})"><rect x="${-w/2+4}" y="-30" width="${w}" height="64" rx="6" fill="#000" opacity=".4"/><rect x="${-w/2}" y="-34" width="${w}" height="64" rx="6" fill="${col}" stroke="${INK}" stroke-width="4"/>`+T_(0,8,lab,24,INK,'middle','m')+'</g>';}
+function lampBig(cx,cy,lab,on,col,w=300){return `<g><rect x="${cx-w/2}" y="${cy-60}" width="${w}" height="120" rx="14" fill="${on?col:'#20282d'}" stroke="${STEEL}" stroke-width="6" ${on?'filter="url(#glow)"':''}/>`+T_(cx,cy+22,lab,64,on?INK:'#4b585f','middle','a','letter-spacing="4"')+'</g>';}
+function ring(cx,cy,r,p,col){const a=p*Math.PI*2;const x=cx+Math.sin(a)*r,y=cy-Math.cos(a)*r;return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${PNL2}" stroke-width="16"/><path d="M${cx} ${cy-r} A${r} ${r} 0 ${p>.5?1:0} 1 ${x} ${y}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round"/>`;}
+function person(x,y,lab,sub,col){return `<g transform="translate(${x} ${y})"><path d="M-70 120 Q-70 40 0 40 Q70 40 70 120Z" fill="${col}" stroke="${INK}" stroke-width="5"/><circle cx="0" cy="0" r="38" fill="${col}" stroke="${INK}" stroke-width="5"/><path d="M-38 -6 Q-40 -44 0 -44 Q40 -44 38 -6" fill="none" stroke="${INK}" stroke-width="9"/><rect x="-44" y="-12" width="14" height="30" rx="6" fill="${INK}"/></g>`;}
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.2) return i; return 0;}
+function draw(t){
+ const i=seg(t), lt=Math.max(0,t-L[i][0]), dur=L[i][1]-L[i][0], p=cl(lt/dur); D.t=t;
+ let w='', top='', bg=null, tint=0, shake=0; bgUsed=false;
+ const sky=()=>`<rect width="1080" height="1920" fill="#05080b"/>`+stars(70,i*13+1);
+ if(i===0){ // HOOK: Eagle descending, GO lit, ABORT guarded, a lamp starting to flicker
+  const k=cl(t/(dur+.2)), desc=lerp(0,70,k);
+  w+=sky()+moon(1010);
+  w+=lm(540,560+desc,1.35,1,0);
+  for(let n=0;n<14;n++){const a=rnd(n+i)*6.28,rr=40+((t*160+n*37)%240);w+=`<circle cx="${540+Math.cos(a)*rr*1.7}" cy="${1005+Math.sin(a)*rr*.12}" r="${3+rnd(n)*4}" fill="${PAPER}" opacity="${.5*(1-rr/280)}"/>`;}
+  const on=t>2.0, fl=on&&Math.sin(t*14)>0;
+  w+=lampBig(300,1110,'GO',true,GRN,300)+lampBig(780,1110,'ABORT',fl,RD,300);
+  w+=`<rect x="640" y="1040" width="280" height="140" rx="12" fill="none" stroke="${RD}" stroke-width="5" stroke-dasharray="18 10"/>`;
+  w+=tag(540,960,'ALT ABOUT 3,000 FT',1,26,PNL2,PAPER);
+  if(on) tint=fl?.10:0;
+  top+=TS(540,176,'3,000 FT ABOVE THE MOON',fit('3,000 FT ABOVE THE MOON',66,960,.62),PAPER,'middle','',12)+TS(540,330,'ONE WORD FROM ABORT',fit('ONE WORD FROM ABORT',128,980,.5),OR,'middle','a',14,'letter-spacing="2"');
+ }
+ if(i===1){ // setting: real NASA photo of Eagle, then drawn approach
+  const PH=3.2;
+  if(lt<PH){ const f=cl(Math.floor(lt*30)+1,1,96); bg=setBg(`assets/eagle/f${pad(f)}.png`);
+   w+=tag(540,290,'EAGLE IN LUNAR ORBIT, NASA PHOTO',cl(lt/.3),24,PNL2,PAPER);
+   w+=TS(70,1336,'Photo: NASA, Apollo 11 (public domain)',22,PAPER,'start','',7);
+   w+=flash(lt,.1);
+  } else { const u=lt-PH;
+   w+=sky()+`<circle cx="860" cy="360" r="70" fill="#5b7fa5" stroke="${INK}" stroke-width="5"/>`+moon(980);
+   const q=eo(u/(dur-PH-.2));
+   const px=lerp(220,640,q),py=lerp(420,820,q);
+   w+=`<path d="M220 420 Q430 520 640 820" fill="none" stroke="${GRN}" stroke-width="5" stroke-dasharray="14 12"/>`;
+   w+=lm(px,py,.8,.6,lerp(-25,0,q));
+   w+=`<g transform="translate(700 1000)"><path d="M0 0 V-90" stroke="${PAPER}" stroke-width="5"/><circle cx="0" cy="-100" r="16" fill="${RD}" stroke="${INK}" stroke-width="4"/></g>`;
+   w+=tag(700,1090,'SEA OF TRANQUILITY',cl((u-.2)/.3),28,PAPER);
+   w+=tag(500,330,'JULY 20, 1969',cl((u-.4)/.3),26,YEL);
+  }
+  top+=headline('THE LANDING','APOLLO 11, JULY 20, 1969',eo(lt/.4),'y');
+ }
+ if(i===2){ // the computer: tiny memory vs a phone photo
+  const a=eo(lt/.4);
+  w+=dsky(300,780,.82,{code:'63',verb:'06',r1:'+00000',r2:'+00000',r3:'+00000'});
+  const k=cl((lt-.6)/.5);
+  w+=`<g transform="translate(800 560)">`+T_(0,-110,'WORKING MEMORY',28,STEEL,'middle','m')
+   +`<rect x="-85" y="-80" width="170" height="90" rx="6" fill="${GRN}" stroke="${INK}" stroke-width="5" opacity="${eo(k)}"/>`+T_(0,-20,'2,048',54,INK,'middle','m',`opacity="${eo(k)}"`)+T_(0,60,'WORDS',36,GRN,'middle','m',`opacity="${eo(k)}"`)+'</g>';
+  const k2=cl((lt-1.8)/.5);
+  w+=`<g opacity="${eo(k2)}" transform="translate(800 960) scale(${.9+.1*eob(k2)})"><rect x="-130" y="-170" width="260" height="330" rx="16" fill="#1c2630" stroke="${PAPER}" stroke-width="6"/><rect x="-110" y="-140" width="220" height="190" rx="6" fill="#2b6e8f"/><circle cx="-45" cy="-95" r="22" fill="${YEL}"/><path d="M-110 50 L-45 -20 L10 35 L55 -10 L110 50Z" fill="#1f4f3a"/>`+T_(0,100,'ONE SMALL PHOTO',26,PAPER,'middle','m')+T_(0,138,'IS BIGGER',26,YEL,'middle','m')+'</g>';
+  top+=headline('THE COMPUTER','2,048 WORDS OF MEMORY',a,'y');
+  w+=tag(300,1170,'GUIDANCE COMPUTER, 1969',cl((lt-.3)/.3),24,PNL2,PAPER);
+ }
+ if(i===3){ // alarm 1202 lights up
+  const on=lt>.9, fl=on&&Math.sin(t*12)>-.2;
+  w+=dsky(540,760,1.15,{prog:fl,code:on?'':'63',verb:on?'':'06',r1:on?'+01202':'+00000'});
+  if(on) w+=`<rect x="${540-230*1.15}" y="${760-300*1.15}" width="${460*1.15}" height="${600*1.15}" rx="18" fill="${RD}" opacity="${fl?.12:0}"/>`;
+  w+=tag(540,1160,'ARMSTRONG TO HOUSTON: WHAT IS 1202?',cl((lt-1.7)/.3),28,YEL,INK);
+  if(on) shake=Math.max(0,3*(1-(lt-.9)*2));
+  top+=headline('PROGRAM ALARM','CODE 1202',on?eo((lt-.9)/.3):0,'r');
+  if(!on) top+=headline('PROGRAM ALARM','ALL QUIET',1,'g');
+ }
+ if(i===4){ // re-hook: too busy to land?
+  tint=.14+.05*Math.sin(t*10);
+  w+=dsky(540,830,1.0,{prog:Math.sin(t*10)>0,code:'',verb:'',r1:'+01202'});
+  for(let n=0;n<7;n++){const a=cl((lt-.3-n*.25)/.2);w+=card(150+(n%2)*780,360+n*95,(n%2?5:-5)*(1+n*.1),n%3===0?YEL:PAPER,['JOB','JOB','JOB','JOB','JOB','JOB','JOB'][n],a,170);}
+  const q=eob(cl((lt-.2)/.4));
+  w+=`<g transform="translate(540 1110) scale(${q})">`+TS(0,0,'?',180,YEL,'middle','a',16)+'</g>';
+  top+=headline('BUT WHY?','TOO BUSY TO LAND?',eo(lt/.35),'r');
+ }
+ if(i===5){ // Houston, Bales and Garman
+  w+=`<rect x="60" y="360" width="960" height="680" rx="14" fill="${PNL}" stroke="${STEEL}" stroke-width="6"/>`;
+  for(let c=0;c<3;c++){w+=`<rect x="${100+c*300}" y="400" width="270" height="170" rx="8" fill="#04110a" stroke="${INK}" stroke-width="4"/><path d="${[0,1,2,3,4].map(k=>`${k?'L':'M'}${112+c*300+k*58} ${520-rnd(c*9+k)*80}`).join(' ')}" fill="none" stroke="${GRN}" stroke-width="4" opacity=".8"/>`;}
+  w+=person(300,690,'','',STEEL)+person(720,690,'','',PNL2);
+  w+=tag(300,880,'STEVE BALES, 26',cl((lt-.3)/.3),26,GRN,INK)+tag(300,935,'GUIDANCE OFFICER',cl((lt-.4)/.3),20,PNL2,PAPER);
+  w+=tag(720,880,'JACK GARMAN',cl((lt-1.6)/.3),26,YEL,INK)+tag(720,935,'HAS THE ALARM LIST',cl((lt-1.7)/.3),20,PNL2,PAPER);
+  w+=`<g transform="translate(720 1000)"><rect x="-70" y="-40" width="140" height="70" rx="4" fill="${PAPER}" stroke="${INK}" stroke-width="4" transform="rotate(-4)"/>`+[0,1,2,3].map(k=>`<line x1="-52" x2="${40+k%2*8}" y1="${-22+k*14}" y2="${-22+k*14}" stroke="${INK}" stroke-width="3" transform="rotate(-4)"/>`).join('')+'</g>';
+  w+=ring(540,1130,0,0,YEL); // spacer
+  w+=`<g>${ring(540,1120,48,(lt*.5)%1,RD)}</g>`;
+  top+=headline('MISSION CONTROL','SECONDS TO DECIDE',eo(lt/.4),'y');
+ }
+ if(i===6){ // reveal: the radar floods the computer
+  const R=lt-.9;
+  w+=sky()+`<g transform="translate(0 0)"><ellipse cx="880" cy="420" rx="26" ry="26" fill="#4a5a68" stroke="${INK}" stroke-width="4"/></g>`;
+  w+=lm(300,520,1.2,0,0,{dish:true});
+  w+=tag(300,330,'RENDEZVOUS RADAR',cl((lt-.3)/.3),26,OR,INK);
+  // orbiting ship
+  w+=`<g transform="translate(880 400)"><rect x="-44" y="-20" width="88" height="40" rx="8" fill="${STEEL}" stroke="${INK}" stroke-width="5"/><path d="M44 -12 L70 -24 L70 24 L44 12Z" fill="${GOLD}" stroke="${INK}" stroke-width="5"/></g>`;
+  w+=`<path d="M340 424 L830 404" stroke="${OR}" stroke-width="4" stroke-dasharray="10 10" opacity="${cl(lt/.4)}"/>`;
+  w+=tag(880,340,'SHIP IN ORBIT',cl((lt-.5)/.3),22,PNL2,PAPER);
+  // computer box
+  w+=`<rect x="290" y="760" width="500" height="330" rx="14" fill="${PNL}" stroke="${STEEL}" stroke-width="6"/>`+T_(540,800,'COMPUTER MEMORY',22,STEEL,'middle','m');
+  // data flowing from radar to computer
+  const f=R>0?cl(R/1.2):0;
+  for(let n=0;n<26;n++){const ph=((t*1.6+n*.17)%1), y=lerp(540,830,ph), x=lerp(330+rnd(n)*40,300+rnd(n+5)*480,ph);
+   if(R>0) w+=`<circle cx="${x}" cy="${y}" r="9" fill="${OR}" opacity="${.9*(1-Math.abs(ph-.5)*.5)}"/>`; }
+  const cards=Math.floor(f*11);
+  for(let n=0;n<cards;n++){const row=Math.floor(n/3),col=n%3;w+=card(370+col*170,1040-row*58,(rnd(n)-.5)*10,n%2?OR:PAPER,n%2?'RADAR':'JOB',1,150);}
+  if(R>1.0){w+=`<rect x="290" y="760" width="500" height="330" rx="14" fill="${RD}" opacity="${.18+.12*Math.sin(t*14)}"/>`+tag(540,720,'NO ROOM LEFT',cl((R-1.0)/.2),30,RD,PAPER);}
+  w+=flash(R,.14);
+  if(R>0) shake=Math.max(0,10*(1-R*2.2));
+  top+=headline('THE REAL CAUSE','RADAR DATA NOBODY NEEDED',eo(lt/.4),'r');
+ }
+ if(i===7){ // restart: drop extra jobs, keep the ones that matter
+  const q=cl(lt/dur);
+  w+=`<g transform="translate(540 760)"><path d="M-110 0 A110 110 0 1 1 -40 100" fill="none" stroke="${GRN}" stroke-width="22" stroke-linecap="round" transform="rotate(${t*180})"/><path d="M-40 100 l-40 -4 l22 -38z" fill="${GRN}" transform="rotate(${t*180})"/>`+T_(0,16,'RESTART',40,PAPER,'middle','m')+'</g>';
+  const d=eo(cl((lt-1.2)/1.2));
+  for(let n=0;n<4;n++){w+=card(210+n*30,520+n*44+d*600,(n-2)*6+d*30*(n%2?1:-1),OR,'EXTRA RADAR',1-d*.9,260);}
+  w+=`<path d="M70 1030 H350 L320 1150 H100Z" fill="#20282d" stroke="${STEEL}" stroke-width="5" opacity="${eo(cl((lt-1)/.3))}"/>`+tag(210,1190,'DROPPED',cl((lt-1.6)/.3),26,RD,PAPER);
+  const g=cl((lt-.4)/.4);
+  w+=card(810,540,2,GRN,'STEER ENGINE',g,300)+card(810,630,-2,GRN,'RUN DISPLAY',cl((lt-.6)/.4),300)+card(810,720,2,GRN,'KEEP LANDING',cl((lt-.8)/.4),300);
+  w+=tag(810,820,'KEPT',cl((lt-1.8)/.3),26,GRN,INK);
+  top+=headline('EACH TIME','IT RESTARTED, KEPT WHAT MATTERS',eo(lt/.4),'g');
+ }
+ if(i===8){ // the call: go
+  const on=lt>.7;
+  w+=sky()+moon(1040)+lm(540,600+lt*10,1.0,1,0);
+  w+=lampBig(300,1130,'GO',on,GRN,300)+lampBig(780,1130,'ABORT',false,RD,300);
+  w+=`<rect x="640" y="1060" width="280" height="140" rx="12" fill="none" stroke="${RD}" stroke-width="5" stroke-dasharray="18 10"/>`;
+  w+=tag(540,960,'STEVE BALES: WE\'RE GO ON THAT ALARM',cl((lt-.7)/.3),24,PAPER,INK);
+  if(lt>.7 && lt<.85) w+=flash(lt-.7,.15);
+  top+=headline('THE CALL','GO ON THAT ALARM',eo(lt/.4),'g');
+ }
+ if(i===9){ // five alarms; hand control; then a real photo from the surface
+  const PH=2.8, pt=dur-PH;
+  if(lt<pt){
+   w+=sky()+moon(900);
+   for(let n=0;n<5;n++){w+=`<circle cx="${300+n*120}" cy="1090" r="30" fill="${cl((lt-.3-n*.35)/.1)>0?'#FFB02E':'#2b3338'}" stroke="${INK}" stroke-width="4"/>`+T_(300+n*120,1096,String(n+1),22,INK,'middle','m');}
+   w+=tag(540,1160,'FIVE ALARMS BEFORE TOUCHDOWN',cl((lt-.2)/.3),24,PAPER,INK);
+   const sx=lerp(400,680,eo(cl(lt/pt)));
+   for(let n=0;n<10;n++){const bx=100+rnd(n+3)*860,by=700+rnd(n*2+1)*180;if(Math.abs(bx-680)>130) w+=`<path d="M${bx-26} ${by+14} L${bx-8} ${by-26} L${bx+22} ${by-14} L${bx+30} ${by+14}Z" fill="${MOOND}" stroke="${INK}" stroke-width="4"/>`;}
+   w+=`<ellipse cx="680" cy="820" rx="120" ry="34" fill="none" stroke="${GRN}" stroke-width="6" stroke-dasharray="12 8"/>`+tag(680,900,'SMOOTHER GROUND',cl((lt-1.4)/.3),22,GRN,INK);
+   w+=lm(sx,520+lt*20,.78,.7,lerp(-8,0,eo(cl(lt/pt))));
+   // hand controller
+   w+=`<g transform="translate(180 1010)"><rect x="-50" y="20" width="100" height="40" rx="8" fill="${PNL2}" stroke="${INK}" stroke-width="4"/><path d="M0 20 L${(Math.sin(t*3)*12).toFixed(1)} -50" stroke="${STEEL}" stroke-width="16" stroke-linecap="round"/><circle cx="${(Math.sin(t*3)*12).toFixed(1)}" cy="-58" r="20" fill="${OR}" stroke="${INK}" stroke-width="4"/></g>`;
+   w+=tag(180,1100,'BY HAND',cl((lt-1.0)/.3),24,OR,INK);
+  } else { const u=lt-pt, f=cl(Math.floor(u*30)+1,1,84); bg=setBg(`assets/surface/f${pad(f)}.png`);
+   w+=tag(540,290,'THE SURFACE, JULY 20, 1969, NASA PHOTO',cl(u/.3),22,PNL2,PAPER);
+   w+=TS(70,1336,'Photo: NASA, AS11-40-5903 (public domain)',22,PAPER,'start','',7);
+   w+=flash(u,.1);
+  }
+  top+=headline('THE LAST STRETCH','FLOWN BY HAND',eo(lt/.4),'y');
+ }
+ if(i===10){ // closing
+  const f=eob(cl((lt-.1)/.3));
+  w+=dsky(540,840,1.0,{prog:false,code:'63',verb:'06',r1:'+00000'});
+  w+=`<g transform="translate(540 1130) scale(${f})">`+lampBig(0,0,'GO',true,GRN,300)+'</g>';
+  top+=TS(540,236,'IT WAS OVERLOADED,',fit('IT WAS OVERLOADED,',84,980,.55),PAPER,'middle','a',12,'letter-spacing="2"')+TS(540,370,'NOT BROKEN',fit('NOT BROKEN',136,980,.55),OR,'middle','a',14,'letter-spacing="3"');
+  const fb=eob(cl((lt-.5)/.35));
+  if(lt>.5) w+=`<g transform="translate(540 1560) scale(${fb})"><rect x="-290" y="-48" width="580" height="96" rx="48" fill="${OR}" stroke="${INK}" stroke-width="5"/><circle cx="-232" cy="0" r="30" fill="${PAPER}"/><path d="M-232 -16 V16 M-248 0 H-216" stroke="${OR}" stroke-width="7" stroke-linecap="round"/>`+T_(30,16,'FOLLOW FORGELORE',38,INK,'middle','')+'</g>';
+ }
+ if(tint>0) w+=`<rect width="1080" height="1920" fill="${RD}" opacity="${tint}"/>`;
+ if(!bgUsed) setBg(null);
+ const full=!!bg||bgUsed;
+ $('base').style.display=full?'none':'block';
+ document.body.style.background=BGC;
+ $('world').innerHTML=w; $('top').innerHTML=top;
+ $('world').setAttribute('transform',shake?`translate(${Math.sin(t*90)*shake} ${Math.cos(t*77)*shake})`:'');
+ $('ui').innerHTML=`<rect width="1080" height="1920" fill="url(#vign)"/>`+progress(t)+mark();
+ let c=D.caps.find(c=>t>=c[0]&&t<c[1]); if(!c&&t<D.caps[0][0]) c=D.caps[0];
+ const ce=$('capt');
+ if(c&&i!==10){ce.textContent=c[2];const k=t<D.caps[0][0]?1:eob((t-c[0])/.12);ce.setAttribute('transform',`translate(540 1275) scale(${.85+.15*k}) translate(-540 -1275)`);ce.setAttribute('fill',c[3]?OR:'#fff');
+  ce.removeAttribute('textLength');if(ce.getComputedTextLength()>960){ce.setAttribute('textLength',960);ce.setAttribute('lengthAdjust','spacingAndGlyphs');}}
+ else ce.textContent='';
+ return bg||null;
+}
+window.draw=draw;draw(0);
+</script></body></html>

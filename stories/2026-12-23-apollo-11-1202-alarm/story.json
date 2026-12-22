@@ -1,0 +1,95 @@
+{
+ "file_name": "apollo-11-1202-alarm",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.28,
+ "start": 0.15,
+ "gemini_voice": "Sadaltager",
+ "gemini_style": "Tell this as one continuous, conversational story at a brisk, steady pace, like a curious friend explaining it, with only short natural pauses and a slightly slower, relieved tone in the last sentence.",
+ "music": {
+  "mood": "tense",
+  "hit_line": 6,
+  "calm_from": 8,
+  "seed": 1969,
+  "hit_offset": 0.9
+ },
+ "lines": [
+  {
+   "say": "Three thousand feet above the Moon, an alarm went off, and Apollo 11 was one word away from aborting the landing.",
+   "cap": "[3,000 feet] above the Moon, an alarm went off",
+   "sfx": [
+    [
+     "sfx/riser.wav",
+     0.0,
+     0.45
+    ]
+   ]
+  },
+  {
+   "say": "On July twentieth, nineteen sixty-nine, Armstrong and Aldrin were flying the lunar module Eagle down to the Sea of Tranquility.",
+   "cap": "July 20, [1969]: Eagle heads for the Sea of Tranquility",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     0.0,
+     0.7
+    ],
+    [
+     "sfx/whoosh.wav",
+     0.1,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Eagle's computer ran the whole landing on about two thousand words of memory, which is less space than one small photo on your phone.",
+   "cap": "About [2,000 words] of memory, less than one small photo"
+  },
+  {
+   "say": "Then alarm twelve oh two lit up, and Armstrong radioed Houston to ask what it meant.",
+   "cap": "Alarm [1202] lit up, and Armstrong asked Houston what it meant"
+  },
+  {
+   "say": "So why was a landing computer too busy to land?",
+   "cap": "Why was a landing computer too [busy] to land?"
+  },
+  {
+   "say": "In Houston, twenty-six-year-old Steve Bales had seconds to decide, and Jack Garman checked the alarm codes.",
+   "cap": "Steve Bales, [26], had seconds to decide"
+  },
+  {
+   "say": "It was the rendezvous radar, switched on to track the ship in orbit, and it was flooding the computer with data the landing didn't need.",
+   "cap": "The [rendezvous radar] flooded the computer with data it didn't need",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     0.8,
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "Each time the memory filled up, the computer restarted and dropped the extra jobs, like a kitchen tossing orders it can't cook.",
+   "cap": "Each time, it [restarted] and dropped the extra jobs"
+  },
+  {
+   "say": "So Bales said, we're go on that alarm, and Eagle kept descending.",
+   "cap": "\"We're [go] on that alarm\""
+  },
+  {
+   "say": "Five alarms went off before touchdown, and Armstrong flew the last stretch by hand to a smoother spot.",
+   "cap": "[Five] alarms, and Armstrong flew the last stretch by hand"
+  },
+  {
+   "say": "The computer really was overloaded, but its designers had taught it what to ignore.",
+   "cap": "Its designers had taught it what to [ignore]",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     0.0,
+     0.5
+    ]
+   ]
+  }
+ ]
+}
