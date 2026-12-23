@@ -1,0 +1,6 @@
+Sources (facts only, no media used):
+ISO 11540:2021, Writing and marking instruments - Specification for caps to reduce the risk of asphyxiation (iteh.ai catalogue summary: minimum airflow 8 L/min at a maximum pressure drop of 1.33 kPa; caps too large to inhale are the alternative; scope covers products children up to 14 are likely to use).
+Mental Floss, "The Surprising Reason Why Pen Caps Have Tiny Holes at the Top" (UK: nine children asphyxiated by swallowing pen caps between 1970 and 1984).
+3D shot: built in Blender from primitives (no Poly Haven assets, no real footage, no photos).
+Sound effects: the builder's own and sfx/ files. Music: composed with tools/music/compose.py (GeneralUser GS SoundFont).
+No third-party footage, photos or maps used.

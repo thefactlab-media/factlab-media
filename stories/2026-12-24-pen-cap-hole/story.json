@@ -1,0 +1,23 @@
+{
+ "file_name": "pen-cap-hole",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.38,
+ "start": 0.15,
+ "gemini_voice": "Iapetus",
+ "gemini_style": "A clear, warm explainer telling a friend a small surprising fact at a steady, natural pace, serious and gentle on the part about children, then a little brighter and slower on the answer.",
+ "music": {"mood": "curious", "hit_line": 7, "calm_from": 8, "seed": 2412},
+ "lines": [
+  {"say": "The hole in your pen cap has nothing to do with the pen.", "cap": "The [hole] in your pen cap has nothing to do with the [pen]", "sfx": [["riser", 0.0]]},
+  {"say": "Most people guess it keeps the ink from drying out.", "cap": "Most people guess it stops the [ink drying]", "sfx": [["boom", 0.0]]},
+  {"say": "But the real reason starts in Britain in the nineteen seventies, and it involves small children.", "cap": "The real reason starts in [Britain]", "sfx": [["sfx/clack.wav", 0.3, 0.35]]},
+  {"say": "A pen cap is just the right size to block a child's windpipe.", "cap": "Just the right size to block a [windpipe]", "sfx": [["sfx/clack.wav", 0.3, 0.35]]},
+  {"say": "Between 1970 and 1984, nine children in the UK died that way, and a safety standard for pen caps followed.", "cap": "[Nine] children. Then a [safety standard]", "sfx": [["sfx/clack.wav", 0.3, 0.35]]},
+  {"say": "So how do you make a cap safe when it still has to be small enough to fit on a pen?", "cap": "How do you make a small cap [safe]?", "sfx": [["sfx/whoosh.wav", 0.05, 0.4]]},
+  {"say": "The standard gives makers two choices: make the cap too big to inhale, or make sure air can still get past it.", "cap": "[Too big] to inhale, or [air gets past]", "sfx": [["sfx/clack.wav", 0.3, 0.35]]},
+  {"say": "A cap that fits a pen can't be big, so it gets a hole, and that hole has to pass eight liters of air a minute, about four big soda bottles' worth.", "cap": "The hole passes [8 liters] of air a minute", "sfx": [["boom", 0.0]]},
+  {"say": "That way a child who swallows one can still breathe while someone gets it out, and the pen never needed the hole at all.", "cap": "The child can still [breathe]", "sfx": [["sfx/clack.wav", 0.3, 0.35]]},
+  {"say": "So which one is on your desk, a cap with a hole, or a cap too big to swallow?", "cap": "Which is on [your desk]?", "sfx": []},
+  {"say": "Small detail. Big difference.", "cap": "Small detail [Big difference]", "sfx": [["sfx/twinkle.wav", 0.55, 0.4]]}
+ ]
+}

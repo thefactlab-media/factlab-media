@@ -1,0 +1,183 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('file:///usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf');}
+@font-face{font-family:Mono;src:url('file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf');}
+*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#F7F1DD;position:relative}
+svg,#bg{position:absolute;left:0;top:0}#bg{width:1080px;height:1920px;object-fit:cover;display:none}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}.m{font-family:Mono,monospace;font-weight:700}
+</style></head><body>
+<img id="bg">
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#B9D0E8" stroke-width="2"/></pattern>
+ <radialGradient id="vign" cx=".5" cy=".45" r=".85"><stop offset=".6" stop-color="#6b5a2a" stop-opacity="0"/><stop offset="1" stop-color="#6b5a2a" stop-opacity=".28"/></radialGradient>
+</defs>
+<g id="base"><rect width="1080" height="1920" fill="#F7F1DD"/><rect width="1080" height="1920" fill="url(#grid)"/><line x1="118" y1="0" x2="118" y2="1920" stroke="#E57373" stroke-width="4" opacity=".8"/><g fill="#D9CFA8" stroke="#BDB387" stroke-width="3"><circle cx="48" cy="300" r="20"/><circle cx="48" cy="960" r="20"/><circle cx="48" cy="1620" r="20"/></g><rect width="1080" height="1920" fill="url(#vign)"/></g>
+<g id="world"></g><g id="top"></g>
+<g id="cap"><text id="capt" x="540" y="1275" text-anchor="middle" font-size="80" fill="#14213D" stroke="#FFF7DD" stroke-width="18" paint-order="stroke" stroke-linejoin="round" letter-spacing="1"></text></g>
+<g id="ui"></g>
+</svg>
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eob=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// look: school-notebook page. cream graph paper, red margin, ballpoint-blue ink drawings, yellow highlighter, taped paper labels
+const NAVY='#14213D',PAPER='#FFF7DD',INK='#1F3FA8',OR='#FF6A1A',HL='#FFE45C',RED='#D64545',GRN='#3FA66B',BLU='#CFE3FF',CAPB='#4C86E0',AIR='#5CB8E8';
+const L=D.lines, TOTAL=L[L.length-1][1]+1.6;
+const rnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const T_=(x,y,txt,sz,col=NAVY,anc='middle',cls='',extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" ${extra}>${txt}</text>`;
+const TS=(x,y,txt,sz,col=PAPER,anc='middle',cls='',sw=12,extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" stroke="${NAVY}" stroke-width="${sw}" paint-order="stroke" stroke-linejoin="round" ${extra}>${txt}</text>`;
+const fit=(txt,sz,maxw,ratio)=>Math.min(sz,maxw/(txt.length*ratio));
+const BOX={y:'#F2C14E',g:'#7BC47F',r:'#E5533D'};
+function headline(k1,k2,a=1,kind='y',y=228){ if(a<=0) return '';
+ const s1=fit(k1,54,940,.64), s2=fit(k2,70,880,.66), w=Math.min(960,k2.length*s2*.66+70), dy=(1-eo(a))*30;
+ return `<g opacity="${eo(a)}" transform="translate(0 ${dy})">`+TS(540,y,k1,s1,PAPER,'middle','',12,'letter-spacing="3"')
+  +`<rect x="${540-w/2}" y="${y+22}" width="${w}" height="${s2+34}" rx="14" fill="${BOX[kind]}" stroke="${NAVY}" stroke-width="6"/>`+T_(540,y+22+s2+4,k2,s2,NAVY,'middle','','letter-spacing="1"')+'</g>';}
+function tag(cx,cy,txt,a=1,sz=30,col=PAPER,tcol=NAVY,rot=0){ if(a<=0) return '';
+ const w=Math.min(1000,txt.length*sz*.68+50),h=sz*1.75;
+ return `<g opacity="${eo(a)}" transform="translate(${cx} ${cy}) rotate(${rot}) scale(${.85+.15*eob(a)}) translate(${-cx} ${-cy})">
+ <rect x="${cx-w/2+5}" y="${cy-h/2+6}" width="${w}" height="${h}" rx="4" fill="#000" opacity=".3"/>
+ <rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="4" fill="${col}" stroke="${NAVY}" stroke-width="4"/>
+ <rect x="${cx-34}" y="${cy-h/2-14}" width="68" height="26" fill="#F2E2A0" opacity=".85" transform="rotate(-4 ${cx} ${cy-h/2})"/>`+T_(cx,cy+sz*.35,txt,sz,tcol,'middle','m')+'</g>';}
+function mark(){ return `<g transform="translate(905 1852)"><rect x="-130" y="-30" width="260" height="60" rx="4" fill="${PAPER}" stroke="${NAVY}" stroke-width="3" transform="rotate(-2)"/><circle cx="-100" cy="0" r="9" fill="${OR}"/>`+T_(10,10,'FORGELORE',25,NAVY,'middle','m','letter-spacing="4"')+'</g>';}
+function progress(t){const p=cl(t/TOTAL);return `<rect x="0" y="0" width="1080" height="10" fill="#000" fill-opacity=".25"/><rect x="0" y="0" width="${1080*p}" height="10" fill="${OR}"/>`;}
+const arrow=(x1,y1,x2,y2,col=NAVY,w=9)=>{const a=Math.atan2(y2-y1,x2-x1),h=26;return `<line x1="${x1}" y1="${y1}" x2="${x2-Math.cos(a)*h*.6}" y2="${y2-Math.sin(a)*h*.6}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2} ${y2} L${x2-Math.cos(a-.45)*h} ${y2-Math.sin(a-.45)*h} L${x2-Math.cos(a+.45)*h} ${y2-Math.sin(a+.45)*h} Z" fill="${col}"/>`;};
+const check=(x,y,s=1,col=GRN)=>`<path d="M${x-20*s} ${y} l${17*s} ${19*s} l${34*s} ${-40*s}" stroke="${col}" stroke-width="${9*s}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+function flash(lt,d=.12){return lt<d?`<rect x="-600" y="-600" width="2300" height="3200" fill="#fff" opacity="${1-lt/d}"/>`:'';}
+const pad=n=>String(n).padStart(4,'0');
+let curBg=null;
+function setBg(src){const im=$('bg');if(!src){im.style.display='none';return null;}im.style.display='block';if(src===curBg) return null;curBg=src;im.src=src;return im.decode().catch(()=>{});}
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.2) return i; return 0;}
+// ---- drawing helpers
+// pen cap, front view (looking at the tip): rings and the air hole
+function capFront(cx,cy,r,glow=0,t=0){let s=`<circle cx="${cx+8}" cy="${cy+12}" r="${r}" fill="#000" opacity=".18"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="${BLU}" stroke="${INK}" stroke-width="8"/><circle cx="${cx}" cy="${cy}" r="${r*.78}" fill="${CAPB}" stroke="${INK}" stroke-width="6"/><circle cx="${cx}" cy="${cy}" r="${r*.55}" fill="none" stroke="${INK}" stroke-width="3" opacity=".5"/>`;
+ s+=`<path d="M${cx-r*.55} ${cy-r*.5} A${r*.75} ${r*.75} 0 0 1 ${cx+r*.1} ${cy-r*.78}" stroke="#fff" stroke-width="${r*.07}" fill="none" stroke-linecap="round" opacity=".7"/>`;
+ s+=`<circle cx="${cx}" cy="${cy}" r="${r*.17}" fill="${NAVY}" stroke="${INK}" stroke-width="5"/>`;
+ if(glow>0){const p=1+.15*Math.sin(t*7);s+=`<circle cx="${cx}" cy="${cy}" r="${r*.34*p}" fill="none" stroke="${OR}" stroke-width="10" opacity="${glow}"/>`;}
+ return s;}
+// pen cap, side cutaway, tip to the right. hole:true leaves a gap in the dome. opts: air(0..1), t
+function capCut(cx,cy,sc,hole=true,rot=0,o={}){const t=o.t||0;
+ const top=hole?`M-200 -70 H105 Q160 -70 175 -34 L175 -13 L153 -13 L153 -30 Q142 -52 105 -52 H-200 Z`:`M-200 -70 H105 Q160 -70 175 -34 L175 0 L153 0 L153 -30 Q142 -52 105 -52 H-200 Z`;
+ const bot=hole?`M-200 70 H105 Q160 70 175 34 L175 13 L153 13 L153 30 Q142 52 105 52 H-200 Z`:`M-200 70 H105 Q160 70 175 34 L175 0 L153 0 L153 30 Q142 52 105 52 H-200 Z`;
+ let s=`<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${sc})"><path d="${top}" fill="${CAPB}" stroke="${INK}" stroke-width="${6/sc}" stroke-linejoin="round"/><path d="${bot}" fill="${CAPB}" stroke="${INK}" stroke-width="${6/sc}" stroke-linejoin="round"/>`;
+ if(o.air>0&&hole){for(let k=0;k<7;k++){const u=((t*.9+k/7)%1);const x=lerp(-260,300,u),y=Math.sin(u*11+k*2)*(u<.78?26:5);s+=`<circle cx="${x}" cy="${u<.8?y:y*.2}" r="${9}" fill="${AIR}" stroke="${INK}" stroke-width="${2/sc}" opacity="${o.air*(1-Math.abs(u-.5)*.5)}"/>`;}}
+ if(o.block&&!hole){s+=`<path d="M200 -40 L260 0 L200 40" stroke="${RED}" stroke-width="${10/sc}" fill="none" stroke-linecap="round"/>`;}
+ return s+'</g>';}
+function pen(cx,cy,sc,rot=0,capOn=false){return `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${sc})"><path d="M-260 -34 H190 L240 -10 V10 L190 34 H-260 Z" fill="${PAPER}" stroke="${INK}" stroke-width="${6/sc}" stroke-linejoin="round"/><rect x="-170" y="-34" width="14" height="68" fill="${CAPB}" opacity=".6"/><path d="M240 -10 L290 -3 V3 L240 10" fill="${NAVY}" stroke="${INK}" stroke-width="${3/sc}"/></g>`;}
+function bottle(x,y,s,fill=1,col=AIR){return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 -150 V-108 Q-62 -86 -62 -40 V120 Q-62 140 -42 140 H42 Q62 140 62 120 V-40 Q62 -86 22 -108 V-150 Z" fill="${PAPER}" stroke="${INK}" stroke-width="${6/s}" stroke-linejoin="round"/><path d="M-56 ${120-260*fill} H56 V120 Q56 134 42 134 H-42 Q-56 134 -56 120 Z" fill="${col}" opacity=".85"/><rect x="-24" y="-166" width="48" height="20" rx="5" fill="${OR}" stroke="${INK}" stroke-width="${4/s}"/></g>`;}
+function tube(cx,y0,y1,w){return `<path d="M${cx-w/2} ${y0} C${cx-w/2-10} ${(y0+y1)/2} ${cx-w/2+8} ${(y0+y1)/2+60} ${cx-w/2} ${y1}" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M${cx+w/2} ${y0} C${cx+w/2+10} ${(y0+y1)/2} ${cx+w/2-8} ${(y0+y1)/2+60} ${cx+w/2} ${y1}" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/><rect x="${cx-w/2}" y="${y0}" width="${w}" height="${y1-y0}" fill="#F6C9B8" opacity=".45"/>`;}
+function qmark(x,y,s,rot=0,col=OR){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">`+T_(0,40,'?',130,col,'middle','a','stroke="'+NAVY+'" stroke-width="7" paint-order="stroke"')+'</g>';}
+
+function draw(t){
+ const i=seg(t), lt=Math.max(0,t-L[i][0]), dur=L[i][1]-L[i][0];
+ let w='', top='', tint=0, bg=null;
+ if(i===0){ // HOOK: big cap end-on with the hole pulsing, question marks popping
+  const g=eo(t/2.8);
+  w+=capFront(540,820,330,1,t);
+  w+=qmark(180,640,.9+.1*Math.sin(t*6),-14)+qmark(900,1060,.8+.1*Math.sin(t*6+2),12)+qmark(820,420+0,.6,8);
+  w+=tag(540,1160,'THE HOLE',cl(t/.3),34,HL,NAVY,-2);
+  top+=TS(540,190,'THE HOLE IN YOUR PEN CAP',fit('THE HOLE IN YOUR PEN CAP',60,960,.64),PAPER,'middle','',12)
+   +TS(540,320,'NOT FOR THE PEN',fit('NOT FOR THE PEN',130,980,.74),OR,'middle','a',16,'letter-spacing="2"');
+ }
+ if(i===1){ // the common guess: ink drying
+  const a=eob(lt/.4);
+  w+=pen(480,900,1.15,-10,false);
+  w+=`<g transform="translate(540 1060)">`+`<path d="M-60 0 C-60 -60 0 -110 0 -140 C0 -110 60 -60 60 0 A60 60 0 0 1 -60 0Z" fill="${INK}" opacity=".9" transform="translate(-170 -60) scale(${.9*a})"/></g>`;
+  // thought bubble with a sun and a drying ink drop
+  w+=`<g transform="translate(700 640) scale(${a})"><ellipse cx="0" cy="0" rx="260" ry="150" fill="${PAPER}" stroke="${NAVY}" stroke-width="6"/><circle cx="-120" cy="-20" r="40" fill="${HL}" stroke="${NAVY}" stroke-width="5"/>`;
+  for(let k=0;k<8;k++){const an=k/8*6.28;w+=`<line x1="${-120+Math.cos(an)*52}" y1="${-20+Math.sin(an)*52}" x2="${-120+Math.cos(an)*72}" y2="${-20+Math.sin(an)*72}" stroke="${NAVY}" stroke-width="5" stroke-linecap="round"/>`;}
+  w+=`<path d="M60 40 C60 0 100 -30 100 -50 C100 -30 140 0 140 40 A40 40 0 0 1 60 40Z" fill="${INK}" opacity="${1-.6*eo((lt-1)/1.2)}"/></g>`;
+  w+=`<circle cx="420" cy="780" r="22" fill="${PAPER}" stroke="${NAVY}" stroke-width="4"/><circle cx="470" cy="740" r="12" fill="${PAPER}" stroke="${NAVY}" stroke-width="4"/>`;
+  w+=qmark(840,840,.9+.08*Math.sin(t*6),10,RED);
+  w+=tag(540,1160,'THE POPULAR GUESS',cl((lt-.5)/.3),32,PAPER,NAVY,-2);
+  top+=headline('A COMMON GUESS','KEEPS INK FROM DRYING?',eo(lt/.35),'y');
+ }
+ if(i===2){ // Britain 1970s: a tear-off calendar page
+  const f=eob(lt/.5);
+  w+=`<g transform="translate(540 820) rotate(-4) scale(${f})"><rect x="-330" y="-330" width="660" height="660" rx="14" fill="${PAPER}" stroke="${NAVY}" stroke-width="8"/><rect x="-330" y="-330" width="660" height="150" rx="14" fill="${RED}" stroke="${NAVY}" stroke-width="8"/>`
+   +T_(0,-225,'BRITAIN',74,PAPER,'middle','','letter-spacing="6"')+T_(0,90,'1970s',210,NAVY,'middle','a','letter-spacing="4"')+`<g fill="${NAVY}"><circle cx="-200" cy="-330" r="14"/><circle cx="0" cy="-330" r="14"/><circle cx="200" cy="-330" r="14"/></g></g>`;
+  w+=`<g opacity="${cl((lt-1.6)/.5)}"><path d="M300 1060 q40 -40 80 0 q40 40 80 0" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/></g>`;
+  w+=tag(540,1160,'SMALL CHILDREN',cl((lt-3.0)/.3),34,HL,NAVY,2);
+  top+=headline('THE REAL REASON','STARTS IN BRITAIN',eo(lt/.35),'y');
+ }
+ if(i===3){ // a cap matches the size of a child's windpipe
+  const fit_=eo((lt-.6)/1.2), ccy=lerp(560,880,fit_);
+  w+=tube(540,420,1120,196);
+  w+=capCut(540,ccy,1.3,false,90,{});
+  w+=`<g opacity="${.9}">`+T_(540,1200,'CHILD\'S WINDPIPE',38,INK,'middle','m')+'</g>';
+  w+=arrow(850,560,640,760,OR,10)+tag(830,520,'JUST THE RIGHT SIZE',cl((lt-1.4)/.3),30,HL,NAVY,3);
+  top+=headline('THE PROBLEM','A CAP FITS THE AIRWAY',eo(lt/.35),'r');
+ }
+ if(i===4){ // nine children, a safety standard followed (tally marks, respectful)
+  const n=Math.floor(cl(lt/3.2)*9.99);
+  let s='';for(let k=0;k<9;k++){ if(k>=n) break; const col=Math.floor(k/5), kk=k%5; if(kk<4) s+=`<line x1="${250+col*330+kk*52}" y1="560" x2="${250+col*330+kk*52}" y2="760" stroke="${NAVY}" stroke-width="14" stroke-linecap="round"/>`; else s+=`<line x1="${236+col*330}" y1="720" x2="${236+col*330+200}" y2="600" stroke="${NAVY}" stroke-width="14" stroke-linecap="round"/>`;}
+  w+=s+T_(540,880,'UK, 1970-1984',64,INK,'middle','m');
+  const dc=eob((lt-4.6)/.4);
+  w+=`<g transform="translate(540 1040) scale(${dc})"><rect x="-300" y="-90" width="600" height="180" rx="8" fill="${PAPER}" stroke="${NAVY}" stroke-width="6" transform="rotate(-2)"/>`+T_(0,-14,'SAFETY STANDARD',56,NAVY,'middle','','')+T_(0,44,'FOR PEN CAPS',44,INK,'middle','m')+`<circle cx="270" cy="-70" r="34" fill="${GRN}" stroke="${NAVY}" stroke-width="5"/>`+check(270,-70,.7,PAPER)+'</g>';
+  top+=headline('UK, 1970 TO 1984','NINE CHILDREN',eo(lt/.35),'y');
+ }
+ if(i===5){ // re-hook: red tint, the cap must still fit a pen
+  tint=.1; const sl=eo(lt/1.4);
+  w+=pen(lerp(380,330,sl),980,1.0,0,false)+capCut(lerp(980,740,sl),980,.8,false,0,{});
+  w+=arrow(430,1120,770,1120,RED,10)+T_(600,1190,'MUST STAY SMALL',34,RED,'middle','m');
+  w+=qmark(860,640,1+.08*Math.sin(t*6),10,RED)+qmark(230,640,.8,-12,RED);
+  w+=tag(540,1060+0,'',0);
+  top+=headline('BUT HERE\'S THE PROBLEM','IT MUST FIT A PEN',eo(lt/.3),'r');
+ }
+ if(i===6){ // the two choices
+  const a1=eob((lt-.5)/.4), a2=eob((lt-3.4)/.4);
+  w+=`<g transform="translate(290 860) scale(${a1})"><rect x="-205" y="-330" width="410" height="640" rx="10" fill="${PAPER}" stroke="${NAVY}" stroke-width="6" transform="rotate(-2)"/>`+capFront(0,-100,170,0,t)+T_(0,150,'TOO BIG',48,NAVY,'middle','')+T_(0,205,'TO INHALE',40,INK,'middle','m')+`<circle cx="0" cy="-100" r="60" fill="none" stroke="${RED}" stroke-width="0"/></g>`;
+  w+=`<g transform="translate(800 860) scale(${a2})"><rect x="-205" y="-330" width="410" height="640" rx="10" fill="${PAPER}" stroke="${NAVY}" stroke-width="6" transform="rotate(2)"/>`+capCut(0,-90,.78,true,0,{air:1,t})+T_(0,150,'AIR GETS',48,NAVY,'middle','')+T_(0,205,'PAST IT',40,INK,'middle','m')+'</g>';
+  w+=T_(300,1210,'OR',0,NAVY,'middle','');
+  w+=`<g opacity="${cl((lt-2.6)/.3)}"><circle cx="545" cy="860" r="34" fill="${HL}" stroke="${NAVY}" stroke-width="5"/>`+T_(545,877,'or',46,NAVY,'middle','a')+'</g>';
+  top+=headline('THE STANDARD','TWO CHOICES',eo(lt/.35),'y');
+ }
+ if(i===7){ // reveal: 3D push-in on the hole, then four soda bottles of air
+  const fr=cl(Math.floor(lt*24)+1,1,192);
+  bg=setBg(`shots/pencap/f${pad(fr)}.png`);
+  top+=flash(lt)+headline('THE ANSWER','A HOLE THAT PASSES AIR',eo((lt-.05)/.35),'g');
+  top+=tag(540,1130,'8 LITERS A MINUTE',cl((lt-4.7)/.3),38,HL,NAVY,-2);
+  const bt=[6.4,6.9,7.4,7.9];
+  top+=`<g opacity="${cl((lt-6.2)/.3)}"><rect x="150" y="610" width="780" height="360" rx="14" fill="${PAPER}" stroke="${NAVY}" stroke-width="6" opacity=".92"/></g>`;
+  bt.forEach((b,k)=>{ if(lt>b) top+=bottle(280+k*170,830,.95*eob((lt-b)/.35),1);});
+  top+=tag(540,1010,'= 4 BIG SODA BOTTLES',cl((lt-7.9)/.3),32,PAPER,NAVY,2);
+ }
+ if(i===8){ // why it works: air still passes through the lodged cap
+  const a=eo(lt/.6);
+  w+=tube(540,420,1120,196);
+  w+=capCut(540,800,1.3,true,90,{});
+  for(let k=0;k<9;k++){const u=((t*.7+k/9)%1);const y=lerp(460,1110,u);const inside=u>.42&&u<.62;w+=`<circle cx="${540+Math.sin(k*3+u*9)*(inside?34:70)}" cy="${y}" r="11" fill="${AIR}" stroke="${INK}" stroke-width="3" opacity="${.9}"/>`;}
+  w+=tag(850,600,'AIR STILL GETS BY',cl((lt-.8)/.3),30,PAPER,NAVY,3)+tag(830,1010,'TIME TO GET IT OUT',cl((lt-3.2)/.3),30,HL,NAVY,-3);
+  w+=`<g opacity="${cl((lt-1.4)/.3)}"><circle cx="250" cy="760" r="60" fill="${GRN}" stroke="${NAVY}" stroke-width="6"/>`+check(250,760,.9,PAPER)+T_(250,880,'BREATHING',28,NAVY,'middle','m')+'</g>';
+  top+=headline('WHY IT WORKS','AIR STILL GETS THROUGH',eo(lt/.35),'g');
+ }
+ if(i===9){ // your turn
+  const q=eob((lt-.2)/.4);
+  w+=`<g transform="translate(300 880) scale(${q})"><rect x="-210" y="-290" width="420" height="560" rx="10" fill="${PAPER}" stroke="${NAVY}" stroke-width="6" transform="rotate(-2)"/>`+capFront(0,-60,150,1,t)+T_(0,190,'A HOLE',48,NAVY,'middle','')+'</g>';
+  w+=`<g transform="translate(780 880) scale(${q})"><rect x="-210" y="-290" width="420" height="560" rx="10" fill="${PAPER}" stroke="${NAVY}" stroke-width="6" transform="rotate(2)"/>`+`<g transform="translate(0 -60) scale(1.1)"><ellipse cx="0" cy="0" rx="160" ry="120" fill="${BLU}" stroke="${INK}" stroke-width="8"/><ellipse cx="0" cy="0" rx="110" ry="80" fill="${CAPB}" stroke="${INK}" stroke-width="6"/></g>`+T_(0,190,'TOO BIG',48,NAVY,'middle','')+'</g>';
+  w+=qmark(540,520,.9+.1*Math.sin(t*6),0,OR);
+  top+=headline('YOUR TURN','WHICH IS ON YOUR DESK?',eo(lt/.3),'y');
+ }
+ if(i===10){ // end
+  w+=capFront(540,1000,230,.8,t);
+  top+=TS(540,260,'SMALL DETAIL.',104,PAPER,'middle','a',14,'letter-spacing="3"')+TS(540,405,'BIG DIFFERENCE.',fit('BIG DIFFERENCE.',128,980,.7),OR,'middle','a',16,'letter-spacing="3"');
+  const fb=eob(cl((lt-.5)/.35));
+  if(lt>.5) top+=`<g transform="translate(540 1520) scale(${fb})"><rect x="-290" y="-48" width="580" height="96" rx="48" fill="${OR}" stroke="${NAVY}" stroke-width="5"/><circle cx="-232" cy="0" r="30" fill="${PAPER}"/><path d="M-232 -16 V16 M-248 0 H-216" stroke="${OR}" stroke-width="7"/>`+T_(28,13,'FOLLOW FORGELORE',34,PAPER,'middle','')+'</g>';
+ }
+ if(tint>0) top+=`<rect width="1080" height="1920" fill="${RED}" opacity="${tint}"/>`;
+ if(!bg) setBg(null);
+ $('base').style.display=bg?'none':'block';
+ $('world').innerHTML=w; $('top').innerHTML=top;
+ $('ui').innerHTML=progress(t)+mark();
+ let c=D.caps.find(c=>t>=c[0]&&t<c[1]); if(!c&&t<D.caps[0][0]) c=D.caps[0];
+ const ce=$('capt');
+ if(c&&i!==10){ce.textContent=c[2];const k=t<D.caps[0][0]?1:eob((t-c[0])/.12);ce.setAttribute('transform',`translate(540 1275) scale(${.85+.15*k}) translate(-540 -1275)`);ce.setAttribute('fill',c[3]?OR:NAVY);
+  ce.removeAttribute('textLength');if(ce.getComputedTextLength()>960){ce.setAttribute('textLength',960);ce.setAttribute('lengthAdjust','spacingAndGlyphs');}}
+ else ce.textContent='';
+ return bg||null;
+}
+window.draw=draw;draw(0);
+</script></body></html>
