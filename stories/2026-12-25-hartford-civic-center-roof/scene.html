@@ -1,0 +1,221 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('fonts/Anton-Regular.ttf');}
+@font-face{font-family:Mono;src:url('file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf');}
+*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#E4EFDD;position:relative}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none;object-fit:cover}
+svg{position:absolute;left:0;top:0}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}.m{font-family:Mono,monospace;font-weight:700}
+</style></head><body>
+<img id="bg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ 
+ <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#1A2540" stroke-width="2" opacity=".28"/></pattern>
+ <radialGradient id="vign" cx=".5" cy=".5" r=".8"><stop offset=".65" stop-color="#1d3a18" stop-opacity="0"/><stop offset="1" stop-color="#1d3a18" stop-opacity=".28"/></radialGradient>
+</defs>
+<g id="base"><rect width="1080" height="1920" fill="#E4EFDD"/><g id="bars"></g><g id="frame"></g><rect width="1080" height="1920" fill="url(#vign)"/></g>
+<g id="world"></g><g id="top"></g>
+<g id="cap"><text id="capt" x="540" y="1275" text-anchor="middle" font-size="80" fill="#fff" stroke="#1A2540" stroke-width="16" paint-order="stroke" letter-spacing="1"></text></g>
+<g id="ui"></g>
+</svg>
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eob=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// look: 1978 line-printer computer printout: green-bar fanfold paper, sprocket holes, blue-black ink, red error stamps, one orange accent
+const BGC='#E4EFDD',INK='#1A2540',PAPER='#FBFFF6',OR='#FF6A1A',RD='#C23B2B',YEL='#F2C14E',GRN='#5FA874',STEEL='#8E9BB3',STEEL2='#C7D0E0',SNOW='#F4F8FF';
+const L=D.lines, TOTAL=L[L.length-1][1]+1.6;
+const T_=(x,y,txt,sz,col=INK,anc='middle',cls='',extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" ${extra}>${txt}</text>`;
+const TS=(x,y,txt,sz,col=PAPER,anc='middle',cls='',sw=12,extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" stroke="${INK}" stroke-width="${sw}" paint-order="stroke" stroke-linejoin="round" ${extra}>${txt}</text>`;
+function fit(txt,sz,maxw,ratio){return Math.min(sz,maxw/(txt.length*ratio));}
+const BOX={y:YEL,g:GRN,r:'#E5533D'};
+function headline(k1,k2,a=1,kind='y',y=228){ if(a<=0) return '';
+ const s1=fit(k1,54,940,.64), s2=fit(k2,70,880,.66), w=Math.min(960,k2.length*s2*.66+70), dy=(1-eo(a))*30;
+ return `<g opacity="${eo(a)}" transform="translate(0 ${dy})">`+TS(540,y,k1,s1,PAPER,'middle','',12,'letter-spacing="3"')
+  +`<rect x="${540-w/2}" y="${y+22}" width="${w}" height="${s2+34}" rx="10" fill="${BOX[kind]}" stroke="${INK}" stroke-width="6"/>`+T_(540,y+22+s2+4,k2,s2,INK,'middle','','letter-spacing="1"')+'</g>';}
+function tag(cx,cy,txt,a=1,sz=30,col=PAPER,tcol=INK,rot=0){ if(a<=0) return '';
+ const w=Math.min(1000,txt.length*sz*.68+50),h=sz*1.75;
+ return `<g opacity="${eo(a)}" transform="translate(${cx} ${cy}) rotate(${rot}) scale(${.85+.15*eob(a)}) translate(${-cx} ${-cy})">
+ <rect x="${cx-w/2+5}" y="${cy-h/2+6}" width="${w}" height="${h}" rx="4" fill="#000" opacity=".25"/>
+ <rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="4" fill="${col}" stroke="${INK}" stroke-width="4"/>`+T_(cx,cy+sz*.35,txt,sz,tcol,'middle','m')+'</g>';}
+function mark(){ return `<g transform="translate(905 1852)"><rect x="-130" y="-30" width="260" height="60" rx="4" fill="${PAPER}" stroke="${INK}" stroke-width="3" transform="rotate(-2)"/>`
+ +`<rect x="-122" y="-22" width="244" height="44" rx="2" fill="none" stroke="${INK}" stroke-width="2" stroke-dasharray="6 4" transform="rotate(-2)"/>`+T_(0,9,'FORGELORE',26,INK,'middle','m','letter-spacing="4" transform="rotate(-2)"')+'</g>';}
+function progress(t){const p=cl(t/TOTAL);return `<rect x="0" y="0" width="1080" height="10" fill="#000" fill-opacity=".2"/><rect x="0" y="0" width="${1080*p}" height="10" fill="${OR}"/>`;}
+const pad=n=>String(n).padStart(4,'0');
+let curBg=null,bgUsed=false;
+function setBg(src){const im=$('bg');if(!src){im.style.display='none';curBg=null;return null;}bgUsed=true;im.style.display='block';if(src===curBg) return null;curBg=src;im.src=src;return im.decode().catch(()=>{});}
+function flash(lt,d=.12){return lt<d?`<rect width="1080" height="1920" fill="#fff" opacity="${1-lt/d}"/>`:'';}
+function rnd(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+(function(){let b='';for(let y=0;y<1920;y+=180){b+=`<rect x="0" y="${y+90}" width="1080" height="90" fill="#C9E3C0" opacity=".75"/>`;}
+ $('bars').innerHTML=b;
+ let h='';for(let y=60;y<1900;y+=120){h+=`<circle cx="26" cy="${y}" r="9" fill="#9DB89A" stroke="${INK}" stroke-width="2" opacity=".6"/><circle cx="1054" cy="${y}" r="9" fill="#9DB89A" stroke="${INK}" stroke-width="2" opacity=".6"/>`;}
+ $('frame').innerHTML=h+`<line x1="56" y1="0" x2="56" y2="1920" stroke="${INK}" stroke-width="1.5" stroke-dasharray="2 10" opacity=".4"/><line x1="1024" y1="0" x2="1024" y2="1920" stroke="${INK}" stroke-width="1.5" stroke-dasharray="2 10" opacity=".4"/>`
+ +T_(80,1870,'RUN 78-018 / HARTFORD CIVIC CENTER / SPACE FRAME ROOF',20,INK,'start','m','opacity=".55" letter-spacing="1"');})();
+
+// ---- drawing helpers
+function lattice(x0,x1,yt,depth,o={}){ // side view of the space-frame roof. o.sag dips the middle, o.fall 0..1 folds it onto the ground o.g
+ const N=14, sag=o.sag||0, fall=o.fall||0, g=o.g||1180, col=o.fill||STEEL2, shk=o.shk||0;
+ const T=[],B=[];
+ for(let k=0;k<=N;k++){const u=2*k/N-1, par=1-u*u, x=lerp(x0,x1,k/N);
+  const y0=yt+sag*par+Math.sin(k*3.1+shk)*shk*3, dk=.32*Math.abs(u), fk=eo(cl((fall-dk)/.68)), tg=g-depth*.45-rnd(k+9)*34;
+  const yy=lerp(y0,tg,fk), dd=depth*(1-.55*fk);
+  T.push([x+(rnd(k)-.5)*50*fk,yy]);B.push([x+(rnd(k+30)-.5)*50*fk,yy+dd]);}
+ let s=`<g stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none">`;
+ s+=`<path d="M${T.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')}" stroke-width="9"/><path d="M${B.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')}" stroke-width="7"/>`;
+ for(let k=0;k<=N;k++){s+=`<line x1="${T[k][0]}" y1="${T[k][1]}" x2="${B[k][0]}" y2="${B[k][1]}" stroke-width="4"/>`;
+  if(k<N) s+=k%2?`<line x1="${B[k][0]}" y1="${B[k][1]}" x2="${T[k+1][0]}" y2="${T[k+1][1]}" stroke-width="4"/>`:`<line x1="${T[k][0]}" y1="${T[k][1]}" x2="${B[k+1][0]}" y2="${B[k+1][1]}" stroke-width="4"/>`;}
+ return s+'</g>';}
+function pylon(x,yt,g,w=46){return `<rect x="${x-w/2}" y="${yt}" width="${w}" height="${g-yt}" fill="${STEEL}" stroke="${INK}" stroke-width="6"/><path d="M${x-w/2+10} ${yt+14} V${g-6} M${x+w/2-10} ${yt+14} V${g-6}" stroke="${INK}" stroke-width="2" opacity=".35"/>`;}
+function ground(g,col=INK){return `<line x1="70" y1="${g}" x2="1010" y2="${g}" stroke="${col}" stroke-width="7"/><path d="M70 ${g+6}H1010" stroke="${col}" stroke-width="2" stroke-dasharray="10 8" opacity=".5" transform="translate(0 14)"/>`;}
+function arrow(x1,y1,x2,y2,col=RD,w=10){const a=Math.atan2(y2-y1,x2-x1),h=28;return `<g stroke="${col}" stroke-width="${w}" stroke-linecap="round" fill="${col}"><line x1="${x1}" y1="${y1}" x2="${x2-Math.cos(a)*h*.6}" y2="${y2-Math.sin(a)*h*.6}"/><path stroke="none" d="M${x2} ${y2} L${x2-Math.cos(a-.45)*h} ${y2-Math.sin(a-.45)*h} L${x2-Math.cos(a+.45)*h} ${y2-Math.sin(a+.45)*h}Z"/></g>`;}
+function board(cx,cy,lab,val,w=330,vc=PAPER,bc=INK){return `<g transform="translate(${cx} ${cy})"><rect x="${-w/2}" y="-55" width="${w}" height="110" rx="8" fill="${bc}" stroke="${PAPER}" stroke-width="3"/>`+T_(0,-15,lab,22,YEL,'middle','m','letter-spacing="2"')+T_(0,38,val,56,vc,'middle','m')+'</g>';}
+function snowCap(x0,x1,yt,h,sag=0){let d=`M${x0} ${yt+4}`;const N=14;for(let k=0;k<=N;k++){const u=2*k/N-1;d+=` L${lerp(x0,x1,k/N)} ${yt+sag*(1-u*u)-h*(1-.35*u*u)+Math.sin(k*2.3)*4}`;}
+ for(let k=N;k>=0;k--){const u=2*k/N-1;d+=` L${lerp(x0,x1,k/N)} ${yt+sag*(1-u*u)+4}`;}return `<path d="${d}Z" fill="${SNOW}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;}
+function flakes(t,n=60,sp=170){let s='';for(let k=0;k<n;k++){const x=(rnd(k)*1000+Math.sin(t*1.5+k)*18+40)%1080, y=((rnd(k+50)*1900)+t*sp*(.6+rnd(k+99)))%1500+120;s+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${3+rnd(k+7)*5}" fill="${PAPER}" stroke="${INK}" stroke-width="1.5"/>`;}return s;}
+function stands(cx,g,w,rows,col=STEEL2){let s='';for(let r=0;r<rows;r++){const y=g-r*34, ww=w-r*30;s+=`<rect x="${cx-ww/2}" y="${y-30}" width="${ww}" height="30" fill="${col}" stroke="${INK}" stroke-width="3"/>`;for(let k=0;k<ww/38;k++)s+=`<rect x="${cx-ww/2+8+k*38}" y="${y-22}" width="22" height="16" rx="3" fill="${INK}" opacity=".5"/>`;}return s;}
+function crack(x,y,len,ang=-40,col=RD,w=7){let d=`M${x} ${y}`,px=x,py=y;const n=Math.max(1,Math.floor(len/18));for(let k=1;k<=n;k++){const a=ang*Math.PI/180+(rnd(k+3)-.5)*.9;px+=Math.cos(a)*18;py+=Math.sin(a)*18;d+=` L${px.toFixed(1)} ${py.toFixed(1)}`;}return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;}
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.2) return i; return 0;}
+function stamp(cx,cy,txt,col,rot,a,sz=54){if(a<=0)return '';const w=txt.length*sz*.64+50;return `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${eob(a)})"><rect x="${-w/2}" y="${-sz*.75}" width="${w}" height="${sz*1.5}" rx="8" fill="${PAPER}" fill-opacity=".85" stroke="${col}" stroke-width="9"/>`+T_(0,sz*.34,txt,sz,col,'middle','m','letter-spacing="3"')+'</g>';}
+function draw(t){
+ const i=seg(t), lt=Math.max(0,t-L[i][0]), dur=L[i][1]-L[i][0], p=cl(lt/dur);
+ let w='', top='', bg=null, tint=0, shake=0; bgUsed=false;
+ const G=1180, X0=130, X1=950, YT=700, DP=80;
+ if(i===0){ // HOOK: roof intact, snow piling, hours counter climbing
+  const k=cl(t/(dur+.2)), hrs=(6*eo(k)).toFixed(1), ph=Math.sin(t*9), red=k>.78;
+  w+=`<circle cx="860" cy="560" r="60" fill="${YEL}" stroke="${INK}" stroke-width="5"/><circle cx="885" cy="545" r="52" fill="${BGC}"/>`;
+  w+=stands(540,G,640,4)+pylon(290,YT+DP,G)+pylon(790,YT+DP,G);
+  w+=lattice(X0,X1,YT,DP,{sag:10+k*20,shk:red?ph*.8:0})+snowCap(X0,X1,YT,10+k*46,10+k*20);
+  w+=flakes(t,40,150);
+  w+=board(300,1120+130,'HOURS SINCE THE GAME',hrs,420,red?'#FF8A6E':PAPER);
+  w+=tag(790,1250,'5,000 FANS GONE HOME',1,22,PAPER);
+  if(k>.6) w+=`<g opacity="${Math.sin(t*16)>0?1:.35}">`+tag(540,1060,'ROOF LOAD',1,30,RD,PAPER)+'</g>';
+  top+=TS(540,215,'5,000 FANS WENT HOME',fit('5,000 FANS WENT HOME',68,980,.64),PAPER,'middle','',12,'letter-spacing="2"')+TS(540,360,'6 HOURS LATER',fit('6 HOURS LATER',140,980,.5),OR,'middle','a',16,'letter-spacing="2"');
+ }
+ if(i===1){ // where: Hartford, Connecticut
+  const a=eo(lt/.5);
+  w+=`<path d="M200 560 L760 520 L800 600 L880 640 L860 700 L520 780 L330 800 L250 740 L210 650Z" fill="${PAPER}" stroke="${INK}" stroke-width="7" stroke-linejoin="round" opacity="${a}"/>`;
+  for(let n=0;n<6;n++){w+=`<line x1="${230+n*100}" y1="540" x2="${230+n*100}" y2="800" stroke="${INK}" stroke-width="1.5" stroke-dasharray="2 9" opacity=".35"/>`;}
+  const dp=eo(cl((lt-.3)/.4)), py=lerp(430,640,dp);
+  w+=`<g transform="translate(540 ${py})"><circle r="26" fill="${RD}" stroke="${INK}" stroke-width="6"/><path d="M0 26 V80" stroke="${INK}" stroke-width="6"/></g>`;
+  w+=tag(540,520,'HARTFORD, CONNECTICUT',cl((lt-.5)/.3),28,PAPER);
+  const b=cl((lt-1.1)/.4);
+  w+=`<g opacity="${b}"><rect x="200" y="1010" width="680" height="170" fill="${STEEL2}" stroke="${INK}" stroke-width="6"/><rect x="160" y="960" width="760" height="50" fill="${PAPER}" stroke="${INK}" stroke-width="6"/>`;
+  for(let n=0;n<9;n++){w+=`<rect x="${230+n*70}" y="1060" width="38" height="120" fill="${INK}" opacity=".55"/>`;}w+=`</g>`;
+  w+=tag(540,925,'OPENED JANUARY 1975',cl((lt-1.4)/.3),24,YEL)+tag(540,1230,'AGE IN JAN 1978: 3 YEARS',cl((lt-2.2)/.3),24,PAPER);
+  top+=headline('THE CIVIC CENTER','HARTFORD, JANUARY 1978',eo(lt/.4),'y');
+  w+=flash(lt); shake=lt<.4?(1-lt/.4)*14:0;
+ }
+ if(i===2){ // roof built on the ground, jacked up in one piece
+  const r=eo(cl((lt-.2)/2.8)), yt=lerp(G-DP-30,YT,r);
+  w+=ground(G)+pylon(290,YT+DP,G)+pylon(790,YT+DP,G);
+  w+=lattice(X0,X1,yt,DP,{});
+  for(const x of [290,790]) w+=arrow(x,G-20,x,G-120-r*0,OR,9);
+  w+=tag(540,610,'BUILT ON THE GROUND, JACKED UP IN ONE PIECE',cl((lt-.2)/.4),22,PAPER);
+  const f=cl((lt-3.0)/.5);
+  if(f>0){ w+=`<g opacity="${f}"><rect x="${540-150}" y="1520" width="300" height="250" fill="none" stroke="${OR}" stroke-width="7"/><rect x="${540-150}" y="1520" width="300" height="125" fill="${GRN}" opacity=".55" stroke="${INK}" stroke-width="4"/><rect x="${540-150}" y="1645" width="300" height="125" fill="${GRN}" opacity=".55" stroke="${INK}" stroke-width="4"/></g>`+tag(540,1810,'ROOF PLAN = ABOUT 2 FOOTBALL FIELDS',f,22,YEL);}
+  top+=headline('THE ROOF','A STEEL LATTICE',eo(lt/.4),'y');
+ }
+ if(i===3){ // sagged twice as much as expected
+  const s=eo(cl((lt-.3)/2.2)), a=cl((lt-1)/.4);
+  w+=ground(G)+pylon(290,YT+DP,G)+pylon(790,YT+DP,G);
+  w+=`<line x1="${X0}" y1="${YT}" x2="${X1}" y2="${YT}" stroke="${GRN}" stroke-width="4" stroke-dasharray="14 10"/>`;
+  w+=lattice(X0,X1,YT,DP,{sag:40*Math.min(1,s*2)+(s>.5?40*(s-.5)*2:0)});
+  const c1=YT+40, c2=YT+80;
+  w+=`<g opacity="${a}">`+arrow(1000,YT,1000,YT+40,GRN,6)+tag(900,YT+40-80,'EXPECTED DIP',1,22,GRN,INK)+'</g>';
+  const b=cl((lt-2.4)/.4); if(b>0) w+=`<g opacity="${b}">`+arrow(1000,YT+50,1000,YT+80,RD,6)+tag(880,YT+150,'ACTUAL: 2X',1,26,RD,PAPER)+'</g>';
+  w+=tag(540,1330,'PEOPLE COMPLAINED. GAMES WENT ON.',cl((lt-3.6)/.4),26,PAPER);
+  top+=headline('IT ALREADY SAGGED','TWICE THE EXPECTED DIP',eo(lt/.4),'r');
+ }
+ if(i===4){ // January storm, snow piles on
+  const k=eo(cl(lt/(dur-.3)));
+  w+=ground(G)+stands(540,G,640,4)+pylon(290,YT+DP,G)+pylon(790,YT+DP,G);
+  w+=lattice(X0,X1,YT,DP,{sag:80})+snowCap(X0,X1,YT,20+k*70,80);
+  w+=flakes(t,70,210);
+  w+=tag(540,520,'HEAVIEST SNOW SINCE IT WAS BUILT',cl((lt-.3)/.4),24,PAPER);
+  top+=headline('A JANUARY STORM','HEAVIEST SNOW YET',eo(lt/.4),'y');
+ }
+ if(i===5){ // re-hook: only half of the design load
+  tint=.06;
+  const f=eo(cl((lt-.3)/1.4));
+  w+=`<rect x="150" y="780" width="780" height="120" fill="${PAPER}" stroke="${INK}" stroke-width="8"/>`;
+  w+=`<rect x="154" y="784" width="${772*.5*f}" height="112" fill="${SNOW}" stroke="${INK}" stroke-width="3"/>`;
+  for(let n=1;n<10;n++) w+=`<line x1="${150+n*78}" y1="780" x2="${150+n*78}" y2="810" stroke="${INK}" stroke-width="3"/>`;
+  w+=tag(540,720,'WHAT THE ROOF WAS BUILT TO HOLD',cl(lt/.3),24,PAPER)+tag(540,970,'SNOW THAT NIGHT: ABOUT HALF',cl((lt-1.4)/.3),28,YEL);
+  w+=`<line x1="540" y1="770" x2="540" y2="910" stroke="${RD}" stroke-width="7"/>`;
+  const q=cl((lt-2)/.4); if(q>0) w+=`<g transform="translate(540 1230) scale(${eob(q)})">`+T_(0,60,'?',200,RD,'middle','a')+'</g>';
+  top+=headline('BUT THAT WAS ONLY HALF','SO WHAT GAVE WAY?',eo(lt/.4),'r');
+ }
+ if(i===6){ // the top bars: cross section + bracing
+  const a=cl(lt/.4);
+  w+=`<g transform="translate(540 700)"><circle r="150" fill="${PAPER}" stroke="${INK}" stroke-width="5" opacity=".7"/>`;
+  for(const [rx,ry,rot] of [[-5,-5,0],[5,-5,90],[5,5,180],[-5,5,270]]) w+=`<g transform="rotate(${rot}) translate(${rx} ${ry})"><path d="M0 0 H92 V22 H22 V92 H0Z" fill="${STEEL2}" stroke="${INK}" stroke-width="5" stroke-linejoin="round" transform="scale(${a})"/></g>`;
+  w+=`</g>`+tag(540,900,'FOUR STEEL ANGLES BOLTED INTO A CROSS',cl((lt-.3)/.3),22,PAPER);
+  const y=1070; w+=`<rect x="140" y="${y-18}" width="800" height="36" fill="${STEEL2}" stroke="${INK}" stroke-width="6"/>`;
+  const pl=cl((lt-1)/.4); if(pl>0) w+=`<g opacity="${pl}">`+[140,540,940].map(x=>`<g><line x1="${x}" y1="${y+18}" x2="${x}" y2="${y+110}" stroke="${GRN}" stroke-width="8" stroke-dasharray="12 8"/></g>`).join('')+tag(340,y+150,'PLANNED: EVERY 15 FT',1,22,GRN,INK)+'</g>';
+  const ac=cl((lt-2.6)/.4); if(ac>0) w+=`<g opacity="${ac}">`+[140,940].map(x=>`<line x1="${x}" y1="${y+18}" x2="${x}" y2="${y+110}" stroke="${RD}" stroke-width="9"/>`).join('')+`<line x1="540" y1="${y+18}" x2="540" y2="${y+110}" stroke="${RD}" stroke-width="9" opacity="${Math.sin(lt*14)>0?.2:0}"/>`+tag(740,y+150,'IN REALITY: 30 FT',1,22,RD,PAPER)+'</g>';
+  top+=headline('THE TOP BARS','BRACED FAR LESS THAN PLANNED',eo(lt/.4),'r');
+ }
+ if(i===7){ // ruler bows, then the roof folds
+  const hit=Math.min(5.0,dur*.8), pre=lt<hit, k=cl(lt/hit);
+  if(pre){
+   const bow=eo(k)*120, y=900; let d=`M150 ${y}`;for(let n=1;n<=24;n++){const u=n/24;d+=` L${150+780*u} ${y+Math.sin(u*Math.PI)*bow}`;}
+   w+=`<path d="${d}" fill="none" stroke="${INK}" stroke-width="40" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${STEEL2}" stroke-width="28" stroke-linecap="round"/>`;
+   w+=arrow(90,y,160,y,RD,12)+arrow(990,y,920,y,RD,12);
+   w+=tag(540,700,'SQUEEZED FROM BOTH ENDS, LIKE A RULER',cl(lt/.4),24,PAPER);
+   if(k>.7) w+=crack(540,y+bow+24,60*(k-.7)/.3,80,RD,6);
+  } else {
+   const u=lt-hit, f=cl(u/1.5); shake=(1-cl(u/.6))*26;
+   w+=ground(G)+pylon(290,YT+DP,G)+pylon(790,YT+DP,G);
+   w+=lattice(X0,X1,YT,DP,{sag:80,fall:f,g:G,shk:u*12});
+   for(let n=0;n<10;n++){const r=40+eo(cl(u/1.6))*(120+rnd(n)*90);w+=`<circle cx="${220+n*68}" cy="${G-20-eo(cl(u/2))*rnd(n+4)*70}" r="${r*.55}" fill="${STEEL}" opacity="${.5*(1-cl(u/3))}"/>`;}
+   w+=flash(u,.12);
+   w+=stamp(540,1330,'ARENA EMPTY: NOBODY HURT',GRN,-3,cl((u-1.6)/.3),38);
+  }
+  top+=headline(pre?'THE LOAD SHIFTS':'BEFORE DAWN, JAN 18, 1978',pre?'ONE BAR BOWS SIDEWAYS':'THE ROOF FOLDS',eo(lt/.4),pre?'r':'r');
+ }
+ if(i===8){ // aftermath: empty stands, rebuilt
+  const r=eo(cl((lt-1.6)/1.6));
+  w+=ground(G)+stands(540,G,720,5)+pylon(290,YT+DP,G)+pylon(790,YT+DP,G);
+  w+=lattice(X0,X1,lerp(G-140,YT,r),DP,{fill:'#DDEFD8'});
+  w+=tag(540,610,'EVERYONE HAD GONE HOME',cl((lt-.2)/.3),24,PAPER);
+  w+=tag(300,1290,'NOBODY HURT',cl((lt-.6)/.3),28,GRN,INK)+tag(760,1290,'REOPENED: JANUARY 1980',cl((lt-2.6)/.3),24,YEL);
+  top+=headline('AFTERMATH','NOBODY HURT, REBUILT BY 1980',eo(lt/.4),'g');
+ }
+ if(i===9){ // lesson: computer printout approved, nobody double-checked
+  const a=eo(lt/.4);
+  w+=`<g transform="translate(540 860) rotate(-2)"><rect x="-320" y="-300" width="640" height="600" fill="${PAPER}" stroke="${INK}" stroke-width="7"/>`;
+  for(let n=0;n<12;n++){const ww=300+rnd(n+2)*200;w+=`<rect x="-280" y="${-250+n*40}" width="${ww}" height="14" fill="${INK}" opacity=".55"/>`;}
+  w+=`</g>`;
+  w+=stamp(520,780,'ANALYSIS: OK',GRN,-7,cl((lt-.4)/.3),60);
+  w+=stamp(560,1040,'NO SECOND OPINION',RD,4,cl((lt-1.8)/.3),44);
+  top+=headline('THE LESSON','DOUBLE-CHECK THE COMPUTER',eo(lt/.4),'y');
+ }
+ if(i===10){ // end card
+  const f=eob(cl((lt-.2)/.3));
+  w+=`<g transform="translate(540 900) scale(${f})">`+lattice(-300,300,-60,70,{sag:34})+`</g>`;
+  top+=TS(540,260,'SMALL DETAIL.',104,PAPER,'middle','a',14,'letter-spacing="3"')+TS(540,405,'BIG FAILURE.',fit('BIG FAILURE.',128,980,.7),OR,'middle','a',16,'letter-spacing="3"');
+  const fb=eob(cl((lt-.5)/.35));
+  if(lt>.5) w+=`<g transform="translate(540 1560) scale(${fb})"><rect x="-290" y="-48" width="580" height="96" rx="48" fill="${OR}" stroke="${INK}" stroke-width="5"/><circle cx="-232" cy="0" r="30" fill="${PAPER}"/><path d="M-232 -16 V16 M-248 0 H-216" stroke="${OR}" stroke-width="7" stroke-linecap="round"/>`+T_(30,14,'FORGELORE',40,PAPER,'middle','m','letter-spacing="4"')+'</g>';
+ }
+
+if(tint>0) w+=`<rect width="1080" height="1920" fill="${RD}" opacity="${tint}"/>`;
+ if(!bgUsed) setBg(null);
+ const full=!!bg||bgUsed;
+ $('base').style.display=full?'none':'block';
+ document.body.style.background=BGC;
+ $('world').innerHTML=w; $('top').innerHTML=top;
+ $('world').setAttribute('transform',`translate(${shake?Math.sin(t*90)*shake:0} ${(shake?Math.cos(t*77)*shake:0)-140})`);
+ $('ui').innerHTML=progress(t)+mark();
+ let c=D.caps.find(c=>t>=c[0]&&t<c[1]); if(!c&&t<D.caps[0][0]) c=D.caps[0];
+ const ce=$('capt');
+ if(c&&i!==10){ce.textContent=c[2];const k=t<D.caps[0][0]?1:eob((t-c[0])/.12);ce.setAttribute('transform',`translate(540 1275) scale(${.85+.15*k}) translate(-540 -1275)`);ce.setAttribute('fill',c[3]?OR:'#fff');
+  ce.removeAttribute('textLength');if(ce.getComputedTextLength()>960){ce.setAttribute('textLength',960);ce.setAttribute('lengthAdjust','spacingAndGlyphs');}}
+ else ce.textContent='';
+ return bg||null;
+}
+window.draw=draw;draw(0);
+</script></body></html>

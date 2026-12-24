@@ -1,0 +1,102 @@
+{
+ "file_name": "hartford-civic-center-roof",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.28,
+ "start": 0.15,
+ "gemini_voice": "Sadaltager",
+ "gemini_style": "Speak as a knowledgeable documentary narrator at a brisk, steady pace in one continuous telling with only short pauses, building quiet tension through the sagging roof and the snow, then slowing slightly for the sentence about the bar giving way and finishing matter-of-fact.",
+ "music": {
+  "mood": "tense",
+  "hit_line": 7,
+  "calm_from": 8,
+  "seed": 1978,
+  "hit_offset": 5.3
+ },
+ "lines": [
+  {
+   "say": "Six hours after five thousand people watched a basketball game under it, this arena's roof fell in the dark.",
+   "cap": "[6 hours] after [5,000 fans] went home, the roof fell",
+   "sfx": [
+    [
+     "sfx/riser.wav",
+     0.0,
+     0.45
+    ]
+   ]
+  },
+  {
+   "say": "It was the Hartford Civic Center, in Connecticut, and in January 1978 it was only three years old.",
+   "cap": "Hartford Civic Center, [1978], only [3 years] old",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     0.0,
+     0.7
+    ],
+    [
+     "sfx/whoosh.wav",
+     0.1,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Its roof was a steel lattice as big as two football fields, built on the ground and then jacked up in one piece.",
+   "cap": "A steel roof as big as [2 football fields], jacked up in [one piece]"
+  },
+  {
+   "say": "But it had already sagged twice as much as the designers calculated, and people complained, yet the arena kept hosting games.",
+   "cap": "It sagged [twice] what the designers expected"
+  },
+  {
+   "say": "Then a January storm piled on the heaviest snow the roof had ever carried.",
+   "cap": "Then came the [heaviest snow] it had ever carried"
+  },
+  {
+   "say": "But that was only half of what it was built to hold, so what actually gave way?",
+   "cap": "Only [half] of what it was built to hold. So what gave way?",
+   "sfx": [
+    [
+     "sfx/whoosh.wav",
+     0.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "The top bars were steel angles bolted into a cross, and the bracing that should have held them every fifteen feet never really did.",
+   "cap": "The top bars were [braced] far less than the design said"
+  },
+  {
+   "say": "So the snow pushed one bar sideways, like a ruler squeezed from both ends, and the whole roof folded after it.",
+   "cap": "One bar bowed like a [ruler], and the roof [folded]",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     2.6,
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "Nobody was hurt, because everyone had gone home, and the city rebuilt the arena and reopened it in 1980.",
+   "cap": "Nobody was [hurt]. Rebuilt and reopened in [1980]"
+  },
+  {
+   "say": "Engineers still teach it as a warning about trusting a computer's answer without checking it.",
+   "cap": "A warning about trusting [a computer] unchecked"
+  },
+  {
+   "say": "Small detail. Big failure.",
+   "cap": "Small detail. Big [failure].",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     0.0,
+     0.6
+    ]
+   ]
+  }
+ ]
+}
