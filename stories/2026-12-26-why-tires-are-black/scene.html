@@ -1,0 +1,177 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('file:///usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf');}
+@font-face{font-family:Mono;src:url('file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf');}
+*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#1F2D2A;position:relative}
+svg,#bg{position:absolute;left:0;top:0}#bg{width:1080px;height:1920px;object-fit:cover;display:none}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}.m{font-family:Mono,monospace;font-weight:700}
+</style></head><body>
+<img id="bg">
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ <radialGradient id="smudge" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#3B4D48" stop-opacity=".55"/><stop offset="1" stop-color="#0F1815" stop-opacity=".55"/></radialGradient>
+</defs>
+<g id="base"><rect width="1080" height="1920" fill="#1F2D2A"/><rect width="1080" height="1920" fill="url(#smudge)"/>
+ <g stroke="#F3F0E4" stroke-opacity=".05" stroke-width="40" stroke-linecap="round"><line x1="120" y1="500" x2="420" y2="470"/><line x1="600" y1="1500" x2="960" y2="1440"/><line x1="200" y1="1100" x2="520" y2="1130"/><line x1="700" y1="700" x2="980" y2="660"/></g>
+ <rect x="6" y="6" width="1068" height="1908" fill="none" stroke="#8A6A43" stroke-width="12"/><rect x="0" y="1884" width="1080" height="36" fill="#8A6A43"/></g>
+<g id="world"></g><g id="top"></g>
+<g id="cap"><text id="capt" x="540" y="1275" text-anchor="middle" font-size="80" fill="#F3F0E4" stroke="#0E1614" stroke-width="18" paint-order="stroke" stroke-linejoin="round" letter-spacing="1"></text></g>
+<g id="ui"></g>
+</svg>
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eob=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// look: garage chalkboard. slate-green board, wooden frame, chalk-white lines, yellow/blue chalk, orange accent
+const BD='#1F2D2A',DK='#0E1614',CH='#F3F0E4',YEL='#F5D76E',BLUC='#7FB7E6',OR='#FF6A1A',RED='#E5533D',GRN='#7BC47F',CREAM='#E9DFC4';
+const L=D.lines, TOTAL=L[L.length-1][1]+1.6;
+const T_=(x,y,txt,sz,col=CH,anc='middle',cls='',extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" ${extra}>${txt}</text>`;
+const TS=(x,y,txt,sz,col=CH,anc='middle',cls='',sw=12,extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" stroke="${DK}" stroke-width="${sw}" paint-order="stroke" stroke-linejoin="round" ${extra}>${txt}</text>`;
+const fit=(txt,sz,maxw,ratio)=>Math.min(sz,maxw/(txt.length*ratio));
+const BOX={y:YEL,g:GRN,r:RED};
+function headline(k1,k2,a=1,kind='y',y=228){ if(a<=0) return '';
+ const s1=fit(k1,54,940,.64), s2=fit(k2,70,880,.66), w=Math.min(960,k2.length*s2*.66+70), dy=(1-eo(a))*30;
+ return `<g opacity="${eo(a)}" transform="translate(0 ${dy})">`+TS(540,y,k1,s1,CH,'middle','',12,'letter-spacing="3"')
+  +`<rect x="${540-w/2}" y="${y+22}" width="${w}" height="${s2+34}" rx="14" fill="${BOX[kind]}" stroke="${DK}" stroke-width="6"/>`+T_(540,y+22+s2+4,k2,s2,DK,'middle','','letter-spacing="1"')+'</g>';}
+function tag(cx,cy,txt,a=1,sz=30,col=CH,tcol=DK,rot=0){ if(a<=0) return '';
+ const w=Math.min(1000,txt.length*sz*.68+50),h=sz*1.75;
+ return `<g opacity="${eo(a)}" transform="translate(${cx} ${cy}) rotate(${rot}) scale(${.85+.15*eob(a)}) translate(${-cx} ${-cy})">
+ <rect x="${cx-w/2+5}" y="${cy-h/2+6}" width="${w}" height="${h}" rx="6" fill="#000" opacity=".35"/>
+ <rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="6" fill="${col}" stroke="${DK}" stroke-width="4"/>`+T_(cx,cy+sz*.35,txt,sz,tcol,'middle','m')+'</g>';}
+function mark(){ return `<g transform="translate(905 1852)"><rect x="-130" y="-30" width="260" height="60" rx="6" fill="${CH}" stroke="${DK}" stroke-width="3" transform="rotate(-2)"/><circle cx="-100" cy="0" r="9" fill="${OR}"/>`+T_(10,10,'FORGELORE',25,DK,'middle','m','letter-spacing="4"')+'</g>';}
+function progress(t){const p=cl(t/TOTAL);return `<rect x="0" y="0" width="1080" height="10" fill="#000" fill-opacity=".3"/><rect x="0" y="0" width="${1080*p}" height="10" fill="${OR}"/>`;}
+const arrow=(x1,y1,x2,y2,col=CH,w=9)=>{const a=Math.atan2(y2-y1,x2-x1),h=26;return `<line x1="${x1}" y1="${y1}" x2="${x2-Math.cos(a)*h*.6}" y2="${y2-Math.sin(a)*h*.6}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2} ${y2} L${x2-Math.cos(a-.45)*h} ${y2-Math.sin(a-.45)*h} L${x2-Math.cos(a+.45)*h} ${y2-Math.sin(a+.45)*h} Z" fill="${col}"/>`;};
+const check=(x,y,s=1,col=GRN)=>`<path d="M${x-20*s} ${y} l${17*s} ${19*s} l${34*s} ${-40*s}" stroke="${col}" stroke-width="${9*s}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const cross=(x,y,s=1,col=RED)=>`<path d="M${x-22*s} ${y-22*s} L${x+22*s} ${y+22*s} M${x+22*s} ${y-22*s} L${x-22*s} ${y+22*s}" stroke="${col}" stroke-width="${9*s}" stroke-linecap="round"/>`;
+function flash(lt,d=.12){return lt<d?`<rect x="-600" y="-600" width="2300" height="3200" fill="#fff" opacity="${1-lt/d}"/>`:'';}
+const pad=n=>String(n).padStart(4,'0');
+let curBg=null;
+function setBg(src){const im=$('bg');if(!src){im.style.display='none';return null;}im.style.display='block';if(src===curBg) return null;curBg=src;im.src=src;return im.decode().catch(()=>{});}
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.2) return i; return 0;}
+const hex=c=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];
+const mixc=(a,b,k)=>{const A=hex(a),B=hex(b);return '#'+A.map((v,i)=>Math.round(lerp(v,B[i],cl(k))).toString(16).padStart(2,'0')).join('');};
+// ---- drawing helpers
+// tire, side view. k = how black (0 cream .. 1 black). spin = rotation in degrees. wall = whitewall stripe
+function tire(cx,cy,r,k=0,spin=0,o={}){
+ const col=mixc(CREAM,'#161A19',k), side=mixc('#CFC3A4','#2A2F2E',k), line=k>.6?'#8E9A96':'#3A3326';
+ let s=`<ellipse cx="${cx+10}" cy="${cy+r+14}" rx="${r*.95}" ry="${r*.1}" fill="#000" opacity=".3"/>`;
+ s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}" stroke="${CH}" stroke-width="7"/>`;
+ let n=28;for(let a=0;a<n;a++){const an=(a/n*360+spin)*Math.PI/180;s+=`<line x1="${cx+Math.cos(an)*r*.9}" y1="${cy+Math.sin(an)*r*.9}" x2="${cx+Math.cos(an)*r*.985}" y2="${cy+Math.sin(an)*r*.985}" stroke="${line}" stroke-width="${r*.035}" stroke-linecap="round"/>`;}
+ s+=`<circle cx="${cx}" cy="${cy}" r="${r*.82}" fill="${o.wall?CREAM:side}" stroke="${line}" stroke-width="4"/>`;
+ if(o.wall) s+=`<circle cx="${cx}" cy="${cy}" r="${r*.7}" fill="${side}" stroke="${line}" stroke-width="3"/>`;
+ s+=`<circle cx="${cx}" cy="${cy}" r="${r*.56}" fill="#AEB7B8" stroke="${CH}" stroke-width="5"/><circle cx="${cx}" cy="${cy}" r="${r*.2}" fill="#7D8788" stroke="${CH}" stroke-width="4"/>`;
+ for(let b=0;b<5;b++){const an=(b/5*360+spin)*Math.PI/180;s+=`<circle cx="${cx+Math.cos(an)*r*.36}" cy="${cy+Math.sin(an)*r*.36}" r="${r*.045}" fill="#5B6566" stroke="${CH}" stroke-width="2"/>`;}
+ if(o.crack>0){s+=`<g stroke="${RED}" stroke-width="7" fill="none" stroke-linecap="round" opacity="${o.crack}"><path d="M${cx+r*.95} ${cy-r*.2} l-40 20 l25 25 l-35 30"/><path d="M${cx-r*.2} ${cy-r*.95} l15 40 l-30 20"/></g>`;}
+ return s;}
+function jar(x,y,s,powder,label,fill=.8,wob=0){return `<g transform="translate(${x} ${y}) rotate(${wob}) scale(${s})"><path d="M-70 -120 H70 V-90 Q100 -70 100 -30 V130 Q100 150 80 150 H-80 Q-100 150 -100 130 V-30 Q-100 -70 -70 -90 Z" fill="#CFE3E0" fill-opacity=".12" stroke="${CH}" stroke-width="${6/s}" stroke-linejoin="round"/><path d="M-94 ${150-250*fill} H94 V132 Q94 144 80 144 H-80 Q-94 144 -94 132 Z" fill="${powder}"/><rect x="-80" y="-150" width="160" height="34" rx="8" fill="${YEL}" stroke="${CH}" stroke-width="${5/s}"/>`+(label?`<rect x="-80" y="20" width="160" height="70" rx="4" fill="${CH}" stroke="${DK}" stroke-width="${3/s}"/>`+T_(0,64,label,label.length>8?24:30,DK,'middle','m'):'')+'</g>';}
+function qmark(x,y,s,rot=0,col=OR){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">`+T_(0,40,'?',130,col,'middle','a','stroke="'+DK+'" stroke-width="7" paint-order="stroke"')+'</g>';}
+function chain(y,x0,x1,amp,ph,col=CREAM,w=10){let d='';for(let x=x0;x<=x1;x+=12){const yy=y+Math.sin(x/38+ph)*amp;d+=(x===x0?'M':'L')+x+' '+yy;}return `<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;}
+
+function draw(t){
+ const i=seg(t), lt=Math.max(0,t-L[i][0]), dur=L[i][1]-L[i][0];
+ let w='', top='', tint=0, bg=null;
+ if(i===0){ // HOOK: cream rubber block next to a black tire, pulsing not-equal sign
+  const p=1+.05*Math.sin(t*6);
+  w+=`<g transform="translate(300 860)"><rect x="-190" y="-150" width="380" height="300" rx="46" fill="${CREAM}" stroke="${CH}" stroke-width="7" transform="rotate(-4)"/><path d="M-120 -40 q60 -50 120 0 q60 50 120 0" stroke="#BBA982" stroke-width="8" fill="none" stroke-linecap="round" transform="rotate(-4)"/></g>`;
+  w+=tag(300,1100,'NATURAL RUBBER',cl(t/.2),30,YEL,DK,-3);
+  w+=tire(790,860,215,1,t*120);
+  w+=tag(790,1130,'THE TIRE',cl(t/.2),30,CH,DK,3);
+  w+=`<g transform="translate(540 860) scale(${p})">`+T_(0,50,'&#8800;',150,OR,'middle','','stroke="'+DK+'" stroke-width="9" paint-order="stroke"')+'</g>';
+  top+=TS(540,190,'WHY ARE TIRES BLACK?',fit('WHY ARE TIRES BLACK?',60,960,.64),CH,'middle','',12)
+   +TS(540,320,'RUBBER ISN\'T',fit('RUBBER ISN\'T',140,980,.74),OR,'middle','a',16,'letter-spacing="2"');
+ }
+ if(i===1){ // first car tires: off-white, odometer to 5,000 and worn out
+  const odo=Math.round(cl(lt/Math.max(3,dur-2.6))*5000), worn=odo>=5000;
+  w+=tire(540,640,240,0,t*(worn?0:90),{crack:worn?eo((lt-(dur-2.6))/.4):0});
+  w+=`<g transform="translate(540 1015)"><rect x="-300" y="-70" width="600" height="140" rx="12" fill="${DK}" stroke="${CH}" stroke-width="6"/>`+T_(0,32,String(odo).padStart(4,'0')+' MI',100,worn?RED:YEL,'middle','m')+'</g>';
+  w+=tag(540,915,'OFF-WHITE RUBBER',cl(lt/.3),30,CH,DK,-2);
+  if(worn) w+=`<g transform="translate(830 560) rotate(-12) scale(${eob((lt-(dur-2.4))/.3)})"><rect x="-170" y="-50" width="340" height="100" rx="10" fill="none" stroke="${RED}" stroke-width="10"/>`+T_(0,24,'WORN OUT',62,RED,'middle','a','letter-spacing="3"')+'</g>';
+  w+=tag(540,1125,'ABOUT 4 MONTHS OF DRIVING',cl((lt-1.8)/.3),28,YEL,DK,2);
+  top+=headline('THE FIRST CAR TIRES','OFF-WHITE, SHORT LIFE',eo(lt/.35),'y');
+ }
+ if(i===2){ // powders mixed in, zinc oxide keeps tires white
+  const a=eob(lt/.4);
+  w+=jar(250,780,1.35*a,'#F7F5EE','ZINC OXIDE',.8,Math.sin(t*5)*2)+jar(500,830,1.0*a,'#EDE6D4','CHALK',.7,0)+jar(725,830,1.0*a,'#E6EBF0','SILICA',.7,0);
+  w+=`<g opacity="${cl((lt-1.2)/.4)}">`+arrow(250,980,540,1090,CH,8)+`<rect x="400" y="1070" width="300" height="120" rx="12" fill="${DK}" stroke="${CH}" stroke-width="5"/>`+T_(550,1112,'RUBBER',34,CREAM,'middle','m')+T_(550,1160,'MIXER',34,CH,'middle','m')+'</g>';
+  w+=tire(900,1040,110,0,t*60);
+  w+=`<g opacity="${cl((lt-3.2)/.4)}">`+check(900,880,1.1,GRN)+T_(900,930,'STILL WHITE',26,CH,'middle','m')+'</g>';
+  w+=tag(250,570,'TOUGHEN THE RUBBER',cl((lt-.6)/.3),28,YEL,DK,-3);
+  top+=headline('THE FIX','MIX IN POWDERS',eo(lt/.35),'y');
+ }
+ if(i===3){ // a black powder: bars 5,000 vs ~50,000
+  const a=eob(lt/.4), g=eo((lt-.9)/2.2);
+  w+=jar(220,640,1.15*a,'#0B0D0D','?',.75,Math.sin(t*6)*3);
+  w+=T_(520,720,'WHITE TIRE',32,CH,'start','m')+`<rect x="520" y="740" width="${lerp(0,100,eo((lt-.5)/.6))}" height="58" rx="8" fill="${CREAM}" stroke="${CH}" stroke-width="4"/>`+T_(640,782,'5,000 mi',30,CH,'start','m','opacity="'+cl((lt-1.1)/.3)+'"');
+  w+=T_(520,880,'BLACK TIRE',32,CH,'start','m')+`<rect x="520" y="900" width="${lerp(0,500,g)}" height="58" rx="8" fill="#0B0D0D" stroke="${CH}" stroke-width="4"/>`;
+  w+=`<g opacity="${cl((lt-3.0)/.3)}">`+T_(540,1040,'ABOUT 50,000 mi',52,YEL,'middle','m')+'</g>';
+  w+=tag(540,1130,'ABOUT 10 TIMES LONGER',cl((lt-3.2)/.3),36,GRN,DK,-2);
+  top+=headline('THEN, A BLACK POWDER','10x THE LIFE',eo(lt/.35),'g');
+ }
+ if(i===4){ // re-hook: what is it?
+  tint=.1; const sh=Math.sin(t*14)*3;
+  w+=jar(540,830,2.4,'#0B0D0D','',.85,sh);
+  w+=qmark(540,780,2.2+.12*Math.sin(t*6),0,OR)+qmark(190,640,.9,-14,RED)+qmark(900,1000,.8,12,RED)+qmark(150,1040,.6,8,RED);
+  w+=tag(540,1180,'THE BLACK POWDER',cl(lt/.3),32,YEL,DK,-2);
+  top+=headline('BUT WHAT IS IT?','AND WHY DOES IT WORK?',eo(lt/.3),'r');
+ }
+ if(i===5){ // reveal: 3D tire turns black
+  const fr=cl(Math.floor(lt*24)+1,1,200);
+  bg=setBg(`shots/tire/f${pad(fr)}.png`);
+  top+=flash(lt)+headline('THE ANSWER','CARBON BLACK',eo((lt-.05)/.35),'g');
+  top+=tag(540,1130,'SOOT FROM BURNING OIL',cl((lt-2.6)/.3),36,YEL,DK,-2);
+  top+=tag(540,1010,'ABOUT 1/4 OF THE RUBBER',cl((lt-5.2)/.3),34,CH,DK,2);
+ }
+ if(i===6){ // how it works: black particles grab rubber chains
+  const a=eo(lt/.5);
+  for(let c=0;c<5;c++){const y=520+c*120;w+=chain(y,150,930,26,t*1.2+c*1.3,CREAM,10);}
+  const n=Math.floor(cl((lt-.4)/2.8)*34);
+  for(let k=0;k<n;k++){const c=k%5,u=((k*37)%100)/100;const x=170+u*740,y=520+c*120+Math.sin(x/38+t*1.2+c*1.3)*26+(k%2?-18:18);w+=`<circle cx="${x}" cy="${y}" r="${11+k%3*2}" fill="#0B0D0D" stroke="${CH}" stroke-width="3"/>`;}
+  w+=tag(540,1160,'THE PARTICLES GRAB THE RUBBER',cl((lt-1.2)/.3),30,CH,DK,-2);
+  w+=tag(540,1010,'SO THE TREAD WEARS SLOWER',cl((lt-3.0)/.3),30,GRN,DK,2);
+  top+=headline('WHY IT WORKS','IT GRABS THE RUBBER',eo(lt/.35),'y');
+ }
+ if(i===7){ // side by side: pale vs black, proof boxes with checks
+  const a1=eob((lt-.1)/.4), a2=eob((lt-.5)/.4);
+  w+=`<g transform="translate(290 660) scale(${a1})">`+`<rect x="-230" y="-210" width="460" height="450" rx="10" fill="${DK}" fill-opacity=".5" stroke="${CH}" stroke-width="5" transform="rotate(-1.5)"/>`+tire(0,-20,150,0,t*50)+T_(0,215,'PALE RUBBER',34,CREAM,'middle','m')+'</g>';
+  w+=`<g transform="translate(790 660) scale(${a2})">`+`<rect x="-230" y="-210" width="460" height="450" rx="10" fill="${DK}" fill-opacity=".5" stroke="${CH}" stroke-width="5" transform="rotate(1.5)"/>`+tire(0,-20,150,1,t*50)+T_(0,215,'WITH CARBON BLACK',27,CH,'middle','m')+'</g>';
+  const rows=[['WEARS SLOWER',1.3],['TOUGHER RUBBER',2.2],['BLACK = SIDE EFFECT',3.1]];
+  rows.forEach((r,k)=>{const q=eob((lt-r[1])/.35);if(q>0) w+=`<g transform="translate(540 ${1010+k*92}) scale(${q})"><rect x="-330" y="-38" width="660" height="76" rx="10" fill="${DK}" stroke="${CH}" stroke-width="4"/><circle cx="-285" cy="0" r="24" fill="${GRN}" stroke="${CH}" stroke-width="3"/>`+check(-285,0,.55,CH)+T_(20,13,r[0],32,CH,'middle','m')+'</g>';});
+  top+=headline('THE COLOR','JUST A SIDE EFFECT',eo(lt/.35),'y');
+ }
+ if(i===8){ // whitewall: black in the tread, pale sidewall
+  const a=eob(lt/.5);
+  w+=tire(540,760,300*a,1,t*40,{wall:true});
+  w+=arrow(900,520,780,590,OR,9)+tag(830,470,'BLACK IN THE TREAD',cl((lt-1.0)/.3),28,YEL,DK,3);
+  w+=arrow(210,1130,400,950,OR,9)+tag(300,1180,'PALE SIDEWALL',cl((lt-3.0)/.3),28,CH,DK,-3);
+  top+=headline('OLD WHITEWALLS','SAME TRICK',eo(lt/.35),'y');
+ }
+ if(i===9){ // your turn
+  const q=eob((lt-.2)/.4);
+  w+=`<g transform="translate(290 840) scale(${q})"><rect x="-210" y="-290" width="420" height="560" rx="10" fill="${DK}" fill-opacity=".5" stroke="${CH}" stroke-width="5" transform="rotate(-2)"/>`+tire(0,-40,140,0,t*40)+T_(0,190,'WHITE',46,CH,'middle','')+'</g>';
+  w+=`<g transform="translate(790 840) scale(${q})"><rect x="-210" y="-290" width="420" height="560" rx="10" fill="${DK}" fill-opacity=".5" stroke="${CH}" stroke-width="5" transform="rotate(2)"/>`+tire(0,-40,140,1,t*40)+T_(0,190,'BLACK',46,CH,'middle','')+'</g>';
+  w+=qmark(540,520,.9+.1*Math.sin(t*6),0,OR);
+  top+=headline('YOUR CALL','WOULD YOU BUY WHITE?',eo(lt/.3),'y');
+ }
+ if(i===10){ // end
+  w+=tire(540,980,260,1,t*30);
+  top+=TS(540,260,'SMALL DETAIL.',104,CH,'middle','a',14,'letter-spacing="3"')+TS(540,405,'BIG DIFFERENCE.',fit('BIG DIFFERENCE.',128,980,.7),OR,'middle','a',16,'letter-spacing="3"');
+  const fb=eob(cl((lt-.5)/.35));
+  if(lt>.5) top+=`<g transform="translate(540 1520) scale(${fb})"><rect x="-290" y="-48" width="580" height="96" rx="48" fill="${OR}" stroke="${DK}" stroke-width="5"/><circle cx="-232" cy="0" r="30" fill="${CH}"/><path d="M-232 -16 V16 M-248 0 H-216" stroke="${OR}" stroke-width="7"/>`+T_(28,13,'FOLLOW FORGELORE',34,CH,'middle','')+'</g>';
+ }
+ if(tint>0) top+=`<rect width="1080" height="1920" fill="${RED}" opacity="${tint}"/>`;
+ if(!bg) setBg(null);
+ $('base').style.display=bg?'none':'block';
+ $('world').innerHTML=w; $('top').innerHTML=top;
+ $('ui').innerHTML=progress(t)+mark();
+ let c=D.caps.find(c=>t>=c[0]&&t<c[1]); if(!c&&t<D.caps[0][0]) c=D.caps[0];
+ const ce=$('capt');
+ if(c&&i!==10){ce.textContent=c[2];const k=t<D.caps[0][0]?1:eob((t-c[0])/.12);ce.setAttribute('transform',`translate(540 1275) scale(${.85+.15*k}) translate(-540 -1275)`);ce.setAttribute('fill',c[3]?OR:CH);
+  ce.removeAttribute('textLength');if(ce.getComputedTextLength()>960){ce.setAttribute('textLength',960);ce.setAttribute('lengthAdjust','spacingAndGlyphs');}}
+ else ce.textContent='';
+ return bg||null;
+}
+window.draw=draw;draw(0);
+</script></body></html>

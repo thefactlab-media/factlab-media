@@ -1,0 +1,5 @@
+3D shot (line 5), rendered in Blender with CC0 assets from Poly Haven:
+- HDRI sky: kloofendal_43d_clear_puresky (https://polyhaven.com/a/kloofendal_43d_clear_puresky), CC0
+- Ground texture: concrete_floor_02 (https://polyhaven.com/a/concrete_floor_02), CC0
+No real footage or photos used. Music: composed for this video with tools/music/compose.py (GeneralUser GS SoundFont).
+Sources: Mental Floss, "Why Are Tires Black?"; Capital One Auto Navigator, "The Reason Why Tires Are Black"; SlashGear, "Why Car Tires Are Always Black"; Birla Carbon history notes. Sources differ on dates and the exact mileage figures, so the video uses rounded numbers.

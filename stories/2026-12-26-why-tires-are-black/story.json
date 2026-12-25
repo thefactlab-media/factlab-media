@@ -1,0 +1,129 @@
+{
+ "file_name": "why-tires-are-black",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.38,
+ "start": 0.15,
+ "gemini_voice": "Achird",
+ "gemini_style": "A friendly, curious explainer telling a friend a surprising everyday fact at a brisk, natural pace, slowing down only a little on the answer.",
+ "music": {
+  "mood": "curious",
+  "hit_line": 5,
+  "calm_from": 6,
+  "seed": 1226
+ },
+ "lines": [
+  {
+   "say": "Natural rubber isn't black, so why is every tire you've ever seen black?",
+   "cap": "Rubber isn't [black]. So why are [tires]?",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "The first car tires were off-white, and they often wore out in under five thousand miles, about four months of driving.",
+   "cap": "Under [5,000 miles]. About [four months]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "So makers mixed powders into the rubber to toughen it up, and some, like zinc oxide, kept the tires white.",
+   "cap": "Makers mixed in [powders] to toughen it",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Then someone tried a black powder, and the rubber lasted about ten times longer.",
+   "cap": "A [black powder]. About [ten times] longer",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "So what is that black powder, and why does it work?",
+   "cap": "What is the [black powder]?",
+   "sfx": [
+    [
+     "sfx/whoosh.wav",
+     0.05,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "It's carbon black, a fine soot from burning oil, and it makes up about a quarter of a tire's rubber.",
+   "cap": "[Carbon black]. A quarter of the rubber",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "Its tiny particles grab the rubber molecules, so the tread wears away much more slowly.",
+   "cap": "It [grabs] the rubber, so it [wears] slower",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "So the color is only a side effect of what makes the rubber tough.",
+   "cap": "The color is a [side effect] of tough rubber",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Old whitewall tires used the same trick, with black in the tread and a pale sidewall.",
+   "cap": "Black in the [tread]. Pale [sidewall]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "If white tires lasted just as long, would you buy a set?",
+   "cap": "White tires that last? [Would you buy]?",
+   "sfx": []
+  },
+  {
+   "say": "Small detail. Big difference.",
+   "cap": "Small detail [Big difference]",
+   "sfx": [
+    [
+     "sfx/twinkle.wav",
+     0.55,
+     0.4
+    ]
+   ]
+  }
+ ]
+}
