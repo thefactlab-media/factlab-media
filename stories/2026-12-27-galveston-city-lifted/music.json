@@ -1,0 +1,15 @@
+{
+ "mood": "tense",
+ "key": 48,
+ "bpm": 72,
+ "kit": {
+  "pad": 48,
+  "ost": 42,
+  "motif": 0,
+  "perc": 47,
+  "swell": 60,
+  "hit": 55
+ },
+ "hit_t": 52.04,
+ "calm_t": 56.83
+}

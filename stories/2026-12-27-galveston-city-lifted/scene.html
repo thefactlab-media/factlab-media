@@ -1,0 +1,218 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('fonts/Anton-Regular.ttf');}
+@font-face{font-family:Mono;src:url('file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf');}
+*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#EEE2C3;position:relative}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none;object-fit:cover}
+svg{position:absolute;left:0;top:0}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}.m{font-family:Mono,monospace;font-weight:700}
+</style></head><body>
+<img id="bg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ 
+ <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#1A2540" stroke-width="2" opacity=".28"/></pattern>
+ <radialGradient id="vign" cx=".5" cy=".5" r=".8"><stop offset=".65" stop-color="#5a4520" stop-opacity="0"/><stop offset="1" stop-color="#5a4520" stop-opacity=".28"/></radialGradient>
+</defs>
+<g id="base"><rect width="1080" height="1920" fill="#EEE2C3"/><g id="bars"></g><g id="frame"></g><rect width="1080" height="1920" fill="url(#vign)"/></g>
+<g id="world"></g><g id="top"></g>
+<g id="cap"><text id="capt" x="540" y="1275" text-anchor="middle" font-size="80" fill="#fff" stroke="#1A2540" stroke-width="16" paint-order="stroke" letter-spacing="1"></text></g>
+<g id="ui"></g>
+</svg>
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eob=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// look: 1900s nautical survey chart: cream chart paper, navy ink, sounding numbers, teal sea, sand fill, brick red warnings, one orange accent
+const BGC='#EEE2C3',INK='#1B2B45',PAPER='#FBF4DF',OR='#FF6A1A',RD='#B5402A',YEL='#E8B84A',GRN='#4E8F6A',STEEL='#8A94A6',STEEL2='#C9CFDA',SEA='#4A8C9C',SAND='#D9B26B',SAND2='#BE9348',WOOD='#9A6B3C',BRICK='#C0663F';
+const L=D.lines, TOTAL=L[L.length-1][1]+1.6;
+const T_=(x,y,txt,sz,col=INK,anc='middle',cls='',extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" ${extra}>${txt}</text>`;
+const TS=(x,y,txt,sz,col=PAPER,anc='middle',cls='',sw=12,extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" stroke="${INK}" stroke-width="${sw}" paint-order="stroke" stroke-linejoin="round" ${extra}>${txt}</text>`;
+function fit(txt,sz,maxw,ratio){return Math.min(sz,maxw/(txt.length*ratio));}
+const BOX={y:YEL,g:GRN,r:'#E5533D'};
+function headline(k1,k2,a=1,kind='y',y=228){ if(a<=0) return '';
+ const s1=fit(k1,54,940,.64), s2=fit(k2,70,880,.66), w=Math.min(960,k2.length*s2*.66+70), dy=(1-eo(a))*30;
+ return `<g opacity="${eo(a)}" transform="translate(0 ${dy})">`+TS(540,y,k1,s1,PAPER,'middle','',12,'letter-spacing="3"')
+  +`<rect x="${540-w/2}" y="${y+22}" width="${w}" height="${s2+34}" rx="10" fill="${BOX[kind]}" stroke="${INK}" stroke-width="6"/>`+T_(540,y+22+s2+4,k2,s2,INK,'middle','','letter-spacing="1"')+'</g>';}
+function tag(cx,cy,txt,a=1,sz=30,col=PAPER,tcol=INK,rot=0){ if(a<=0) return '';
+ const w=Math.min(1000,txt.length*sz*.68+50),h=sz*1.75;
+ return `<g opacity="${eo(a)}" transform="translate(${cx} ${cy}) rotate(${rot}) scale(${.85+.15*eob(a)}) translate(${-cx} ${-cy})">
+ <rect x="${cx-w/2+5}" y="${cy-h/2+6}" width="${w}" height="${h}" rx="4" fill="#000" opacity=".25"/>
+ <rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="4" fill="${col}" stroke="${INK}" stroke-width="4"/>`+T_(cx,cy+sz*.35,txt,sz,tcol,'middle','m')+'</g>';}
+function mark(){ return `<g transform="translate(905 1852)"><circle r="34" fill="${PAPER}" stroke="${INK}" stroke-width="3" cx="-150"/><path d="M-150 -26 L-142 0 L-150 26 L-158 0Z" fill="${OR}" stroke="${INK}" stroke-width="2"/><rect x="-100" y="-26" width="230" height="52" rx="4" fill="${PAPER}" stroke="${INK}" stroke-width="3"/>`+T_(15,9,'FORGELORE',26,INK,'middle','m','letter-spacing="4"')+'</g>';}
+function progress(t){const p=cl(t/TOTAL);return `<rect x="0" y="0" width="1080" height="10" fill="#000" fill-opacity=".2"/><rect x="0" y="0" width="${1080*p}" height="10" fill="${OR}"/>`;}
+const pad=n=>String(n).padStart(4,'0');
+let curBg=null,bgUsed=false;
+function setBg(src){const im=$('bg');if(!src){im.style.display='none';curBg=null;return null;}bgUsed=true;im.style.display='block';if(src===curBg) return null;curBg=src;im.src=src;return im.decode().catch(()=>{});}
+function flash(lt,d=.12){return lt<d?`<rect width="1080" height="1920" fill="#fff" opacity="${1-lt/d}"/>`:'';}
+function rnd(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+(function(){let h='';
+ for(let x=90;x<1080;x+=180) h+=`<line x1="${x}" y1="0" x2="${x}" y2="1920" stroke="${INK}" stroke-width="1.5" opacity=".13"/>`;
+ for(let y=60;y<1920;y+=180) h+=`<line x1="0" y1="${y}" x2="1080" y2="${y}" stroke="${INK}" stroke-width="1.5" opacity=".13"/>`;
+ for(let n=0;n<46;n++){h+=T_(40+rnd(n)*1000,80+rnd(n+70)*1760,String(Math.floor(2+rnd(n+5)*38)),22,INK,'middle','m','opacity=".16"');}
+ $('bars').innerHTML=h;
+ $('frame').innerHTML=`<rect x="26" y="26" width="1028" height="1868" fill="none" stroke="${INK}" stroke-width="3" opacity=".5"/><rect x="38" y="38" width="1004" height="1844" fill="none" stroke="${INK}" stroke-width="1.5" opacity=".4"/>`
+ +T_(70,1870,'CHART 1900-1911 / GALVESTON ISLAND, TEXAS / SOUNDINGS IN FEET',20,INK,'start','m','opacity=".55" letter-spacing="1"');})();
+// ---- drawing helpers (cross-section of the island, 22 px per foot, sea level SL)
+const SL=1180, FT=22, GX0=70, GX1=1010;
+function waves(x0,x1,y,t,fill=SEA,amp=10,bot=1300,op=.88){let d=`M${x0} ${bot} L${x0} ${y}`;for(let x=x0;x<=x1;x+=20)d+=` L${x} ${y+Math.sin(x*.045+t*3)*amp}`;return `<path d="${d} L${x1} ${bot}Z" fill="${fill}" fill-opacity="${op}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;}
+function sand(x0,x1,top,bot,col=SAND){let s=`<rect x="${x0}" y="${top}" width="${x1-x0}" height="${Math.max(0,bot-top)}" fill="${col}" stroke="${INK}" stroke-width="5"/>`;for(let n=0;n<(x1-x0)/26;n++)for(let m=0;m<(bot-top)/30;m++){s+=`<circle cx="${x0+8+n*26+rnd(n*9+m)*14}" cy="${top+10+m*30+rnd(n+m*7)*12}" r="2.4" fill="${INK}" opacity=".35"/>`;}return s;}
+function house(cx,base,w=130,h=100,col=BRICK,roof=INK){return `<g stroke="${INK}" stroke-width="5" stroke-linejoin="round"><rect x="${cx-w/2}" y="${base-h}" width="${w}" height="${h}" fill="${col}"/><path d="M${cx-w/2-12} ${base-h} L${cx} ${base-h-58} L${cx+w/2+12} ${base-h}Z" fill="${roof}"/><rect x="${cx-w/2+14}" y="${base-h+22}" width="26" height="30" fill="${PAPER}"/><rect x="${cx+w/2-40}" y="${base-h+22}" width="26" height="30" fill="${PAPER}"/><rect x="${cx-12}" y="${base-52}" width="24" height="52" fill="${WOOD}"/></g>`;}
+function church(cx,base){return `<g stroke="${INK}" stroke-width="5" stroke-linejoin="round"><rect x="${cx-90}" y="${base-130}" width="180" height="130" fill="${STEEL2}"/><rect x="${cx-26}" y="${base-250}" width="52" height="120" fill="${STEEL2}"/><path d="M${cx-34} ${base-250} L${cx} ${base-330} L${cx+34} ${base-250}Z" fill="${INK}"/><path d="M${cx} ${base-330} V${base-360} M${cx-12} ${base-345} H${cx+12}" stroke-width="6"/><path d="M${cx-18} ${base} V${base-50} A18 18 0 0 1 ${cx+18} ${base-50} V${base}Z" fill="${WOOD}"/><circle cx="${cx}" cy="${base-196}" r="14" fill="${PAPER}"/></g>`;}
+function jack(x,top,bot){return `<g stroke="${INK}" stroke-width="5" stroke-linecap="round"><rect x="${x-9}" y="${top}" width="18" height="${Math.max(4,bot-top)}" fill="${STEEL}"/><rect x="${x-24}" y="${bot-10}" width="48" height="10" fill="${WOOD}"/><path d="M${x-22} ${top+16} H${x+22}" stroke-width="7"/></g>`;}
+function truck(x,y,s=1,col=YEL){return `<g transform="translate(${x} ${y}) scale(${s})" stroke="${INK}" stroke-width="5" stroke-linejoin="round"><path d="M-70 -10 L-58 -62 L30 -62 L30 -10Z" fill="${col}"/><path d="M30 -10 V-50 H62 L78 -26 V-10Z" fill="${col}"/><rect x="38" y="-44" width="22" height="16" fill="${PAPER}"/><circle cx="-44" cy="-4" r="17" fill="${INK}"/><circle cx="48" cy="-4" r="17" fill="${INK}"/><path d="M-62 -62 L-52 -78 L20 -78 L30 -62Z" fill="${SAND}"/></g>`;}
+function pipe(pts,w=16,col=STEEL){return `<path d="M${pts.map(p=>p.join(' ')).join(' L')}" fill="none" stroke="${INK}" stroke-width="${w+8}" stroke-linejoin="round" stroke-linecap="round"/><path d="M${pts.map(p=>p.join(' ')).join(' L')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;}
+function arrow(x1,y1,x2,y2,col=RD,w=10){const a=Math.atan2(y2-y1,x2-x1),h=28;return `<g stroke="${col}" stroke-width="${w}" stroke-linecap="round" fill="${col}"><line x1="${x1}" y1="${y1}" x2="${x2-Math.cos(a)*h*.6}" y2="${y2-Math.sin(a)*h*.6}"/><path stroke="none" d="M${x2} ${y2} L${x2-Math.cos(a-.45)*h} ${y2-Math.sin(a-.45)*h} L${x2-Math.cos(a+.45)*h} ${y2-Math.sin(a+.45)*h}Z"/></g>`;}
+function board(cx,cy,lab,val,w=330,vc=PAPER,bc=INK){return `<g transform="translate(${cx} ${cy})"><rect x="${-w/2}" y="-55" width="${w}" height="110" rx="8" fill="${bc}" stroke="${PAPER}" stroke-width="3"/>`+T_(0,-15,lab,22,YEL,'middle','m','letter-spacing="2"')+T_(0,38,val,56,vc,'middle','m')+'</g>';}
+function ruler(x,y0,ft){let s=`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0-ft*FT}" stroke="${INK}" stroke-width="4"/>`;for(let f=0;f<=ft;f+=5)s+=`<line x1="${x-14}" y1="${y0-f*FT}" x2="${x+14}" y2="${y0-f*FT}" stroke="${INK}" stroke-width="4"/>`+T_(x+22,y0-f*FT+8,f+' FT',22,INK,'start','m');return s;}
+function stamp(cx,cy,txt,col,rot,a,sz=54){if(a<=0)return '';const w=txt.length*sz*.64+50;return `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${eob(a)})"><rect x="${-w/2}" y="${-sz*.75}" width="${w}" height="${sz*1.5}" rx="8" fill="${PAPER}" fill-opacity=".9" stroke="${col}" stroke-width="9"/>`+T_(0,sz*.34,txt,sz,col,'middle','m','letter-spacing="3"')+'</g>';}
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.2) return i; return 0;}
+function row(base,lift,t,o={}){let s='';const xs=[250,430,610,790,960];for(let n=0;n<xs.length;n++){const y=base-lift*(.85+.15*rnd(n+3));if(o.jacks&&lift>2){s+=jack(xs[n]-40,y,base)+jack(xs[n]+40,y,base);}
+ s+=n===2&&o.church?church(xs[n],y):house(xs[n],y,n%2?120:140,n%2?90:104,n%2?BRICK:'#6E8FA8');}return s;}
+function draw(t){
+ const i=seg(t), lt=Math.max(0,t-L[i][0]), dur=L[i][1]-L[i][0], p=cl(lt/dur);
+ let w='', top='', bg=null, tint=0, shake=0; bgUsed=false;
+ const GR=SL-8.7*FT; // island ground level in 1900
+ if(i===0){ // HOOK: a row of houses rising on jacks, counter climbing, the Gulf lapping at the left
+  const k=eo(cl(t/(dur+.2))), n=Math.floor(500*k), ph=Math.sin(t*9), red=k>.8;
+  w+=sand(GX0+260,GX1,GR+120,SL+60);w+=waves(GX0,GX0+280,SL-130,t,SEA,14);
+  w+=row(GR+120-0,k*95,t,{jacks:true});
+  w+=board(300,1290,'BLOCKS LIFTED',String(n),420,red?'#FF9A7E':PAPER);
+  w+=tag(790,1290,'PEOPLE STILL LIVING INSIDE',1,22,PAPER);
+  if(k>.55) w+=`<g opacity="${Math.sin(t*16)>0?1:.4}">`+tag(540,760,'GROUND STILL LOW',1,28,RD,PAPER)+'</g>';
+  top+=TS(540,215,'500 CITY BLOCKS LIFTED',fit('500 CITY BLOCKS LIFTED',68,980,.64),PAPER,'middle','',12,'letter-spacing="2"')+TS(540,360,'NOBODY MOVED OUT',fit('NOBODY MOVED OUT',130,980,.5),OR,'middle','a',16,'letter-spacing="2"');
+  shake=red?ph*2:0;
+ }
+ if(i===1){ // storm: a 15 ft wave over ground 8.7 ft high
+  const a=eo(lt/.4), s=eo(cl((lt-.6)/3.6));
+  w+=sand(GX0,GX1,GR,SL+60)+house(330,GR,140,100)+house(560,GR,120,90,'#6E8FA8')+house(790,GR,140,104);
+  const wl=lerp(SL-60,SL-15.7*FT,s);
+  w+=waves(GX0,GX1,wl,t,SEA,12+10*s,1300,.5);
+  w+=ruler(120,SL,17);
+  w+=`<line x1="150" y1="${GR}" x2="1010" y2="${GR}" stroke="${GRN}" stroke-width="5" stroke-dasharray="14 10"/>`+tag(800,GR+60,'HIGHEST GROUND: 8.7 FT',cl((lt-.3)/.3),22,GRN,PAPER);
+  w+=tag(700,SL-15.7*FT-70,'STORM WAVE: ABOUT 15 FT',cl((lt-3)/.4),24,RD,PAPER);
+  w+=stamp(540,1330,'SEPT 8, 1900',INK,-2,cl((lt-3.6)/.3),44);
+  top+=headline('THE STORM OF 1900','6,000+ LIVES LOST',a,'r');
+  tint=.05*s;shake=lt>3?(1-cl((lt-3)/1))*0+0:0;
+ }
+ if(i===2){ // three engineers, plan: raise the ground
+  const a=cl(lt/.4), r=eo(cl((lt-1.4)/2));
+  for(let n=0;n<3;n++){const cx=250+n*290,e=eob(cl((lt-.2-n*.25)/.35));w+=`<g transform="translate(${cx} 520) scale(${e})"><circle r="64" fill="${PAPER}" stroke="${INK}" stroke-width="6"/><circle cy="-14" r="20" fill="${INK}"/><path d="M-34 38 Q0 -6 34 38Z" fill="${INK}"/></g>`+tag(cx,640,'ENGINEER '+(n+1),e,22,PAPER);}
+  w+=sand(GX0,GX1,GR+260,SL+80)+house(430,GR+260,130,96)+house(700,GR+260,130,96,'#6E8FA8');
+  w+=`<line x1="150" y1="${GR+260-r*170}" x2="1010" y2="${GR+260-r*170}" stroke="${OR}" stroke-width="7" stroke-dasharray="16 10"/>`;
+  w+=arrow(960,GR+250,960,GR+260-r*170-4,OR,9)+tag(560,GR+130,'THE PLAN: RAISE THE TOWN',cl((lt-1.4)/.4),26,PAPER);
+  top+=headline('THE BOARD OF ENGINEERS','RAISE THE WHOLE TOWN',a,'y');
+ }
+ if(i===3){ // seawall 17 ft
+  const a=cl(lt/.4), g=eo(cl((lt-.2)/1.2));
+  const bx=330, topY=SL-17*FT*g; w+=sand(GX0+330,GX1,SL-70,SL+60,SAND);
+  w+=`<path d="M${bx-176} ${SL} L${bx-55} ${topY} L${bx+55} ${topY} L${bx+176} ${SL}Z" fill="${STEEL2}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`;
+  for(let n=1;n<5;n++) w+=`<line x1="${bx-176+n*18}" y1="${SL-n*77*g}" x2="${bx+176-n*18}" y2="${SL-n*77*g}" stroke="${INK}" stroke-width="2" opacity=".4"/>`;
+  w+=waves(GX0,bx-120,SL-70+Math.sin(t*5)*12,t,SEA,14);
+  w+=ruler(bx+330,SL,17).replace(/x1="\d+"/,'x1="'+(bx+330)+'"');
+  w+=tag(bx+420,SL-17*FT-40,'17 FT HIGH',cl((lt-1.4)/.3),26,YEL);
+  const L2=cl((lt-2)/.5); if(L2>0) w+=`<g opacity="${L2}"><line x1="${GX0+40}" y1="1290" x2="${GX1-40}" y2="1290" stroke="${INK}" stroke-width="5"/><path d="M${GX0+40} 1274 V1306 M${GX1-40} 1274 V1306" stroke="${INK}" stroke-width="5"/></g>`+tag(540,1230,'ABOUT 3.3 MILES LONG',L2,26,PAPER);
+  w+=`<g opacity="${cl((lt-.8)/.3)}">`+arrow(GX0+70,SL-17*FT-30,bx-90,topY-6,RD,8)+'</g>';
+  top+=headline('FIRST, A SEAWALL','17 FT HIGH, 3.3 MILES LONG',a,'y');
+ }
+ if(i===4){ // jack up 2,000+ buildings, a church of ~3,000 tons
+  const a=cl(lt/.4), r=eo(cl((lt-.3)/4.2)), base=GR+170;
+  w+=sand(GX0,GX1,base,SL+80);
+  w+=row(base,r*120,t,{jacks:true,church:true});
+  w+=board(300,1290,'BUILDINGS JACKED UP',Math.floor(2000*r)+'+',470);
+  w+=tag(780,1290,'CHURCH: ABOUT 3,000 TONS',cl((lt-1.2)/.4),22,PAPER);
+  w+=`<g opacity="${cl((lt-.6)/.3)}">`+arrow(540,base-120*r-420,540,base-120*r-380,OR,0)+'</g>';
+  top+=headline('THEN, THE BUILDINGS','JACKED UP ON SCREWS',a,'y');
+ }
+ if(i===5){ // families inside, boardwalk above the street
+  const a=cl(lt/.4), base=GR+120, lift=130;
+  w+=sand(GX0,GX1,base,SL+80);
+  const xs=[280,560,840];
+  for(const x of xs) w+=jack(x-46,base-lift,base)+jack(x+46,base-lift,base);
+  for(const [n,x] of xs.entries()){w+=house(x,base-lift,150,108,n%2?'#6E8FA8':BRICK);}
+  w+=`<rect x="${GX0}" y="${base-lift-8}" width="${GX1-GX0}" height="16" fill="${WOOD}" stroke="${INK}" stroke-width="5"/>`;
+  for(let x=GX0+30;x<GX1;x+=130) w+=`<line x1="${x}" y1="${base-lift+8}" x2="${x}" y2="${base-6}" stroke="${WOOD}" stroke-width="10"/>`;
+  const f=cl((lt-.4)/.3); w+=`<g opacity="${f}"><rect x="${560-52}" y="${base-lift-108+22}" width="104" height="34" fill="#F2C14E"/><circle cx="548" cy="${base-lift-76}" r="9" fill="${INK}"/><circle cx="574" cy="${base-lift-72}" r="7" fill="${INK}"/></g>`;
+  const wk=eo(cl((lt-1)/2.6)); w+=`<g transform="translate(${lerp(120,900,wk)} ${base-lift-8})"><circle cy="-70" r="14" fill="${INK}"/><path d="M0 -56 V-14 M0 -14 L-12 8 M0 -14 L12 8" stroke="${INK}" stroke-width="8" stroke-linecap="round"/></g>`;
+  w+=tag(540,base+90,'FAMILIES STAYED INSIDE',cl((lt-.6)/.3),26,PAPER)+tag(540,base+175,'WOODEN BOARDWALKS ABOVE THE STREET',cl((lt-1.6)/.3),22,YEL);
+  top+=headline('LIFE GOES ON','HOUSES IN THE AIR',a,'g');
+ }
+ if(i===6){ // re-hook: hole under every building
+  tint=.06;const a=cl(lt/.4), base=GR+120, lift=170;
+  w+=sand(GX0,GX1,base+60,SL+80);
+  const xs=[260,540,820];
+  w+=`<rect x="${GX0}" y="${base-lift}" width="${GX1-GX0}" height="${lift+60}" fill="url(#hatch)" stroke="${INK}" stroke-width="3" stroke-dasharray="10 8"/>`;
+  for(const x of xs) w+=jack(x-46,base-lift,base+60)+jack(x+46,base-lift,base+60);
+  for(const [n,x] of xs.entries()) w+=house(x,base-lift,150,108,n%2?'#6E8FA8':BRICK);
+  const q=cl((lt-.5)/.4); if(q>0) w+=`<g transform="translate(540 ${base-lift/2+66}) scale(${eob(q)})">`+T_(0,30,'?',190,RD,'middle','a','stroke="'+PAPER+'" stroke-width="10" paint-order="stroke"')+'</g>';
+  w+=tag(540,base+130,'EMPTY SPACE UNDER EVERY BUILDING',cl((lt-1)/.3),24,PAPER);
+  top+=headline('BUT THAT LEFT A HOLE','WHERE DOES THE DIRT COME FROM?',a,'r');
+ }
+ if(i===7){ // scale: 16 million cubic yards ~ 1.5M+ truck loads
+  const a=cl(lt/.4), k=eo(cl((lt-.3)/(dur-.6)));
+  for(let n=0;n<4;n++){const x=((t*180+n*300)%1500)-200;w+=truck(x,700+n*0,1.0,n%2?YEL:BRICK).replace(/translate\(\S+ \S+\)/,`translate(${x} ${560+n*150})`);}
+  w+=`<line x1="${GX0}" y1="${560+3*150+22}" x2="${GX1}" y2="${560+3*150+22}" stroke="${INK}" stroke-width="5" stroke-dasharray="20 12"/>`;
+  w+=board(300,1290,'TRUCKLOADS',(Math.floor(1600*k)/1000).toFixed(1)+' MILLION',450);
+  w+=tag(790,1290,'16 MILLION CU YD OF DIRT',cl((lt-.8)/.3),22,PAPER)+tag(540,1190,'10 CU YD PER TRUCK (EXAMPLE)',cl((lt-1.4)/.3),20,YEL);
+  top+=headline('THE SCALE','16 MILLION CUBIC YARDS',a,'y');
+ }
+ if(i===8){ // REVEAL: dredge sucks sand and water from the bay, pipes it under the lifted houses
+  const a=cl(lt/.4), r=eo(cl((lt-.6)/(dur-1.2))), base=GR+120, lift=140;
+  w+=waves(GX0,GX0+250,SL-110,t,SEA,12);
+  w+=sand(GX0+250,GX1,base+60,SL+80);
+  const fillTop=lerp(base+60,base-lift+10,r);
+  w+=sand(GX0+250,GX1,fillTop,base+60,SAND2);
+  const xs=[480,690,900];
+  for(const x of xs) w+=jack(x-40,base-lift,base+60);
+  for(const [n,x] of xs.entries()) w+=house(x,base-lift,130,96,n%2?'#6E8FA8':BRICK);
+  // dredge boat + pipe
+  w+=`<g transform="translate(190 ${SL-120})" stroke="${INK}" stroke-width="5" stroke-linejoin="round"><path d="M-110 0 L110 0 L84 52 L-84 52Z" fill="${BRICK}"/><rect x="-20" y="-60" width="70" height="60" fill="${PAPER}"/><rect x="40" y="-100" width="22" height="42" fill="${INK}"/></g>`;
+  w+=pipe([[250,SL-130],[330,SL-130],[330,base+10],[430,base+10],[430,base+48],[GX1-60,base+48]],18);
+  const fl=(t*5)%1; for(let n=0;n<14;n++){const u=(n/14+fl/14)%1;const pts=[[250,SL-130],[330,SL-130],[330,base+10],[430,base+10],[430,base+48],[GX1-60,base+48]];}
+  for(let n=0;n<9;n++){const x=450+((t*260+n*70)%(GX1-60-450));w+=`<circle cx="${x}" cy="${base+48}" r="5" fill="${SAND}" stroke="${INK}" stroke-width="1.5"/>`;}
+  for(let n=0;n<6;n++){const yy=base-lift+20+((t*90+n*40)%(lift+40));w+=`<circle cx="${GX1-26}" cy="${Math.min(base+50,yy)}" r="4" fill="${SEA}" opacity=".9"/>`;}
+  w+=arrow(GX1-16,base-30,GX1-16,base+40,SEA,7);
+  w+=tag(250,SL-250,'SAND + WATER FROM THE BAY',cl((lt-.4)/.3),22,PAPER)+tag(760,base+150+60,'WATER DRAINS, SAND STAYS',cl((lt-1.6)/.3),24,YEL);
+  w+=flash(lt)+`<rect width="1080" height="1920" fill="${PAPER}" opacity="${lt<.1?.4:0}"/>`;
+  top+=headline('THE ANSWER','PUMPED UP FROM THE BAY',a,'g');
+  shake=lt<.4?(1-lt/.4)*14:0;
+ }
+ if(i===9){ // aftermath: up to 17 ft higher, 1915 held
+  const a=cl(lt/.4), up=eo(cl((lt-.4)/1.6)), base=GR+170;
+  w+=sand(GX0+330,GX1,lerp(base,base-130,up),SL+80,SAND2)+`<path d="M${GX0+330} ${base} H${GX1}" stroke="${INK}" stroke-width="3" stroke-dasharray="10 8" opacity="${up}"/>`;
+  w+=`<path d="M${GX0+240} ${SL} L${GX0+290} ${SL-17*FT*.55} L${GX0+330} ${SL-17*FT*.55} L${GX0+380} ${SL}Z" fill="${STEEL2}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`;
+  const by=lerp(base,base-130,up); w+=house(560,by,130,96)+house(790,by,130,96,'#6E8FA8')+house(980,by,110,86);
+  const s=cl((lt-3.0)/1.4), wl=lerp(SL-40,SL-17*FT*.5,eo(s));
+  w+=waves(GX0,GX0+240,wl,t,SEA,10+10*s);
+  w+=tag(700,base+110,'1911: UP TO 17 FT HIGHER',cl((lt-1.2)/.3),24,YEL);
+  w+=stamp(540,1350,'1915: THE CITY HELD',GRN,-3,cl((lt-4)/.3),42);
+  top+=headline('BY 1911','THE GROUND WAS UP TO 17 FT HIGHER',a,'g');
+ }
+ if(i===10){ // end card
+  const f=eob(cl((lt-.2)/.3));
+  w+=`<g transform="translate(540 960) scale(${f})">`+sand(-300,300,0,140,SAND2)+sand(-300,300,-60,0,SAND)+house(-100,-60,150,108)+house(150,-60,130,96,'#6E8FA8').replace(/^/,'')+'</g>';
+  top+=TS(540,260,'THE CITY BUILT',104,PAPER,'middle','a',14,'letter-spacing="3"')+TS(540,405,'A NEW FLOOR.',fit('A NEW FLOOR.',128,980,.7),OR,'middle','a',16,'letter-spacing="3"');
+  const fb=eob(cl((lt-.5)/.35));
+  if(lt>.5) w+=`<g transform="translate(540 1560) scale(${fb})"><rect x="-290" y="-48" width="580" height="96" rx="48" fill="${OR}" stroke="${INK}" stroke-width="5"/><circle cx="-232" cy="0" r="30" fill="${PAPER}"/><path d="M-232 -16 V16 M-248 0 H-216" stroke="${OR}" stroke-width="7" stroke-linecap="round"/>`+T_(30,14,'FORGELORE',40,PAPER,'middle','m','letter-spacing="4"')+'</g>';
+ }
+
+if(tint>0) w+=`<rect width="1080" height="1920" fill="${RD}" opacity="${tint}"/>`;
+ if(!bgUsed) setBg(null);
+ const full=!!bg||bgUsed;
+ $('base').style.display=full?'none':'block';
+ document.body.style.background=BGC;
+ $('world').innerHTML=w; $('top').innerHTML=top;
+ $('world').setAttribute('transform',`translate(${shake?Math.sin(t*90)*shake:0} ${(shake?Math.cos(t*77)*shake:0)-140})`);
+ $('ui').innerHTML=progress(t)+mark();
+ let c=D.caps.find(c=>t>=c[0]&&t<c[1]); if(!c&&t<D.caps[0][0]) c=D.caps[0];
+ const ce=$('capt');
+ if(c&&i!==10){ce.textContent=c[2];const k=t<D.caps[0][0]?1:eob((t-c[0])/.12);ce.setAttribute('transform',`translate(540 1275) scale(${.85+.15*k}) translate(-540 -1275)`);ce.setAttribute('fill',c[3]?OR:'#fff');
+  ce.removeAttribute('textLength');if(ce.getComputedTextLength()>960){ce.setAttribute('textLength',960);ce.setAttribute('lengthAdjust','spacingAndGlyphs');}}
+ else ce.textContent='';
+ return bg||null;
+}
+window.draw=draw;draw(0);
+</script></body></html>

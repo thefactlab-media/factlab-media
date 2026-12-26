@@ -1,0 +1,102 @@
+{
+ "file_name": "galveston-city-lifted",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.28,
+ "start": 0.15,
+ "gemini_voice": "Charon",
+ "gemini_style": "Speak as a knowledgeable documentary narrator at a brisk, lively pace in one continuous telling with only short pauses, serious through the storm, then curious as the plan unfolds, and slowing only slightly for the sentence about the sand and the pipes.",
+ "music": {
+  "mood": "tense",
+  "hit_line": 8,
+  "calm_from": 9,
+  "seed": 1911,
+  "hit_offset": 2.0
+ },
+ "lines": [
+  {
+   "say": "Galveston, Texas lifted five hundred city blocks, and people kept living in them the whole time.",
+   "cap": "[500 city blocks] lifted, with people still [inside]",
+   "sfx": [
+    [
+     "sfx/riser.wav",
+     0.0,
+     0.45
+    ]
+   ]
+  },
+  {
+   "say": "In 1900 a hurricane drove a fifteen foot wave over an island that wasn't even nine feet high, and at least six thousand people died.",
+   "cap": "A [15 ft] wave. Highest ground: [under 9 ft]",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     0.0,
+     0.7
+    ],
+    [
+     "sfx/whoosh.wav",
+     0.1,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "So the city didn't move away from the water, it brought in three engineers, and their plan was to raise the whole town.",
+   "cap": "Three engineers. One plan: [raise the town]"
+  },
+  {
+   "say": "First came a seawall, seventeen feet high and more than three miles long.",
+   "cap": "A seawall [17 ft] high, [3+ miles] long"
+  },
+  {
+   "say": "Then more than two thousand buildings were jacked up on screws, a few inches at a time, even a church that weighed about three thousand tons.",
+   "cap": "[2,000+] buildings jacked up. One church: [3,000 tons]"
+  },
+  {
+   "say": "Families stayed inside and walked on wooden boardwalks high above the street.",
+   "cap": "Families [stayed inside], on boardwalks above the street"
+  },
+  {
+   "say": "But that left a hole under every building, so where do you find enough dirt to fill a city?",
+   "cap": "A [hole] under every building. Where's the [dirt]?",
+   "sfx": [
+    [
+     "sfx/whoosh.wav",
+     0.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "It would take sixteen million cubic yards, more than a million and a half dump truck loads.",
+   "cap": "[16 million] cubic yards of dirt"
+  },
+  {
+   "say": "The answer was in the bay, where dredges sucked up sand and water and pumped it under the houses, and the water drained away and left the sand.",
+   "cap": "Dredged [sand and water], piped under the houses",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     1.9,
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "By 1911 the ground was up to seventeen feet higher, and when another big hurricane hit in 1915, the city held and far fewer people died.",
+   "cap": "Ground up to [17 ft] higher. In [1915], the city held"
+  },
+  {
+   "say": "Galveston never moved away from the sea, it just built itself a new floor.",
+   "cap": "Galveston built itself a [new floor]",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     0.0,
+     0.6
+    ]
+   ]
+  }
+ ]
+}

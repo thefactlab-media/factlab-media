@@ -21,7 +21,7 @@ Every fact is checked against reliable sources before a video is made; a topic t
 - [x] 2026-12-21 de Havilland Comet (1954) - why airplane windows are round
 - [x] 2026-12-23 Apollo 11's 1202 alarm (1969) - the computer overload during the landing
 - [x] 2026-12-25 Hartford Civic Center roof collapse (1978) - hours after the crowd went home
-- [ ] Galveston grade raising - lifting a whole city after the 1900 storm
+- [x] 2026-12-27 Galveston grade raising - lifting a whole city after the 1900 storm
 - [ ] London's "Walkie-Talkie" building (2013) - a skyscraper that melted parts of a car
 - [ ] London Millennium Bridge wobble (2000)
 - [ ] Patriot missile clock drift (1991) - a third of a second of error (respectful tone)
