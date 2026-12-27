@@ -1,0 +1,24 @@
+{
+ "file_name": "walkie-talkie-melted-car",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.28,
+ "start": 0.15,
+ "gemini_voice": "Rasalgethi",
+ "gemini_style": "Speak as a curious, clear documentary narrator at a natural, steady pace in one continuous telling, raising the tension through the heat and the question, then slowing slightly for the sentence that explains the curved glass.",
+ "music": {"mood": "tense", "hit_line": 6, "calm_from": 9, "seed": 2013028, "hit_offset": 1.6},
+ "lines": [
+  {"say": "A man parked his Jaguar on a London street for an hour in September 2013, and came back to find parts of it had melted.", "cap": "Parked for [1 hour]. Came back [melted]", "sfx": [["sfx/riser.wav", 0.0, 0.45]]},
+  {"say": "There was no fire and no accident, only a brand new skyscraper across the road.", "cap": "No fire. Just a [new skyscraper]", "sfx": [["sfx/boom.wav", 0.0, 0.7], ["sfx/whoosh.wav", 0.1, 0.35]]},
+  {"say": "That's twenty Fenchurch Street in the City of London, five hundred and twenty-five feet of glass that wasn't even finished yet.", "cap": "[525 ft] of glass, not even [finished]"},
+  {"say": "That summer, on sunny days, the street below got so hot that a reporter fried an egg in a pan on the pavement.", "cap": "A reporter [fried an egg] on the pavement"},
+  {"say": "The pavement hit ninety-one degrees Celsius, close to boiling water, and a shop's doormat was scorched.", "cap": "Pavement: [91 C], nearly boiling"},
+  {"say": "But a building has no heater, so where was all that heat coming from?", "cap": "A building has no [heater]. So where?"},
+  {"say": "Its south face curves inward like a bowl, so the glass caught the sun and bent it all into one bright spot on the street.", "cap": "A glass [bowl] aimed at the sun", "sfx": [["sfx/boom.wav", 0.0, 0.8]]},
+  {"say": "It's the same trick as a kid burning a leaf with a magnifying glass, except this one was a whole skyscraper.", "cap": "A [magnifying glass] the size of a skyscraper"},
+  {"say": "The architect said he hadn't realised it would get so hot, and that sun shades meant to stop it were cut during planning.", "cap": "Sun shades [cut] during planning"},
+  {"say": "The developers paid the car's owner nine hundred and forty-six pounds, screened the street, and added a permanent sunshade in 2014.", "cap": "[GBP 946] repair, then a [permanent sunshade]"},
+  {"say": "The glare is gone now, but the nickname Walkie-Scorchie stuck.", "cap": "The nickname: [Walkie-Scorchie]"},
+  {"say": "Small detail. Big failure.", "cap": "Small detail. [Big failure.]", "sfx": [["sfx/boom.wav", 0.0, 0.6]]}
+ ]
+}

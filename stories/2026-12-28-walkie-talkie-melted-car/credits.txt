@@ -1,0 +1,3 @@
+Photo (line 2, setting): "20 Fenchurch St (Walkie-Talkie building) from Rood Ln, London, UK" by Diliff, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:20_Fenchurch_St_(Walkie-Talkie_building)_from_Rood_Ln,_London,_UK_-_Diliff.jpg ; about 4.6 s with a slow zoom, cropped to vertical.
+Facts: Wikipedia "20 Fenchurch Street"; Londonist; ITV News and Channel 4 News (Sept 2013); BBC (91 C reading).
+Music: composed for this video with tools/music/compose.py (GeneralUser GS SoundFont). No Poly Haven assets, no OpenStreetMap data.
