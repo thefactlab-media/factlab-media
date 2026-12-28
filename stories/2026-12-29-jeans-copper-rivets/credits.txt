@@ -1,0 +1,4 @@
+Forgelore, jeans copper rivets (2026-12-29)
+No Poly Haven assets, no OpenStreetMap data, no real footage or photos. All artwork drawn for this video.
+Music: composed for this video with tools/music/compose.py (GeneralUser GS SoundFont).
+Facts: Levi Strauss & Co., "The 80-Year Coverup" (2017); US National Archives Prologue blog "Forever in Blue Jeans...and in Court" (patent no. 139,121, May 20, 1873); NPR "Durable and enduring, blue jeans turn 150" (2023).

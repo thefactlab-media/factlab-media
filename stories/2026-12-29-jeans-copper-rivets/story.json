@@ -1,0 +1,130 @@
+{
+ "file_name": "jeans-copper-rivets",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.38,
+ "start": 0.15,
+ "gemini_voice": "Despina",
+ "gemini_style": "A smooth, upbeat storyteller sharing a surprising bit of everyday history with a friend, at a brisk, natural conversational pace with only a short pause where the story turns, slowing slightly on the answer.",
+ "music": {
+  "mood": "curious",
+  "hit_line": 7,
+  "calm_from": 8,
+  "seed": 1873
+ },
+ "lines": [
+  {
+   "say": "Those little copper dots on your jeans pockets were patented in 1873, and later the company hid them on purpose.",
+   "cap": "[Copper dots] on your jeans. Patented in [1873]",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "They're rivets, and a Reno tailor named Jacob Davis added them because work pants kept ripping at the pocket corners.",
+   "cap": "Jacob Davis added [rivets]. Pockets kept [ripping]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "He couldn't afford the patent paperwork, so he teamed up with his fabric supplier in San Francisco, Levi Strauss.",
+   "cap": "No money for the [patent]. He called [Levi Strauss]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "The patent came through on May 20, 1873, which Levi's still counts as the birth of the blue jean.",
+   "cap": "[May 20, 1873]. The birth of the [blue jean]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "So why would anyone hide a part they had just patented?",
+   "cap": "Why [hide] a patented part?",
+   "sfx": [
+    [
+     "sfx/whoosh.wav",
+     0.05,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "By 1937, the back rivets were scratching saddles and furniture, so Levi's sewed fabric over them.",
+   "cap": "They [scratched] saddles and furniture. [1937]: covered",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "But they wore through the denim anyway, so in 1966 Levi's took them off the back pockets altogether.",
+   "cap": "They wore through. [1966]: rivets [removed]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "What replaced them is the dense patch of stitching at your back pocket corner, called a bar tack, and it holds the corner with thread.",
+   "cap": "The [bar tack]. A rivet made of [thread]",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "So on many jeans, the copper on the front is the original idea, and the thread on the back is the fix.",
+   "cap": "Front: [copper]. Back: [thread]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Copper rivets or thread on your back pockets, which would you pick?",
+   "cap": "[Copper] or [thread]?",
+   "sfx": []
+  },
+  {
+   "say": "Small detail. Big difference.",
+   "cap": "Small detail [Big difference]",
+   "sfx": [
+    [
+     "sfx/twinkle.wav",
+     0.55,
+     0.4
+    ]
+   ]
+  }
+ ]
+}

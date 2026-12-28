@@ -29,14 +29,16 @@ def main():
     S = json.loads((d / "story.json").read_text()); n = len(S["lines"])
     y, _ = librosa.load(src, sr=SR)
     db = 20 * np.log10(librosa.feature.rms(y=y, frame_length=1024, hop_length=HOP)[0] + 1e-9)
-    quiet = db < db.max() - 38
+    import os
+    THR = float(os.environ.get('MUSE_SPLIT_THR', 38)); MINP = float(os.environ.get('MUSE_SPLIT_MIN', .15))
+    quiet = db < db.max() - THR
     pauses, i = [], 0
     while i < len(quiet):
         if quiet[i]:
             j = i
             while j < len(quiet) and quiet[j]: j += 1
             a, b = i * HOP / SR, j * HOP / SR
-            if b - a >= .15: pauses.append((a, b))
+            if b - a >= MINP: pauses.append((a, b))
             i = j
         else: i += 1
     t0 = next((b for a, b in pauses if a < .05), 0.0)
@@ -87,7 +89,7 @@ def main():
     target = .08
     for k, (a, b) in enumerate(segs):
         s = y[int(max(0, a - .05) * SR):int(min(len(y) / SR, b + .08) * SR)]
-        q = 20 * np.log10(librosa.feature.rms(y=s, frame_length=1024, hop_length=HOP)[0] + 1e-9) < db.max() - 38
+        q = 20 * np.log10(librosa.feature.rms(y=s, frame_length=1024, hop_length=HOP)[0] + 1e-9) < db.max() - THR
         keep, parts, i = int(.3 * SR / HOP), [], 0
         while i < len(q):
             if q[i]:
