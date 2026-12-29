@@ -1,0 +1,184 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('fonts/Anton-Regular.ttf');}
+@font-face{font-family:Mono;src:url('file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf');}
+*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#F3ECD6;position:relative}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none;object-fit:cover}
+svg{position:absolute;left:0;top:0}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}.m{font-family:Mono,monospace;font-weight:700}
+</style></head><body>
+<img id="bg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ <pattern id="g1" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#D9CFAE" stroke-width="1.5"/></pattern>
+ <pattern id="g5" width="150" height="150" patternUnits="userSpaceOnUse"><path d="M150 0H0V150" fill="none" stroke="#C9BC93" stroke-width="3"/></pattern>
+ <radialGradient id="vign" cx=".5" cy=".5" r=".8"><stop offset=".65" stop-color="#5A4A22" stop-opacity="0"/><stop offset="1" stop-color="#5A4A22" stop-opacity=".28"/></radialGradient>
+ <linearGradient id="glowb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3B0" stop-opacity=".9"/><stop offset="1" stop-color="#FFF3B0" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="base"><rect width="1080" height="1920" fill="#F3ECD6"/><rect width="1080" height="1920" fill="url(#g1)"/><rect width="1080" height="1920" fill="url(#g5)"/><rect width="1080" height="1920" fill="url(#vign)"/></g>
+<g id="world"></g><g id="top"></g>
+<g id="cap"><text id="capt" x="540" y="1275" text-anchor="middle" font-size="80" fill="#1D2733" stroke="#F3ECD6" stroke-width="18" paint-order="stroke" letter-spacing="1"></text></g>
+<g id="ui"></g>
+</svg>
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eob=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// look: chart-recorder paper: warm cream graph paper, dark ink drawings, red pen trace, teal river, one orange accent
+const INK='#1D2733',PAPER='#F3ECD6',OR='#FF6A1A',RD='#D2392B',YEL='#F2C14E',GRN='#4E9A63',TL='#2B7A86',TL2='#9CC9CF',GR='#8A94A0';
+const L=D.lines, TOTAL=L[L.length-1][1]+1.6;
+const T_=(x,y,txt,sz,col=INK,anc='middle',cls='',extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" ${extra}>${txt}</text>`;
+const TS=(x,y,txt,sz,col=INK,anc='middle',cls='',sw=12,extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" stroke="${PAPER}" stroke-width="${sw}" paint-order="stroke" stroke-linejoin="round" ${extra}>${txt}</text>`;
+function fit(txt,sz,maxw,ratio){return Math.min(sz,maxw/(txt.length*ratio));}
+const BOX={y:YEL,g:'#7BC47F',r:'#E5533D'};
+function headline(k1,k2,a=1,kind='y',y=228){ if(a<=0) return '';
+ const s1=fit(k1,54,940,.64), s2=fit(k2,70,880,.66), w=Math.min(960,k2.length*s2*.66+70), dy=(1-eo(a))*30;
+ return `<g opacity="${eo(a)}" transform="translate(0 ${dy})">`+TS(540,y,k1,s1,INK,'middle','',14,'letter-spacing="3"')
+  +`<rect x="${540-w/2}" y="${y+22}" width="${w}" height="${s2+34}" rx="10" fill="${BOX[kind]}" stroke="${INK}" stroke-width="6"/>`+T_(540,y+22+s2+4,k2,s2,INK,'middle','','letter-spacing="1"')+'</g>';}
+function tag(cx,cy,txt,a=1,sz=30,col=INK,tcol=PAPER,rot=0){ if(a<=0) return '';
+ const w=Math.min(1000,txt.length*sz*.68+50),h=sz*1.75;
+ return `<g opacity="${eo(a)}" transform="translate(${cx} ${cy}) rotate(${rot}) scale(${.85+.15*eob(a)}) translate(${-cx} ${-cy})"><rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="5" fill="${col}" stroke="${INK}" stroke-width="3"/>`+T_(cx,cy+sz*.35,txt,sz,tcol,'middle','m')+'</g>';}
+function mark(){ return `<g transform="translate(905 1852)"><rect x="-130" y="-26" width="260" height="52" rx="4" fill="${INK}"/><rect x="-124" y="-20" width="248" height="40" rx="2" fill="none" stroke="${OR}" stroke-width="2"/>`+T_(0,9,'FORGELORE',26,PAPER,'middle','m','letter-spacing="4"')+'</g>';}
+function progress(t){const p=cl(t/TOTAL);return `<rect x="0" y="0" width="1080" height="10" fill="${INK}" fill-opacity=".25"/><rect x="0" y="0" width="${1080*p}" height="10" fill="${OR}"/>`;}
+const pad=n=>String(n).padStart(4,'0');
+let curBg=null,bgUsed=false;
+function setBg(src){const im=$('bg');if(!src){im.style.display='none';curBg=null;return null;}bgUsed=true;im.style.display='block';if(src===curBg) return null;curBg=src;im.src=src;return im.decode().catch(()=>{});}
+function flash(lt,d=.12){return lt<d?`<rect width="1080" height="1920" fill="#fff" opacity="${1-lt/d}"/>`:'';}
+function rnd(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+function stamp(cx,cy,txt,col,rot,a,sz=54){if(a<=0)return '';const w=txt.length*sz*.64+50;return `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${eob(a)})"><rect x="${-w/2}" y="${-sz*.75}" width="${w}" height="${sz*1.5}" rx="8" fill="${PAPER}" fill-opacity=".92" stroke="${col}" stroke-width="9"/>`+T_(0,sz*.34,txt,sz,col,'middle','m','letter-spacing="3"')+'</g>';}
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.2) return i; return 0;}
+// ---- plan view (looking down on the bridge): lateral sway shown as the deck bending sideways
+const BX0=70,BX1=1010;
+function dy(x,t,amp,w=7){return amp*Math.sin(Math.PI*(x-BX0)/(BX1-BX0))*Math.sin(t*w);}
+function river(y0,h=520){let s=`<rect x="${BX0}" y="${y0-h/2}" width="${BX1-BX0}" height="${h}" fill="${TL2}" stroke="${INK}" stroke-width="4"/>`;
+ for(let r=0;r<9;r++){const y=y0-h/2+40+r*(h-80)/8;let d=`M${BX0+20} ${y}`;for(let x=BX0+20;x<=BX1-20;x+=30)d+=` L${x} ${y+Math.sin(x*.05+r)*5}`;s+=`<path d="${d}" fill="none" stroke="${TL}" stroke-width="3" opacity=".45"/>`;}
+ s+=`<rect x="0" y="${y0-h/2}" width="${BX0}" height="${h}" fill="#D8CBA0" stroke="${INK}" stroke-width="4"/><rect x="${BX1}" y="${y0-h/2}" width="${1080-BX1}" height="${h}" fill="#D8CBA0" stroke="${INK}" stroke-width="4"/>`;return s;}
+function deck(y0,t,amp,w=7,col=INK){let d='';for(let x=BX0;x<=BX1;x+=20)d+=(x==BX0?'M':' L')+x+' '+(y0+dy(x,t,amp,w));
+ return `<path d="${d}" fill="none" stroke="${INK}" stroke-width="64" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${GR}" stroke-width="50" stroke-linejoin="round"/>`;}
+function people(y0,t,amp,n,sync=0,w=7,col=OR){let s='';for(let k=0;k<n;k++){const bx=BX0+20+((rnd(k*3)*940+t*(30+rnd(k)*40))%900), off=(rnd(k*5+1)-.5)*34, ph=(1-sync)*rnd(k*7)*6.28;
+  const x=bx,y=y0+dy(x,t,amp,w)+off+(sync>0?10*Math.sin(t*w*1+ph):0);s+=`<circle cx="${x}" cy="${y}" r="8" fill="${col}" stroke="${INK}" stroke-width="2.5"/>`;}return s;}
+function trace(y,h,t,amp,label='SIDEWAYS MOTION',run=true){ // chart recorder strip
+ let s=`<rect x="70" y="${y-h/2}" width="940" height="${h}" rx="8" fill="${PAPER}" stroke="${INK}" stroke-width="5"/><line x1="70" y1="${y}" x2="1010" y2="${y}" stroke="${GR}" stroke-width="2" stroke-dasharray="10 8"/>`;
+ let d='';for(let x=76;x<=1004;x+=6){const u=(x-76)/928;d+=(x==76?'M':' L')+x+' '+(y+Math.sin((x*.07)-t*(run?9:0))*amp*(h/2-14)*(.35+.65*u));}
+ s+=`<path d="${d}" fill="none" stroke="${RD}" stroke-width="5" stroke-linejoin="round"/>`+T_(84,y-h/2+26,label,20,INK,'start','m','letter-spacing="3"');return s;}
+// ---- side view (elevation): three spans, low cables
+function side(y0,t,sway=0,dampers=0,wts=0){
+ const P1=299,P2=705,DY=y0;let s='';
+ s+=`<rect x="0" y="${DY+16}" width="${BX0}" height="320" fill="#D8CBA0" stroke="${INK}" stroke-width="4"/><rect x="${BX1}" y="${DY+16}" width="${1080-BX1}" height="320" fill="#D8CBA0" stroke="${INK}" stroke-width="4"/><rect x="${BX0}" y="${DY+120}" width="${BX1-BX0}" height="216" fill="${TL2}" stroke="${INK}" stroke-width="4"/>`;
+ for(const px of [P1,P2]){s+=`<rect x="${px-22}" y="${DY-50}" width="44" height="${200}" fill="${INK}"/><rect x="${px-30}" y="${DY-56}" width="60" height="14" fill="${INK}"/>`;}
+ s+=`<g transform="translate(0 ${sway*Math.sin(t*7)*3})"><rect x="${BX0-10}" y="${DY-6}" width="${BX1-BX0+20}" height="16" fill="${INK}"/>`;
+ const cab=(a,b,sag)=>`<path d="M${a[0]} ${a[1]} Q${(a[0]+b[0])/2} ${(a[1]+b[1])/2+sag} ${b[0]} ${b[1]}" fill="none" stroke="${OR}" stroke-width="7"/>`;
+ s+=cab([BX0,DY-6],[P1,DY-52],40)+cab([P1,DY-52],[P2,DY-52],72)+cab([P2,DY-52],[BX1,DY-6],40);
+ for(let x=P1+40;x<P2;x+=36){const u=(x-P1)/(P2-P1);const cy=(DY-52)*(1-u)*(1-u)+2*u*(1-u)*((DY-52)+36)+u*u*(DY-52);s+=`<line x1="${x}" y1="${cy}" x2="${x}" y2="${DY-6}" stroke="${INK}" stroke-width="2" opacity=".6"/>`;}
+ if(dampers>0){for(const x of [P1-70,P1+70,P2-70,P2+70,500]){s+=`<g opacity="${dampers}"><rect x="${x-9}" y="${DY+10}" width="18" height="${70*dampers}" rx="3" fill="${TL}" stroke="${INK}" stroke-width="3"/><rect x="${x-18}" y="${DY+10+70*dampers}" width="36" height="8" fill="${INK}"/></g>`;}}
+ if(wts>0){for(const x of [380,500,620]){const sw=Math.sin(t*5+x)*16*wts;s+=`<g opacity="${wts}"><line x1="${x}" y1="${DY+10}" x2="${x+sw}" y2="${DY+74}" stroke="${INK}" stroke-width="3"/><rect x="${x+sw-18}" y="${DY+74}" width="36" height="30" fill="${YEL}" stroke="${INK}" stroke-width="4"/></g>`;}}
+ return s+'</g>';}
+function skyline(y0){ // Tate Modern chimney (left) and St Paul's dome (right), simple silhouettes
+ let s=`<g fill="#B9AE88" stroke="${INK}" stroke-width="3"><rect x="10" y="${y0-210}" width="150" height="200"/><rect x="62" y="${y0-340}" width="42" height="132"/>`;
+ s+=`<rect x="860" y="${y0-110}" width="200" height="104"/><path d="M890 ${y0-110} A70 70 0 0 1 1030 ${y0-110}Z"/><rect x="951" y="${y0-232}" width="18" height="40"/></g>`;return s;}
+function feet(cx,cy,gap,a=1){const f=x=>`<ellipse cx="${x}" cy="${cy}" rx="34" ry="70" fill="${INK}" stroke="${PAPER}" stroke-width="4"/><ellipse cx="${x}" cy="${cy-76}" rx="22" ry="18" fill="${INK}"/>`;return `<g opacity="${a}">${f(cx-gap/2)}${f(cx+gap/2)}</g>`;}
+function swing(cx,cy,ang,push){const bx=cx+Math.sin(ang)*160,by=cy+Math.cos(ang)*160;
+ return `<line x1="${cx-120}" y1="${cy-40}" x2="${cx+120}" y2="${cy-40}" stroke="${INK}" stroke-width="12"/><line x1="${cx}" y1="${cy-40}" x2="${bx}" y2="${by}" stroke="${INK}" stroke-width="5"/><rect x="${bx-40}" y="${by}" width="80" height="14" rx="5" fill="${OR}" stroke="${INK}" stroke-width="4"/><circle cx="${bx}" cy="${by-30}" r="22" fill="${YEL}" stroke="${INK}" stroke-width="4"/><rect x="${bx-18}" y="${by-8}" width="36" height="8" fill="${INK}"/>`;}
+function draw(t){
+ const i=seg(t), lt=Math.max(0,t-L[i][0]), dur=L[i][1]-L[i][0], p=cl(lt/dur);
+ let w='', top='', bg=null, tint=0, shake=0; bgUsed=false;
+ const Y0=760;
+ if(i===0){ // HOOK: crowd crossing the new bridge, red pen starting to wander, calendar chips
+  const k=eo(cl(t/(dur+.3))), amp=2+10*k;
+  w+=river(Y0)+deck(Y0,t,amp)+people(Y0,t,amp,70,0);
+  w+=trace(1080,200,t,.25+.45*k);
+  w+=tag(250,520,'SAT 10 JUNE 2000',1,28,INK,PAPER)+tag(820,520,'MON 12 JUNE',cl((t-.6)/.3),28,RD,PAPER);
+  top+=TS(540,262,'NEW BRIDGE. OPEN 2 DAYS.',fit('NEW BRIDGE. OPEN 2 DAYS.',62,950,.64),INK,'middle','',14,'letter-spacing="2"')+TS(540,400,'THEN THEY SHUT IT',fit('THEN THEY SHUT IT',150,980,.52),OR,'middle','a',16,'letter-spacing="3"');
+ }
+ if(i===1){ // setting: side view, Tate Modern to St Paul's
+  const a=cl(lt/.3);
+  w+=skyline(740)+side(740,t)+flash(lt);
+  w+=`<line x1="${BX0}" y1="960" x2="${BX1}" y2="960" stroke="${INK}" stroke-width="4"/>`+`<line x1="${BX0}" y1="946" x2="${BX0}" y2="974" stroke="${INK}" stroke-width="4"/><line x1="${BX1}" y1="946" x2="${BX1}" y2="974" stroke="${INK}" stroke-width="4"/>`;
+  w+=tag(540,1040,'325 M LONG  |  LONGEST SPAN 472 FT',cl((lt-.5)/.3),28,INK,YEL)+tag(110,480,'TATE MODERN',cl((lt-.9)/.3),24,INK,PAPER)+tag(940,520,"ST PAUL'S",cl((lt-1.3)/.3),24,INK,PAPER)+tag(540,1120,'THAMES, LONDON  |  OPENED A MONTH LATE',cl((lt-2)/.3),24,INK,PAPER);
+  top+=headline('THE MILLENNIUM BRIDGE','A STEEL FOOTBRIDGE',a);
+ }
+ if(i===2){ // blade of light: cables low beside the deck
+  const g=cl((lt-1)/.8);
+  w+=`<rect x="60" y="440" width="960" height="320" fill="url(#glowb)" opacity="${g}"/>`+skyline(740)+side(740,t);
+  w+=tag(540,1010,'CABLES SAG ALMOST LEVEL WITH THE DECK',cl((lt-.4)/.3),24,INK,YEL)+tag(540,1100,'DESIGN: ARUP + FOSTER + ANTHONY CARO',cl((lt-1.4)/.3),22,INK,PAPER);
+  w+=tag(540,500,'"A BLADE OF LIGHT"',cl((lt-.9)/.3),40,INK,YEL);
+  top+=headline('THE DESIGN','CABLES SLUNG LOW',cl(lt/.3));
+ }
+ if(i===3){ // crowd thickens, sway grows
+  const n=Math.floor(20+170*eo(cl(lt/dur))), amp=4+34*eo(cl((lt-1)/(dur-1.2)));
+  w+=river(Y0)+deck(Y0,t,amp)+people(Y0,t,amp,n,0);
+  w+=trace(1080,200,t,.2+.7*eo(cl((lt-1)/(dur-1.2))));
+  w+=tag(540,520,'UP TO 2,000 PEOPLE AT ONCE',cl((lt-.3)/.3),30,INK,YEL)+tag(540,440,'OPENING DAY, 10 JUNE 2000',cl((lt-.8)/.3),24,INK,PAPER);
+  top+=headline('OPENING DAY','THE DECK STARTS TO SWAY',cl(lt/.3));
+ }
+ if(i===4){ // feet wide + checklist
+  const gp=60+120*eo(cl((lt-.3)/2.5));
+  w+=feet(300,860,gp)+tag(300,1030,'FEET PLANTED WIDE',cl((lt-.6)/.3),26,INK,YEL);
+  [['WIND','CHECKED',.5],['FOOTSTEP BOUNCE','CHECKED',1.6],['SIDEWAYS PUSH','NOT CHECKED',2.7]].forEach(([a,b,s],j)=>{const c=eob(cl((lt-s)/.3));if(c<=0)return;const y=600+j*150,bad=j===2;
+   w+=`<g transform="translate(720 ${y}) scale(${c})"><rect x="-290" y="-52" width="580" height="104" rx="10" fill="${PAPER}" stroke="${bad?RD:GRN}" stroke-width="7"/>`+(bad?`<path d="M-258 -20 L-214 24 M-214 -20 L-258 24" stroke="${RD}" stroke-width="10" stroke-linecap="round"/>`:`<path d="M-262 2 L-238 28 L-196 -24" fill="none" stroke="${GRN}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`)+T_(40,-6,a,fit(a,28,420,.68),INK,'middle','m')+T_(40,30,b,22,bad?RD:GRN,'middle','m')+'</g>';});
+  top+=headline('ALREADY CHECKED','WIND AND BOUNCE',cl(lt/.3));
+ }
+ if(i===5){ // re-hook: nothing, nothing, then sudden sway
+  tint=.10;
+  const px=130,py=1060,pw=820,ph=420,u=eo(cl((lt-.3)/2.2));
+  w+=`<rect x="${px}" y="${py-ph}" width="${pw}" height="${ph}" fill="${PAPER}" stroke="${INK}" stroke-width="6"/><line x1="${px}" y1="${py}" x2="${px+pw}" y2="${py}" stroke="${INK}" stroke-width="6"/>`;
+  let d=`M${px} ${py-8}`;for(let x=0;x<=pw*u;x+=8){const f=x/pw,y=f<.55?4*f:(f-.55)*820;d+=` L${px+x} ${py-8-Math.min(ph-20,y*.9)}`;}
+  w+=`<path d="${d}" fill="none" stroke="${RD}" stroke-width="8" stroke-linejoin="round"/>`+T_(px+pw/2,py+50,'PEOPLE ON THE BRIDGE  →',26,INK,'middle','m')+`<g transform="translate(${px-50} ${py-ph/2}) rotate(-90)">${T_(0,0,'SWAY  →',26,INK,'middle','m')}</g>`;
+  const q=eob(cl((lt-1.4)/.4));w+=`<g transform="translate(300 560) scale(${q})">${TS(0,120,'?',300,RD,'middle','a',14)}</g>`;
+  w+=tag(540,1180,'FLAT... THEN SUDDENLY NOT',cl((lt-2)/.3),28,INK,YEL);
+  top+=headline('THE STRANGE CLUE','NO SWAY, THEN SUDDENLY SWAY',cl(lt/.3),'r');
+ }
+ if(i===6){ // REVEAL: everyone steps in time; swing comparison
+  shake=lt<.5?10*(1-lt/.5):0;
+  const amp=30, sy=eo(cl((lt-.2)/1));
+  w+=`<g transform="translate(0 0)">`+river(580,400)+deck(580,t,amp,7)+people(580,t,amp,60,sy)+`</g>`;
+  [[200,'STEP LEFT'],[540,'STEP LEFT'],[880,'STEP LEFT']].forEach(([x,tx],j)=>{const dir=Math.sin(t*7)>0?1:-1;w+=`<g opacity="${sy}"><path d="M${x-40} 840 L${x+40} 840 M${x+40*dir} 840 l${-18*dir} -16 M${x+40*dir} 840 l${-18*dir} 16" stroke="${RD}" stroke-width="8" fill="none" stroke-linecap="round"/></g>`;});
+  const ang=.55*Math.sin(t*3.5)*eo(cl((lt-1)/1.5));
+  w+=`<g transform="translate(0 0)">`+swing(540,990,ang)+`</g>`;
+  w+=tag(540,905,'EVERYONE LEANS THE SAME WAY, AT THE SAME TIME',cl((lt-.4)/.3),24,INK,YEL)+tag(830,1000,'IN TIME = BIGGER SWING',cl((lt-2)/.3),26,INK,PAPER);
+  top+=flash(lt)+headline('THE REAL CAUSE','WALKING IN STEP',cl(lt/.3),'y');
+ }
+ if(i===7){ // closed, nickname
+  const a=eob(cl((lt-.2)/.4));
+  w+=river(Y0)+deck(Y0,t,34*(1-eo(cl((lt-1.2)/.6)))+2)+people(Y0,t,34*(1-eo(cl((lt-1.2)/.6)))+2,45*(1-eo(cl((lt-1.2)/.6))),0);
+  w+=`<g transform="translate(540 ${Y0}) rotate(-8) scale(${eob(cl((lt-1.2)/.4))})"><rect x="-250" y="-46" width="500" height="92" rx="8" fill="${PAPER}" stroke="${RD}" stroke-width="10"/>${T_(0,22,'CLOSED',70,RD,'middle','m','letter-spacing="6"')}</g>`;
+  w+=tag(540,1130,'OPEN 10 JUNE  →  CLOSED 12 JUNE 2000',cl((lt-.6)/.3),26,INK,YEL)+tag(540,540,'"THE WOBBLY BRIDGE"',a,40,INK,OR);
+  top+=headline('LONDONERS NAMED IT','THE WOBBLY BRIDGE',cl(lt/.3),'r');
+ }
+ if(i===8){ // fix: dampers + weights, trace goes flat
+  const d1=eo(cl((lt-.6)/.6)),d2=eo(cl((lt-1.8)/.6)),calm=eo(cl((lt-2.6)/1.2));
+  w+=skyline(640)+side(640,t,1-calm,d1,d2);
+  w+=trace(1000,200,t,.7*(1-calm)+.04)+tag(300,860,'37 FLUID DAMPERS',cl((lt-.8)/.3),26,INK,'#9FE0EA')+tag(720,860,'52 SWINGING WEIGHTS',cl((lt-2)/.3),26,INK,YEL)+tag(540,1160,'REOPENED FEBRUARY 2002',cl((lt-3.4)/.3),28,INK,'#8EE0A0');
+  top+=headline('THE FIX','INSTEAD OF STIFFENING',cl(lt/.3),'g');
+ }
+ if(i===9){ // weight OK, rhythm not planned
+  const a=eob(cl((lt-.4)/.3)),b=eob(cl((lt-1.8)/.3));
+  w+=river(Y0,420)+deck(Y0,t,3)+people(Y0,t,3,60,0);
+  [[a,'WEIGHT OF THE CROWD','PLANNED FOR',GRN,1040],[b,'WHERE THE CROWD STEPS','NOT PLANNED FOR',RD,1150]].forEach(([c,x,y,col,yy])=>{if(c<=0)return;w+=`<g transform="translate(540 ${yy}) scale(${c})"><rect x="-400" y="-48" width="800" height="96" rx="10" fill="${PAPER}" stroke="${col}" stroke-width="7"/>`+T_(0,-6,x,fit(x,30,740,.68),INK,'middle','m')+T_(0,28,y,24,col,'middle','m','letter-spacing="3"')+'</g>';});
+  top+=headline('THE LESSON','STRONG, BUT NOT STEADY',cl(lt/.3));
+ }
+ if(i===10){ // end
+  const fb=eob(cl((lt-.6)/.35));
+  w+=river(1000,300)+deck(1000,t,2);
+  top+=TS(540,330,'SMALL DETAIL.',110,INK,'middle','a',16,'letter-spacing="3"')+TS(540,500,'BIG FAILURE.',fit('BIG FAILURE.',150,980,.55),OR,'middle','a',18,'letter-spacing="3"');
+  if(lt>.6) top+=`<g transform="translate(540 1560) scale(${fb})"><rect x="-290" y="-48" width="580" height="96" rx="48" fill="${OR}" stroke="${INK}" stroke-width="5"/><circle cx="-232" cy="0" r="30" fill="${PAPER}"/><path d="M-232 -16 V16 M-248 0 H-216" stroke="${OR}" stroke-width="7" stroke-linecap="round"/>`+T_(30,14,'FORGELORE',40,PAPER,'middle','m','letter-spacing="4"')+'</g>';
+ }
+ if(tint>0) w+=`<rect width="1080" height="1920" fill="${RD}" opacity="${tint}"/>`;
+ if(!bgUsed) setBg(null);
+ const full=!!bg||bgUsed;
+ $('base').style.display=full?'none':'block';
+ $('world').innerHTML=w; $('top').innerHTML=top;
+ $('world').setAttribute('transform',`translate(${shake?Math.sin(t*90)*shake:0} ${shake?Math.cos(t*77)*shake:0})`);
+ $('ui').innerHTML=progress(t)+(full?'':T_(70,92,'SWAY RECORDER 06',22,INK,'start','m','letter-spacing="3"')+(Math.floor(t*2)%2===0?`<circle cx="410" cy="84" r="9" fill="${RD}"/>`:''))+mark();
+ let c=D.caps.find(c=>t>=c[0]&&t<c[1]); if(!c&&t<D.caps[0][0]) c=D.caps[0];
+ const ce=$('capt');
+ if(c&&i!==10){ce.textContent=c[2];const k=t<D.caps[0][0]?1:eob((t-c[0])/.12);ce.setAttribute('transform',`translate(540 1275) scale(${.85+.15*k}) translate(-540 -1275)`);ce.setAttribute('fill',c[3]?OR:INK);
+  ce.removeAttribute('textLength');if(ce.getComputedTextLength()>960){ce.setAttribute('textLength',960);ce.setAttribute('lengthAdjust','spacingAndGlyphs');}}
+ else ce.textContent='';
+ return bg||null;
+}
+window.draw=draw;draw(0);
+</script></body></html>

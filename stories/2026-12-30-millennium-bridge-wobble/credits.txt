@@ -1,0 +1,2 @@
+No third-party footage, photos, Poly Haven or map data used. Music: composed for this video (tools/music/compose.py, GeneralUser GS SoundFont). Artwork drawn for this video.
+Sources: Wikipedia "Millennium Bridge, London"; Arup / Ingenia "Stabilising the London Millennium Bridge"; Cornell Chronicle on the Millennium Bridge; London Museum.
