@@ -1,0 +1,130 @@
+{
+ "file_name": "fuel-gauge-arrow",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.38,
+ "start": 0.15,
+ "gemini_voice": "Achird",
+ "gemini_style": "A friendly, curious storyteller telling a friend a small surprising story about everyday cars, at a brisk natural conversational pace, one continuous telling, slowing slightly on the answer about the arrow.",
+ "music": {
+  "mood": "curious",
+  "hit_line": 7,
+  "calm_from": 8,
+  "seed": 2017
+ },
+ "lines": [
+  {
+   "say": "The tiny triangle next to your fuel gauge exists because a Ford designer pulled up to the pump on the wrong side in 1986.",
+   "cap": "The [triangle] by your fuel gauge. [1986]",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "Jim Moylan was driving a company car to a meeting, and nothing inside it told him which side the tank was on.",
+   "cap": "[Jim Moylan]. A company car. [Wrong side]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Since no rule picks a side, he wrote a memo that same day asking for one small addition to the gauge cluster.",
+   "cap": "No rule picks a side. He wrote a [memo]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "So what could a dashboard show, with no words at all, that fixes that mistake?",
+   "cap": "What fixes it with [no words]?",
+   "sfx": [
+    [
+     "sfx/whoosh.wav",
+     0.05,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "His first sketch was a tiny overhead car with an oversized fuel door beside the fuel icon, and it later shrank into an arrow.",
+   "cap": "First sketch: a car with a [giant fuel door]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "It showed up on the Ford Escort a couple of years later, then spread to rival carmakers.",
+   "cap": "The Ford [Escort]. Then every [carmaker]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Moylan never asked for credit, and his name only came out more than thirty years later.",
+   "cap": "He never asked for [credit]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "The arrow points at your fuel door, so if it points left, park with your driver's side at the pump, and if it points right, use the other side.",
+   "cap": "The arrow points at your [fuel door]",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "The pump icon's hose sometimes matches the door, but that's not a rule, so trust the arrow.",
+   "cap": "The hose is [not a rule]. Trust the [arrow]",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Did you know it was there, or have you been guessing at the pump?",
+   "cap": "Knew it? Or [guessing]?",
+   "sfx": []
+  },
+  {
+   "say": "Small detail. Big difference.",
+   "cap": "Small detail [Big difference]",
+   "sfx": [
+    [
+     "sfx/twinkle.wav",
+     0.55,
+     0.4
+    ]
+   ]
+  }
+ ]
+}

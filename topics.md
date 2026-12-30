@@ -49,7 +49,7 @@ Every fact is checked against reliable sources before a video is made; a topic t
 - [x] 2026-12-24 The hole in a pen cap - why it's there
 - [x] 2026-12-26 Why tires are black - they used to be white
 - [x] 2026-12-29 Jeans rivets - the little copper rivets and the 1873 patent behind them
-- [ ] The arrow next to your fuel gauge - which side the gas cap is on
+- [x] 2026-12-31 The arrow next to your fuel gauge - which side the gas cap is on
 - [ ] The mesh in a microwave door - why it keeps the microwaves in but lets you see
 - [ ] Why manhole covers are round
 - [ ] "Objects in mirror are closer than they appear" - why the passenger mirror is curved

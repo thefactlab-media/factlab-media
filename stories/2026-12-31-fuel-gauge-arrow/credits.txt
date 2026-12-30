@@ -1,0 +1,4 @@
+Forgelore, fuel gauge arrow (2026-12-31)
+No Poly Haven assets, no OpenStreetMap data, no real footage or photos. All artwork drawn for this video.
+Music: composed for this video with tools/music/compose.py (GeneralUser GS SoundFont).
+Facts: The Drive, "The Moylan arrow is one of Ford's best contributions to car design" (Jan 2026); Motor1, "What That Little Arrow Next To The Fuel Gauge Actually Means"; Jalopnik, "The Inventor Of The Little Arrow That Tells You What Side The Fuel Filler Is On Has Finally Been Found"; Snopes, fuel gauge icon page; AAA guidance on the gauge arrow.
