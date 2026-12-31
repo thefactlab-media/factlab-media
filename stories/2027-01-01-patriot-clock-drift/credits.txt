@@ -1,0 +1,2 @@
+No third-party footage, photos, Poly Haven or map data used. Music: composed for this video (tools/music/compose.py, GeneralUser GS SoundFont). Artwork drawn for this video.
+Sources: U.S. General Accounting Office, "Patriot Missile Defense: Software Problem Led to System Failure at Dhahran, Saudi Arabia" (GAO/IMTEC-92-26, February 1992), including its table of clock inaccuracy and range gate shift (100 hours: 0.3433 s, 687 m).

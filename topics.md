@@ -24,7 +24,7 @@ Every fact is checked against reliable sources before a video is made; a topic t
 - [x] 2026-12-27 Galveston grade raising - lifting a whole city after the 1900 storm
 - [x] 2026-12-28 London's "Walkie-Talkie" building (2013) - a skyscraper that melted parts of a car
 - [x] 2026-12-30 London Millennium Bridge wobble (2000)
-- [ ] Patriot missile clock drift (1991) - a third of a second of error (respectful tone)
+- [x] 2027-01-01 Patriot missile clock drift (1991) - a third of a second of error (respectful tone)
 - [ ] Quebec Bridge collapses (1907, 1916) and the engineers' Iron Ring
 - [ ] Vasa (1628) - the warship that sank minutes into its maiden voyage
 - [ ] John Hancock Tower (Boston, 1973) - the windows that kept falling out

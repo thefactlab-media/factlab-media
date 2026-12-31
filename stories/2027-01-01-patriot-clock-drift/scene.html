@@ -1,0 +1,206 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('fonts/Anton-Regular.ttf');}
+@font-face{font-family:Mono;src:url('file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf');}
+*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#DCCB9B;position:relative}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none;object-fit:cover}
+svg{position:absolute;left:0;top:0}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}.m{font-family:Mono,monospace;font-weight:700}
+</style></head><body>
+<img id="bg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ <pattern id="g1" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#B8A672" stroke-width="1.5"/></pattern>
+ <pattern id="g5" width="300" height="300" patternUnits="userSpaceOnUse"><path d="M300 0H0V300" fill="none" stroke="#9C8B58" stroke-width="3"/></pattern>
+ <radialGradient id="vign" cx=".5" cy=".5" r=".8"><stop offset=".6" stop-color="#4A3E1C" stop-opacity="0"/><stop offset="1" stop-color="#4A3E1C" stop-opacity=".35"/></radialGradient>
+ <radialGradient id="scopeg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#16301A"/><stop offset="1" stop-color="#0A150C"/></radialGradient>
+</defs>
+<g id="base"><rect width="1080" height="1920" fill="#DCCB9B"/><rect width="1080" height="1920" fill="url(#g1)"/><rect width="1080" height="1920" fill="url(#g5)"/><rect width="1080" height="1920" fill="url(#vign)"/></g>
+<g id="world"></g><g id="top"></g>
+<g id="cap"><text id="capt" x="540" y="1275" text-anchor="middle" font-size="80" fill="#1F2416" stroke="#DCCB9B" stroke-width="18" paint-order="stroke" letter-spacing="1"></text></g>
+<g id="ui"></g>
+</svg>
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eob=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// look: 1991 Army field-operations map: sand-tan paper with grid, olive-drab shapes, stencil mono type, red grease-pencil marks, phosphor-green radar scope, one orange accent
+const INK='#1F2416',PAPER='#F1E7C8',SAND='#DCCB9B',OR='#FF6A1A',RD='#C8372D',YEL='#F2C14E',OL='#4B5A2E',OL2='#6E7F45',PH='#7CFF8A',PH2='#2E8F48',GR='#6B6A58',WATER='#8FB0B3';
+const L=D.lines, TOTAL=L[L.length-1][1]+1.6;
+const T_=(x,y,txt,sz,col=INK,anc='middle',cls='',extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" ${extra}>${txt}</text>`;
+const TS=(x,y,txt,sz,col=INK,anc='middle',cls='',sw=12,extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" stroke="${SAND}" stroke-width="${sw}" paint-order="stroke" stroke-linejoin="round" ${extra}>${txt}</text>`;
+function fit(txt,sz,maxw,ratio){return Math.min(sz,maxw/(txt.length*ratio));}
+const BOX={y:YEL,g:'#7BC47F',r:'#E5533D',d:'#3A3A33'};
+function headline(k1,k2,a=1,kind='y',y=228){ if(a<=0) return '';
+ const s1=fit(k1,54,940,.64), s2=fit(k2,70,880,.66), w=Math.min(960,k2.length*s2*.66+70), dy=(1-eo(a))*30, tc=kind==='d'?PAPER:INK;
+ return `<g opacity="${eo(a)}" transform="translate(0 ${dy})">`+TS(540,y,k1,s1,INK,'middle','',14,'letter-spacing="3"')
+  +`<rect x="${540-w/2}" y="${y+22}" width="${w}" height="${s2+34}" rx="10" fill="${BOX[kind]}" stroke="${INK}" stroke-width="6"/>`+T_(540,y+22+s2+4,k2,s2,tc,'middle','','letter-spacing="1"')+'</g>';}
+function tag(cx,cy,txt,a=1,sz=30,col=INK,tcol=PAPER,rot=0){ if(a<=0) return '';
+ const w=Math.min(1000,txt.length*sz*.68+50),h=sz*1.75;
+ return `<g opacity="${eo(a)}" transform="translate(${cx} ${cy}) rotate(${rot}) scale(${.85+.15*eob(a)}) translate(${-cx} ${-cy})"><rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="5" fill="${col}" stroke="${INK}" stroke-width="3"/>`+T_(cx,cy+sz*.35,txt,sz,tcol,'middle','m')+'</g>';}
+function mark(){ return `<g transform="translate(905 1852)"><rect x="-130" y="-26" width="260" height="52" rx="4" fill="${INK}"/><rect x="-124" y="-20" width="248" height="40" rx="2" fill="none" stroke="${OR}" stroke-width="2"/>`+T_(0,9,'FORGELORE',26,PAPER,'middle','m','letter-spacing="4"')+'</g>';}
+function progress(t){const p=cl(t/TOTAL);return `<rect x="0" y="0" width="1080" height="10" fill="${INK}" fill-opacity=".25"/><rect x="0" y="0" width="${1080*p}" height="10" fill="${OR}"/>`;}
+let curBg=null,bgUsed=false;
+function setBg(src){const im=$('bg');if(!src){im.style.display='none';curBg=null;return null;}bgUsed=true;im.style.display='block';if(src===curBg) return null;curBg=src;im.src=src;return im.decode().catch(()=>{});}
+function flash(lt,d=.12){return lt<d?`<rect width="1080" height="1920" fill="#fff" opacity="${1-lt/d}"/>`:'';}
+function rnd(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+function stamp(cx,cy,txt,col,rot,a,sz=54){if(a<=0)return '';const w=txt.length*sz*.64+50;return `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${eob(a)})"><rect x="${-w/2}" y="${-sz*.75}" width="${w}" height="${sz*1.5}" rx="8" fill="${PAPER}" fill-opacity=".94" stroke="${col}" stroke-width="9"/>`+T_(0,sz*.34,txt,sz,col,'middle','m','letter-spacing="3"')+'</g>';}
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.2) return i; return 0;}
+// ---- radar scope (dark olive-green screen, rings, sweep)
+function scope(cx,cy,r,t,inner='',sweep=true){
+ let s=`<circle cx="${cx}" cy="${cy}" r="${r+14}" fill="${INK}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#scopeg)" stroke="${OL2}" stroke-width="5"/>`;
+ for(let k=1;k<=4;k++) s+=`<circle cx="${cx}" cy="${cy}" r="${r*k/4}" fill="none" stroke="${PH2}" stroke-width="2" opacity=".55"/>`;
+ s+=`<line x1="${cx-r}" y1="${cy}" x2="${cx+r}" y2="${cy}" stroke="${PH2}" stroke-width="2" opacity=".5"/><line x1="${cx}" y1="${cy-r}" x2="${cx}" y2="${cy+r}" stroke="${PH2}" stroke-width="2" opacity=".5"/>`;
+ if(sweep){const a=(t*2.4)%(Math.PI*2);for(let k=0;k<7;k++){const b=a-k*.07;s+=`<line x1="${cx}" y1="${cy}" x2="${cx+r*Math.cos(b)}" y2="${cy+r*Math.sin(b)}" stroke="${PH}" stroke-width="${k?5:3}" opacity="${.5*(1-k/7)}"/>`;}}
+ s+=inner;
+ for(let y=cy-r;y<cy+r;y+=8) s+=`<line x1="${cx-Math.sqrt(Math.max(0,r*r-(y-cy)*(y-cy)))}" y1="${y}" x2="${cx+Math.sqrt(Math.max(0,r*r-(y-cy)*(y-cy)))}" y2="${y}" stroke="#000" stroke-width="2" opacity=".18"/>`;
+ return s;}
+function blip(x,y,a=1,col=PH,sz=11){return `<g opacity="${a}"><circle cx="${x}" cy="${y}" r="${sz*2.2}" fill="${col}" opacity=".25"/><circle cx="${x}" cy="${y}" r="${sz}" fill="${col}"/></g>`;}
+function gate(x,y,w,h,col=YEL,a=1,lw=6){const c=Math.min(w,h)*.3;return `<g opacity="${a}" fill="none" stroke="${col}" stroke-width="${lw}" stroke-linecap="square"><path d="M${x-w/2} ${y-h/2+c}V${y-h/2}H${x-w/2+c}M${x+w/2-c} ${y-h/2}H${x+w/2}V${y-h/2+c}M${x+w/2} ${y+h/2-c}V${y+h/2}H${x+w/2-c}M${x-w/2+c} ${y+h/2}H${x-w/2}V${y+h/2-c}"/></g>`;}
+function dashed(pts,col,w=4,dash='12 10',a=1){let d='';pts.forEach((p,k)=>d+=(k?' L':'M')+p[0]+' '+p[1]);return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-dasharray="${dash}" opacity="${a}"/>`;}
+// ---- Patriot trailer + launcher (side view)
+function patriot(x,y,s=1,ang=-38){
+ return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="0" y="-26" width="420" height="34" rx="4" fill="${OL}" stroke="${INK}" stroke-width="5"/>
+ <g transform="translate(150 -26) rotate(${ang})"><rect x="0" y="-74" width="250" height="74" rx="6" fill="${OL2}" stroke="${INK}" stroke-width="5"/><rect x="12" y="-62" width="226" height="22" rx="3" fill="${OL}" stroke="${INK}" stroke-width="3"/><rect x="12" y="-34" width="226" height="22" rx="3" fill="${OL}" stroke="${INK}" stroke-width="3"/><path d="M250 -74 l26 37 l-26 37z" fill="${GR}" stroke="${INK}" stroke-width="4"/></g>
+ <rect x="-60" y="-60" width="44" height="68" rx="3" fill="${OL2}" stroke="${INK}" stroke-width="5"/>
+ ${[40,120,300,380].map(wx=>`<circle cx="${wx}" cy="22" r="26" fill="${INK}"/><circle cx="${wx}" cy="22" r="11" fill="${GR}"/>`).join('')}</g>`;}
+function scud(x,y,s=1,ang=0,flame=0){
+ return `<g transform="translate(${x} ${y}) rotate(${ang}) scale(${s})">${flame?`<path d="M-130 0 L-200 ${-10-flame*8} L-175 0 L-200 ${10+flame*8}z" fill="${OR}"/>`:''}<rect x="-130" y="-14" width="200" height="28" fill="${PAPER}" stroke="${INK}" stroke-width="4"/><path d="M70 -14 L130 0 L70 14z" fill="${RD}" stroke="${INK}" stroke-width="4"/><path d="M-130 -14 L-150 -34 L-100 -14z M-130 14 L-150 34 L-100 14z" fill="${INK}"/></g>`;}
+const FEED=(n)=>String(n).padStart(3,'0');
+function draw(t){
+ const i=seg(t), lt=Math.max(0,t-L[i][0]), dur=L[i][1]-L[i][0], p=cl(lt/dur);
+ let w='', top='', bg=null, tint=0, shake=0; bgUsed=false;
+ if(i===0){ // HOOK: radar scope, uptime counter climbing, track approaching
+  const k=eo(cl(t/(dur+.3))), hrs=Math.round(62+42*k);
+  const bx=lerp(240,520,k), by=lerp(520,690,k);
+  w+=scope(540,745,320,t,dashed([[200,500],[bx,by]],PH2,4,'8 8')+blip(bx,by,.9,PH,10)+blip(540,940,1,YEL,9)+T_(574,950,'BATTERY',20,YEL,'start','m'),true);
+  w+=`<g><rect x="150" y="1100" width="780" height="84" rx="8" fill="${INK}" stroke="${OL2}" stroke-width="5"/>`+T_(180,1148,'UPTIME',24,PH2,'start','m','letter-spacing="3"')+T_(900,1166,FEED(hrs)+' HRS',66,hrs>=100?OR:PH,'end','m')+'</g>';
+  w+=tag(820,470,'STATUS: NORMAL',1,24,INK,PH);
+  if(t>1.9&&Math.floor(t*4)%2===0) w+=tag(250,990,'INCOMING',1,26,RD,PAPER);
+  top+=TS(540,262,'100+ HOURS. ALL NORMAL.',fit('100+ HOURS. ALL NORMAL.',64,950,.64),INK,'middle','',14,'letter-spacing="2"')+TS(540,400,'THEN A SCUD CAME IN',fit('THEN A SCUD CAME IN',140,980,.52),OR,'middle','a',16,'letter-spacing="3"');
+ }
+ if(i===1){ // setting: schematic map of the Gulf
+  const a=cl(lt/.3), pin=eob(cl((lt-.9)/.5));
+  w+=`<rect x="40" y="380" width="1000" height="750" rx="10" fill="#E8DBB0" stroke="${INK}" stroke-width="6"/>`;
+  w+=`<path d="M1040 400 L880 430 L820 520 L850 640 L800 760 L840 880 L800 940 L880 1040 L1040 1120z" fill="${WATER}" stroke="${INK}" stroke-width="5"/>`;
+  w+=dashed([[40,640],[260,660],[470,560],[640,470],[700,430]],GR,5,'14 10')+dashed([[690,500],[700,640],[820,690]],GR,5,'14 10');
+  w+=T_(260,560,'IRAQ',60,GR,'middle','m','letter-spacing="8"')+T_(560,640,'KUWAIT',34,GR,'middle','m','letter-spacing="4"')+T_(380,960,'SAUDI ARABIA',58,GR,'middle','m','letter-spacing="6"')+T_(960,760,'PERSIAN GULF',30,INK,'middle','m','letter-spacing="4" transform="rotate(-82 960 760)"');
+  const py=lerp(560,840,pin);
+  w+=`<g opacity="${pin}"><circle cx="760" cy="850" r="${22+10*Math.sin(lt*5)}" fill="none" stroke="${RD}" stroke-width="5" opacity=".6"/><path d="M760 ${py} l-24 -50 a28 28 0 1 1 48 0z" fill="${RD}" stroke="${INK}" stroke-width="5"/><circle cx="760" cy="${py-58}" r="10" fill="${PAPER}"/></g>`;
+  w+=tag(660,930,'DHAHRAN AIR BASE',cl((lt-1.4)/.3),30,INK,YEL)+tag(540,1165,'SCHEMATIC MAP, NOT TO SCALE',cl((lt-.4)/.3),20,'#E8DBB0',GR);
+  top+=headline('THE SETTING','GULF WAR, FEBRUARY 1991',a,'y');
+ }
+ if(i===2&&lt<dur*.42){ // Patriot + Scud, a mile a second
+  const a=cl(lt/.3), sx=lerp(1250,330,eo(cl((lt-.2)/1.8)));
+  w+=`<rect x="0" y="1010" width="1080" height="190" fill="#C9B684"/><line x1="0" y1="1010" x2="1080" y2="1010" stroke="${INK}" stroke-width="6"/>`;
+  w+=patriot(110,1010,1.15,-38);
+  w+=scud(sx,lerp(520,760,eo(cl((lt-.2)/1.8))),1,18,1);
+  for(let k=0;k<6;k++) w+=`<line x1="${sx+60+k*55}" y1="${lerp(520,760,eo(cl((lt-.2)/1.8)))-30-k*14}" x2="${sx+140+k*55}" y2="${lerp(520,760,eo(cl((lt-.2)/1.8)))-48-k*14}" stroke="${GR}" stroke-width="4" opacity="${.6-k*.08}"/>`;
+  w+=tag(300,880,'RADAR + LAUNCHER',cl((lt-.6)/.3),26,OL,PAPER)+tag(760,1120,'ABOUT 1 MILE EVERY SECOND',cl((lt-1.6)/.3),30,INK,YEL);
+  w+=`<g opacity="${cl((lt-2.2)/.3)}"><line x1="90" y1="1090" x2="990" y2="1090" stroke="${INK}" stroke-width="5"/><line x1="90" y1="1076" x2="90" y2="1104" stroke="${INK}" stroke-width="5"/><line x1="990" y1="1076" x2="990" y2="1104" stroke="${INK}" stroke-width="5"/></g>`;
+  top+=headline('THE PATRIOT','SHOOTS DOWN SCUD MISSILES',a,'y');
+ }
+ if(i===2&&lt>=dur*.42){ const LT=lt-dur*.42; // prediction: range gate on the next spot
+  const a=cl(LT/.3), pts=[[330,560],[420,640],[510,720]], nx=600, ny=800, k=eo(cl((LT-1.2)/2));
+  const sx=lerp(510,nx,k), sy=lerp(720,ny,k);
+  let inner=pts.map((q,j)=>blip(q[0],q[1],.35+j*.2,PH,8)).join('')+dashed([[510,720],[nx,ny],[690,880]],PH2,4,'8 8');
+  inner+=gate(nx,ny,110,110,k>.95?PH:YEL,cl((LT-.5)/.3))+blip(sx,sy,1,PH,11)+blip(540,1000,1,YEL,9);
+  w+=scope(540,800,335,t,inner,true);
+  w+=tag(230,1190,'SPEED',cl((LT-.7)/.3),24,OL,PAPER)+tag(540,1190,'+',cl((LT-.7)/.3),30,INK,SAND)+tag(790,1190,'TIME OF LAST SIGHTING',cl((LT-1.1)/.3),22,OL,PAPER);
+  w+=tag(840,580,k>.95?'TRACKED':'PREDICTED SPOT',cl((LT-.5)/.3),24,INK,k>.95?PH:YEL);
+  top+=headline('THE TRICK','AIM WHERE IT WILL BE',a,'y');
+ }
+ if(i===3){ // clock counts tenths; built for hours
+  const a=cl(lt/.3), tenths=Math.floor(lt*15), sec=Math.floor(tenths/10);
+  w+=`<rect x="110" y="450" width="860" height="230" rx="12" fill="${INK}" stroke="${OL2}" stroke-width="6"/>`+T_(150,500,'SYSTEM CLOCK',24,PH2,'start','m','letter-spacing="3"')+T_(930,630,'0:00:'+String(sec).padStart(2,'0')+'.'+(tenths%10),96,PH,'end','m');
+  w+=tag(540,740,'COUNTS IN TENTHS OF A SECOND',cl((lt-.6)/.3),26,INK,YEL);
+  const f1=cl((lt-1.2)/.4), f2=eo(cl((lt-1.8)/2.2));
+  w+=`<g opacity="${f1}">`+T_(110,900,'BUILT FOR',28,INK,'start','m','letter-spacing="3"')+`<rect x="110" y="920" width="${860*8/100}" height="50" fill="${OL2}" stroke="${INK}" stroke-width="4"/>`+T_(110+860*8/100+16,958,'A FEW HOURS',26,INK,'start','m')+'</g>';
+  w+=`<g opacity="${f1}">`+T_(110,1050,'THIS BATTERY',28,INK,'start','m','letter-spacing="3"')+`<rect x="110" y="1070" width="${860*f2}" height="50" fill="${RD}" stroke="${INK}" stroke-width="4"/>`+(f2>.3?T_(110+860*f2-14,1108,'100+ HRS',26,PAPER,'end','m'):'')+'</g>';
+  top+=headline('THE CLOCK','COUNTED FROM POWER-ON',a,'y');
+ }
+ if(i===4){ // re-hook: empty sky
+  const a=cl(lt/.3);
+  tint=.14;
+  const g=gate(470,800,120,120,YEL,1), q=Math.floor(lt*3)%2?1:.5;
+  w+=scope(540,830,340,t,g+blip(760,640,.0,PH,10)+`<text x="470" y="840" font-size="90" fill="${YEL}" text-anchor="middle" class="m" opacity="${q}">?</text>`+blip(540,1040,1,YEL,9),true);
+  w+=tag(540,440,'THE SKY LOOKS EMPTY',cl((lt-.6)/.3),30,RD,PAPER);
+  top+=headline('BUT HERE\'S THE PROBLEM','NOTHING TO TRACK',a,'r');
+ }
+ if(i===5){ // Israeli data, fix en route, only cure restart
+  const a=cl(lt/.3), x0=130, x1=950, mv=eo(cl((lt-.8)/3.2));
+  w+=`<line x1="${x0}" y1="640" x2="${x1}" y2="640" stroke="${INK}" stroke-width="8"/>`;
+  [[x0,'~2 WEEKS BEFORE'],[x1,'FEB 25']].forEach(([x,tx])=>{w+=`<circle cx="${x}" cy="640" r="20" fill="${PAPER}" stroke="${INK}" stroke-width="7"/>`+T_(x,590,tx,24,INK,'middle','m');});
+  w+=tag(300,730,'DRIFT SEEN AFTER ~8 HOURS',cl((lt-.3)/.3),24,INK,YEL);
+  const px=lerp(x0,x1-170,mv);
+  w+=`<g transform="translate(${px} 640)"><rect x="-44" y="-70" width="88" height="56" rx="6" fill="${OL2}" stroke="${INK}" stroke-width="5"/><text class="m" x="0" y="-33" font-size="24" fill="${PAPER}" text-anchor="middle">FIX</text><circle cx="-22" cy="-6" r="12" fill="${INK}"/><circle cx="22" cy="-6" r="12" fill="${INK}"/></g>`;
+  w+=tag(700,520,'FIX ON ITS WAY',cl((lt-1)/.3),26,OL,PAPER);
+  const pw=eob(cl((lt-3)/.4)), pulse=1+.06*Math.sin(lt*6);
+  w+=`<g transform="translate(540 1000) scale(${pw*pulse})"><circle r="120" fill="${INK}" stroke="${OR}" stroke-width="10"/><path d="M-60 -50 A80 80 0 1 0 60 -50" fill="none" stroke="${OR}" stroke-width="18" stroke-linecap="round" transform="translate(0 6)"/><line x1="0" y1="-84" x2="0" y2="-8" stroke="${OR}" stroke-width="18" stroke-linecap="round"/></g>`;
+  w+=tag(540,1180,'UNTIL THEN: SWITCH OFF AND ON',cl((lt-3.4)/.3),30,INK,YEL);
+  top+=headline('TWO WEEKS EARLIER','THE ARMY KNEW IT DRIFTED',a,'y');
+ }
+ if(i===6){ // REVEAL: 24-bit register, 0.1 cannot be stored exactly
+  const a=cl(lt/.3), bits='000110011001100110011001', tail='10011', err=eo(cl((lt-1.2)/4.8))*0.3433;
+  shake=lt<.6?14*(1-lt/.6):0;
+  w+=T_(540,520,'0.1',150,INK,'middle','m')+T_(540,580,'ONE TENTH OF A SECOND',26,GR,'middle','m','letter-spacing="3"');
+  const cw=36,gx=(1080-24*cw)/2;
+  w+=`<rect x="${gx-14}" y="650" width="${24*cw+28}" height="${cw+28}" rx="8" fill="${INK}" stroke="${OL2}" stroke-width="5"/>`;
+  for(let b=0;b<24;b++){const sh=cl((lt-.2-b*.02)/.2);w+=`<rect x="${gx+b*cw+2}" y="664" width="${cw-4}" height="${cw}" fill="${OL}" opacity="${sh}"/>`+T_(gx+b*cw+cw/2,664+cw*.72,bits[b],26,PH,'middle','m').replace('<text','<text opacity="'+sh+'"');}
+  const dr=eo(cl((lt-.9)/1.2));
+  for(let b=0;b<5;b++) w+=T_(gx+24*cw+22+b*30+dr*40,664+cw*.72+dr*b*10,tail[b],26,RD,'start','m').replace('<text','<text opacity="'+(1-dr)+'"');
+  w+=`<line x1="${gx+24*cw+8}" y1="640" x2="${gx+24*cw+8}" y2="730" stroke="${RD}" stroke-width="6"/>`;
+  w+=tag(540,786,'24-BIT REGISTER: THE REST IS CUT OFF',cl((lt-.5)/.3),24,RD,PAPER);
+  w+=`<rect x="140" y="860" width="800" height="250" rx="12" fill="${INK}" stroke="${RD}" stroke-width="6"/>`+T_(180,912,'CLOCK ERROR AFTER 100 HOURS',24,PH2,'start','m','letter-spacing="2"')+T_(900,1048,err.toFixed(4)+' s',112,err>.3?RD:YEL,'end','m');
+  w+=stamp(540,1150,'ADDS UP, EVERY TICK',RD,-3,cl((lt-3.4)/.4),34);
+  top+=flash(lt)+headline('THE REAL CAUSE','A TENTH CAN\'T BE STORED',cl(lt/.3),'r');
+ }
+ if(i===7){ // search window off by 687 m = ~7 football fields
+  const a=cl(lt/.3), k=eo(cl((lt-.4)/1.2)), fx=120, fw=105;
+  w+=scope(540,730,320,t,blip(790,690,1,PH,12)+gate(790-fw*7*k*.0,690,0,0,YEL,0)+`<g></g>`,true);
+  w+=`<g>`+gate(790-520*k,690,110,110,YEL,1)+'</g>';
+  let ff='';for(let f=0;f<7;f++){const vis=cl((lt-1.2-f*.18)/.2);ff+=`<g opacity="${vis}"><rect x="${150+f*92}" y="1090" width="86" height="50" fill="#4E8F4A" stroke="${INK}" stroke-width="4"/><line x1="${150+f*92+43}" y1="1090" x2="${150+f*92+43}" y2="1140" stroke="${PAPER}" stroke-width="3"/></g>`;}
+  w+=ff+tag(540,1180,'687 M = ABOUT 7 FOOTBALL FIELDS',cl((lt-2.6)/.3),28,INK,YEL);
+  w+=stamp(300,630,'NO TRACK',RD,-6,cl((lt-3.4)/.4),44)+tag(790,590,'SCUD',cl((lt-.2)/.3),24,INK,PH);
+  top+=headline('THE SEARCH WINDOW','SLID OFF THE MISSILE',a,'r');
+ }
+ if(i===8){ // aftermath, quiet
+  const a=cl(lt/.3);
+  w+=`<rect x="0" y="400" width="1080" height="830" fill="#3C3A2E"/><rect x="0" y="1010" width="1080" height="220" fill="#2A281F"/>`;
+  w+=`<g opacity=".95"><rect x="150" y="860" width="780" height="150" fill="#555246" stroke="#13130E" stroke-width="5"/>`+[0,1,2,3,4,5,6].map(q=>`<rect x="${190+q*105}" y="900" width="60" height="60" fill="#25241C"/>`).join('')+`<rect x="130" y="840" width="820" height="30" fill="#6B6857" stroke="#13130E" stroke-width="5"/></g>`;
+  w+=T_(540,770,'28',230,PAPER,'middle','a').replace('<text','<text opacity="'+eo(cl((lt-.3)/.5))+'"');
+  w+=tag(540,1110,'U.S. SOLDIERS KILLED, FEBRUARY 25, 1991',cl((lt-1)/.3),24,'#13130E',PAPER)+tag(540,1170,'THE BATTERY NEVER LAUNCHED',cl((lt-1.8)/.3),22,'#13130E','#C9B684');
+  top+=headline('THE COST','28 AMERICAN SOLDIERS',a,'d');
+ }
+ if(i===9){ // the fix, one day late; restart ring
+  const a=cl(lt/.3), rp=eo(cl((lt-1.2)/2.8));
+  const R=190, C=2*Math.PI*R;
+  w+=`<circle cx="540" cy="820" r="${R}" fill="${INK}" stroke="${OL}" stroke-width="30"/><circle cx="540" cy="820" r="${R}" fill="none" stroke="${PH}" stroke-width="30" stroke-dasharray="${C*rp} ${C}" transform="rotate(-90 540 820)"/>`+T_(540,850,Math.round(90*rp)+' s',100,PAPER,'middle','m');
+  w+=tag(540,1110,'RESTART: 60 TO 90 SECONDS',cl((lt-.4)/.3),30,INK,YEL)+tag(540,1200,'FIXED SOFTWARE ARRIVED FEB 26',cl((lt-2)/.3),28,OL,PAPER);
+  top+=headline('THE FIX','ONE DAY TOO LATE',a,'g');
+ }
+ if(i===10){ // end
+  const fb=eob(cl((lt-.6)/.35));
+  w+=`<rect x="0" y="880" width="1080" height="600" fill="#C9B684"/><line x1="0" y1="880" x2="1080" y2="880" stroke="${INK}" stroke-width="6"/>`+patriot(280,1180,1.1,-38);
+  top+=TS(540,330,'SMALL DETAIL.',110,INK,'middle','a',16,'letter-spacing="3"')+TS(540,500,'BIG FAILURE.',fit('BIG FAILURE.',150,980,.55),OR,'middle','a',18,'letter-spacing="3"');
+  if(lt>.6) top+=`<g transform="translate(540 1650) scale(${fb})"><rect x="-290" y="-48" width="580" height="96" rx="48" fill="${OR}" stroke="${INK}" stroke-width="5"/><circle cx="-232" cy="0" r="30" fill="${PAPER}"/><path d="M-232 -16 V16 M-248 0 H-216" stroke="${OR}" stroke-width="7" stroke-linecap="round"/>`+T_(30,14,'FORGELORE',40,PAPER,'middle','m','letter-spacing="4"')+'</g>';
+ }
+ if(tint>0) w+=`<rect width="1080" height="1920" fill="${RD}" opacity="${tint}"/>`;
+ if(!bgUsed) setBg(null);
+ const full=!!bg||bgUsed||i===8;
+ $('base').style.display=(bg||bgUsed)?'none':'block';
+ $('world').innerHTML=w; $('top').innerHTML=top;
+ $('world').setAttribute('transform',`translate(${shake?Math.sin(t*90)*shake:0} ${shake?Math.cos(t*77)*shake:0})`);
+ $('ui').innerHTML=progress(t)+(i===0||i===10?'':T_(70,92,'FIELD OPS MAP  DHAHRAN SECTOR',22,INK,'start','m','letter-spacing="3"'))+mark();
+ let c=D.caps.find(c=>t>=c[0]&&t<c[1]); if(!c&&t<D.caps[0][0]) c=D.caps[0];
+ const ce=$('capt');
+ if(c&&i!==10){ce.textContent=c[2];const k=t<D.caps[0][0]?1:eob((t-c[0])/.12);ce.setAttribute('transform',`translate(540 1275) scale(${.85+.15*k}) translate(-540 -1275)`);ce.setAttribute('fill',c[3]?OR:INK);
+  ce.removeAttribute('textLength');if(ce.getComputedTextLength()>960){ce.setAttribute('textLength',960);ce.setAttribute('lengthAdjust','spacingAndGlyphs');}}
+ else ce.textContent='';
+ return bg||null;
+}
+window.draw=draw;draw(0);
+</script></body></html>

@@ -1,0 +1,102 @@
+{
+ "file_name": "patriot-clock-drift",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.28,
+ "start": 0.15,
+ "gemini_voice": "Alnilam",
+ "gemini_style": "Speak as a firm, serious documentary narrator at a natural, steady pace in one continuous telling, building quiet tension through the middle, then slowing slightly and staying respectful for the explanation and the lives lost.",
+ "music": {
+  "mood": "tense",
+  "hit_line": 6,
+  "calm_from": 8,
+  "seed": 1991025,
+  "hit_offset": 1.0
+ },
+ "lines": [
+  {
+   "say": "For more than a hundred hours, nothing looked wrong with this Patriot missile battery. Then a Scud came in.",
+   "cap": "[100 hours] on. Then a [Scud] came in",
+   "sfx": [
+    [
+     "sfx/riser.wav",
+     0.0,
+     0.45
+    ]
+   ]
+  },
+  {
+   "say": "This was Dhahran, Saudi Arabia, during the Gulf War, on February twenty-fifth, nineteen ninety-one.",
+   "cap": "[Dhahran], Saudi Arabia, [1991]",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     0.0,
+     0.7
+    ],
+    [
+     "sfx/whoosh.wav",
+     0.1,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "A Patriot's radar has to catch Scuds that fly about a mile every second, so it predicts where each one will be next.",
+   "cap": "It predicts where the Scud [will be]",
+   "sfx": [
+    [
+     "sfx/whoosh.wav",
+     3.6,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "That prediction used the battery's own clock, which counted tenths of a second from switch-on and was built to run for hours, not days.",
+   "cap": "Built to run for [hours], not [days]"
+  },
+  {
+   "say": "So how did that clock leave a whole battery staring at empty sky?",
+   "cap": "So how did a [clock] leave it [blind]?",
+   "sfx": [
+    [
+     "sfx/whoosh.wav",
+     0.0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "Israeli data had shown it drifting after eight hours, and a fix was on its way, but it hadn't arrived.",
+   "cap": "A [fix] was on its way, but it hadn't [arrived]"
+  },
+  {
+   "say": "A tenth of a second can't be stored exactly in twenty-four bits, so every tick was a hair short, and after a hundred hours the clock was a third of a second off.",
+   "cap": "A tenth of a second can't be stored [exactly]",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     0.0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "At a mile a second, that put the radar's search window seven football fields from the Scud, so it never fired.",
+   "cap": "Search window off by [687 meters]"
+  },
+  {
+   "say": "The Scud hit an Army barracks and killed twenty-eight American soldiers.",
+   "cap": "[28] soldiers were killed"
+  },
+  {
+   "say": "A restart takes ninety seconds and would have reset the clock, but the fixed software only arrived the next day.",
+   "cap": "A [90-second] restart would have fixed it"
+  },
+  {
+   "say": "Small detail. Big failure.",
+   "cap": "Small detail. Big [failure]."
+  }
+ ]
+}
