@@ -1,0 +1,194 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('file:///usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf');}
+@font-face{font-family:Mono;src:url('file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf');}
+*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#F4EBD6;position:relative}
+svg,#bg{position:absolute;left:0;top:0}#bg{width:1080px;height:1920px;object-fit:cover;display:none}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}.m{font-family:Mono,monospace;font-weight:700}
+</style></head><body>
+<img id="bg">
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#F4EBD6"/><circle cx="13" cy="13" r="3.2" fill="#E6D6B0"/></pattern>
+ <pattern id="mesh" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#46536F"/><circle cx="15" cy="15" r="7.5" fill="#FFE9A8"/></pattern>
+ <pattern id="meshf" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#46536F"/><circle cx="8" cy="8" r="4" fill="#FFE9A8"/></pattern>
+ <radialGradient id="vig" cx=".5" cy=".45" r=".85"><stop offset=".55" stop-color="#7A5A2A" stop-opacity="0"/><stop offset="1" stop-color="#7A5A2A" stop-opacity=".28"/></radialGradient>
+</defs>
+<g id="base"><rect width="1080" height="1920" fill="url(#dots)"/><rect width="1080" height="1920" fill="url(#vig)"/>
+ <rect x="30" y="30" width="1020" height="1860" rx="34" fill="none" stroke="#1F2A44" stroke-width="8"/><rect x="48" y="48" width="984" height="1824" rx="22" fill="none" stroke="#2A9D8F" stroke-width="3"/></g>
+<g id="world"></g><g id="top"></g>
+<g id="cap"><text id="capt" x="540" y="1275" text-anchor="middle" font-size="80" fill="#1F2A44" stroke="#F4EBD6" stroke-width="18" paint-order="stroke" stroke-linejoin="round" letter-spacing="1"></text></g>
+<g id="ui"></g>
+</svg>
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eob=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// look: 1950s kitchen-appliance catalogue: cream halftone paper, navy ink outlines, teal and mustard flat shapes, orange accent
+const CR='#F4EBD6',NV='#1F2A44',TL='#2A9D8F',MU='#E9B44C',TM='#D9534F',OR='#FF6A1A',GN='#4E9F5A',ST='#46536F',SL='#B9C4D6',WH='#FFFDF5';
+const L=D.lines, TOTAL=L[L.length-1][1]+1.6;
+const T_=(x,y,txt,sz,col=NV,anc='middle',cls='',extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" ${extra}>${txt}</text>`;
+const TS=(x,y,txt,sz,col=WH,anc='middle',cls='',sw=12,extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" stroke="${NV}" stroke-width="${sw}" paint-order="stroke" stroke-linejoin="round" ${extra}>${txt}</text>`;
+const fit=(txt,sz,maxw,ratio)=>Math.min(sz,maxw/(txt.length*ratio));
+const BOX={y:MU,g:'#7BC47F',r:TM};
+function headline(k1,k2,a=1,kind='y',y=228){ if(a<=0) return '';
+ const s1=fit(k1,54,940,.64), s2=fit(k2,70,880,.66), w=Math.min(960,k2.length*s2*.66+70), dy=(1-eo(a))*30;
+ return `<g opacity="${eo(a)}" transform="translate(0 ${dy})">`+TS(540,y,k1,s1,WH,'middle','',12,'letter-spacing="3"')
+  +`<rect x="${540-w/2}" y="${y+22}" width="${w}" height="${s2+34}" rx="14" fill="${BOX[kind]}" stroke="${NV}" stroke-width="6"/>`+T_(540,y+22+s2+4,k2,s2,NV,'middle','','letter-spacing="1"')+'</g>';}
+function tag(cx,cy,txt,a=1,sz=30,col=NV,tcol=CR,rot=0){ if(a<=0) return '';
+ const w=Math.min(1000,txt.length*sz*.68+50),h=sz*1.75;
+ return `<g opacity="${eo(a)}" transform="translate(${cx} ${cy}) rotate(${rot}) scale(${.85+.15*eob(a)}) translate(${-cx} ${-cy})">
+ <rect x="${cx-w/2+5}" y="${cy-h/2+6}" width="${w}" height="${h}" rx="6" fill="${NV}" opacity=".3"/>
+ <rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="6" fill="${col}" stroke="${NV}" stroke-width="4"/>`+T_(cx,cy+sz*.35,txt,sz,tcol,'middle','m')+'</g>';}
+function mark(){ return `<g transform="translate(905 1852)"><rect x="-130" y="-30" width="260" height="60" rx="8" fill="${NV}" stroke="${CR}" stroke-width="3" transform="rotate(-2)"/><circle cx="-100" cy="0" r="9" fill="${OR}"/>`+T_(12,9,'FORGELORE',26,CR,'middle','m','letter-spacing="2"')+'</g>';}
+function progress(t){const p=cl(t/TOTAL);return `<rect x="0" y="0" width="1080" height="10" fill="${NV}" fill-opacity=".25"/><rect x="0" y="0" width="${1080*p}" height="10" fill="${OR}"/>`;}
+const arrow=(x1,y1,x2,y2,col=NV,w=9)=>{const a=Math.atan2(y2-y1,x2-x1),h=26;return `<line x1="${x1}" y1="${y1}" x2="${x2-Math.cos(a)*h*.6}" y2="${y2-Math.sin(a)*h*.6}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2} ${y2} L${x2-Math.cos(a-.45)*h} ${y2-Math.sin(a-.45)*h} L${x2-Math.cos(a+.45)*h} ${y2-Math.sin(a+.45)*h} Z" fill="${col}"/>`;};
+const check=(x,y,s=1,col=GN)=>`<path d="M${x-20*s} ${y} l${17*s} ${19*s} l${34*s} ${-40*s}" stroke="${col}" stroke-width="${9*s}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const cross=(x,y,s=1,col=TM)=>`<path d="M${x-22*s} ${y-22*s} L${x+22*s} ${y+22*s} M${x+22*s} ${y-22*s} L${x-22*s} ${y+22*s}" stroke="${col}" stroke-width="${9*s}" stroke-linecap="round"/>`;
+function flash(lt,d=.12){return lt<d?`<rect x="-600" y="-600" width="2300" height="3200" fill="#fff" opacity="${1-lt/d}"/>`:'';}
+function chk(y,txt,k,good=true,w=900){ if(k<=0) return ''; const col=good?GN:TM; return `<g transform="translate(540 ${y}) scale(${k})"><rect x="${-w/2+6}" y="-38" width="${w}" height="88" rx="12" fill="${NV}" opacity=".3"/><rect x="${-w/2}" y="-44" width="${w}" height="88" rx="12" fill="${WH}" stroke="${NV}" stroke-width="5"/>`+(good?check(-w/2+52,0,.8,col):cross(-w/2+52,0,.7,col))+T_(-w/2+100,12,txt,fit(txt,34,w-130,.66),NV,'start','m')+'</g>';}
+function qmark(x,y,s,rot=0,col=OR){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">`+T_(0,40,'?',130,col,'middle','a','stroke="'+NV+'" stroke-width="7" paint-order="stroke"')+'</g>';}
+function stamp(x,y,txt,sz,col,rot,k=1,w=300){ if(k<=0) return ''; return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})"><rect x="${-w/2}" y="${-sz*.75}" width="${w}" height="${sz*1.5}" rx="10" fill="none" stroke="${col}" stroke-width="8"/>`+T_(0,sz*.35,txt,sz,col,'middle','m')+'</g>';}
+// wave: sine path from x1 to x2 at baseline y
+function wave(x1,x2,y,amp,wl,ph,col=OR,w=9){let d='';for(let x=x1;x<=x2;x+=4){const yy=y+amp*Math.sin((x-x1)/wl*2*Math.PI-ph);d+=(x===x1?'M':'L')+x+' '+yy.toFixed(1);}return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;}
+// microwave front view. cx,cy centre, s scale, opts: glow (0..1 window glow), time text, food
+function oven(cx,cy,s,o={}){
+ let g=`<g transform="translate(${cx} ${cy}) scale(${s})">`;
+ g+=`<rect x="-470" y="-280" width="960" height="580" rx="44" fill="${NV}" opacity=".3"/>`;
+ g+=`<rect x="-480" y="-290" width="960" height="580" rx="44" fill="${TL}" stroke="${NV}" stroke-width="10"/>`;
+ g+=`<rect x="-440" y="-250" width="600" height="500" rx="26" fill="${CR}" stroke="${NV}" stroke-width="8"/>`;
+ g+=`<rect x="-410" y="-220" width="540" height="440" rx="14" fill="${o.bare?'#2B1E12':'url(#mesh)'}" stroke="${NV}" stroke-width="8"/>`;
+ if(o.glow){g+=`<rect x="-404" y="-214" width="528" height="428" rx="10" fill="${MU}" opacity="${.35*o.glow}"/>`;}
+ if(o.plate){g+=`<ellipse cx="-140" cy="150" rx="150" ry="24" fill="${SL}" stroke="${NV}" stroke-width="6"/><path d="M-230 130 Q-140 20 -50 130 Z" fill="${TM}" stroke="${NV}" stroke-width="6"/>`;}
+ g+=`<rect x="190" y="-250" width="260" height="500" rx="20" fill="${CR}" stroke="${NV}" stroke-width="8"/>`;
+ g+=`<rect x="215" y="-225" width="210" height="90" rx="10" fill="${NV}"/>`+T_(320,-158,o.time||'0:30',56,MU,'middle','m');
+ for(let r=0;r<3;r++)for(let c=0;c<2;c++) g+=`<circle cx="${250+c*90}" cy="${-70+r*80}" r="28" fill="${r===2&&c===1?OR:MU}" stroke="${NV}" stroke-width="6"/>`;
+ g+=`<rect x="215" y="180" width="210" height="44" rx="10" fill="${ST}" stroke="${NV}" stroke-width="6"/>`;
+ return g+'</g>';}
+function oven_cut(cx,cy,s){ // cutaway box, door on left side wall marked
+ return `<g transform="translate(${cx} ${cy}) scale(${s})"><rect x="-430" y="-270" width="860" height="540" rx="30" fill="${NV}" opacity=".3" transform="translate(10 12)"/><rect x="-430" y="-270" width="860" height="540" rx="30" fill="${SL}" stroke="${NV}" stroke-width="10"/><rect x="-400" y="-240" width="800" height="480" rx="14" fill="${WH}" stroke="${ST}" stroke-width="6"/></g>`;}
+function bulb(x,y,k=1){return `<g transform="translate(${x} ${y}) scale(${k})"><circle r="70" fill="${MU}" opacity=".35"/><circle r="38" fill="#FFF3B0" stroke="${NV}" stroke-width="6"/><path d="M-12 -4 L-4 10 L4 -4 L12 10" stroke="${OR}" stroke-width="5" fill="none"/></g>`;}
+
+function draw(t){
+ const i=seg(t), lt=Math.max(0,t-L[i][0]), dur=L[i][1]-L[i][0];
+ let w='', top='', tint=0, bg=null;
+ if(i===0){ // HOOK: microwave running, waves pushing at the door
+  const ph=t*9, p=.5+.5*Math.sin(t*7);
+  w+=oven(540,760,1.0,{glow:.5+.5*p,time:'0:'+String(Math.max(0,30-Math.floor(t*3))).padStart(2,'0')});
+  w+=`<g clip-path="none">`;
+  for(let k=0;k<4;k++){const yy=620+k*95;w+=wave(150,430+8*Math.sin(t*12+k),yy,22,90,ph+k,OR,9);}
+  w+=`</g>`;
+  w+=tag(540,1130,'DOOR: CLOSED. WAVES: INSIDE.',cl(t/.2),30,NV,CR,-2);
+  top+=TS(540,160,'YOUR MICROWAVE DOOR IS FULL OF HOLES',fit('YOUR MICROWAVE DOOR IS FULL OF HOLES',52,980,.62),WH,'middle','',12)
+   +TS(540,312,'BUT NOTHING GETS OUT',fit('BUT NOTHING GETS OUT',126,980,.7),OR,'middle','a',16,'letter-spacing="2"');
+ }
+ if(i===1){ // zoom on the window: metal sheet with holes
+  const z=1+eo(lt/1.2)*0;
+  w+=`<rect x="110" y="430" width="860" height="700" rx="30" fill="${NV}" opacity=".3" transform="translate(10 12)"/><rect x="110" y="430" width="860" height="700" rx="30" fill="${CR}" stroke="${NV}" stroke-width="10"/>`;
+  w+=`<rect x="160" y="480" width="760" height="600" rx="14" fill="url(#mesh)" stroke="${NV}" stroke-width="8"/>`;
+  const q=eob((lt-.7)/.5);
+  w+=`<g transform="translate(700 860) scale(${q})"><circle r="230" fill="${CR}" stroke="${NV}" stroke-width="10"/><clipPath id="lc"><circle r="216"/></clipPath><g clip-path="url(#lc)"><rect x="-230" y="-230" width="460" height="460" fill="${ST}"/>`
+   +[-1,0,1].map(a=>[-1,0,1].map(b=>`<circle cx="${a*130}" cy="${b*130}" r="52" fill="#FFE9A8" stroke="${NV}" stroke-width="5"/>`).join('')).join('')+`</g><line x1="160" y1="160" x2="290" y2="290" stroke="${NV}" stroke-width="22" stroke-linecap="round" transform="translate(0 0)"/></g>`;
+  w+=tag(540,1180,'THOUSANDS OF TINY HOLES',cl((lt-1.4)/.3),32,NV,CR,-2);
+  top+=headline('LOOK CLOSER','A METAL SHEET FULL OF HOLES',eo(lt/.35),'y');
+ }
+ if(i===2){ // wave ~12 cm vs credit card
+  const ph=t*5;
+  w+=wave(110,970,500,60,430,ph,OR,12);
+  const k=eo((lt-.5)/.5);
+  w+=`<g opacity="${k}">`+`<line x1="110" y1="610" x2="970" y2="610" stroke="${NV}" stroke-width="6"/><line x1="110" y1="590" x2="110" y2="630" stroke="${NV}" stroke-width="6"/><line x1="970" y1="590" x2="970" y2="630" stroke="${NV}" stroke-width="6"/>`+T_(540,675,'ONE WAVE = ABOUT 12 CM',44,NV,'middle','m')+`</g>`;
+  const c=eob((lt-1.6)/.5);
+  w+=`<g transform="translate(110 740) scale(${c})"><rect x="0" y="0" width="${860*8.56/12.2}" height="${860*5.4/12.2}" rx="28" fill="${MU}" stroke="${NV}" stroke-width="8"/><rect x="50" y="90" width="110" height="80" rx="10" fill="${CR}" stroke="${NV}" stroke-width="5"/><rect x="50" y="250" width="420" height="20" rx="8" fill="${NV}" opacity=".5"/>`+T_(330,60,'CREDIT CARD',34,NV,'middle','m')+`</g>`;
+  w+=tag(540,1180,'THE WAVE IS LONGER THAN A CARD',cl((lt-2.6)/.3),28,NV,CR,2);
+  top+=headline('THE WAVES','ABOUT 12 CM LONG',eo(lt/.35),'y');
+ }
+ if(i===3){ // holes few mm vs wave
+  const a=eob((lt-.3)/.4), b=eob((lt-1.4)/.4);
+  w+=`<g opacity="${a}">`+wave(110,970,560,60,430,t*4,OR,11)+T_(540,690,'WAVE: 120 MM',40,OR,'middle','m')+`</g>`;
+  w+=`<g opacity="${b}"><rect x="110" y="790" width="860" height="110" rx="12" fill="url(#meshf)" stroke="${NV}" stroke-width="6"/>`+T_(540,960,'HOLES: A FEW MM',40,NV,'middle','m')+`</g>`;
+  const c=eob((lt-2.4)/.4);
+  w+=`<g transform="translate(540 1070) scale(${c})"><rect x="-430" y="-22" width="860" height="44" rx="8" fill="${OR}" stroke="${NV}" stroke-width="5"/><rect x="-430" y="-22" width="20" height="44" fill="#FFE9A8" stroke="${NV}" stroke-width="5"/></g>`;
+  w+=tag(540,1175,'EACH HOLE: DOZENS OF TIMES SMALLER',cl((lt-3.2)/.3),26,NV,CR,-2);
+  top+=headline('THE HOLES','DOZENS OF TIMES SMALLER',eo(lt/.35),'y');
+ }
+ if(i===4){ // bouncing inside the box, leak limit
+  w+=oven_cut(540,740,.95);
+  const ph=lt*1.2; // bouncing ray polyline
+  const pts=[[170,560],[400,380],[560,900],[760,450],[860,640]];
+  let d='M'+pts[0].join(' ');const n=Math.min(pts.length-1,Math.floor(lt*1.4)+1);for(let k=1;k<=n;k++)d+=' L'+pts[k].join(' ');
+  w+=`<path d="${d}" stroke="${OR}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 16"/>`;
+  w+=`<ellipse cx="540" cy="900" rx="120" ry="20" fill="${SL}" stroke="${NV}" stroke-width="6"/><path d="M450 880 Q540 790 630 880 Z" fill="${TM}" stroke="${NV}" stroke-width="6"/>`;
+  w+=tag(540,1165,'ONLY A TINY LEAK IS ALLOWED',cl((lt-2.5)/.3),26,NV,CR,-2);
+  top+=headline('INSIDE THE BOX','WAVES BOUNCE AROUND',eo(lt/.35),'y');
+ }
+ if(i===5){ // re-hook: the bulb light gets out
+  tint=.08; const pulse=.5+.5*Math.sin(t*8);
+  w+=oven(540,780,1.0,{bare:false,glow:0});
+  w+=bulb(-5+300,690,1+.05*pulse);
+  for(let k=0;k<5;k++){const a=-40+k*20,r=a*Math.PI/180;const x1=310,y1=690,len=150+eo(lt/.6)*120;w+=`<line x1="${x1}" y1="${y1}" x2="${x1+Math.cos(r)*len*1.0}" y2="${y1+Math.sin(r)*len}" stroke="${MU}" stroke-width="7" stroke-linecap="round" opacity=".9"/>`;}
+  w+=qmark(560,470,1+.08*pulse,-6,OR);
+  top+=headline('BUT WAIT','WHY DOES THE LIGHT GET OUT?',eo(lt/.3),'r');
+ }
+ if(i===6){ // light is tiny, slips through a hole; microwave waits
+  const gy=780;
+  const x=lerp(60,1020,eo(lt/2.2));
+  w+=wave(60,Math.min(x,1020),gy,9,18,t*14,'#E0A800',6);
+  w+=`<rect x="150" y="${gy-60}" width="330" height="120" fill="${ST}" stroke="${NV}" stroke-width="6"/><rect x="600" y="${gy-60}" width="330" height="120" fill="${ST}" stroke="${NV}" stroke-width="6"/>`+T_(540,gy-80,'ONE HOLE',30,NV,'middle','m');
+  w+=`<g opacity="${cl((lt-2.6)/.3)}">`+tag(540,gy+150,'LIGHT: UNDER 0.001 MM',1,32,NV,CR,-2)+`</g>`;
+  w+=`<g opacity="${cl((lt-3.3)/.3)}">`+check(540,gy+250,1.2,GN)+T_(540,gy+330,'SLIPS THROUGH',40,NV,'middle','m')+`</g>`;
+  top+=headline('THE LIGHT','TINY ENOUGH TO SLIP THROUGH',eo(lt/.35),'g');
+ }
+ if(i===7){ // REVEAL: solid wall for microwaves
+  const a=eob((lt-.5)/.4), b=eob((lt-1.3)/.4);
+  const wx=470;
+  w+=`<rect x="${wx-55}" y="440" width="110" height="520" fill="url(#mesh)" stroke="${NV}" stroke-width="8"/>`;
+  // light passes (top)
+  w+=`<g opacity="${a}">`+wave(130,950,520,8,16,t*14,'#E0A800',6)+T_(170,485,'LIGHT',30,NV,'start','m')+check(900,570,.8,GN)+`</g>`;
+  // microwave bounces (bottom)
+  const ph=t*8;
+  w+=`<g opacity="${b}">`+wave(130,wx-60,800,34,80,ph,OR,10)+`<path d="M${wx-60} 800 q-60 40 -120 -20" fill="none" stroke="${OR}" stroke-width="8" stroke-dasharray="4 14" stroke-linecap="round"/>`+T_(170,735,'MICROWAVE',30,NV,'start','m')+cross(900,830,.8,TM)+`</g>`;
+  w+=chk(1030,'HOLES MUCH SMALLER THAN THE WAVE',eob((lt-2.2)/.35),true,930);
+  w+=chk(1125,'SO IT ACTS LIKE SOLID METAL',eob((lt-3.6)/.35),true,930);
+  top+=flash(lt)+headline('THE ANSWER','A WALL TO MICROWAVES',eo((lt-.05)/.35),'g');
+ }
+ if(i===8){ // safeguards
+  const a=eob((lt-.6)/.4),b=eob((lt-1.6)/.4);
+  w+=oven(540,690,.8,{});
+  w+=chk(990,'TWO SEPARATE SWITCHES',a,true,880);
+  w+=chk(1085,'BENT DOOR? STOP USING IT',b,false,880);
+  w+=tag(540,1170,'US RULES AND THE FDA',cl((lt-3)/.3),26,NV,CR,-2);
+  top+=headline('THE BACKUP','SHUTS OFF WHEN YOU OPEN IT',eo(lt/.35),'y');
+ }
+ if(i===9){ // choose
+  const q=eob((lt-.2)/.4);
+  w+=`<g transform="translate(290 800) scale(${q})"><rect x="-150" y="-150" width="300" height="240" rx="16" fill="url(#mesh)" stroke="${NV}" stroke-width="8"/>`+T_(0,200,'I KNEW',48,GN,'middle','m')+'</g>';
+  w+=`<g transform="translate(790 800) scale(${q})"><rect x="-150" y="-150" width="300" height="240" rx="16" fill="#2B1E12" stroke="${NV}" stroke-width="8"/>`+T_(0,200,'DARK WINDOW',44,TM,'middle','m')+'</g>';
+  w+=qmark(540,520,.9+.1*Math.sin(t*6),0,OR);
+  top+=headline('YOUR CALL','KNEW IT OR DARK WINDOW?',eo(lt/.3),'y');
+ }
+ if(i===10){ // end
+  w+=oven(540,1020,.8,{glow:.6,time:'0:00'});
+  top+=TS(540,260,'SMALL DETAIL.',104,WH,'middle','a',14,'letter-spacing="3"')+TS(540,405,'BIG DIFFERENCE.',fit('BIG DIFFERENCE.',128,980,.7),OR,'middle','a',16,'letter-spacing="3"');
+  const fb=eob(cl((lt-.5)/.35));
+  if(lt>.5) top+=`<g transform="translate(540 1520) scale(${fb})"><rect x="-290" y="-48" width="580" height="96" rx="48" fill="${OR}" stroke="${NV}" stroke-width="5"/>`+T_(0,14,'FOLLOW',44,NV,'middle','m')+'</g>';
+ }
+ if(tint>0) top+=`<rect width="1080" height="1920" fill="${TM}" opacity="${tint}"/>`;
+ if(!bg) setBg(null);
+ $('base').style.display=bg?'none':'block';
+ $('world').innerHTML=w; $('top').innerHTML=top;
+ $('ui').innerHTML=progress(t)+mark();
+ let c=D.caps.find(c=>t>=c[0]&&t<c[1]); if(!c&&t<D.caps[0][0]) c=D.caps[0];
+ const ce=$('capt');
+ if(c&&i!==10){ce.textContent=c[2];const k=t<D.caps[0][0]?1:eob((t-c[0])/.12);ce.setAttribute('transform',`translate(540 1275) scale(${.85+.15*k}) translate(-540 -1275)`);ce.setAttribute('fill',c[3]?OR:NV);
+  ce.removeAttribute('textLength');if(ce.getComputedTextLength()>960){ce.setAttribute('textLength',960);ce.setAttribute('lengthAdjust','spacingAndGlyphs');}}
+ else ce.textContent='';
+ return bg||null;
+}
+let curBg=null;
+function setBg(src){const im=$('bg');if(!src){im.style.display='none';return null;}im.style.display='block';if(src===curBg) return null;curBg=src;im.src=src;return im.decode().catch(()=>{});}
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.2) return i; return 0;}
+window.draw=draw;draw(0);
+</script></body></html>

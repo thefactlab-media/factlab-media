@@ -1,0 +1,130 @@
+{
+ "file_name": "microwave-door-mesh",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.38,
+ "start": 0.15,
+ "gemini_voice": "Iapetus",
+ "gemini_style": "A clear, curious explainer telling a friend how something everyday works, at a brisk natural pace in one continuous telling, slowing slightly on the answer about the holes.",
+ "music": {
+  "mood": "curious",
+  "hit_line": 7,
+  "calm_from": 8,
+  "seed": 2502
+ },
+ "lines": [
+  {
+   "say": "Your microwave door is full of holes, and the waves cooking your dinner can't get through a single one.",
+   "cap": "Your [microwave door] is full of holes",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "You've looked through that window a thousand times, but it's really a metal sheet punched with tiny holes.",
+   "cap": "A [metal sheet] full of tiny holes",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "The waves inside are about twelve centimeters long, a little longer than a credit card.",
+   "cap": "Waves about [12 centimeters] long",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "The holes are only a few millimeters wide, so each one is dozens of times smaller than the wave.",
+   "cap": "Holes a few [millimeters] wide",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Those waves bounce around the steel box until your food soaks them up, and only a tiny leak is allowed.",
+   "cap": "Only a [tiny leak] allowed",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "So why can the light from the little bulb inside get out just fine?",
+   "cap": "Why does the [light] get out?",
+   "sfx": [
+    [
+     "sfx/whoosh.wav",
+     0.05,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "Because light is far shorter, under a thousandth of a millimeter, so it slips through and you can watch your food spin.",
+   "cap": "Light is [tiny]. It slips through",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "A wave that long can't squeeze through a gap that small, so to microwaves the mesh is a solid metal wall, and they bounce back into your food.",
+   "cap": "To a microwave it's a [solid wall]",
+   "sfx": [
+    [
+     "boom",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "Two separate switches also cut the power when you open the door, and if it's bent or won't close firmly, stop using the oven.",
+   "cap": "Two [switches]. A bent door? Stop",
+   "sfx": [
+    [
+     "sfx/clack.wav",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "say": "Did you know those holes were doing a job, or did you think it was just a dark window?",
+   "cap": "Knew it? Or a [dark window]?",
+   "sfx": []
+  },
+  {
+   "say": "Small detail. Big difference.",
+   "cap": "Small detail [Big difference]",
+   "sfx": [
+    [
+     "sfx/twinkle.wav",
+     0.55,
+     0.4
+    ]
+   ]
+  }
+ ]
+}

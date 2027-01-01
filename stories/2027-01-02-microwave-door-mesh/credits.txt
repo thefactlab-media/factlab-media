@@ -1,0 +1,4 @@
+Forgelore, why your microwave door has holes (2027-01-02)
+No Poly Haven assets, no OpenStreetMap data, no real footage or photos. All artwork drawn for this video.
+Music: composed for this video with tools/music/compose.py (GeneralUser GS SoundFont).
+Facts: FDA, "Microwave Ovens" (5 mW/cm2 lifetime leak limit at about 2 inches, two independent interlocks, advice on damaged doors); Mental Floss, "The Mesh Grating on Your Microwave Is Actually an Important Safety Feature" (about 12 cm waves, holes far smaller than the wavelength, light passes); Tasting Table, "The Reason Your Microwave Door Has A Mesh Grating"; Health Canada, "Radiation Leakage of Before-Sale and Used Microwave Ovens". Wavelength from 2.45 GHz (c/f = 12.2 cm). Hole size is described as "a few millimeters" (a US patent on door screens gives a 0.125 in screen period).
