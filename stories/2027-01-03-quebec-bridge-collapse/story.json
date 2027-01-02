@@ -1,0 +1,98 @@
+{
+ "file_name": "quebec-bridge-collapse",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "gap": 0.28,
+ "start": 0.15,
+ "gemini_voice": "Rasalgethi",
+ "gemini_style": "Tell it at a brisk, confident pace like a documentary narrator who knows the story well, keep it moving between sentences, and slow down only a little for the collapse and the lives lost.",
+ "music": {
+  "mood": "tense",
+  "hit_line": 6,
+  "calm_from": 8,
+  "seed": 1910,
+  "hit_offset": 3.56
+ },
+ "lines": [
+  {
+   "say": "This bridge was meant to be the longest of its kind, and before it opened, it fell into the river twice.",
+   "cap": "meant to be the [longest] of its kind, it fell into the river [twice]",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ]
+   ]
+  },
+  {
+   "say": "In 1907, a company was building it over the St. Lawrence River, near Quebec City.",
+   "cap": "[1907] a company was building it over the [St. Lawrence] River",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     0.0,
+     0.7
+    ],
+    [
+     "sfx/whoosh.wav",
+     0.1,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "Its main span was eighteen hundred feet, stretched to save money on the piers.",
+   "cap": "main span [1,800 feet] stretched to save money on the [piers]"
+  },
+  {
+   "say": "That August, the big steel beams near the south pier started to bend, and an engineer told New York.",
+   "cap": "that August the big steel beams started to [bend]"
+  },
+  {
+   "say": "For weeks the letters went back and forth, and the work never stopped.",
+   "cap": "letters went back and forth, the work [never stopped]",
+   "sfx": [
+    [
+     "sfx/warn.wav",
+     0.0,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "At noon on August twenty-ninth, New York telegraphed to stop adding weight, but it was too late.",
+   "cap": "noon, [August 29] a telegram said stop adding weight, but it was [too late]"
+  },
+  {
+   "say": "At half past five, the beams at the bottom of the south arm folded like an empty soda can, and the arm fell into the river.",
+   "cap": "[5:30] the beams folded like an empty [soda can], the arm [fell]",
+   "sfx": [
+    [
+     "sfx/boom.wav",
+     3.56,
+     0.9
+    ]
+   ]
+  },
+  {
+   "say": "They'd been held together with only light lacing, and the designers had guessed the weight too low.",
+   "cap": "held by [light lacing], the weight guessed [too low]"
+  },
+  {
+   "say": "About seventy-five men died, and thirty-three of them were Mohawk ironworkers from Kahnawake.",
+   "cap": "about [75] men died, [33] of them Mohawk ironworkers from Kahnawake"
+  },
+  {
+   "say": "Canada redesigned it with heavier steel, but in 1916 a casting gave way as the new centre span was lifted, and it fell too, killing thirteen.",
+   "cap": "[1916] a casting gave way, the new span fell too, [13] died"
+  },
+  {
+   "say": "It opened in 1919, and it's still the longest of its kind.",
+   "cap": "opened [1919], still the [longest] of its kind"
+  },
+  {
+   "say": "Small detail. Big failure.",
+   "cap": "Small detail. Big failure."
+  }
+ ]
+}

@@ -1,0 +1,302 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('fonts/Poppins-Bold.ttf');}
+@font-face{font-family:Anton;src:url('fonts/Anton-Regular.ttf');}
+@font-face{font-family:Mono;src:url('file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf');}
+*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#E8DDBF;position:relative}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none;object-fit:cover}
+svg{position:absolute;left:0;top:0}
+text{font-family:Pop,sans-serif;font-weight:700}
+.a{font-family:Anton,sans-serif;font-weight:400}.m{font-family:Mono,monospace;font-weight:700}
+</style></head><body>
+<img id="bg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="7" cy="7" r="2.1" fill="#1C1A16" opacity=".09"/></pattern>
+ <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="12" stroke="#1C1A16" stroke-width="2" opacity=".35"/></pattern>
+ <pattern id="wave" width="24" height="14" patternUnits="userSpaceOnUse"><path d="M0 7 q6 -6 12 0 t12 0" fill="none" stroke="#1C1A16" stroke-width="2" opacity=".35"/></pattern>
+ <radialGradient id="vign" cx=".5" cy=".5" r=".8"><stop offset=".62" stop-color="#5a4320" stop-opacity="0"/><stop offset="1" stop-color="#5a4320" stop-opacity=".38"/></radialGradient>
+</defs>
+<g id="base"><rect width="1080" height="1920" fill="#E8DDBF"/><rect width="1080" height="1920" fill="url(#dots)"/><g id="frame"></g><rect width="1080" height="1920" fill="url(#vign)"/></g>
+<g id="world"></g><g id="top"></g>
+<g id="cap"><text id="capt" x="540" y="1275" text-anchor="middle" font-size="76" fill="#1C1A16" stroke="#EFE6CB" stroke-width="16" paint-order="stroke" letter-spacing="1"></text></g>
+<g id="ui"></g>
+</svg>
+<script>
+const D=__DATA__;
+const PIN={"1": [0.5004, 0.3369], "2": [0.5004, 0.3368], "3": [0.5004, 0.3366], "4": [0.5004, 0.3362], "5": [0.5004, 0.3356], "6": [0.5004, 0.3349], "7": [0.5004, 0.3341], "8": [0.5004, 0.3331], "9": [0.5004, 0.3319], "10": [0.5004, 0.3306], "11": [0.5004, 0.3291], "12": [0.5004, 0.3275], "13": [0.5004, 0.3257], "14": [0.5004, 0.3238], "15": [0.5004, 0.3217], "16": [0.5004, 0.3194], "17": [0.5004, 0.317], "18": [0.5004, 0.3144], "19": [0.5004, 0.3117], "20": [0.5004, 0.3087], "21": [0.5004, 0.3056], "22": [0.5004, 0.3022], "23": [0.5004, 0.2987], "24": [0.5004, 0.295], "25": [0.5004, 0.2911], "26": [0.5004, 0.287], "27": [0.5004, 0.2826], "28": [0.5004, 0.2781], "29": [0.5004, 0.2733], "30": [0.5004, 0.2683], "31": [0.5004, 0.263], "32": [0.5004, 0.2576], "33": [0.5004, 0.2519], "34": [0.5004, 0.2459], "35": [0.5004, 0.2446], "36": [0.5004, 0.2521], "37": [0.5004, 0.2668], "38": [0.5003, 0.2867], "39": [0.5003, 0.31], "40": [0.5003, 0.3348], "41": [0.5003, 0.3596], "42": [0.5003, 0.3829], "43": [0.5002, 0.4031], "44": [0.5002, 0.419], "45": [0.5002, 0.4292], "46": [0.5002, 0.4321], "47": [0.5002, 0.4292], "48": [0.5001, 0.4243], "49": [0.5001, 0.4193], "50": [0.5001, 0.416], "51": [0.5001, 0.4159], "52": [0.5001, 0.4179], "53": [0.5001, 0.42], "54": [0.5, 0.4201], "55": [0.5, 0.4186], "56": [0.5, 0.4171], "57": [0.5, 0.4156], "58": [0.5, 0.4141], "59": [0.5, 0.4125], "60": [0.5, 0.4111], "61": [0.5, 0.4096], "62": [0.5, 0.4081], "63": [0.5, 0.4066], "64": [0.5, 0.4051], "65": [0.5, 0.4036], "66": [0.5, 0.4022], "67": [0.5, 0.4007], "68": [0.5, 0.3992], "69": [0.5, 0.3977], "70": [0.5, 0.3963], "71": [0.5, 0.3948], "72": [0.5, 0.3934], "73": [0.5, 0.3919], "74": [0.5, 0.3905], "75": [0.5, 0.3891], "76": [0.5, 0.3876], "77": [0.5, 0.3862], "78": [0.5, 0.3849], "79": [0.5, 0.3835], "80": [0.5, 0.3821], "81": [0.5, 0.3808], "82": [0.5, 0.3794], "83": [0.5, 0.3781], "84": [0.5, 0.3769], "85": [0.5, 0.3756], "86": [0.5, 0.3744], "87": [0.5, 0.3732], "88": [0.5, 0.3721], "89": [0.5, 0.371], "90": [0.5, 0.37], "91": [0.5, 0.369], "92": [0.5, 0.368], "93": [0.5, 0.3671], "94": [0.5, 0.3663], "95": [0.5, 0.3655], "96": [0.5, 0.3648], "97": [0.5, 0.3641], "98": [0.5, 0.3636], "99": [0.5, 0.3631], "100": [0.5, 0.3626], "101": [0.5, 0.3623], "102": [0.5, 0.362], "103": [0.5, 0.3618], "104": [0.5, 0.3617], "105": [0.5, 0.3616]};
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-Math.pow(1-cl(x),3);
+const ei=x=>Math.pow(cl(x),2.2);
+const eob=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// look: 1907 newspaper engraving: aged newsprint with halftone dots, black ink line work, slate-steel, river green-grey, stamp red, one orange accent
+const PAPER='#E8DDBF',PAPER2='#D8C9A0',INK='#1C1A16',OR='#FF6A1A',RD='#B3261E',YEL='#F2C14E',GRN='#7BC47F',ST='#5E6E7A',ST2='#8C9BA5',WT='#7FA3AD',WT2='#A9C4CB',MUD='#8A7350',GOLD='#C99A2E';
+const L=D.lines, TOTAL=L[L.length-1][1]+1.6;
+const T_=(x,y,txt,sz,col=INK,anc='middle',cls='',extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" ${extra}>${txt}</text>`;
+const TS=(x,y,txt,sz,col=INK,anc='middle',cls='',sw=12,extra='',sc='#EFE6CB')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${sz}" fill="${col}" text-anchor="${anc}" stroke="${sc}" stroke-width="${sw}" paint-order="stroke" ${extra}>${txt}</text>`;
+function fit(txt,sz,maxw,ratio){return Math.min(sz,maxw/(txt.length*ratio));}
+const BOX={y:YEL,g:GRN,r:'#E5533D'};
+function headline(k1,k2,a=1,kind='y',y=228){ if(a<=0) return '';
+ const s1=fit(k1,54,940,.64), s2=fit(k2,70,880,.66), w=Math.min(960,k2.length*s2*.66+70), dy=(1-eo(a))*30;
+ return `<g opacity="${eo(a)}" transform="translate(0 ${dy})">`+TS(540,y,k1,s1,INK,'middle','',14,'letter-spacing="3"')
+  +`<rect x="${540-w/2}" y="${y+22}" width="${w}" height="${s2+34}" rx="8" fill="${BOX[kind]}" stroke="${INK}" stroke-width="6"/>`+T_(540,y+22+s2+4,k2,s2,INK,'middle','','letter-spacing="1"')+'</g>';}
+function tag(cx,cy,txt,a=1,sz=30,col=INK,tcol=PAPER,rot=0){ if(a<=0) return '';
+ const w=Math.min(1000,txt.length*sz*.68+50),h=sz*1.75;
+ return `<g opacity="${eo(a)}" transform="translate(${cx} ${cy}) rotate(${rot}) scale(${.85+.15*eob(a)}) translate(${-cx} ${-cy})">
+ <rect x="${cx-w/2+5}" y="${cy-h/2+6}" width="${w}" height="${h}" rx="3" fill="#000" opacity=".28"/>
+ <rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="3" fill="${col}" stroke="${INK}" stroke-width="4"/>`+T_(cx,cy+sz*.35,txt,sz,tcol,'middle','m')+'</g>';}
+function mark(){ return `<g transform="translate(905 1852)"><rect x="-130" y="-30" width="260" height="60" rx="3" fill="${INK}" transform="rotate(-2)"/>`
+ +`<rect x="-122" y="-22" width="244" height="44" rx="2" fill="none" stroke="${PAPER}" stroke-width="2" stroke-dasharray="6 4" transform="rotate(-2)"/>`+T_(0,9,'FORGELORE',26,PAPER,'middle','m','letter-spacing="4" transform="rotate(-2)"')+'</g>';}
+function progress(t){const p=cl(t/TOTAL);return `<rect x="0" y="0" width="1080" height="10" fill="#000" fill-opacity=".25"/><rect x="0" y="0" width="${1080*p}" height="10" fill="${OR}"/>`;}
+const pad=n=>String(n).padStart(4,'0');
+let curBg=null;
+function setBg(src){const im=$('bg');if(!src){im.style.display='none';return null;}im.style.display='block';if(src===curBg) return null;curBg=src;im.src=src;return im.decode().catch(()=>{});}
+function flash(lt,d=.14){return lt<d?`<rect width="1080" height="1920" fill="#fff" opacity="${1-lt/d}"/>`:'';}
+function rnd(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+(function(){$('frame').innerHTML=`<rect x="26" y="26" width="1028" height="1868" fill="none" stroke="${INK}" stroke-width="5" opacity=".75"/><rect x="38" y="38" width="1004" height="1844" fill="none" stroke="${INK}" stroke-width="1.5" opacity=".6"/><text class="m" x="64" y="1866" font-size="22" fill="${INK}" opacity=".6" letter-spacing="3">QUEBEC BRIDGE, ST. LAWRENCE RIVER</text>`;})();
+
+// ---------- drawing helpers ----------
+const DK=790, RV=930; // deck y, river surface y for the side views
+function web(x0,x1,yb,yt0,yt1,pw=30,sw=4,col=INK){ // truss web between two x, top chord from yt0 to yt1
+ const n=Math.max(1,Math.round(Math.abs(x1-x0)/pw)); let g='';
+ for(let k=0;k<=n;k++){const x=lerp(x0,x1,k/n),yt=lerp(yt0,yt1,k/n);g+=`<line x1="${x}" y1="${yb}" x2="${x}" y2="${yt}" stroke="${col}" stroke-width="${sw*.7}"/>`;
+  if(k<n){const xn=lerp(x0,x1,(k+1)/n),ytn=lerp(yt0,yt1,(k+1)/n);g+=k%2?`<line x1="${x}" y1="${yt}" x2="${xn}" y2="${yb}" stroke="${col}" stroke-width="${sw*.6}"/>`:`<line x1="${x}" y1="${yb}" x2="${xn}" y2="${ytn}" stroke="${col}" stroke-width="${sw*.6}"/>`;}}
+ return g;}
+// one side arm: anchor pier xa, main pier xp, cantilever tip xt. lowCol colours the lower chord, bend sags it
+function arm(xa,xp,xt,o={}){
+ const yb=o.deck||DK, hT=o.hT||118, hE=o.hE||34, hTip=o.hTip||38, bend=o.bend||0, low=o.low||INK, lw=o.lw||7, pw=o.pw||30;
+ const ta=yb-hE, tp=yb-hT, tt=yb-hTip;
+ let g=`<path d="M${xa} ${yb} L${xa} ${ta} L${xp} ${tp} L${xt} ${tt} L${xt} ${yb}Z" fill="${PAPER2}" stroke="none"/>`;
+ g+=web(xa,xp,yb,ta,tp,pw,4)+web(xp,xt,yb,tp,tt,pw,4);
+ g+=`<path d="M${xa} ${ta} L${xp} ${tp} L${xt} ${tt}" fill="none" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/>`;
+ const mid=(xa+xp)/2;
+ g+=`<path d="M${xa} ${yb} Q${mid} ${yb+bend*2} ${xp} ${yb}" fill="none" stroke="${low}" stroke-width="${lw}" stroke-linecap="round"/><line x1="${xp}" y1="${yb}" x2="${xt}" y2="${yb}" stroke="${INK}" stroke-width="6"/>`;
+ return g;}
+function pier(x,w=26,y0=DK,y1=1110){return `<rect x="${x-w/2}" y="${y0}" width="${w}" height="${y1-y0}" fill="${ST2}" stroke="${INK}" stroke-width="4"/><rect x="${x-w/2}" y="${y0}" width="${w}" height="${y1-y0}" fill="url(#hatch)"/>`;}
+function river(y=RV,y1=1230,shift=0){let g=`<rect x="40" y="${y}" width="1000" height="${y1-y}" fill="${WT}" stroke="${INK}" stroke-width="3"/><rect x="40" y="${y}" width="1000" height="${y1-y}" fill="url(#wave)" transform="translate(${shift%24} 0)"/><line x1="40" y1="${y}" x2="1040" y2="${y}" stroke="${INK}" stroke-width="5"/>`;return g;}
+function shore(){return `<path d="M40 ${RV-10} H120 L150 ${RV+14} H40Z M960 ${RV-10} H1040 V${RV+14} H930Z" fill="${MUD}" stroke="${INK}" stroke-width="3"/>`;}
+const XS=84, XP1=260, XT1=430, XP2=820, XT2=650, XN=996; // south anchor, south main pier, south tip, north main pier, north tip, north anchor
+function bridgeFull(o={}){ // o: ext (cantilever growth 0..1), sus (suspended span 0..1), bend, low, collapse (0..1 south arm), t
+ const ext=o.ext===undefined?1:o.ext, sus=o.sus||0, t=o.t||0, c=o.collapse||0;
+ let g=river(RV,1230,(o.t||0)*30)+shore()+pier(XP1)+pier(XP2)+pier(XS,22)+pier(XN,22);
+ const xt1=lerp(XP1+30,XT1,ext), xt2=lerp(XP2-30,XT2,ext);
+ let s=arm(XS,XP1,xt1,{bend:o.bend||0,low:o.low||INK,lw:o.lw});
+ if(c>0){const a=ei(c)*28, dy=ei(c)*330, dx=ei(c)*-30; s=`<g transform="translate(${dx} ${dy}) rotate(${a} ${XS} ${DK})" opacity="${1-cl((c-.75)*3)*.6}">`+s+'</g>';}
+ g+=s+arm(XN,XP2,xt2,{mirror:1}).replace(/x/g,'x');
+ if(sus>0){const a=xt1,b=xt2;g+=`<g opacity="${cl(sus)}" transform="translate(0 ${(1-eo(sus))*-60})"><rect x="${a}" y="${DK-30}" width="${b-a}" height="30" fill="${PAPER2}" stroke="${INK}" stroke-width="5"/>`+web(a,b,DK,DK-30,DK-30,26,4)+`<line x1="${a}" y1="${DK}" x2="${b}" y2="${DK}" stroke="${INK}" stroke-width="6"/></g>`;}
+ return g;}
+function worker(x,y,s=1,col=OR,flip=1){return `<g transform="translate(${x} ${y}) scale(${s*flip} ${s})" stroke="${INK}" stroke-width="3" fill="${col}"><circle cx="0" cy="-34" r="8"/><path d="M-10 -26 H10 L12 -4 H-12Z"/><path d="M-9 -4 L-11 14 M9 -4 L11 14" fill="none" stroke="${INK}" stroke-width="5"/><path d="M-11 -40 H11 L9 -46 H-9Z" fill="${YEL}"/></g>`;}
+function helmet(x,y,s=1,col=INK){return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-16 0 A16 16 0 0 1 16 0Z" fill="${col}" stroke="${INK}" stroke-width="2"/><rect x="-21" y="0" width="42" height="5" rx="2" fill="${col}" stroke="${INK}" stroke-width="2"/></g>`;}
+function arrow(x1,y1,x2,y2,col=RD,w=12){const a=Math.atan2(y2-y1,x2-x1),h=34;return `<g stroke="${col}" stroke-width="${w}" stroke-linecap="round" fill="${col}"><line x1="${x1}" y1="${y1}" x2="${x2-Math.cos(a)*h*.6}" y2="${y2-Math.sin(a)*h*.6}"/><path stroke="none" d="M${x2} ${y2} L${x2-Math.cos(a-.45)*h} ${y2-Math.sin(a-.45)*h} L${x2-Math.cos(a+.45)*h} ${y2-Math.sin(a+.45)*h}Z"/></g>`;}
+function gauge(cx,cy,frac,lab,w=360){const c=frac>.82?RD:(frac>.6?OR:INK);return `<g transform="translate(${cx} ${cy})"><rect x="${-w/2}" y="-46" width="${w}" height="92" rx="6" fill="${PAPER}" stroke="${INK}" stroke-width="4"/>`+T_(0,-14,lab,22,INK,'middle','m')+`<rect x="${-w/2+24}" y="6" width="${w-48}" height="24" fill="none" stroke="${INK}" stroke-width="3"/><rect x="${-w/2+27}" y="9" width="${(w-54)*cl(frac)}" height="18" fill="${c}"/></g>`;}
+function envelope(x,y,s=1,rot=0){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><rect x="-34" y="-22" width="68" height="44" fill="${PAPER}" stroke="${INK}" stroke-width="4"/><path d="M-34 -22 L0 4 L34 -22" fill="none" stroke="${INK}" stroke-width="4"/></g>`;}
+function splash(cx,y,k,n=14){let g='';for(let i=0;i<n;i++){const a=-Math.PI*(.15+.7*rnd(i+3)),v=(140+220*rnd(i+9))*k,px=cx+Math.cos(a)*v*1.2,py=y+Math.sin(a)*v-180*k*k*(1-k)+ (k>.5?(k-.5)*160:0);g+=`<circle cx="${px}" cy="${py}" r="${10+10*rnd(i+1)}" fill="${WT2}" stroke="${INK}" stroke-width="3" opacity="${1-k*.7}"/>`;}return g;}
+function seg(t){for(let i=L.length-1;i>=0;i--) if(t>=L[i][0]-0.2) return i; return 0;}
+function draw(t){
+ const i=seg(t), lt=Math.max(0,t-L[i][0]), dur=L[i][1]-L[i][0], p=cl(lt/dur);
+ let w='', top='', bg=null, tint=0, mapmode=false, shake=0;
+ if(i===0){ // HOOK: the arms creeping out over the river, a load gauge climbing (the fall is not shown)
+  const k=cl(t/(dur+.2)), ext=.38+.5*k;
+  w+=bridgeFull({ext,t,bend:0});
+  w+=worker(150,DK-48,1.1)+worker(215,DK-48,1.1,OR,-1);
+  w+=`<g transform="translate(${lerp(XT1-40,XT1+30,k)} ${DK-78})"><path d="M0 0 L0 -90 L70 -90" fill="none" stroke="${INK}" stroke-width="6"/><line x1="70" y1="-90" x2="70" y2="-30" stroke="${INK}" stroke-width="3" stroke-dasharray="6 5"/><rect x="50" y="-30" width="40" height="22" fill="${ST}" stroke="${INK}" stroke-width="3"/></g>`;
+  w+=gauge(540,1080,.3+.62*k,'LOAD ON THE SOUTH ARM',420);
+  const blink=Math.sin(t*12)>0;
+  if(k>.55) w+=`<g opacity="${blink?1:.3}">`+tag(540,1160,'WATCH THE STEEL',1,30,RD,PAPER)+'</g>';
+  w+=tag(540,690,'MAIN SPAN: 1,800 FT',1,30,INK,PAPER);
+  top+=TS(540,215,'LONGEST OF ITS KIND',fit('LONGEST OF ITS KIND',80,980,.66),INK,'middle','',14,'letter-spacing="2"')+TS(540,360,'IT FELL TWICE',fit('IT FELL TWICE',150,980,.5),OR,'middle','a',16,'letter-spacing="2"');
+ }
+ if(i===1){ // 3D OpenStreetMap swoop
+  mapmode=true;
+  const sp=Math.max(1,105/(0.78*dur*24)); const f=cl(Math.floor(lt*24*sp)+1,1,105); bg=setBg(`shots/mapshot/f${pad(f)}.png`);
+  const pp=PIN[String(f)];
+  if(pp&&f>=56){const px=pp[0]*1080,py=pp[1]*1920,a=cl((f-56)/10);
+   w+=tag(px,py+95,'QUEBEC BRIDGE',a,26,INK,PAPER);}
+  top+=headline('QUEBEC CITY, CANADA','1907',eo(lt/.4),'y');
+  w+=TS(70,1336,'© OpenStreetMap contributors',26,INK,'start','',8);
+  w+=flash(lt); shake=lt<.4?(1-lt/.4)*14:0;
+ }
+ if(i===2){ // the span, stretched
+  const a=eo(lt/.5), st=eo((lt-1.2)/1.2); // st: piers spread 0..1
+  const sh=lerp(32,0,st);
+  w+=river(RV,1230,t*30)+shore();
+  w+=`<g opacity=".55" stroke-dasharray="10 8">`+`<rect x="${XP1+sh-13+0}" y="${DK}" width="26" height="320" fill="none" stroke="${INK}" stroke-width="3"/><rect x="${XP2-sh-13}" y="${DK}" width="26" height="320" fill="none" stroke="${INK}" stroke-width="3"/></g>`;
+  w+=pier(XP1+sh-0*sh)+pier(XP2-sh)+pier(XS,22)+pier(XN,22);
+  w+=arm(XS,XP1+sh,XT1+sh,{})+arm(XN,XP2-sh,XT2-sh,{});
+  w+=`<g opacity="${a}"><line x1="${XP1+sh}" y1="700" x2="${XP2-sh}" y2="700" stroke="${RD}" stroke-width="5"/><line x1="${XP1+sh}" y1="685" x2="${XP1+sh}" y2="715" stroke="${RD}" stroke-width="5"/><line x1="${XP2-sh}" y1="685" x2="${XP2-sh}" y2="715" stroke="${RD}" stroke-width="5"/></g>`;
+  w+=tag(540,648,st>.5?'1,800 FT BETWEEN PIERS':'1,600 FT',a,30,INK,PAPER);
+  // five football fields for scale
+  const fa=eo((lt-2.4)/.6);
+  if(fa>0){for(let k=0;k<5;k++){const x0=XP1+sh+k*((XP2-XP1-2*sh)/5);w+=`<g opacity="${fa}"><rect x="${x0+4}" y="1130" width="${(XP2-XP1-2*sh)/5-8}" height="64" fill="${GRN}" stroke="${INK}" stroke-width="3"/><line x1="${x0+(XP2-XP1-2*sh)/10}" y1="1130" x2="${x0+(XP2-XP1-2*sh)/10}" y2="1194" stroke="${INK}" stroke-width="2"/></g>`;}
+   w+=tag(540,1240,'ABOUT 5 FOOTBALL FIELDS',fa,28,INK,PAPER);}
+  top+=headline('THE PLAN','THE LONGEST SPAN OF ITS KIND',a,'y');
+ }
+ if(i===3){ // a beam starts to bend
+  const b=eo(lt/dur);
+  const sag=b*34;
+  w+=`<g transform="translate(0 -20)">`+river(1040,1230,t*30)+`</g>`;
+  // zoomed arm lower chord
+  w+=`<path d="M70 760 L1010 760" stroke="${INK}" stroke-width="3" stroke-dasharray="10 8" opacity=".5"/>`;
+  w+=`<path d="M70 760 Q540 ${760+sag*2} 1010 760" fill="none" stroke="${b>.4?RD:INK}" stroke-width="30" stroke-linecap="round"/>`;
+  w+=`<path d="M70 760 Q540 ${760+sag*2} 1010 760" fill="none" stroke="${PAPER}" stroke-width="10" stroke-linecap="round" opacity=".6"/>`;
+  for(let k=0;k<13;k++){const x=70+k*72.5,ySag=760+sag*2*(1-Math.pow((x-540)/470,2))*1;w+=`<line x1="${x}" y1="${ySag-12}" x2="${x+36}" y2="${ySag-200}" stroke="${INK}" stroke-width="6"/><line x1="${x+36}" y1="${ySag-200}" x2="${x+72}" y2="${ySag-12}" stroke="${INK}" stroke-width="6"/>`;}
+  w+=`<line x1="70" y1="${760-204}" x2="1010" y2="${760-204}" stroke="${INK}" stroke-width="16"/>`;
+  w+=worker(190,1010,1.9)+`<g transform="translate(250 940)"><rect x="0" y="0" width="60" height="78" fill="${PAPER}" stroke="${INK}" stroke-width="4" transform="rotate(8)"/><path d="M12 22 h34 M12 40 h34 M12 58 h24" stroke="${INK}" stroke-width="4"/></g>`;
+  w+=tag(720,900,'A BEAM IS BENDING',eo((lt-.6)/.4),32,RD,PAPER);
+  const e=cl((lt-2.2)/2.2); if(e>0){w+=`<g opacity="${cl(e*5)}">`+envelope(lerp(420,860,e),lerp(1010,880,e)-Math.sin(e*3.1416)*90,1.3,-8+e*16)+`</g>`;w+=tag(880,1010,'NEW YORK',eo((lt-2)/.4),26,ST,PAPER);}
+  top+=headline('AUGUST 1907','THE STEEL BEGINS TO BEND',eo(lt/.4),'r');
+ }
+ if(i===4){ // letters back and forth, the work goes on
+  const off=Math.min(2.25,.75+p*1.5);
+  w+=`<rect x="70" y="640" width="330" height="190" fill="${PAPER}" stroke="${INK}" stroke-width="5"/>`+T_(235,720,'ON SITE',44,INK,'middle','m')+T_(235,775,'QUEBEC',34,ST,'middle','m')
+   +`<rect x="680" y="640" width="330" height="190" fill="${PAPER}" stroke="${INK}" stroke-width="5"/>`+T_(845,720,'NEW YORK',44,INK,'middle','m')+T_(845,775,'AUG 7 TO 27',30,ST,'middle','m');
+  for(let k=0;k<4;k++){const ph=((t*.7+k*.25)%1), dir=k%2?1:-1, x=dir>0?lerp(420,660,ph):lerp(660,420,ph);w+=envelope(x,735+Math.sin(ph*6.28)*-22,1,dir*10);}
+  // the work goes on: a crane keeps loading steel
+  w+=river(1080,1230,t*30)+`<rect x="80" y="1010" width="920" height="70" fill="${PAPER2}" stroke="${INK}" stroke-width="5"/>`+web(80,1000,1080,1010,1010,40,3);
+  for(let k=0;k<4;k++){const x=((t*60+k*250)%1000)+60;w+=`<rect x="${x}" y="978" width="90" height="30" fill="${ST}" stroke="${INK}" stroke-width="3"/>`;}
+  w+=worker(300,1008,1.3)+worker(520,1008,1.3,OR,-1)+worker(780,1008,1.3);
+  w+=gauge(540,900,.2+p*.6,'BEAM OFF LINE: '+(0.75+1.5*p).toFixed(1)+' IN',520);
+  const blink=Math.sin(t*10)>0;
+  if(lt>1.4) w+=`<g transform="translate(540 1150) rotate(-4)" opacity="${blink?1:.75}"><rect x="-240" y="-42" width="480" height="84" rx="6" fill="none" stroke="${RD}" stroke-width="8"/>`+T_(0,18,'WORK CONTINUES',50,RD,'middle','a','letter-spacing="4"')+'</g>';
+  top+=headline('THREE WEEKS OF LETTERS','AND THE WORK NEVER STOPPED',eo(lt/.4),'y');
+ }
+ if(i===5){ // telegram, the clock
+  const tm=lerp(12.27,17.5,ei(p)), hh=(tm%12), mm=(tm%1)*60;
+  const cx=540,cy=800,R=170;
+  w+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${PAPER}" stroke="${INK}" stroke-width="10"/>`;
+  for(let k=0;k<12;k++){const a=k*Math.PI/6;w+=`<line x1="${cx+Math.sin(a)*(R-14)}" y1="${cy-Math.cos(a)*(R-14)}" x2="${cx+Math.sin(a)*(R-38)}" y2="${cy-Math.cos(a)*(R-38)}" stroke="${INK}" stroke-width="${k%3?5:9}"/>`;}
+  const ah=(hh/12)*2*Math.PI, am=(mm/60)*2*Math.PI;
+  w+=`<line x1="${cx}" y1="${cy}" x2="${cx+Math.sin(ah)*95}" y2="${cy-Math.cos(ah)*95}" stroke="${INK}" stroke-width="14" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${cx+Math.sin(am)*140}" y2="${cy-Math.cos(am)*140}" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="12" fill="${RD}"/>`;
+  const hr=Math.floor(tm), mn=Math.floor((tm%1)*60);
+  w+=tag(cx,cy+R+58,`${hr>12?hr-12:hr}:${String(mn).padStart(2,'0')} ${hr>=12?'PM':'AM'}`,1,44,INK,PAPER);
+  const ta=eo(lt/.5);
+  w+=`<g opacity="${ta}" transform="translate(${lerp(260,260,ta)} 1085) rotate(-3)"><rect x="0" y="-8" width="560" height="120" fill="#F4EBCB" stroke="${INK}" stroke-width="4"/>`+T_(280,34,'TELEGRAM',26,ST,'middle','m','letter-spacing="6"')+T_(280,84,'STOP ADDING LOAD',40,INK,'middle','m')+'</g>';
+  if(p>.72){const s=eob((p-.72)/.2);w+=`<g transform="translate(860 790) rotate(-12) scale(${s})"><rect x="-140" y="-46" width="280" height="92" rx="6" fill="none" stroke="${RD}" stroke-width="9"/>`+T_(0,22,'TOO LATE',58,RD,'middle','a','letter-spacing="4"')+'</g>';}
+  tint=p*.12;
+  top+=headline('AUGUST 29','THE ORDER COMES TOO LATE',eo(lt/.4),'r');
+ }
+ if(i===6){ // REVEAL
+  const fo=Math.min(3.7,dur*.56); // the moment the beams fold
+  if(lt<fo){
+   const k=lt/fo;
+   if(lt<1.3){ // wide, the arm standing, 5:30 stamp
+    w+=bridgeFull({ext:.9,t,bend:2+lt*3,low:lt>.5?RD:INK,lw:9});
+    w+=tag(540,690,'5:30 PM',eo(lt/.3),46,INK,PAPER);
+    top+=headline('AUGUST 29, 1907','5:30 IN THE EVENING',eo(lt/.4),'r');
+   } else { // close on the lower chord: plates and lacing under growing load
+    const f=(lt-1.3)/(fo-1.3);
+    w+=`<rect x="120" y="560" width="840" height="110" fill="${ST}" stroke="${INK}" stroke-width="6"/>`;
+    w+=`<rect x="120" y="830" width="840" height="110" fill="${ST}" stroke="${INK}" stroke-width="6"/>`;
+    for(let q=0;q<11;q++){const x=120+q*76;w+=`<line x1="${x}" y1="670" x2="${x+76}" y2="830" stroke="${INK}" stroke-width="5"/><line x1="${x+76}" y1="670" x2="${x}" y2="830" stroke="${INK}" stroke-width="5" opacity=".55"/>`;}
+    for(let q=0;q<4;q++) w+=arrow(230+q*200,360-f*10,230+q*200,560,RD,12+f*8);
+    w+=tag(540,1030,'COMPRESSION, AND GROWING',1,30,RD,PAPER);
+    w+=`<g transform="translate(900 1085)"><rect x="-40" y="-70" width="80" height="120" rx="6" fill="#C9CFD2" stroke="${INK}" stroke-width="5"/><rect x="-40" y="-40" width="80" height="22" fill="${RD}" opacity=".85"/></g>`+T_(900,1170,'EMPTY CAN',24,INK,'middle','m');
+    shake=f*5;
+    top+=headline('ON THE LOWER BEAMS','THE LOAD KEEPS GROWING',eo((lt-1.3)/.3),'r');
+   }
+  } else { // after the fold
+   const a=lt-fo;
+   if(a<1.4){ // the beam folds, the can crushes
+    const f=eo(a/.6);
+    w+=`<g transform="translate(0 ${f*30})"><path d="M120 560 L${lerp(540,500,f)} ${560+f*70} L960 560 L960 670 L${lerp(540,500,f)} ${670+f*140} L120 670Z" fill="${ST}" stroke="${INK}" stroke-width="6"/>`;
+    w+=`<path d="M120 830 L${lerp(540,560,f)} ${830+f*40} L960 830 L960 940 L${lerp(540,560,f)} ${940+f*20} L120 940Z" fill="${ST}" stroke="${INK}" stroke-width="6"/>`;
+    for(let q=0;q<11;q++){const x=120+q*76;w+=`<line x1="${x}" y1="${670+f*30}" x2="${x+76}" y2="${830+f*20}" stroke="${INK}" stroke-width="5"/>`;}
+    w+=`</g>`;
+    w+=`<g transform="translate(900 ${1085+f*30}) scale(1 ${1-.55*f})"><rect x="-40" y="-70" width="80" height="120" rx="6" fill="#C9CFD2" stroke="${INK}" stroke-width="5"/><rect x="-40" y="-40" width="80" height="22" fill="${RD}" opacity=".85"/></g>`;
+    w+=tag(540,1060,'FOLDED',eo(a/.3),52,RD,PAPER,-3);
+    w+=flash(a,.18); shake=(1-a/1.4)*16;
+    top+=headline('THE BEAMS FOLD','LIKE AN EMPTY SODA CAN',eo(a/.3),'r');
+   } else { // the whole south arm drops into the river
+    const c=cl((a-1.4)/(dur-fo-1.5));
+    w+=bridgeFull({ext:.9,t:t*0,collapse:c,bend:0,low:RD,lw:9,t});
+    if(c>.55) w+=splash(XS+30,RV+10,cl((c-.55)/.45));
+    tint=.16; shake=c<.9?10*(1-c*.5):0;
+    top+=headline('THE SOUTH ARM','FALLS INTO THE RIVER',eo((a-1.4)/.3),'r');
+   }
+  }
+ }
+ if(i===7){ // the real cause: thin lacing, the weight guessed too low
+  const a=eo(lt/.5), b=eo((lt-2.3)/.6);
+  if(lt<2.4){
+   w+=`<g opacity="${a}"><rect x="210" y="600" width="660" height="430" fill="${PAPER2}" stroke="${INK}" stroke-width="6"/><rect x="230" y="620" width="620" height="390" fill="none" stroke="${INK}" stroke-width="3"/>`;
+   w+=`<rect x="236" y="626" width="60" height="378" fill="${ST}" stroke="${INK}" stroke-width="4"/><rect x="784" y="626" width="60" height="378" fill="${ST}" stroke="${INK}" stroke-width="4"/><rect x="296" y="626" width="488" height="50" fill="${ST}" stroke="${INK}" stroke-width="4"/>`;
+   for(let q=0;q<8;q++){const y=676+q*41;w+=`<line x1="296" y1="${y}" x2="784" y2="${y+41}" stroke="${RD}" stroke-width="5" opacity="${lt>.9?1:.5}"/>`;}
+   w+='</g>';
+   w+=tag(540,1100,'THIN LACING HOLDS IT TOGETHER',eo((lt-.4)/.4),28,RD,PAPER);
+   top+=headline('INSIDE THE BEAM','ONLY LIGHT LACING',eo(lt/.4),'r');
+  } else {
+   const gw=eo((lt-2.3)/.7);
+   w+=`<g opacity="${b}">`;
+   w+=`<rect x="250" y="${1020-260}" width="200" height="260" fill="${PAPER2}" stroke="${INK}" stroke-width="6"/>`+T_(350,1070,'GUESSED',34,INK,'middle','m')+T_(350,1104,'WEIGHT',34,INK,'middle','m');
+   w+=`<rect x="630" y="${1020-260-110*gw}" width="200" height="${260+110*gw}" fill="${RD}" stroke="${INK}" stroke-width="6"/>`+T_(730,1070,'REAL',34,INK,'middle','m')+T_(730,1104,'WEIGHT',34,INK,'middle','m');
+   w+=`<line x1="210" y1="760" x2="870" y2="760" stroke="${INK}" stroke-width="4" stroke-dasharray="10 8"/>`;
+   w+='</g>';
+   top+=headline('AND THE MATH','THE WEIGHT WAS GUESSED TOO LOW',eo((lt-2.3)/.4),'r');
+  }
+ }
+ if(i===8){ // aftermath: 75 helmets, 33 highlighted, quiet
+  const n=Math.floor(eo(lt/2.4)*75);
+  const cols=15;
+  for(let k=0;k<75;k++){const r=Math.floor(k/cols),c=k%cols,x=110+c*62.5,y=640+r*84;const hi=k<33;if(k<n) w+=helmet(x,y,1.3,hi?OR:ST);}
+  const ta=eo((lt-2.6)/.5);
+  w+=tag(540,1130,'33 OF THEM FROM KAHNAWAKE',ta,28,INK,PAPER);
+  top+=headline('THE LIVES LOST','ABOUT 75 MEN',eo(lt/.4),'r');
+ }
+ if(i===9){ // redesign, then 1916
+  const dl=eo(lt/.5);
+  const lift=cl((lt-1.7)/3.4), fall=cl((lt-dur+2.2)/1.9);
+  if(lt<1.9){
+   w+=`<g opacity="${dl}">`+river(RV,1230,t*30)+shore()+pier(XP1,34)+pier(XP2,34)+pier(XS,30)+pier(XN,30);
+   w+=arm(XS,XP1,XT1,{hT:150,hE:50,hTip:56,pw:22})+arm(XN,XP2,XT2,{hT:150,hE:50,hTip:56,pw:22});
+   w+='</g>'+tag(540,640,'REDESIGNED WITH HEAVIER STEEL',dl,30,INK,PAPER);
+   top+=headline('CANADA TAKES OVER','A HEAVIER BRIDGE',eo(lt/.4),'g');
+  } else {
+   const sy=lerp(1110,770,ei(lift))+ (fall>0?ei(fall)*380:0), rot=fall>0?ei(fall)*16:0;
+   w+=river(RV,1230,t*30)+shore()+pier(XP1,34)+pier(XP2,34);
+   w+=arm(XS,XP1,XT1,{hT:150,hE:50,hTip:56,pw:22})+arm(XN,XP2,XT2,{hT:150,hE:50,hTip:56,pw:22});
+   // barge + centre span lifted on cables
+   w+=`<g transform="translate(0 ${sy-DK}) rotate(${rot} 540 ${DK})"><rect x="${XT1}" y="${DK-40}" width="${XT2-XT1}" height="40" fill="${PAPER2}" stroke="${INK}" stroke-width="6"/>`+web(XT1,XT2,DK,DK-40,DK-40,24,4)+`<circle cx="${XT1+6}" cy="${DK-4}" r="14" fill="${OR}" stroke="${INK}" stroke-width="4"/><circle cx="${XT2-6}" cy="${DK-4}" r="14" fill="${OR}" stroke="${INK}" stroke-width="4"/></g>`;
+   const sk=fall>0?0:1;
+   w+=`<g opacity="${sk}"><line x1="${XT1}" y1="${sy-40}" x2="${XT1}" y2="${DK-200}" stroke="${INK}" stroke-width="4"/><line x1="${XT2}" y1="${sy-40}" x2="${XT2}" y2="${DK-200}" stroke="${INK}" stroke-width="4"/></g>`;
+   w+=`<rect x="${XT1-20}" y="1080" width="${XT2-XT1+40}" height="50" fill="${ST}" stroke="${INK}" stroke-width="4" opacity="${1-cl(fall*2)}"/>`;
+   if(fall>.4) w+=splash(540,RV+10,cl((fall-.4)/.6),16);
+   w+=tag(540,650,'1916: THE NEW CENTRE SPAN',1,28,INK,PAPER);
+   if(lt>1.9&&lt<dur-2.4) w+=tag(540,1170,'LIFTING INTO PLACE',1,28,INK,PAPER);
+   if(fall>.3) w+=tag(540,1170,'13 MEN LOST',eo((fall-.3)/.3),34,RD,PAPER);
+   tint=fall>0?.12:0; shake=fall>0&&fall<.5?8:0;
+   top+=headline('A SECOND COLLAPSE','A STEEL CASTING GIVES WAY',eo((lt-1.9)/.4),'r');
+  }
+ }
+ if(i===10){ // opened 1919, still the longest
+  const s=eo(lt/.5);
+  w+=bridgeFull({ext:1,sus:1,t,bend:0});
+  // locomotive crossing
+  const tx=lerp(110,900,ei(p));
+  w+=`<g transform="translate(${tx} ${DK-16})"><rect x="0" y="-26" width="90" height="26" fill="${INK}"/><rect x="60" y="-46" width="28" height="20" fill="${INK}"/><rect x="14" y="-42" width="14" height="16" fill="${INK}"/><circle cx="16" cy="2" r="9" fill="${INK}"/><circle cx="60" cy="2" r="9" fill="${INK}"/><rect x="-62" y="-22" width="58" height="22" fill="${ST}" stroke="${INK}" stroke-width="3"/></g>`;
+  w+=tag(540,690,'OPENED 1919',s,40,INK,PAPER);
+  w+=`<g transform="translate(540 1110) rotate(-3) scale(${eob((lt-1)/.5)})"><rect x="-330" y="-50" width="660" height="100" rx="8" fill="${YEL}" stroke="${INK}" stroke-width="6"/>`+T_(0,-6,'STILL THE LONGEST',40,INK,'middle','','letter-spacing="2"')+T_(0,34,'CANTILEVER BRIDGE IN THE WORLD',26,INK,'middle','m')+'</g>';
+  top+=headline('THE THIRD TIME','IT STANDS',eo(lt/.4),'g');
+ }
+ if(i===11){
+  w+=bridgeFull({ext:1,sus:1,t});
+  top+=TS(540,260,'SMALL DETAIL.',104,INK,'middle','a',14,'letter-spacing="3"')+TS(540,405,'BIG FAILURE.',fit('BIG FAILURE.',128,980,.7),OR,'middle','a',16,'letter-spacing="3"');
+  const fb=eob(cl((lt-.5)/.35));
+  if(lt>.5) w+=`<g transform="translate(540 1560) scale(${fb})"><rect x="-290" y="-48" width="580" height="96" rx="48" fill="${OR}" stroke="${INK}" stroke-width="5"/><circle cx="-232" cy="0" r="30" fill="${PAPER}"/><path d="M-232 -16 V16 M-248 0 H-216" stroke="${OR}" stroke-width="7" stroke-linecap="round"/>`+T_(30,14,'FORGELORE',40,PAPER,'middle','m','letter-spacing="4"')+'</g>';
+ }
+ if(tint>0) w+=`<rect width="1080" height="1920" fill="${RD}" opacity="${tint}"/>`;
+ if(!bg) setBg(null);
+ const full=!!bg;
+ $('base').style.display=full?'none':'block';
+ document.body.style.background=mapmode?'linear-gradient(180deg,#EADFC2 0%,#D3DDD6 55%,#B9D0D6 100%)':PAPER;
+ $('world').innerHTML=w; $('top').innerHTML=top;
+ $('world').setAttribute('transform',shake?`translate(${Math.sin(t*90)*shake} ${Math.cos(t*77)*shake})`:'');
+ $('ui').innerHTML=progress(t)+mark();
+ let c=D.caps.find(c=>t>=c[0]&&t<c[1]); if(!c&&t<D.caps[0][0]) c=D.caps[0];
+ const ce=$('capt');
+ if(c&&i!==11){ce.textContent=c[2];const k=t<D.caps[0][0]?1:eob((t-c[0])/.12);ce.setAttribute('transform',`translate(540 1275) scale(${.85+.15*k}) translate(-540 -1275)`);ce.setAttribute('fill',c[3]?OR:INK);
+  ce.removeAttribute('textLength');if(ce.getComputedTextLength()>960){ce.setAttribute('textLength',960);ce.setAttribute('lengthAdjust','spacingAndGlyphs');}}
+ else ce.textContent='';
+ return bg||null;
+}
+window.draw=draw;draw(0);
+</script></body></html>

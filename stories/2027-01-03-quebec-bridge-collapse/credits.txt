@@ -1,0 +1,4 @@
+Map data © OpenStreetMap contributors (ODbL), used for the 3D map shot of the Quebec Bridge site (current roads and water; the bridge is a stylised orange model, not to scale).
+No Poly Haven assets used. No real footage or photos used (sources returned HTTP 429).
+Music: new score from tools/music/compose.py (GeneralUser GS SoundFont). Voice: Google Gemini TTS (Rasalgethi).
+Sources: Structure magazine "Quebec Bridge, The First Failure, 1907" (Griggs) and "Quebec Bridge Failure 2, 1916"; The Canadian Encyclopedia "Quebec Bridge Disaster"; Government of Canada "The history of the Quebec Bridge"; Royal Commission report 1908 (publications.gc.ca). Sources differ on the 1907 death toll (74 to 76); "about 75" used.
